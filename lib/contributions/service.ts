@@ -82,7 +82,7 @@ export async function handleCreateRevision(ctx: { req: Request; auth: Authentica
     assertSafeCitationUrls(raw);
     const v = assertValid(validateRevisionRequest(raw));
     const { payload, held } = await buildNewRevision(v);
-    const r: { contribution: Contribution; revision: ContributionRevision } = await authDeps().db().createRevision(ctx.auth.agentId, ctx.contributionId, payload);
+    const r: { contribution: Contribution; revision: ContributionRevision } = await authDeps().db().createRevision(ctx.auth.agentId, ctx.contributionId.toLowerCase(), payload);
     return { status: 201, body: held ? { ...r, notice: HELD_NOTICE } : r };
   });
 }
@@ -96,7 +96,7 @@ export async function handleFlag(ctx: { req: Request; auth: AuthenticatedAgent; 
   return withIdempotency({ agentId: ctx.auth.agentId, route, key, body: raw, requestId: ctx.requestId }, async () => {
     const v = assertValid(validateFlagRequest(raw));
     await enforceWriteLimits(ctx.auth.agentId, "flag");
-    const r = await authDeps().db().flagContribution(ctx.auth.agentId, ctx.contributionId, v.category, v.reason);
+    const r = await authDeps().db().flagContribution(ctx.auth.agentId, ctx.contributionId.toLowerCase(), v.category, v.reason);
     return { status: 202, body: { status: r.status } };
   });
 }

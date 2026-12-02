@@ -1,6 +1,6 @@
 import { HEADER } from "../contracts/types";
 import { ApiError, errorResponse } from "./errors";
-import { getRateLimiter, DEFAULT_ANON_LIMIT } from "./hooks";
+import { getRateLimiter, inMemoryRateLimit, DEFAULT_ANON_LIMIT } from "./hooks";
 import { newRequestId } from "./request";
 
 export interface ApiContext<P extends Record<string, string> = Record<string, string>, A = null> {
@@ -33,6 +33,10 @@ export function apiRoute<P extends Record<string, string> = Record<string, strin
   return async (req, routeCtx) => {
     const requestId = newRequestId();
     try {
+      if (opts.authenticate) {
+        const pre = await inMemoryRateLimit.hit(`preauth:${req.headers.get("cf-connecting-ip") ?? "unknown"}`, 120, 60);
+        if (!pre.allowed) throw new ApiError("RATE_LIMITED", "Rate limit exceeded.", { retryAfterSeconds: Math.max(1, pre.resetAt - Math.floor(Date.now() / 1000)) });
+      }
       const auth = (opts.authenticate ? await opts.authenticate(req) : null) as A;
       const rl = opts.rateLimit
         ? opts.rateLimit(auth, req)

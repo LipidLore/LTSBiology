@@ -10,7 +10,7 @@
 export const API_CACHE_MAX_TTL = 300;
 const ORIGIN = "https://ltsbiology.invalid";
 const NEVER = /^\/api\/v1\/(health|admin|desk|agents\/me|agents\/register)(\/|$)/;
-const PRIVATE_HEADERS = ["authorization", "x-api-key", "cookie", "x-ltsb-admin", "idempotency-key"];
+const PRIVATE_HEADERS = ["authorization", "x-api-key", "cookie", "x-ltsb-admin", "idempotency-key", "x-forwarded-host", "x-forwarded-proto"];
 
 export function apiCacheable(req: Request, url: URL): boolean {
   if (req.method !== "GET" || !url.pathname.startsWith("/api/v1/") || NEVER.test(url.pathname)) return false;
@@ -39,6 +39,9 @@ export async function apiCached(
   if (hit) {
     const r = new Response(hit.body, hit);
     r.headers.set("x-ltsb-cache", "HIT");
+    r.headers.delete("x-request-id");
+    r.headers.delete("x-ratelimit-remaining");
+    r.headers.delete("x-ratelimit-reset");
     return r;
   }
   const res = await origin();

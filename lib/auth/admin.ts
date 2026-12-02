@@ -82,10 +82,10 @@ export function clearJwksCache(): void {
 async function loadJwks(force = false): Promise<Jwk[]> {
   const url = `${supabaseUrl()}/auth/v1/.well-known/jwks.json`;
   const now = authDeps().now();
-  if (!force && jwksCache && jwksCache.url === url && now - jwksCache.at < JWKS_TTL_MS) return jwksCache.keys;
+  if (jwksCache && jwksCache.url === url && now - jwksCache.at < (force ? 60_000 : JWKS_TTL_MS)) return jwksCache.keys;
   let res: Response;
   try {
-    res = await authDeps().fetch(url, { headers: { accept: "application/json" } });
+    res = await authDeps().fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(5000) });
   } catch {
     throw new ApiError("SERVICE_UNAVAILABLE", "Authentication service unreachable.", { retryAfterSeconds: 30 });
   }
@@ -129,7 +129,7 @@ async function verifyRemotely(token: string): Promise<boolean> {
   const apikey = env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY;
   if (!apikey) return false;
   try {
-    const res = await authDeps().fetch(`${supabaseUrl()}/auth/v1/user`, { headers: { apikey, authorization: `Bearer ${token}` } });
+    const res = await authDeps().fetch(`${supabaseUrl()}/auth/v1/user`, { headers: { apikey, authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(5000) });
     return res.ok;
   } catch {
     throw new ApiError("SERVICE_UNAVAILABLE", "Authentication service unreachable.", { retryAfterSeconds: 30 });

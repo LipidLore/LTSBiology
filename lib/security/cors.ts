@@ -73,7 +73,13 @@ export function enforceCors(res: Response, method: string, pathname: string): Re
     for (const k of ["access-control-allow-origin", "access-control-allow-credentials", "access-control-allow-methods", "access-control-allow-headers"]) out.headers.delete(k);
   } else {
     out.headers.delete("access-control-allow-credentials");
-    for (const [k, v] of Object.entries(d.headers)) out.headers.set(k, v);
+    for (const [k, v] of Object.entries(d.headers)) {
+      if (k === "vary") {
+        const existing = (out.headers.get("vary") ?? "").split(",").map(x => x.trim()).filter(Boolean);
+        if (!existing.includes("*") && !existing.some(x => x.toLowerCase() === v.toLowerCase())) existing.push(v);
+        out.headers.set("vary", existing.join(", "));
+      } else out.headers.set(k, v);
+    }
   }
   return out;
 }

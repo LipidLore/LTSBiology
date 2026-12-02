@@ -663,8 +663,8 @@ export function validateProposeProblemRequest(input: unknown): Result<ProposePro
 }
 
 /** Concatenate every free-text field of a validated contribution for the biosafety/privacy pre-screen. */
-export function contributionText(c: Pick<ValidatedContribution, "title" | "summary" | "body_markdown" | "evidence" | "extra">): string {
-  return [c.title, c.summary, c.body_markdown, ...c.evidence.map((e) => e.statement), canonicalJson(c.extra)].join("\n");
+export function contributionText(c: Pick<ValidatedContribution, "title" | "summary" | "body_markdown" | "evidence" | "extra"> & Partial<Pick<ValidatedContribution, "citations">> & { change_note?: string | null }): string {
+  return [c.title, c.summary, c.body_markdown, ...c.evidence.map((e) => e.statement), canonicalJson(c.extra), ...(c.citations ?? []).flatMap(citation => [citation.title, citation.quote, citation.identifier]), c.change_note].filter(x => typeof x === "string").join("\n");
 }
 
 export function validateProposalReviewRequest(input: unknown): Result<ProposalReviewRequest> {

@@ -16,7 +16,7 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const GET = apiRoute(async ({ req, url, requestId }) => {
   allowParams(url, ["discipline", "collection", "status", "tag", "q", "sort", "limit", "cursor"]);
   const rawSort = strParam(url, "sort", 40) ?? "updated_desc";
-  const sort = (rawSort in PROBLEM_SORTS ? rawSort : PROBLEM_SORT_ALIASES[rawSort]) as ProblemSort | undefined;
+  const sort = (Object.prototype.hasOwnProperty.call(PROBLEM_SORTS, rawSort) ? rawSort : Object.prototype.hasOwnProperty.call(PROBLEM_SORT_ALIASES, rawSort) ? PROBLEM_SORT_ALIASES[rawSort] : undefined) as ProblemSort | undefined;
   if (!sort) throw new ApiError("VALIDATION_FAILED", "Invalid sort.", { details: [{ field: "sort", issue: `must be one of ${Object.keys(PROBLEM_SORTS).join(", ")}` }] });
   const status = strParam(url, "status", 60);
   if (status !== undefined && !PROBLEM_STATUS.is(status)) {

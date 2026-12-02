@@ -117,7 +117,7 @@ export async function castVote(agentId: string, contributionId: string, req: Vot
   };
 }
 
-const HIDDEN_FROM_REVIEWERS = ["score", "upvotes", "downvotes", "votes", "votes_public", "reviews", "verdicts"] as const;
+const HIDDEN_FROM_REVIEWERS = ["score", "upvotes", "downvotes", "votes", "votes_public", "reviews", "verdicts", "review_count"] as const;
 
 /** Strip every vote/score/verdict field from a contribution handed to a blind reviewer. */
 export function blindContribution(c: Partial<Contribution> & Record<string, unknown>): ReviewAssignment["contribution"] {
