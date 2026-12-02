@@ -93,6 +93,7 @@ export type ProblemDetail = ProblemOut & {
 
 /** Fetch one public problem by LTSB id or slug, or null (hidden / proposed / unknown -> 404 upstream). */
 export async function getProblem(db: DbClient, idOrSlug: string): Promise<ProblemDetail | null> {
+  if (/^ltsb-\d{4,6}$/i.test(idOrSlug)) idOrSlug = idOrSlug.toUpperCase();
   let key: "id" | "slug";
   if (PROBLEM_ID_RE.test(idOrSlug)) key = "id";
   else if (idOrSlug.length <= 120 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(idOrSlug)) key = "slug";

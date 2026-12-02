@@ -183,10 +183,10 @@ async function main() {
   const code = async (p: Promise<unknown>) => { try { await p; return "OK"; } catch (e) { return e instanceof ApiError ? e.code : "THROW"; } };
   const areq = (tok: string | null, cookie?: string) => new Request("https://ltsb.test/api/v1/admin/me", { headers: { ...(tok ? { authorization: `Bearer ${tok}` } : {}), ...(cookie ? { cookie } : {}) } });
   t("aal2 admin accepted", (await code(authenticateAdmin(areq(aal2)))) === "OK");
-  t("aal1 admin accepted", (await code(authenticateAdmin(areq(aal1)))) === "OK");
+  t("aal1 admin rejected", (await code(authenticateAdmin(areq(aal1)))) === "MFA_REQUIRED");
   t("alg=none -> UNAUTHENTICATED", (await code(authenticateAdmin(areq(noneAlg2)))) === "UNAUTHENTICATED" && (await code(authenticateAdmin(areq(noneAlg)))) === "UNAUTHENTICATED");
   t("HS256 forged without server secret -> UNAUTHENTICATED", (await code(authenticateAdmin(areq(hsForged)))) === "UNAUTHENTICATED");
-  t("token with missing aal claim accepted as aal1", (await code(authenticateAdmin(areq(await es256(kp.privateKey, { ...claims("aal2"), aal: undefined }))))) === "OK");
+  t("token with missing aal claim rejected", (await code(authenticateAdmin(areq(await es256(kp.privateKey, { ...claims("aal2"), aal: undefined }))))) === "MFA_REQUIRED");
   t("cookie-only admin session refused by the API path", (await code(authenticateAdmin(areq(null, `ltsb_admin_at=${aal2}`)))) === "UNAUTHENTICATED");
   t("kid swap / unknown kid -> UNAUTHENTICATED", (await code(authenticateAdmin(areq(await es256(kp.privateKey, claims("aal2"), { alg: "ES256", kid: "other" }))))) === "UNAUTHENTICATED");
 
@@ -211,7 +211,7 @@ async function main() {
         t(`${m} ${urlPath}: no token 401, no DB call`, r0.status === 401 && dbCalls.length === 0, { s0: r0.status, dbCalls });
         const r1 = await h(mk({ "content-type": "application/json", authorization: `Bearer ${aal1}` }), { params: Promise.resolve(paramsFor(f)) });
         const b1 = (await r1.json().catch(() => null)) as { error?: { code?: string } } | null;
-        t(`${m} ${urlPath}: aal1 not rejected with MFA_REQUIRED`, b1?.error?.code !== "MFA_REQUIRED" && r1.status !== 401, { s1: r1.status, b1 });
+        t(`${m} ${urlPath}: aal1 rejected with MFA_REQUIRED`, b1?.error?.code === "MFA_REQUIRED" && r1.status === 403, { s1: r1.status, b1 });
       } else if (m !== "GET") {
         writeHandlers++;
         const r0 = await h(mk({ "content-type": "application/json", "idempotency-key": "a17-idem-key-000001" }), { params: Promise.resolve(paramsFor(f)) });

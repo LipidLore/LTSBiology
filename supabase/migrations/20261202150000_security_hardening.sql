@@ -73,7 +73,7 @@ begin
 end $$;
 
 create or replace function public.ltsb_refresh_problem(p_id text) returns void
-language plpgsql security definer set search_path = public, pg_temp as $
+language plpgsql security definer set search_path = public, pg_temp as $$
 declare current_status public.ltsb_problem_status; next_status public.ltsb_problem_status; last_actor public.ltsb_actor_type;
 begin
   if p_id is null then return; end if;
@@ -94,7 +94,7 @@ begin
   if current_status <> next_status then
     perform public.ltsb_apply_problem_status(p_id, next_status, 'SYSTEM', null, 'Public answer availability changed; advanced scientific statuses require editorial review.', '[]'::jsonb, 'PUBLIC_ANSWER_AVAILABILITY', null);
   end if;
-end $;
+end $$;
 
 create or replace function public.ltsb_set_problem_status(p_actor_type text, p_actor_id text, p_problem_id text, p_status text,
   p_reason text, p_evidence jsonb default '[]'::jsonb, p_rule_id text default null, p_resolution_note text default null) returns jsonb

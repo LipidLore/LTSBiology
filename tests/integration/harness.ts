@@ -149,7 +149,7 @@ export async function api(method: string, path: string, o: CallOpts = {}): Promi
   if (o.key) headers.authorization = `Bearer ${o.key}`;
   if (o.jwt) headers.authorization = `Bearer ${o.jwt}`;
   if (o.idem) headers["idempotency-key"] = o.idem;
-  headers["cf-connecting-ip"] = o.ip ?? "198.51.100.10";
+  headers["cf-connecting-ip"] = o.ip ?? (o.key ? `test-${o.key.slice(-12)}` : o.jwt ? "198.51.100.11" : "198.51.100.10");
   let body: string | undefined;
   if (method !== "GET" && method !== "HEAD" && method !== "DELETE") {
     body = o.raw ?? (o.body === undefined ? "" : JSON.stringify(o.body));

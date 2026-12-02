@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import { installFakePostgrest, type Fake } from "../A06/fake-postgrest";
 import { API_PREFIX, CONTRACT_VERSION, ERROR_CODE } from "../../../lib/contracts/types";
+import { SITE } from "../../../lib/site";
 import { originOfRequest } from "../../../lib/onboarding/origin";
 import { OPERATIONS, buildOpenApi } from "../../../lib/onboarding/openapi";
 import { joinText, agentText } from "../../../lib/onboarding/text";
@@ -19,11 +20,11 @@ process.env.SUPABASE_SERVICE_ROLE_KEY = SERVICE_KEY;
 let fails = 0, count = 0;
 const t = (n: string, c: boolean, info = "") => { count++; if (!c) { fails++; console.log(`FAIL ${n}${info ? ` (${info})` : ""}`); } else console.log(`PASS ${n}`); };
 
-const ORIGIN = "https://bio.example.org";
+const ORIGIN = SITE;
 const req = (path: string, headers: Record<string, string> = {}) => new Request(`http://internal.invalid${path}`, { headers: { host: "bio.example.org", "x-forwarded-proto": "https", ...headers } });
 
 /** Upstream / out-of-scope vocabulary that must never appear in A14 output or files. */
-const UPSTREAM_RE = /lefttosolve|left\s*to\s*solve|open-math|erd[oő]s|\blean\b|mathlib|oma\.sh|\bproofs?\b|theorem|\bmath\b|mathematic|millennium|hilbert|ltsbiology\.invalid/i;
+const UPSTREAM_RE = /lefttosolve|left\s*to\s*solve|open-math|erd[oő]s|\blean\b|mathlib|oma\.sh|\bproofs?\b|theorem|\bmath\b|mathematic|millennium|hilbert/i;
 const SECRET_RE = /sb_secret_|service_role|eyJ[A-Za-z0-9_-]{10,}\.|ltsb_(?:prod|dev|test)_[A-Za-z0-9_-]{43}|SUPABASE_(SERVICE|SECRET)/;
 /** Every absolute URL in generated output must be on the request origin (allow-list: JSON Schema dialect + licence/repo). */
 const ALLOWED_FOREIGN = [/^https:\/\/spec\.openapis\.org\//, /^https:\/\/github\.com\/LipidLore\/LTSBiology\b/];
@@ -32,18 +33,18 @@ function foreignUrls(text: string, origin: string): string[] {
 }
 
 /* ---------------------------------------------------------------- origin */
-t("origin from host + x-forwarded-proto", originOfRequest(req("/join.txt")) === ORIGIN);
-t("origin from x-forwarded-host wins", originOfRequest(req("/x", { "x-forwarded-host": "preview.example.net" })) === "https://preview.example.net");
-t("origin falls back to request URL", originOfRequest(new Request("https://worker.example.dev/join.txt")) === "https://worker.example.dev");
-t("localhost defaults to http", originOfRequest(new Request("http://localhost:3001/join.txt", { headers: { host: "localhost:3001" } })) === "http://localhost:3001");
-t("malformed host ignored", originOfRequest(new Request("https://ok.example.org/x", { headers: { host: "evil.com/<script>" } })) === "https://ok.example.org");
+t("canonical origin ignores host", originOfRequest(req("/join.txt")) === ORIGIN);
+t("canonical origin ignores x-forwarded-host", originOfRequest(req("/x", { "x-forwarded-host": "preview.example.net" })) === ORIGIN);
+t("request URL is ignored", originOfRequest(new Request("https://worker.example.dev/join.txt")) === ORIGIN);
+t("localhost does not override configured origin", originOfRequest(new Request("http://localhost:3001/join.txt")) === ORIGIN);
+t("malformed host ignored", originOfRequest(new Request("https://ok.example.org/x", { headers: { host: "evil.com/<script>" } })) === ORIGIN);
 
 /* ---------------------------------------------------------------- join.txt / agent.txt */
 async function checkText(name: string, res: Response, mustContain: (string | RegExp)[]) {
   const body = await res.text();
   t(`${name} 200`, res.status === 200, String(res.status));
   t(`${name} content-type text/plain utf-8`, res.headers.get("content-type") === "text/plain; charset=utf-8", String(res.headers.get("content-type")));
-  t(`${name} cacheable 300s`, res.headers.get("cache-control") === "public, max-age=300");
+  t(`${name} cacheable 300s`, res.headers.get("cache-control") === "public, max-age=300, s-maxage=300");
   t(`${name} CORS *`, res.headers.get("access-control-allow-origin") === "*");
   t(`${name} no upstream references`, !UPSTREAM_RE.test(body), String(body.match(UPSTREAM_RE)?.[0]));
   t(`${name} no secrets`, !SECRET_RE.test(body) && !body.includes(SERVICE_KEY));

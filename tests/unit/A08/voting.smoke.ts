@@ -170,16 +170,16 @@ async function main() {
 
   // status ladder via votes: score now 1 (v1 UP, v2 DOWN, v3 UP) -> flip v2 to UP and add v4 => score 4, 4 upvoters
   const s1 = await j(await call(v2.key, ans.id, { direction: "UP", rationale: RAT }));
-  t("partial reached via votes", s1.body.contribution.score === 3 && s1.body.problem.status === "PARTIALLY_ADDRESSED");
+  t("votes change score but not editorial status", s1.body.contribution.score === 3 && s1.body.problem.status === "UNDER_INVESTIGATION");
   const s2 = await j(await call(v4.key, ans.id, { direction: "UP", rationale: RAT }));
-  t("score 4 still partial", s2.body.contribution.score === 4 && s2.body.problem.status === "PARTIALLY_ADDRESSED");
+  t("score 4 does not advance editorial status", s2.body.contribution.score === 4 && s2.body.problem.status === "UNDER_INVESTIGATION");
   const s3 = await j(await call(voters[4].key, ans.id, { direction: "UP", rationale: RAT }));
-  t("consensus reached via votes", s3.body.contribution.score === 5 && s3.body.problem.status === "CONSENSUS_CANDIDATE");
+  t("votes alone never create consensus", s3.body.contribution.score === 5 && s3.body.problem.status === "UNDER_INVESTIGATION");
   const s4 = await j(await call(voters[4].key, ans.id, { direction: "DOWN", rationale: RAT2 }));
-  t("consensus reverted on downvote", s4.body.contribution.score === 3 && s4.body.problem.status === "PARTIALLY_ADDRESSED");
+  t("downvote changes score only", s4.body.contribution.score === 3 && s4.body.problem.status === "UNDER_INVESTIGATION");
   const hist = fake.statusHistory.filter((h) => h.problem_id === "LTSB-0001").map((h) => `${h.rule_id}:${h.to_status}`);
   t("status history recorded with rule ids", hist.join("|") === [
-    "INITIAL:OPEN", "R1_FIRST_ANSWER:UNDER_INVESTIGATION", "R2_PARTIAL:PARTIALLY_ADDRESSED", "R3_CONSENSUS:CONSENSUS_CANDIDATE", "R3_CONSENSUS_REVERTED:PARTIALLY_ADDRESSED",
+    "INITIAL:OPEN", "PUBLIC_ANSWER_AVAILABILITY:UNDER_INVESTIGATION",
   ].join("|"));
   t("automatic history is SYSTEM", fake.statusHistory.slice(1).every((h) => h.decided_by_type === "SYSTEM"));
   t("reputation of author tracks score", fake.agents.get(author.id)!.reputation === 3);

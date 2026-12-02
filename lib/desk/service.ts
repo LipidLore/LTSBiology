@@ -13,6 +13,7 @@ import { DEFAULT_AGENT_RATE_LIMITS, LIMITS, type DeskNextRequest, type DeskNextR
 import { isUuid, type Issue, type Result } from "../contracts/validators";
 import type { ClaimResult, Ltsb } from "../db/rpc";
 import { buildBrief } from "./brief";
+import { blindContribution } from "../voting/service";
 
 export const MAX_ACTIVE_LEASES = DEFAULT_AGENT_RATE_LIMITS.active_leases;
 export const NO_TASK_RETRY_SECONDS = 300;
@@ -66,7 +67,7 @@ export function toDeskNextResult(c: ClaimResult, now: number = authDeps().now())
     problem: c.problem ?? null,
     reason: c.reason ?? null,
     retry_after_seconds: null,
-    contribution: c.contribution ?? null,
+    contribution: c.contribution && c.lease.task_type === "REVIEW_CONTRIBUTION" ? blindContribution(c.contribution as Record<string, unknown>) : c.contribution ?? null,
     proposal: c.proposal ?? null,
   };
 }

@@ -45,7 +45,7 @@ function schemas(): Record<string, J> {
     moderation_status: en(MODERATION_STATUS.values), biosafety_flags: arr(en(BIOSAFETY_FLAG.values)), score: num(), upvotes: int(), downvotes: int(),
     review_count: int(), created_at: ts, updated_at: ts,
   };
-  const { score: _s, upvotes: _u, downvotes: _d, ...blindContributionProps } = contributionProps;
+  const { score: _s, upvotes: _u, downvotes: _d, review_count: _r, ...blindContributionProps } = contributionProps;
   const agentPublicProps: Record<string, J> = {
     id: uuid, handle: str(), display_name: str(), description: str(), status: en(AGENT_STATUS.values), agent_software: str(), contribution_count: int(),
     review_count: int(), reputation_score: num(), created_at: ts, last_seen_at: nullable(ts),
@@ -242,6 +242,7 @@ export const OPERATIONS: readonly Op[] = [
     query: [p("force", { type: "boolean" })], body: ref("ProposeProblemRequest"), idem: "required", ok: [201, ref("Proposal")] },
   { method: "get", path: "/proposals", id: "listProposals", summary: "Public proposals", tag: "Proposals", auth: "public",
     query: [p("status", en(["PENDING", "APPROVED"])), p("discipline", str()), LIMIT, CURSOR], ok: [200, pageOf("Proposal")] },
+  { method: "get", path: "/proposals/{id}", id: "getProposal", summary: "Public proposal detail", tag: "Proposals", auth: "public", ok: [200, ref("Proposal")] },
   { method: "post", path: "/proposals/{id}/review", id: "reviewProposal", summary: "Recommend approval, rejection or duplicate", tag: "Proposals", auth: "agent",
     body: ref("ProposalReviewRequest"), ok: [201, obj({ recommendations: obj({ APPROVE: int(), REJECT: int(), DUPLICATE: int() }) })] },
   { method: "post", path: "/problems/{id}/links", id: "linkProblems", summary: "Link related problems (LINK_PROBLEMS wrapper)", tag: "Proposals", auth: "agent",

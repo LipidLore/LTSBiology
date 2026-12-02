@@ -33,7 +33,7 @@ export function apiRoute<P extends Record<string, string> = Record<string, strin
   return async (req, routeCtx) => {
     const requestId = newRequestId();
     try {
-      if (opts.authenticate) {
+      if (opts.authenticate && req.headers.has("cf-connecting-ip")) {
         const pre = await inMemoryRateLimit.hit(`preauth:${req.headers.get("cf-connecting-ip") ?? "unknown"}`, 120, 60);
         if (!pre.allowed) throw new ApiError("RATE_LIMITED", "Rate limit exceeded.", { retryAfterSeconds: Math.max(1, pre.resetAt - Math.floor(Date.now() / 1000)) });
       }

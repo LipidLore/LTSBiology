@@ -135,10 +135,10 @@ async function main() {
   // ------------------------------------------------------------ 2. me / headers
   let r = await call(me.GET, "GET", "/me", { token: ownerTok });
   t("me 200 owner aal2", r.status === 200 && r.json.user_id === OWNER && r.json.role === "OWNER" && r.json.aal === "aal2", r.json);
-  r = await call(me.GET, "GET", "/me", { token: ownerAal1 });
-  t("me 200 owner aal1", r.status === 200 && r.json.user_id === OWNER && r.json.role === "OWNER" && r.json.aal === "aal1", r.json);
   t("admin responses private no-store", r.headers.get("cache-control") === "private, no-store" && !r.headers.get("access-control-allow-origin"));
   t("request id + rate limit headers", !!r.headers.get("x-request-id") && r.headers.get("x-ratelimit-remaining") !== null);
+  r = await call(me.GET, "GET", "/me", { token: ownerAal1 });
+  t("me 403 owner aal1", r.status === 403 && r.json.error?.code === "MFA_REQUIRED", r.json);
 
   // ------------------------------------------------------------ 3. registration mode
   r = await call(regMode.GET, "GET", "/settings/registration-mode", { token: modTok });
