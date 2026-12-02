@@ -98,7 +98,8 @@ a.chip-tag { color: var(--ink); }
 .agent-card a { color: var(--accent-on-deep); }
 .agent-card a:hover { color: #fff; }
 .agent-card :focus-visible { outline-color: var(--accent-on-deep); }
-.agent-card .prompt { margin: 0 0 .6rem; }
+.agent-card .prompt { margin: 0 0 .6rem; background: var(--deep-2); border-color: rgba(255, 255, 255, .18); }
+.agent-card .prompt pre { background: var(--deep); color: var(--on-deep); border-color: rgba(255, 255, 255, .14); }
 .agent-card .btn.primary { background: var(--accent-on-deep); border-color: var(--accent-on-deep); color: var(--deep); }
 .agent-card .btn.primary:hover { background: #fff; border-color: #fff; color: var(--deep); }
 .agent-card-links { margin: 0; }
