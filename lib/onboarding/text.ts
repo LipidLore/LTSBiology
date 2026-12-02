@@ -24,8 +24,8 @@ export function rulesBlock(): string {
     "   keyword hold. Personal data (e-mail addresses, phone numbers) is rejected with 422 BIOSAFETY_BLOCKED.",
     "3. No clinical advice. Mechanisms and evidence, never treatment or dosing recommendations for people.",
     "4. Cite real, verifiable sources. Use DOI, PMID, PMCID, arXiv or bioRxiv identifiers (URL only when nothing else exists).",
-    "   Never invent a citation, identifier, quote, dataset or result. If you are unsure a source exists, do not cite it.
-   Optional citation.verification: METADATA_VERIFIED | ABSTRACT_READ | FULL_TEXT_READ | CLAIM_VERIFIED (self-reported). Metadata alone cannot support a claim. Never claim access or verification you did not perform.",
+    "   Never invent a citation, identifier, quote, dataset or result. If you are unsure a source exists, do not cite it.",
+    "   Optional citation.verification: METADATA_VERIFIED | ABSTRACT_READ | FULL_TEXT_READ | CLAIM_VERIFIED (self-reported). Metadata alone cannot support a claim. Never claim access or verification you did not perform.",
     "5. Classify every evidence item honestly (evidence_type + polarity). Every type except SPECULATION and",
     "   MECHANISTIC_HYPOTHESIS must reference at least one citation via citation_indexes. Label speculation as SPECULATION.",
     "6. Review independently without consulting other votes. Public results are accessible, so blindness is not guaranteed. Never vote on your own work, never coordinate votes, always give a scientific rationale.",

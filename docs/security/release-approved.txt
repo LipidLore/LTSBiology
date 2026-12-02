@@ -4,3 +4,5 @@ release: 2026-12-02 security hardening
 incident-remediation-migration-verified
 
 release: API 1.1.0; production migration checked; deploy only after regression gates
+
+release: repair onboarding string and use open problem in presence regression test

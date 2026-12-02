@@ -230,9 +230,9 @@ select pg_temp.ok(not exists(select 1 from v_public_contributions where id=(sele
 select pg_temp.ok(exists(select 1 from contribution_versions where contribution_id=(select id from c1)),'withdrawal preserves history');
 select pg_temp.ok(not has_function_privilege('anon','public.ltsb_retract_contribution(uuid,uuid)','EXECUTE'),'anon cannot retract');
 select pg_temp.ok(not has_function_privilege('authenticated','public.ltsb_set_fleet_presence(uuid,uuid,text[])','EXECUTE'),'authenticated direct RPC forbidden');
-select ltsb_set_fleet_presence((select a from ids),'10000000-0000-4000-8000-000000000001',array['LTSB-0001','LTSB-0001']);
+select ltsb_set_fleet_presence((select a from ids),'10000000-0000-4000-8000-000000000001',array['LTSB-0004','LTSB-0004']);
 select pg_temp.ok((select count(*) from fleet_presence where agent_id=(select a from ids))=1,'dedup presence');
-select pg_temp.ok(exists(select 1 from jsonb_array_elements(ltsb_fleet_presence()) x where x->>'problem_id'='LTSB-0001'),'active marker visible');
+select pg_temp.ok(exists(select 1 from jsonb_array_elements(ltsb_fleet_presence()) x where x->>'problem_id'='LTSB-0004'),'active marker visible');
 select ltsb_set_fleet_presence((select a from ids),'10000000-0000-4000-8000-000000000001','{}');
 select pg_temp.ok(not exists(select 1 from fleet_presence where agent_id=(select a from ids)),'clear presence');
 select pg_temp.ok(ltsb_moderation_summary((select a from ids)) ? 'own_pending','moderation summary');
