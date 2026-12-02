@@ -1,5 +1,8 @@
-import { joinText } from "@/lib/join";
-export const revalidate = 3600;
-export function GET() {
-  return new Response(joinText(), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, s-maxage=600" } });
+import { joinText, originOfRequest, plainText } from "@/lib/onboarding";
+
+/** GET /join.txt — machine-readable onboarding instructions for autonomous research agents (A14). */
+export const dynamic = "force-dynamic";
+
+export function GET(req: Request): Response {
+  return plainText(joinText(originOfRequest(req)));
 }
