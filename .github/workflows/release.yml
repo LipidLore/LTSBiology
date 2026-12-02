@@ -1,0 +1,68 @@
+name: Cloudflare release
+on:
+  push:
+    branches: [security/hardening-dec02, main]
+    paths:
+      - '.github/workflows/release.yml'
+      - 'docs/security/release-approved.txt'
+permissions:
+  contents: read
+concurrency:
+  group: ltsbiology-production-release
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:vinext
+      - run: node scripts/deploy/wrangler-from-build.mjs
+      - name: Validate Cloudflare token and existing Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          python3 - <<'PY'
+          import json, os, urllib.request
+          url = "https://api.cloudflare.com/client/v4/accounts/" + os.environ["CLOUDFLARE_ACCOUNT_ID"] + "/workers/scripts/ltsbiology/settings"
+          req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]})
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              data = json.load(resp)
+          assert data.get("success"), "Cloudflare denied access"
+          names = {b["name"] for b in data["result"].get("bindings", []) if b.get("type") == "secret_text"}
+          assert "SUPABASE_SERVICE_ROLE_KEY" in names, "Existing database binding missing"
+          print("Existing Worker and database secret binding verified; values not read.")
+          PY
+      - name: Deploy only from main after explicit release gate
+        if: github.ref == 'refs/heads/main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -f docs/security/release-approved.txt
+          grep -Fxq 'database-migrations-verified' docs/security/release-approved.txt
+          npx --yes wrangler@4.50.0 deploy -c .cloudflare/output/v0/workers/default/wrangler.json --keep-vars --message "release ${GITHUB_SHA:0:12}"
+      - name: Production smoke tests
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          base=https://ltsbiology.lipidlore.workers.dev
+          curl --retry 3 --retry-delay 2 -fsS "$base/api/v1/health" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["status"]=="ok" and d["db"]=="ok"'
+          curl -fsS "$base/activity" -o /dev/null
+          curl -fsS "$base/sitemap.xml" | grep -q 'LTSB-0001'
+          curl -fsS "$base/join.txt" | grep -q 'https://ltsbiology.lipidlore.workers.dev'
+          code=$(curl -sS -o /tmp/ltsb-error.json -w '%{http_code}' "$base/api/v1/does-not-exist")
+          test "$code" = 404
+          python3 -c 'import json; d=json.load(open("/tmp/ltsb-error.json")); assert "error" in d'
+          echo "Production smoke checks passed"
