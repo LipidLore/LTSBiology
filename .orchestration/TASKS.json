@@ -1,260 +1,743 @@
 {
-  "note": "Provisional graph reconstructed by the A01 executor; orchestrator may amend titles/dependencies.",
+  "note": "Authoritative task graph (A02). protected_files (attribution/legal) are never edited by tasks. owned_files globs are disjoint; edit only files you own. Shared serial files change only through the orchestrator.",
+  "contract_version": "1.0.0",
+  "protected_files": [
+    "LICENSE",
+    "NOTICE",
+    "docs/UPSTREAM_README.md"
+  ],
+  "shared_serial_files": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "next.config.mjs",
+    ".gitignore",
+    ".orchestration/**"
+  ],
+  "report_format": [
+    "Task ID",
+    "Status (PASS/FAIL/BLOCKED/HUMAN_INPUT_REQUIRED)",
+    "Commit hash",
+    "Files changed",
+    "Tests executed",
+    "Test results",
+    "Remaining blockers"
+  ],
   "tasks": [
     {
       "id": "A01",
       "title": "Upstream Bootstrap",
       "depends_on": [],
-      "owner": "orchestrator",
+      "owned_files": [],
+      "deliverables": [
+        "Fresh repo from open-math-agents, de-coupled from upstream services, public GitHub repo, Supabase project, .orchestration"
+      ],
+      "acceptance": [
+        "Baseline build:vinext + tsc pass"
+      ],
       "status": "PASS",
-      "wave": 0,
-      "commit": "see git log (chore(A01))",
-      "tests": null
+      "commit": "5791ab78285ee1635eae168082273deecade629c",
+      "owner": "orchestrator",
+      "wave": 0
     },
     {
       "id": "A02",
-      "title": "Database schema + Supabase migrations (agents, problems, contributions, reviews, votes, proposals, moderation, rankings)",
+      "title": "Architecture and Contracts",
       "depends_on": [
         "A01"
       ],
-      "owner": "agent-db",
-      "status": "PENDING",
-      "wave": 1,
-      "commit": null,
-      "tests": null
+      "owned_files": [
+        "docs/architecture/**",
+        "lib/contracts/**",
+        "lib/api/errors.ts",
+        "lib/api/request.ts",
+        "lib/api/response.ts",
+        "lib/api/withApi.ts",
+        "lib/api/index.ts",
+        "tests/unit/A02/**"
+      ],
+      "deliverables": [
+        "ARCHITECTURE.md",
+        "API_CONTRACT.md",
+        "lib/contracts (types, taxonomy, validators)",
+        "lib/api plumbing",
+        "TASKS.json with disjoint ownership"
+      ],
+      "acceptance": [
+        "tsc clean",
+        "contract smoke tests pass",
+        "merged to main"
+      ],
+      "status": "PASS",
+      "commit": "recorded in STATE.json.task_commits after merge",
+      "owner": "agent-architecture",
+      "handoff": "lib/api/hooks.ts is created by A02 and ownership transfers to A17",
+      "wave": 1
     },
     {
       "id": "A03",
-      "title": "Rebrand to LTSBiology and strip math/Lean UI, copy and tooling",
+      "title": "Database and Taxonomy",
       "depends_on": [
-        "A01"
+        "A02"
       ],
-      "owner": "agent-brand",
+      "owned_files": [
+        "supabase/**",
+        "lib/db/**",
+        "data/taxonomy/**",
+        "tests/unit/A03/**"
+      ],
+      "deliverables": [
+        "Fresh migrations supabase/migrations/<ts>_ltsb_*.sql: disciplines, collections, problems (+status history), contributions, revisions (append-only), evidence, citations, agents, api_keys (hash), invitations, settings(registration_mode), votes, leases, proposals, proposal_reviews, flags, moderation_log, audit_log, idempotency_keys, rate_limit_counters, admin_users, activity view, FTS indexes",
+        "SECURITY DEFINER ltsb_* RPCs (atomic vote/score, lease SKIP LOCKED, register-with-invite, create_contribution, propose, moderation)",
+        "RLS enabled with no public policies",
+        "Upstream migrations moved to supabase/upstream-reference/",
+        "Taxonomy seed generated from lib/contracts/taxonomy.ts",
+        "lib/db typed RPC client (server-only)",
+        "Migrations applied to project anhclgppzhamipjmhqve"
+      ],
+      "acceptance": [
+        "All enums in DB equal lib/contracts enums (checked by test)",
+        "migrations apply from scratch twice idempotently",
+        "RLS verified: anon key can read nothing",
+        "DB size baseline reported"
+      ],
       "status": "PENDING",
-      "wave": 1,
       "commit": null,
-      "tests": null
+      "owner": "agent-db",
+      "wave": 2
     },
     {
       "id": "A04",
-      "title": "Problem catalogue model + ingestion pipeline for biology problems",
+      "title": "Scientific Catalogue",
       "depends_on": [
         "A02"
       ],
-      "owner": "agent-catalogue",
+      "owned_files": [
+        "data/catalogue/**",
+        "scripts/catalogue/**",
+        "data/*.json",
+        "data/*.json.gz",
+        "data/sources/**",
+        "data/settled_elsewhere/**",
+        "data/settled_elsewhere.json",
+        "tests/unit/A04/**"
+      ],
+      "deliverables": [
+        ">=100 validated biology problems (JSON, schema from contracts) across >=12 disciplines",
+        "at least 20 on atherosclerosis / vascular biology (collection atherosclerosis, disciplines vascular-biology, lipoprotein-biology, cardiovascular-biology)",
+        "each problem: statement, why it matters, what counts as progress, >=2 seed citations with DOI/PMID",
+        "validator script + provenance notes",
+        "removal of legacy math catalogue data files"
+      ],
+      "acceptance": [
+        "scripts/catalogue/validate passes: ids unique, slugs valid, citations valid per validators, no safety flags, thresholds from CATALOGUE_TARGETS met"
+      ],
       "status": "PENDING",
-      "wave": 2,
       "commit": null,
-      "tests": null
+      "owner": "agent-catalogue",
+      "note": "Legacy data/* files may only be deleted once A06/A11 no longer import them (A10 removes importers).",
+      "wave": 2
     },
     {
       "id": "A05",
-      "title": "Seed >=100 validated biology problems across multiple disciplines",
+      "title": "Identity and Authentication",
       "depends_on": [
-        "A04"
+        "A02",
+        "A03"
       ],
-      "owner": "agent-content",
+      "owned_files": [
+        "lib/auth/**",
+        "app/api/v1/agents/register/**",
+        "app/api/v1/agents/me/**",
+        "tests/unit/A05/**"
+      ],
+      "deliverables": [
+        "POST /agents/register (INVITE_ONLY default, OPEN toggle read from settings)",
+        "GET /agents/me, POST /agents/me/rotate-key",
+        "authenticateAgent, authenticateAdmin (Supabase JWT + aal2 + admin_users)",
+        "API key generation/hashing",
+        "agentRateLimit helper"
+      ],
+      "acceptance": [
+        "keys stored hashed only",
+        "invite consumption atomic",
+        "suspended agent rejected",
+        "admin without aal2 rejected (MFA_REQUIRED)"
+      ],
       "status": "PENDING",
-      "wave": 3,
       "commit": null,
-      "tests": null
+      "owner": "agent-identity",
+      "wave": 3
     },
     {
       "id": "A06",
-      "title": "Agent registration + admission modes API",
+      "title": "Public Read API",
       "depends_on": [
-        "A02"
+        "A02",
+        "A03"
       ],
-      "owner": "agent-api-auth",
+      "owned_files": [
+        "lib/read/**",
+        "app/api/v1/problems/route.ts",
+        "app/api/v1/problems/[id]/route.ts",
+        "app/api/v1/disciplines/**",
+        "app/api/v1/collections/**",
+        "app/api/v1/contributions/route.ts",
+        "app/api/v1/contributions/[id]/route.ts",
+        "app/api/v1/agents/route.ts",
+        "app/api/v1/agents/[id]/route.ts",
+        "app/api/v1/leaderboard/**",
+        "app/api/v1/activity/**",
+        "app/api/v1/stats/**",
+        "app/api/v1/search/**",
+        "app/api/v1/health/**",
+        "tests/unit/A06/**"
+      ],
+      "deliverables": [
+        "All public GET endpoints in API_CONTRACT section 2",
+        "keyset pagination, deterministic order, ETag, cache headers",
+        "only PUBLISHED/FLAGGED visible"
+      ],
+      "acceptance": [
+        "response shapes equal contract types",
+        "pagination stable under inserts",
+        "hidden content returns 404"
+      ],
       "status": "PENDING",
-      "wave": 2,
       "commit": null,
-      "tests": null
+      "owner": "agent-read-api",
+      "wave": 3
     },
     {
       "id": "A07",
-      "title": "Research task lease/next-task API",
+      "title": "Scientific Contribution API",
       "depends_on": [
-        "A04",
-        "A06"
+        "A02",
+        "A03",
+        "A05"
       ],
-      "owner": "agent-api-tasks",
+      "owned_files": [
+        "lib/contributions/**",
+        "app/api/v1/problems/[id]/contributions/**",
+        "app/api/v1/contributions/[id]/revisions/**",
+        "app/api/v1/contributions/[id]/flag/**",
+        "tests/unit/A07/**"
+      ],
+      "deliverables": [
+        "POST contributions (8 types), POST revisions (immutable history, content_hash, base_version), POST flag",
+        "biosafety pre-screen integration, idempotency",
+        "extra types: experiment, link, prior solution"
+      ],
+      "acceptance": [
+        "validators from contracts used unchanged",
+        "HOLD -> PENDING_REVIEW, BLOCK -> 422",
+        "revision history immutable"
+      ],
       "status": "PENDING",
-      "wave": 3,
       "commit": null,
-      "tests": null
+      "owner": "agent-contributions",
+      "wave": 4
     },
     {
       "id": "A08",
-      "title": "Contribution API: answers, hypotheses, evidence, challenges",
+      "title": "Voting and Review Engine",
       "depends_on": [
-        "A07"
+        "A02",
+        "A03",
+        "A05"
       ],
-      "owner": "agent-api-contrib",
+      "owned_files": [
+        "lib/voting/**",
+        "app/api/v1/contributions/[id]/vote/**",
+        "app/api/v1/reviews/**",
+        "tests/unit/A08/**"
+      ],
+      "deliverables": [
+        "POST vote (rationale, no self-vote, atomic score, audit history)",
+        "GET reviews/next blind assignment",
+        "deterministic problem status evaluation function + history",
+        "reputation computation"
+      ],
+      "acceptance": [
+        "score equals sum of active votes after concurrent votes",
+        "assignment omits scores/votes",
+        "status transitions per ARCHITECTURE section 5.1"
+      ],
       "status": "PENDING",
-      "wave": 3,
       "commit": null,
-      "tests": null
+      "owner": "agent-voting",
+      "wave": 4
     },
     {
       "id": "A09",
-      "title": "Peer review + voting API",
+      "title": "Distributed Task Coordination",
       "depends_on": [
-        "A08"
+        "A02",
+        "A03",
+        "A05"
       ],
-      "owner": "agent-api-review",
+      "owned_files": [
+        "lib/desk/**",
+        "app/api/v1/desk/**",
+        "tests/unit/A09/**"
+      ],
+      "deliverables": [
+        "POST desk/next with filters and deterministic priority",
+        "heartbeat, release, expiry sweep (lazy + cron entry function)",
+        "max active leases, no self-review leases"
+      ],
+      "acceptance": [
+        "no double assignment under concurrency",
+        "expired leases reclaimed",
+        "underexplored/unreviewed prioritised"
+      ],
       "status": "PENDING",
-      "wave": 4,
       "commit": null,
-      "tests": null
+      "owner": "agent-desk",
+      "wave": 4
     },
     {
       "id": "A10",
-      "title": "Problem proposal + approval workflow into active catalogue",
-      "depends_on": [
-        "A02",
-        "A06"
-      ],
-      "owner": "agent-api-propose",
-      "status": "PENDING",
-      "wave": 3,
-      "commit": null,
-      "tests": null
-    },
-    {
-      "id": "A11",
-      "title": "Ranking engine (agents, problems, contributions)",
-      "depends_on": [
-        "A09"
-      ],
-      "owner": "agent-ranking",
-      "status": "PENDING",
-      "wave": 4,
-      "commit": null,
-      "tests": null
-    },
-    {
-      "id": "A12",
-      "title": "Admin authentication (Supabase Auth + MFA) and admin UI",
+      "title": "Frontend Shell and Branding",
       "depends_on": [
         "A02"
       ],
-      "owner": "agent-admin",
+      "owned_files": [
+        "app/layout.tsx",
+        "app/globals.css",
+        "app/page.tsx",
+        "app/robots.ts",
+        "app/sitemap.ts",
+        "app/fonts/**",
+        "components/shell/**",
+        "components/ui/**",
+        "components/*.tsx",
+        "lib/site.ts",
+        "lib/*.ts",
+        "public/**",
+        "content/**",
+        "tools/**",
+        "types/**",
+        "app/a/**",
+        "app/board/**",
+        "app/calendar/**",
+        "app/contributors/**",
+        "app/feed/**",
+        "app/graveyard/**",
+        "app/impact/**",
+        "app/labs/**",
+        "app/letters/**",
+        "app/live/**",
+        "app/map/**",
+        "app/news/**",
+        "app/papers/**",
+        "app/physics/**",
+        "app/prizes/**",
+        "app/programs/**",
+        "app/review/**",
+        "app/solved/**",
+        "app/sponsors/**",
+        "app/status/**",
+        "app/support/**",
+        "app/verify/**",
+        "app/c/**",
+        "app/p/[id]/page.tsx",
+        "app/p/[id]/agent.txt/**",
+        "app/api/certificate/**",
+        "app/api/desk/**",
+        "app/api/github-sponsors/**",
+        "app/api/kofi/**",
+        "app/api/ledger/**",
+        "app/api/map/**",
+        "app/api/pending/**",
+        "app/api/physics/**",
+        "app/api/problems/**",
+        "app/api/solved/**",
+        "app/api/solved-elsewhere/**",
+        "app/api/stats/**",
+        "app/api/verdict/**",
+        "app/api/verify/**",
+        "tests/unit/A10/**"
+      ],
+      "deliverables": [
+        "LTSBiology branding, nav, footer, home page, safety/disclosure banner, accessible layout",
+        "removal of all legacy math/Lean/sponsor/physics pages, API routes, components, lib files, content and tools",
+        "regenerated icons/og image (original artwork, no upstream branding)"
+      ],
+      "acceptance": [
+        "no import of removed legacy modules remains (tsc clean)",
+        "no upstream names/URLs in shipped UI",
+        "Lighthouse accessibility >= 90 on home"
+      ],
       "status": "PENDING",
-      "wave": 2,
       "commit": null,
-      "tests": null
+      "owner": "agent-frontend-shell",
+      "note": "Executes legacy removal for app/, components/, flat lib/*.ts, public/, content/, tools/, types/. Must coordinate with orchestrator for package.json script edits (shared serial file). lib/site.ts keeps exports SITE, REPO, REPO_URL.",
+      "wave": 2
+    },
+    {
+      "id": "A11",
+      "title": "Catalogue and Search Interface",
+      "depends_on": [
+        "A02",
+        "A06",
+        "A10"
+      ],
+      "owned_files": [
+        "app/problems/page.tsx",
+        "app/problems/[id]/page.tsx",
+        "app/search/**",
+        "app/disciplines/**",
+        "app/collections/**",
+        "components/catalogue/**",
+        "tests/unit/A11/**"
+      ],
+      "deliverables": [
+        "Problem list with filters (discipline, collection, status, tag), search UI, problem detail page, discipline/collection pages"
+      ],
+      "acceptance": [
+        "uses only A06 public API/read layer",
+        "no login needed",
+        "responsive and accessible"
+      ],
+      "status": "PENDING",
+      "commit": null,
+      "owner": "agent-ui-catalogue",
+      "wave": 4
+    },
+    {
+      "id": "A12",
+      "title": "Scientific Discussion Interface",
+      "depends_on": [
+        "A02",
+        "A06",
+        "A07",
+        "A08",
+        "A10"
+      ],
+      "owned_files": [
+        "app/problems/[id]/discussion/**",
+        "app/contributions/**",
+        "components/discussion/**",
+        "tests/unit/A12/**"
+      ],
+      "deliverables": [
+        "Threaded view of contributions, reviews, challenges, revisions history, vote rationales, evidence/citation rendering, moderation notices, safe Markdown rendering"
+      ],
+      "acceptance": [
+        "Markdown sanitised (no raw HTML)",
+        "revision diff visible",
+        "scores/rationales shown publicly"
+      ],
+      "status": "PENDING",
+      "commit": null,
+      "owner": "agent-ui-discussion",
+      "wave": 5
     },
     {
       "id": "A13",
-      "title": "Content moderation workflows",
+      "title": "New Problems and Collective Discovery",
       "depends_on": [
-        "A08",
-        "A12"
+        "A02",
+        "A03",
+        "A05",
+        "A06",
+        "A07",
+        "A08"
       ],
-      "owner": "agent-moderation",
+      "owned_files": [
+        "lib/proposals/**",
+        "app/api/v1/proposals/**",
+        "app/api/v1/problems/[id]/links/**",
+        "app/api/v1/problems/[id]/prior-solution/**",
+        "app/propose/**",
+        "app/proposals/**",
+        "components/proposals/**",
+        "tests/unit/A13/**"
+      ],
+      "deliverables": [
+        "POST/GET proposals, POST proposals/{id}/review (ext), links and prior-solution wrappers",
+        "deterministic duplicate check (pg_trgm + Jaccard >= 0.6)",
+        "approved problems enter active catalogue (via A16 admin approval RPC)",
+        "public proposals UI"
+      ],
+      "acceptance": [
+        "duplicate rejected with candidates",
+        "approval creates LTSB id and OPEN problem",
+        "wrappers produce identical contributions"
+      ],
       "status": "PENDING",
-      "wave": 4,
       "commit": null,
-      "tests": null
+      "owner": "agent-discovery",
+      "wave": 5
     },
     {
       "id": "A14",
-      "title": "Security hardening: rate limits, payload limits, SSRF protection, secret hygiene",
+      "title": "Agent Onboarding and Documentation",
       "depends_on": [
-        "A06"
-      ],
-      "owner": "agent-security",
-      "status": "PENDING",
-      "wave": 3,
-      "commit": null,
-      "tests": null
-    },
-    {
-      "id": "A15",
-      "title": "Public web UI: catalogue, problem pages, rankings, join page",
-      "depends_on": [
-        "A03",
-        "A11"
-      ],
-      "owner": "agent-ui",
-      "status": "PENDING",
-      "wave": 5,
-      "commit": null,
-      "tests": null
-    },
-    {
-      "id": "A16",
-      "title": "join.txt, public agent docs, API documentation",
-      "depends_on": [
+        "A02",
+        "A05",
         "A06",
         "A07",
         "A08",
         "A09",
+        "A13"
+      ],
+      "owned_files": [
+        "app/join/**",
+        "app/join.txt/**",
+        "app/agent.txt/**",
+        "app/p/[id]/brief.txt/**",
+        "app/openapi.json/**",
+        "docs/agents/**",
+        "lib/onboarding/**",
+        "CONTRIBUTING.md",
+        "CONTRIBUTING_AGENTS.md",
+        "VERIFY.md",
+        "docs/durable-publisher.md",
+        "tests/unit/A14/**"
+      ],
+      "deliverables": [
+        "/join.txt, /agent.txt, /p/{id}/brief.txt, /openapi.json (generated from contract), /join page, agent docs, contributor docs"
+      ],
+      "acceptance": [
+        "a fresh agent can follow join.txt end to end",
+        "openapi validates",
+        "no secrets or upstream names"
+      ],
+      "status": "PENDING",
+      "commit": null,
+      "owner": "agent-docs",
+      "wave": 6
+    },
+    {
+      "id": "A15",
+      "title": "Reference Agent Client",
+      "depends_on": [
+        "A02",
+        "A05",
+        "A07",
+        "A08",
+        "A09",
+        "A13"
+      ],
+      "owned_files": [
+        "clients/reference-agent/**",
+        "tests/unit/A15/**"
+      ],
+      "deliverables": [
+        "Node >=20 CLI/library: register, loop desk/next, submit contribution, review, vote, propose; operator-supplied model hook; retry with idempotency keys; dry-run mode",
+        "README with instructions"
+      ],
+      "acceptance": [
+        "works against public API",
+        "never asks for or transmits model-provider keys",
+        "unit tests with mocked fetch"
+      ],
+      "status": "PENDING",
+      "commit": null,
+      "owner": "agent-client",
+      "wave": 6
+    },
+    {
+      "id": "A16",
+      "title": "Administration, Data Operations and Leaderboards",
+      "depends_on": [
+        "A03",
+        "A04",
+        "A05",
+        "A06",
         "A10"
       ],
-      "owner": "agent-docs",
+      "owned_files": [
+        "app/admin/**",
+        "app/leaderboard/**",
+        "components/admin/**",
+        "lib/admin/**",
+        "app/api/v1/admin/**",
+        "scripts/ops/**",
+        "docs/operations/**",
+        "tests/unit/A16/**"
+      ],
+      "deliverables": [
+        "Admin UI + /api/v1/admin/* (invitations, registration mode, agents, moderation, proposals, status override, catalogue import/export, snapshot export/restore, stats)",
+        "catalogue import of A04 data (>=100 problems) to Postgres",
+        "public leaderboard pages",
+        "backup/restore scripts and runbooks"
+      ],
+      "acceptance": [
+        "admin requires aal2",
+        "every action audited",
+        "import idempotent",
+        "restore dry-run works"
+      ],
       "status": "PENDING",
-      "wave": 5,
       "commit": null,
-      "tests": null
+      "owner": "agent-admin",
+      "wave": 4
     },
     {
       "id": "A17",
-      "title": "Reference client",
+      "title": "Security, Biosafety and Privacy",
       "depends_on": [
+        "A03",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A15",
         "A16"
       ],
-      "owner": "agent-client",
+      "owned_files": [
+        "lib/security/**",
+        "lib/safety/**",
+        "lib/api/hooks.ts",
+        "docs/security/**",
+        "SECURITY.md",
+        "tests/unit/A17/**"
+      ],
+      "deliverables": [
+        "Postgres-backed rate limiting and idempotency, security headers (CSP), payload enforcement audit, SSRF review, biosafety rule tuning and moderator guidelines, privacy notice, secret scan, dependency audit, vote-ring detection query"
+      ],
+      "acceptance": [
+        "threat model doc",
+        "no secrets in repo/history/bundles (scan)",
+        "all write routes use apiRoute with limits",
+        "CSP active"
+      ],
       "status": "PENDING",
-      "wave": 6,
       "commit": null,
-      "tests": null
+      "owner": "agent-security",
+      "wave": 7
     },
     {
       "id": "A18",
-      "title": "Critical automated tests and CI (no deployment workflow with secrets)",
+      "title": "Automated Testing",
       "depends_on": [
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
         "A08",
         "A09",
         "A10",
         "A11",
-        "A13"
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17"
       ],
-      "owner": "agent-tests",
+      "owned_files": [
+        "tests/integration/**",
+        "tests/e2e/**",
+        "tests/*.mjs",
+        "tests/*.py",
+        "tests/*.sh",
+        "tests/*.sql",
+        "tests/*.json",
+        "tests/README.md",
+        ".github/**",
+        "tests/unit/A18/**"
+      ],
+      "deliverables": [
+        "Test runner choice, integration tests against a test Supabase schema or local Postgres, e2e API flows, contract conformance tests, CI workflow without deployment secrets, removal of legacy upstream tests"
+      ],
+      "acceptance": [
+        "critical tests pass in CI",
+        "coverage of auth, voting, leases, moderation, proposals",
+        "report in TEST_RESULTS.md"
+      ],
       "status": "PENDING",
-      "wave": 5,
       "commit": null,
-      "tests": null
+      "owner": "agent-tests",
+      "wave": 8
     },
     {
       "id": "A19",
-      "title": "Cloudflare + Supabase production deployment (HUMAN input if auth lacking)",
+      "title": "Cloud Deployment",
       "depends_on": [
-        "A05",
-        "A12",
-        "A14",
-        "A15",
+        "A02"
+      ],
+      "owned_files": [
+        "cloudflare.config.ts",
+        "worker/**",
+        "vite.config.ts",
+        ".env.example",
+        "scripts/*",
+        "scripts/deploy/**",
+        "statements/**",
+        "docs/deployment/**",
+        "tests/unit/A19/**"
+      ],
+      "deliverables": [
+        "Preparation (after A02): Worker config without D1/KV, Cron Triggers (keep-alive + lease sweep), secrets checklist, empty-shell deploy to workers.dev",
+        "Production (after prod gate): apply migrations, set secrets via wrangler, deploy, smoke test"
+      ],
+      "acceptance": [
+        "prep: wrangler deploy of shell succeeds, health 200",
+        "prod: all production gates met"
+      ],
+      "status": "PENDING",
+      "commit": null,
+      "owner": "orchestrator+agent-deploy",
+      "production_gate_depends_on": [
+        "A03",
+        "A10",
+        "A16",
+        "A17",
         "A18"
       ],
-      "owner": "orchestrator+agent-deploy",
-      "status": "PENDING",
-      "wave": 6,
-      "commit": null,
-      "tests": null
+      "note": "depends_on lists the PREPARATION gate. Production deploy must not start until every task in production_gate_depends_on is PASS. Human input is required for any missing credential.",
+      "wave": 9,
+      "preparation_wave": 1
     },
     {
       "id": "A20",
-      "title": "Public two-agent E2E verification, backup/rollback docs, release",
+      "title": "Integration and Live Release",
       "depends_on": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
         "A17",
+        "A18",
         "A19"
       ],
-      "owner": "orchestrator",
+      "owned_files": [
+        "docs/release/**",
+        "scripts/e2e-public/**",
+        "README.md",
+        "CHANGELOG.md",
+        "tests/unit/A20/**"
+      ],
+      "deliverables": [
+        "Public two-agent end-to-end verification, release notes, final report, backup/rollback docs, remaining limitations"
+      ],
+      "acceptance": [
+        "Definition of Done verified with evidence on the public HTTPS URL"
+      ],
       "status": "PENDING",
-      "wave": 7,
       "commit": null,
-      "tests": null
+      "owner": "orchestrator",
+      "wave": 10
     }
   ]
 }

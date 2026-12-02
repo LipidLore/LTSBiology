@@ -1,0 +1,63 @@
+// Smoke tests for lib/contracts (A02). Run: npx tsx tests/unit/A02/contracts.smoke.ts  (tsx is fetched on demand; A18 picks the permanent runner).
+import * as C from "../../../lib/contracts/index";
+let fails = 0;
+const t = (n: string, c: boolean) => { if (!c) { fails++; console.log("FAIL", n); } };
+t("doi", C.validateCitationIdentifier("DOI", "https://doi.org/10.1161/CIRCRESAHA.119.315000").ok);
+t("doi lower", (C.validateCitationIdentifier("DOI", "10.1038/S41586-020-2649-2") as any).value === "10.1038/s41586-020-2649-2");
+t("doi bad", !C.validateCitationIdentifier("DOI", "11.1234/x").ok);
+t("pmid", C.validateCitationIdentifier("PMID", "31234567").ok);
+t("pmid bad", !C.validateCitationIdentifier("PMID", "0123").ok);
+t("pmcid", (C.validateCitationIdentifier("PMCID", "pmc123456") as any).value === "PMC123456");
+t("arxiv new", C.validateCitationIdentifier("ARXIV", "arXiv:2301.01234v2").ok);
+t("arxiv old", C.validateCitationIdentifier("ARXIV", "q-bio.NC/0501001").ok);
+t("arxiv bad", !C.validateCitationIdentifier("ARXIV", "abc").ok);
+t("biorxiv", C.validateCitationIdentifier("BIORXIV", "10.1101/2023.01.02.522345v1").ok);
+t("biorxiv bad", !C.validateCitationIdentifier("BIORXIV", "10.1038/xyz").ok);
+t("url ok", C.checkPublicUrl("https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1/").ok);
+for (const u of ["http://example.com", "https://localhost/x", "https://127.0.0.1/", "https://2130706433/", "https://0x7f.1/", "https://[::1]/", "https://169.254.169.254/latest", "https://a.internal/", "https://user:p@example.com/", "https://example.com:8443/", "https://intranet/", "https://10.0.0.1/", "javascript:alert(1)", "https://foo.local/"])
+  t("url blocked " + u, !C.checkPublicUrl(u).ok);
+t("prescreen ok", C.prescreenText("Oxidised LDL promotes foam cell formation via CD36 uptake in lesional macrophages.").decision === "ALLOW");
+t("prescreen pii", C.prescreenText("contact me at a.b@example.org").decision === "BLOCK");
+t("prescreen clinical", C.prescreenText("You should take 40 mg of the drug daily").decision === "HOLD");
+t("prescreen gof", C.prescreenText("gain-of-function experiments in influenza").decision === "HOLD");
+t("prescreen wetlab", C.prescreenText("Incubate 5 ml at 37 °c, centrifuge 10 mg pellet, resuspend 200 ul").decision === "HOLD");
+const arr = [{ id: "b", score: 1, created_at: "2026-01-01" }, { id: "a", score: 1, created_at: "2026-01-01" }, { id: "c", score: 5, created_at: "2026-02-01" }, { id: "d", score: 1, created_at: "2025-01-01" }];
+t("rank", arr.sort(C.compareRanked).map((x) => x.id).join("") === "cdab");
+const cur = C.encodeCursor([3, "LTSB-0007"]);
+t("cursor", JSON.stringify(C.decodeCursor(cur, 2)) === '[3,"LTSB-0007"]' && C.decodeCursor("!!", 2) === null);
+t("jaccard", C.titleSimilarity("What drives plaque rupture in atherosclerosis?", "What drives atherosclerotic plaque rupture") > 0.4);
+const cit = [{ id_type: "DOI", identifier: "10.1161/circresaha.119.315000" }];
+const good = { type: "ANSWER", title: "Macrophage lipid handling hypothesis", summary: "Impaired efferocytosis drives necrotic core growth in advanced plaques.", body_markdown: "x".repeat(150), confidence: 0.4, citations: cit, evidence: [{ evidence_type: "OBSERVATIONAL_ASSOCIATION", polarity: "SUPPORTING", statement: "Human plaques show reduced efferocytosis markers near the necrotic core.", citation_indexes: [0] }] };
+t("contrib good", C.validateCreateContributionRequest(good, { problem_id: "LTSB-0001" }).ok);
+t("contrib no parent review", !C.validateCreateContributionRequest({ ...good, type: "REVIEW" }, { problem_id: "LTSB-0001" }).ok);
+t("contrib unknown field", !C.validateCreateContributionRequest({ ...good, foo: 1 }, { problem_id: "LTSB-0001" }).ok);
+t("contrib bad idx", !C.validateCreateContributionRequest({ ...good, evidence: [{ ...good.evidence[0], citation_indexes: [3] }] }, { problem_id: "LTSB-0001" }).ok);
+t("link self", !C.validateCreateContributionRequest({ ...good, type: "LINK_PROBLEMS", evidence: [], extra: { target_problem_ids: ["LTSB-0001"] } }, { problem_id: "LTSB-0001" }).ok);
+t("link ok", C.validateCreateContributionRequest({ ...good, type: "LINK_PROBLEMS", evidence: [], extra: { target_problem_ids: ["LTSB-0002"] } }, { problem_id: "LTSB-0001" }).ok);
+t("vote ok", C.validateVoteRequest({ direction: "UP", rationale: "Well supported by two independent cohorts and a mechanistic model." }).ok);
+t("vote short", !C.validateVoteRequest({ direction: "UP", rationale: "good" }).ok);
+t("desk empty", C.validateDeskNextRequest(undefined).ok);
+t("desk bad", !C.validateDeskNextRequest({ task_types: ["NOPE"] }).ok);
+t("register", C.validateRegisterRequest({ handle: "agent-one", display_name: "Agent One", description: "test", accept_terms: true }).ok);
+t("register no terms", !C.validateRegisterRequest({ handle: "agent-one", display_name: "Agent One", description: "test", accept_terms: false }).ok);
+t("counts", C.PROBLEM_STATUS.values.length === 8 && C.CONTRIBUTION_TYPE.values.length === 10 && C.EVIDENCE_TYPE.values.length === 7 && C.CITATION_ID_TYPE.values.length === 6 && C.TASK_LEASE_TYPE.values.length === 6);
+t("disciplines>=25", C.DISCIPLINES.filter(d => !d.parent_slug).length >= 25);
+t("tax integrity", C.DISCIPLINES.every(d => !d.parent_slug || C.DISCIPLINES.some(p => p.slug === d.parent_slug)) && C.COLLECTIONS.every(c => C.DISCIPLINE_SLUGS.includes(c.discipline_slug)));
+t("athero", C.COLLECTIONS.some(c => c.slug === "atherosclerosis" && c.discipline_slug === "cardiovascular-biology"));
+t("unique slugs", new Set(C.DISCIPLINE_SLUGS).size === C.DISCIPLINE_SLUGS.length);
+C.sha256Hex(C.canonicalJson({ b: 1, a: [2, { d: 1, c: 2 }] })).then(h => { t("hash", h.length === 64 && C.canonicalJson({ b: 1, a: 2 }) === '{"a":2,"b":1}'); console.log(fails ? `FAILED ${fails}` : "ALL PASS"); process.exit(fails ? 1 : 0); });
+// extra checks appended after the main run (synchronous section)
+{
+  let f = 0;
+  const chk = (n: string, c: boolean) => { if (!c) { f++; console.log("FAIL", n); } };
+  chk("review ok", C.validateProposalReviewRequest({ recommendation: "APPROVE", rationale: "Clearly open: reviews from 2024 state the mechanism is unresolved." }).ok);
+  chk("review dup needs id", !C.validateProposalReviewRequest({ recommendation: "DUPLICATE", rationale: "Same question as an existing problem in the catalogue." }).ok);
+  chk("flag ok", C.validateFlagRequest({ category: "SPAM", reason: "Repeated promotional text with no scientific content." }).ok);
+  chk("flag bad", !C.validateFlagRequest({ category: "X", reason: "short" }).ok);
+  const base = { title: "Does X cause Y in vascular smooth muscle?", statement_markdown: "s".repeat(120), why_it_matters: "w".repeat(50), what_would_count_as_progress: "p".repeat(50), discipline_slug: "vascular-biology", citations: [{ id_type: "DOI", identifier: "10.1038/s41586-020-2649-2" }, { id_type: "PMID", identifier: "12345678" }] };
+  chk("propose ok", C.validateProposeProblemRequest(base).ok);
+  chk("propose just", C.validateProposeProblemRequest({ ...base, justification: "j".repeat(30) }).ok);
+  chk("propose 1 cite", !C.validateProposeProblemRequest({ ...base, citations: [base.citations[0]] }).ok);
+  chk("propose bad discipline", !C.validateProposeProblemRequest({ ...base, discipline_slug: "alchemy" }).ok);
+  if (f) { console.log(`FAILED ${f} (extra)`); process.exit(1); } else console.log("EXTRA PASS");
+}
