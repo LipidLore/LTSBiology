@@ -2,8 +2,7 @@
 /**
  * LTSBiology admin console (task A16). Client-only: nothing admin-related is rendered on the server.
  * Sign-in = Supabase Auth email + password. Every panel call goes to /api/v1/admin/* with `Authorization: Bearer`,
- * where the server re-verifies the JWT and admin_users membership. No sign-up exists. MFA is optional and is not
- * required to reach the dashboard.
+ * where the server re-verifies the JWT, admin_users membership and aal2 assurance. No sign-up exists.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { makeAuth, type Session } from "./supabaseAuth";
@@ -12,7 +11,7 @@ import Panels from "./Panels";
 
 const STORE = "ltsb_admin_session";
 
-type Stage = { s: "signin" } | { s: "ready"; session: Session; me: { email: string | null; role: string } };
+type Stage = { s: "signin" } | { s: "mfa"; session: Session; factorId: string; secret?: string } | { s: "ready"; session: Session; me: { email: string | null; role: string } };
 
 export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl: string | null; publishableKey: string | null }) {
   const auth = useMemo(() => (supabaseUrl && publishableKey ? makeAuth({ url: supabaseUrl, publishableKey }) : null), [supabaseUrl, publishableKey]);
@@ -105,10 +104,19 @@ export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl:
     setError(null); setBusy(true);
     try {
       const s = await auth!.signIn(String(f.get("email") ?? "").trim(), String(f.get("password") ?? ""));
-      await enter(s);
+      const m = await auth!.prepareMfa(s.access_token);
+      setStage({ s: "mfa", session: s, ...m });
     } catch (err) { fail(err); } finally { setBusy(false); }
   }
 
+  async function onMfa(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (stage.s !== "mfa" || !auth) return;
+    const code = String(new FormData(e.currentTarget).get("code") ?? "").trim();
+    setError(null); setBusy(true);
+    try { await enter(await auth.verifyMfa(stage.session.access_token, stage.factorId, code)); }
+    catch (err) { fail(err); } finally { setBusy(false); }
+  }
   return (
     <div className="admin">
       {error ? <div className="admin-msg err" role="alert">{error}</div> : null}
@@ -120,6 +128,17 @@ export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl:
             <label>Email<input name="email" type="email" autoComplete="username" required /></label>
             <label>Password<input name="password" type="password" autoComplete="current-password" required minLength={8} /></label>
             <button className="btn primary" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+          </form>
+        </section>
+      ) : null}
+      {stage.s === "mfa" ? (
+        <section className="section">
+          <h2>Two-factor authentication</h2>
+          {stage.secret ? <p>In your authenticator app, add a time-based account using this setup key: <code>{stage.secret}</code>. Keep it private.</p> : <p>Enter the current code from your authenticator app.</p>}
+          <form className="admin-form" onSubmit={onMfa}>
+            <label>Six-digit code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" required /></label>
+            <button type="submit" className="btn primary" disabled={busy}>Verify</button>
+            <button type="button" className="btn" disabled={busy} onClick={() => { void auth.signOut(stage.session.access_token); setStage({ s: "signin" }); }}>Cancel</button>
           </form>
         </section>
       ) : null}

@@ -54,7 +54,8 @@ export function problemPrompt(origin: string, problemId: string): string {
 /** decodeURIComponent of a route param that never throws: an undecodable value is kept as it is (the caller answers 404). */
 export function decodeParam(s: string): string {
   try {
-    return decodeURIComponent(s);
+    const decoded = decodeURIComponent(s);
+    return /^ltsb-\d{4,6}$/i.test(decoded) ? decoded.toUpperCase() : decoded;
   } catch {
     return s;
   }

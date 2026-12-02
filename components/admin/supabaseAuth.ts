@@ -24,6 +24,20 @@ export function makeAuth(cfg: AuthConfig) {
     access_token: b.access_token, refresh_token: b.refresh_token, expires_at: Math.floor(Date.now() / 1000) + Number(b.expires_in ?? 3600),
   });
   return {
+    prepareMfa: async (token: string): Promise<{ factorId: string; secret?: string }> => {
+      const user = await call<{ factors?: { id: string; factor_type: string; status: string }[] }>("/user", { token });
+      const verified = user.factors?.find(f => f.factor_type === "totp" && f.status === "verified");
+      if (verified) return { factorId: verified.id };
+      // Remove only incomplete TOTP enrollment attempts. Never remove verified factors.
+      for (const f of user.factors ?? []) if (f.factor_type === "totp" && f.status !== "verified") await call("/factors/" + encodeURIComponent(f.id), { method: "DELETE", token });
+      const f = await call<{ id: string; totp: { secret: string } }>("/factors", { method: "POST", token, body: JSON.stringify({ factor_type: "totp", friendly_name: "LTSBiology administration" }) });
+      return { factorId: f.id, secret: f.totp.secret };
+    },
+    verifyMfa: async (token: string, factorId: string, code: string) => {
+      const path = "/factors/" + encodeURIComponent(factorId);
+      const c = await call<{ id: string }>(path + "/challenge", { method: "POST", token, body: "{}" });
+      return toSession(await call(path + "/verify", { method: "POST", token, body: JSON.stringify({ challenge_id: c.id, code }) }));
+    },
     signIn: async (email: string, password: string) => toSession(await call("/token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password }) })),
     refresh: async (refresh_token: string) => toSession(await call("/token?grant_type=refresh_token", { method: "POST", body: JSON.stringify({ refresh_token }) })),
     changePassword: (token: string, password: string) => call("/user", { method: "PUT", token, body: JSON.stringify({ password }) }),

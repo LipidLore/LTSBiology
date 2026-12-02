@@ -39,7 +39,10 @@ export const inMemoryRateLimit: RateLimitHook = {
     if (!b || b.resetAt <= now) {
       b = { count: 0, resetAt: now + windowSeconds };
       buckets.set(key, b);
-      if (buckets.size > 5000) for (const [k, v] of buckets) if (v.resetAt <= now) buckets.delete(k);
+      if (buckets.size > 5000) {
+        for (const [k, v] of buckets) if (v.resetAt <= now) buckets.delete(k);
+        if (buckets.size > 5000) { buckets.delete(key); return { allowed: false, remaining: 0, resetAt: now + windowSeconds }; }
+      }
     }
     b.count += 1;
     return { allowed: b.count <= limit, remaining: Math.max(0, limit - b.count), resetAt: b.resetAt };

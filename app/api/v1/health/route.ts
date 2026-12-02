@@ -25,8 +25,6 @@ export const GET = apiRoute(async ({ requestId }) => {
       time: now, // alias required by docs/architecture/API_CONTRACT.md
       contract_version: CONTRACT_VERSION,
       db: probe.db,
-      migrations: probe.migrations,
-      db_latency_ms: probe.latency_ms,
     },
     { status: status === "down" ? 503 : 200, requestId, cache: "no-store", headers: status === "down" ? { "retry-after": "30" } : undefined },
   );

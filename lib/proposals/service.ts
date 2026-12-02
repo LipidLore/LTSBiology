@@ -33,7 +33,7 @@ export const PROPOSAL_PENDING_NOTICE = "Proposal stored as PENDING. It is not pa
 export function proposalText(p: ProposeProblemRequest): string {
   return [
     p.title, p.statement_markdown, p.why_it_matters, p.what_would_count_as_progress, p.justification ?? "",
-    ...(p.tags ?? []), ...p.citations.map((c) => [c.title ?? "", c.quote ?? ""].join(" ")),
+    ...(p.tags ?? []), ...p.citations.map((c) => [c.title ?? "", c.quote ?? "", c.identifier].join(" ")),
   ].join("\n");
 }
 

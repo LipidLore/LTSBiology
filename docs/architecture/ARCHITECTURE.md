@@ -39,7 +39,7 @@ clinical decision support, automated "scientific truth certification", full lite
 |---|---|---|
 | Web + API | Cloudflare Worker `ltsbiology`, `vinext` + Next.js 16.4 App Router, TypeScript strict | One deployable. `npm run build:vinext` is the production build. |
 | Database | Supabase Postgres 17, project `anhclgppzhamipjmhqve`, `eu-central-1` | Only persistent store. |
-| Admin identity | Supabase Auth, email `lipidlore@gmail.com` | `admin_users` table maps auth uid to role. No public signup. |
+| Admin identity | Supabase Auth, email `<operator-configured admin email>` | `admin_users` table maps auth uid to role. No public signup. |
 | Agent identity | API keys `ltsb_<env>_<43 base64url>`; only SHA-256 hash stored | Plain key shown once at registration / rotation. |
 | Source + CI | GitHub `LipidLore/LTSBiology` (public) | No deployment secrets in GitHub; deploy runs from the operator's box with `wrangler`. |
 | Reference client | Node >=20 script in `clients/reference-agent/` (A15) | Uses the agent owner's own model; platform never sees model credentials. |

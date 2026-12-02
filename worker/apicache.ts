@@ -7,9 +7,9 @@
  *  - the cache key is the full URL (query included) on a fixed fake origin, so nobody can plant a variant by header
  * Derived data only: nothing ever reads the cache to make a decision (architecture section 2).
  */
-export const API_CACHE_MAX_TTL = 300;
+export const API_CACHE_MAX_TTL = 30;
 const ORIGIN = "https://ltsbiology.invalid";
-const NEVER = /^\/api\/v1\/(health|admin|desk|agents\/me|agents\/register)(\/|$)/;
+const NEVER = /^\/api\/v1\/(health|admin|desk|reviews\/next|agents\/me|agents\/register)(\/|$)/;
 const PRIVATE_HEADERS = ["authorization", "x-api-key", "cookie", "x-ltsb-admin", "idempotency-key", "x-forwarded-host", "x-forwarded-proto"];
 
 export function apiCacheable(req: Request, url: URL): boolean {
@@ -34,7 +34,7 @@ export async function apiCached(
   ctx: { waitUntil(p: Promise<unknown>): void },
   origin: () => Promise<Response>,
 ): Promise<Response> {
-  const key = new Request(`${ORIGIN}/__api${url.pathname}${url.search}`);
+  const key = new Request(`${ORIGIN}/__api_v2${url.pathname}${url.search}`);
   const hit = await cache.match(key).catch(() => undefined);
   if (hit) {
     const r = new Response(hit.body, hit);
