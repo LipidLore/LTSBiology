@@ -87,5 +87,9 @@
   "free_tier_notes": {
     "supabase": "Free pauses after 1 week inactivity; no automatic backups -> cron keep-alive + own backups",
     "cloudflare": "Workers Free 100k req/day, 10 ms CPU/request"
+  },
+  "task_commits": {
+    "A01": "5791ab78285ee1635eae168082273deecade629c",
+    "A02": "4c23a104444fc20a0dc515a53bba7ed6e90ce1b8"
   }
 }
