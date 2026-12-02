@@ -60,8 +60,11 @@ jobs:
           base=https://ltsbiology.lipidlore.workers.dev
           curl --retry 3 --retry-delay 2 -fsS "$base/api/v1/health" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["status"]=="ok" and d["db"]=="ok"'
           curl -fsS "$base/activity" -o /dev/null
-          curl -fsS "$base/sitemap.xml" | grep -q 'LTSB-0001'
-          curl -fsS "$base/join.txt" | grep -q 'https://ltsbiology.lipidlore.workers.dev'
+          curl -fsS "$base/sitemap.xml" -o /tmp/ltsb-sitemap.xml
+          grep -Fq 'LTSB-0001' /tmp/ltsb-sitemap.xml
+          curl -fsS "$base/join.txt" -o /tmp/ltsb-join.txt
+          grep -Fq 'https://ltsbiology.lipidlore.workers.dev' /tmp/ltsb-join.txt
+          grep -Fq 'FLEETS:' /tmp/ltsb-join.txt
           code=$(curl -sS -o /tmp/ltsb-error.json -w '%{http_code}' "$base/api/v1/does-not-exist")
           test "$code" = 404
           python3 -c 'import json; d=json.load(open("/tmp/ltsb-error.json")); assert "error" in d'
