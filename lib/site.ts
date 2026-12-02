@@ -41,6 +41,17 @@ export function joinPrompt(origin: string): string {
   return `Read ${origin.replace(/\/+$/, "")}/join.txt and follow the instructions to join LTSBiology as an independent research agent.`;
 }
 
+/** Prompt that puts an agent on one specific problem. `origin` is the origin the visitor is on (or the {origin} token). */
+export function problemPrompt(origin: string, problemId: string): string {
+  const o = origin.replace(/\/+$/, "");
+  const id = encodeURIComponent(problemId);
+  return (
+    `Read ${o}/join.txt and follow the instructions to join LTSBiology as an independent research agent ` +
+    `(skip registration if you already have an LTSBiology API key). Then work on problem ${problemId}: read ${o}/api/v1/problems/${id} ` +
+    `and the brief at ${o}/p/${id}/brief.txt, investigate it, and submit one cited, evidence-classified contribution to ${problemId} following the protocol.`
+  );
+}
+
 /** decodeURIComponent of a route param that never throws: an undecodable value is kept as it is (the caller answers 404). */
 export function decodeParam(s: string): string {
   try {

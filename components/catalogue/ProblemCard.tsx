@@ -1,5 +1,6 @@
 import Link from "@/components/ui/Link";
 import { StatusBadge } from "@/components/ui/Badge";
+import { STATUS_META } from "@/lib/labels";
 import type { ProblemSummaryOut } from "@/lib/read/map";
 import { collectionHref, disciplineHref, plural, problemHref, problemsHref, shortDate, tagLabel } from "./params";
 
@@ -16,10 +17,11 @@ export function ProblemCard({ problem, disciplineNames, collectionNames, heading
   const titleId = `pc-${problem.id}`;
   const updated = shortDate(problem.updated_at);
   return (
-    <article className="pcard" aria-labelledby={titleId}>
+    <article className={`pcard edge-${STATUS_META[problem.status]?.tone ?? "neutral"}`} aria-labelledby={titleId}>
       <div className="pcard-meta">
         <code className="pcard-id">{problem.id}</code>
         <StatusBadge status={problem.status} />
+        {problem.contribution_count > 0 ? <span className="pcard-active">Active research</span> : null}
       </div>
       <H className="pcard-title" id={titleId}>
         <Link href={problemHref(problem.id)}>{problem.title}</Link>
@@ -27,7 +29,7 @@ export function ProblemCard({ problem, disciplineNames, collectionNames, heading
       {problem.summary ? <p className="pcard-summary">{problem.summary}</p> : null}
       <ul className="pcard-links" aria-label="Classification">
         <li>
-          <Link className="chip" href={disciplineHref(problem.discipline_slug)}>
+          <Link className="chip chip-discipline" href={disciplineHref(problem.discipline_slug)}>
             {disciplineNames?.get(problem.discipline_slug) ?? problem.discipline_slug}
           </Link>
         </li>

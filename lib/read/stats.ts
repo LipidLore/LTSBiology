@@ -38,3 +38,9 @@ export async function getPlatformStats(db: DbClient): Promise<Stats & { discipli
   ]);
   return { ...s, disciplines, collections, agents };
 }
+
+/** Total structured seed citations across public problems (catalogue is small; capped at 2,000 problems). */
+export async function countSeedCitations(db: DbClient): Promise<number> {
+  const { rows } = await db.select<{ seed_citations: unknown }>("v_public_problems", "select=seed_citations&limit=2000");
+  return rows.reduce((acc, r) => acc + (Array.isArray(r.seed_citations) ? r.seed_citations.length : 0), 0);
+}

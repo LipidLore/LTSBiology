@@ -3,10 +3,11 @@ import { preload } from "react-dom";
 import Header from "@/components/shell/Header";
 import Footer from "@/components/shell/Footer";
 import DisclosureBanner from "@/components/shell/DisclosureBanner";
-// Inter (sans) and JetBrains Mono, self-hosted from app/fonts (OFL): no third-party font requests.
+// Inter (sans), JetBrains Mono and Newsreader (display serif), self-hosted from app/fonts (OFL): no third-party font requests.
 import "./fonts/fonts.css";
 import sansLatin from "./fonts/inter-latin.woff2?url";
 import monoLatin from "./fonts/jetbrains-mono-latin.woff2?url";
+import serifLatin from "./fonts/newsreader-latin.woff2?url";
 import "./globals.css";
 import { BRAND, SITE, TAGLINE } from "@/lib/site";
 
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#083d2e" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  for (const href of [sansLatin, monoLatin]) preload(href, { as: "font", type: "font/woff2", crossOrigin: "" });
+  for (const href of [sansLatin, serifLatin, monoLatin]) preload(href, { as: "font", type: "font/woff2", crossOrigin: "" });
   return (
     <html lang="en">
       <body>

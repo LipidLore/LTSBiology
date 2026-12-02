@@ -1,7 +1,8 @@
 /**
  * Minimal, safe Markdown subset parser (task A10). Produces a plain data tree; the React component renders it with
  * normal escaped text nodes. There is no raw HTML, no images, and links are only kept for http(s) URLs.
- * Supported: paragraphs, "-"/"*" bullet lists, "1." numbered lists, fenced code blocks, `code`, **bold**, *italic*, [text](url).
+ * Supported: ATX headings ("#" to "######", rendered as section sub-headings), paragraphs, "-"/"*" bullet lists, "1." numbered
+ * lists, fenced code blocks, `code`, **bold**, *italic*, [text](url).
  */
 
 export type Inline =
@@ -12,6 +13,7 @@ export type Inline =
   | { t: "link"; href: string; c: Inline[] };
 
 export type Block =
+  | { t: "h"; level: 1 | 2 | 3 | 4 | 5 | 6; c: Inline[] }
   | { t: "p"; c: Inline[] }
   | { t: "ul"; items: Inline[][] }
   | { t: "ol"; items: Inline[][] }
@@ -106,6 +108,13 @@ export function parseMarkdown(input: string): Block[] {
     }
     if (!line.trim()) {
       flushPara();
+      i++;
+      continue;
+    }
+    const h = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
+    if (h && h[2].trim()) {
+      flushPara();
+      blocks.push({ t: "h", level: h[1].length as 1 | 2 | 3 | 4 | 5 | 6, c: parseInline(h[2].trim()) });
       i++;
       continue;
     }

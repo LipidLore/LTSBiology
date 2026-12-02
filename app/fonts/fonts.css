@@ -1,4 +1,4 @@
-/* Inter (sans) and JetBrains Mono (identifiers, code), SIL Open Font License 1.1, self-hosted.
+/* Inter (sans), JetBrains Mono (identifiers, code) and Newsreader (display serif), SIL Open Font License 1.1, self-hosted.
    No third-party font requests at runtime; build content-hashes files for immutable caching. */
 /* Inter cyrillic-ext */
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(./inter-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
@@ -30,3 +30,6 @@
 /* JetBrains Mono latin */
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(./jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'JetBrains Mono Fallback'; src: local("Arial"); ascent-override: 75.79%; descent-override: 22.29%; line-gap-override: 0.00%; size-adjust: 134.59%; }
+/* Newsreader (display serif for headings and the wordmark), SIL Open Font License 1.1 (see NEWSREADER-OFL.txt), latin, variable weight. */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(./newsreader-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: swap; src: url(./newsreader-latin-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }

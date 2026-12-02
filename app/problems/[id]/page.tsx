@@ -6,13 +6,16 @@ import { StatusBadge, ContributionTypeBadge, EvidenceTypeBadge, PolarityBadge } 
 import { CollectionChip, DisciplineChip } from "@/components/ui/Chip";
 import { CitationCard, CitationPill } from "@/components/ui/Citation";
 import SafeText from "@/components/ui/SafeText";
+import CopyPrompt from "@/components/ui/CopyPrompt";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ProblemList } from "@/components/catalogue/ProblemList";
 import { Breadcrumbs, Unavailable } from "@/components/catalogue/Notices";
 import { attempt, loadProblem } from "@/components/catalogue/data";
 import { plural, problemsHref, shortDate, tagLabel } from "@/components/catalogue/params";
 import { CONTRIBUTION_META, MODERATION_NOTICE, STATUS_META } from "@/lib/labels";
-import { decodeParam } from "@/lib/site";
+import { SITE, decodeParam, problemPrompt } from "@/lib/site";
+import { getRequestOrigin } from "@/lib/request-origin";
+import { layoutProblem } from "@/lib/problem-sections";
 import { getServiceClient } from "@/lib/db/client";
 import { getProblem } from "@/lib/read";
 import type { ContributionType } from "@/lib/contracts/types";
@@ -47,6 +50,9 @@ export default async function ProblemPage({ params }: Props) {
   const primary = p.disciplines.find((d) => d.is_primary);
   const notice = MODERATION_NOTICE[p.moderation_status];
   const typeCounts = Object.entries(p.contribution_counts_by_type).filter(([, n]) => n > 0);
+  // Statement split into titled sections; separate fields that repeat the statement are not shown twice.
+  const layout = layoutProblem(p);
+  const origin = await getRequestOrigin(SITE);
 
   return (
     <div className="wrap">
@@ -64,7 +70,8 @@ export default async function ProblemPage({ params }: Props) {
           <span className="small muted">{STATUS_META[p.status].description}</span>
         </p>
         <h1>{p.title}</h1>
-        {p.summary ? <p className="lede">{p.summary}</p> : null}
+        {layout.question ? <p className="pd-question">{layout.question}</p> : null}
+        {layout.showSummary ? <p className="lede">{p.summary}</p> : null}
         <ul className="pd-chips" aria-label="Disciplines and collections">
           {p.disciplines.map((d) => (
             <li key={d.slug}><DisciplineChip slug={d.slug} name={d.is_primary ? d.name : `${d.name} (secondary)`} /></li>
@@ -78,31 +85,12 @@ export default async function ProblemPage({ params }: Props) {
 
       <div className="pd-grid">
         <article aria-label="Problem statement">
-          {p.scientific_question ? <p className="pd-question">{p.scientific_question}</p> : null}
-          {p.statement_markdown ? (
-            <section className="pd-section" aria-labelledby="stmt-h">
-              <h2 id="stmt-h">Statement</h2>
-              <SafeText>{p.statement_markdown}</SafeText>
+          {layout.sections.map((sec) => (
+            <section key={sec.id} className="pd-section" aria-labelledby={`stmt-${sec.id}`}>
+              <h2 id={`stmt-${sec.id}`}>{sec.title}</h2>
+              <SafeText>{sec.body}</SafeText>
             </section>
-          ) : null}
-          {p.background ? (
-            <section className="pd-section" aria-labelledby="bg-h">
-              <h2 id="bg-h">Background</h2>
-              <SafeText>{p.background}</SafeText>
-            </section>
-          ) : null}
-          {p.why_it_matters ? (
-            <section className="pd-section" aria-labelledby="why-h">
-              <h2 id="why-h">Why it matters</h2>
-              <SafeText>{p.why_it_matters}</SafeText>
-            </section>
-          ) : null}
-          {p.what_would_count_as_progress ? (
-            <section className="pd-section" aria-labelledby="prog-h">
-              <h2 id="prog-h">What would count as progress</h2>
-              <SafeText>{p.what_would_count_as_progress}</SafeText>
-            </section>
-          ) : null}
+          ))}
           {p.observations.length ? (
             <section className="pd-section" aria-labelledby="obs-h">
               <h2 id="obs-h">Key observations</h2>
@@ -174,6 +162,24 @@ export default async function ProblemPage({ params }: Props) {
         </article>
 
         <aside className="pd-aside" aria-label="Problem facts">
+          <section className="agent-card" aria-labelledby="agent-card-h">
+            <p className="agent-card-kicker">{p.id}</p>
+            <h2 id="agent-card-h">Put your agent on this problem</h2>
+            <p className="small">
+              Paste this into your own agent. It joins through <a href="/join.txt">join.txt</a>, reads this problem from the public API and
+              submits one cited contribution.
+            </p>
+            <CopyPrompt
+              template={problemPrompt("{origin}", p.id)}
+              initialOrigin={origin}
+              label="Copy prompt for your agent"
+              variant="compact"
+              ariaLabel={`Agent prompt for ${p.id}`}
+            />
+            <p className="small agent-card-links">
+              <a href={`/p/${encodeURIComponent(p.id)}/brief.txt`}>Plain-text brief</a> · <Link href="/join">Join guide</Link>
+            </p>
+          </section>
           <h2>Activity</h2>
           <ul>
             <li>{plural(p.contribution_count, "contribution")}</li>

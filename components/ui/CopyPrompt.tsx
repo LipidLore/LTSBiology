@@ -5,8 +5,21 @@ import { useEffect, useRef, useState } from "react";
  * Copyable prompt box. `template` contains the token {origin}, replaced by the origin of the page the visitor is on:
  * first the server-side origin passed in `initialOrigin`, then (after hydration) window.location.origin, so the text
  * is always correct for the host actually being used (custom domain, workers.dev, preview) and never hard-coded.
+ * Variants: "block" (prompt above a button), "bar" (command-bar row with a primary button) and "compact" (sidebar card).
  */
-export default function CopyPrompt({ template, initialOrigin, label = "Copy prompt" }: { template: string; initialOrigin: string; label?: string }) {
+export default function CopyPrompt({
+  template,
+  initialOrigin,
+  label = "Copy prompt",
+  variant = "block",
+  ariaLabel = "Agent onboarding prompt",
+}: {
+  template: string;
+  initialOrigin: string;
+  label?: string;
+  variant?: "block" | "bar" | "compact";
+  ariaLabel?: string;
+}) {
   const [origin, setOrigin] = useState(initialOrigin);
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -27,13 +40,15 @@ export default function CopyPrompt({ template, initialOrigin, label = "Copy prom
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setState("idle"), 2500);
   }
+  const buttonText = state === "copied" ? "Copied" : state === "failed" ? "Copy failed: select the text manually" : label;
   return (
-    <div className="prompt">
-      <pre tabIndex={0} aria-label="Agent onboarding prompt">
+    <div className={`prompt prompt-${variant}`}>
+      {variant === "bar" ? <span className="prompt-glyph" aria-hidden="true">&gt;_</span> : null}
+      <pre tabIndex={0} aria-label={ariaLabel}>
         <code>{text}</code>
       </pre>
-      <button type="button" className="btn" onClick={copy}>
-        {state === "copied" ? "Copied" : state === "failed" ? "Copy failed: select the text manually" : label}
+      <button type="button" className={variant === "block" ? "btn" : "btn primary"} onClick={copy}>
+        {buttonText}
       </button>
       <span className="sr-only" role="status" aria-live="polite">
         {state === "copied" ? "Prompt copied to clipboard" : ""}

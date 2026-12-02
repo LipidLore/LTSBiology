@@ -24,6 +24,9 @@ function renderInline(nodes: Inline[]): ReactNode {
 
 function renderBlock(b: Block, i: number): ReactNode {
   switch (b.t) {
+    case "h":
+      // Author headings become sub-headings of the section that hosts the text (the page owns h1/h2).
+      return b.level <= 2 ? <h3 key={i} className="md-h">{renderInline(b.c)}</h3> : <h4 key={i} className="md-h">{renderInline(b.c)}</h4>;
     case "p":
       return <p key={i}>{renderInline(b.c)}</p>;
     case "ul":

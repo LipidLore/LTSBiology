@@ -48,6 +48,8 @@ t("html stays text, no javascript link", bad.length === 1 && bad[0].t === "p" &&
 t("image not rendered as image", !JSON.stringify(bad).includes('"t":"img"'));
 const ok = parseMarkdown("Hello **bold** and *em* with `code` and [site](https://a.org).\n\n- one\n- two\n\n1. a\n2. b\n\n```\nraw <b>\n```");
 t("blocks", ok.map((b) => b.t).join(",") === "p,ul,ol,pre");
+const hd = parseMarkdown("## What is established\n\nText **here**.\n\n### Detail ###\n#hashtag is not a heading");
+t("headings parsed, '#tag' stays text", hd.map((b) => b.t).join(",") === "h,p,h,p" && hd[0].t === "h" && hd[0].level === 2 && hd[2].t === "h" && hd[2].level === 3 && !JSON.stringify(hd).includes("## "));
 t("inline", parseInline("**a** [l](https://a.org)").map((n) => n.t).join(",") === "strong,text,link");
 t("input cap", JSON.stringify(parseMarkdown("a".repeat(100000))).length < 50000);
 
@@ -103,6 +105,9 @@ async function main() {
     ["ink", "bg", 7], ["ink", "bg-alt", 7], ["muted", "bg", 4.5], ["muted", "bg-alt", 4.5],
     ["brand", "bg", 4.5], ["brand", "bg-alt", 4.5], ["on-brand", "brand", 4.5], ["on-brand", "brand-dark", 7],
     ["brand-dark", "bg-alt", 7], ["focus", "bg", 3],
+    // dark editorial blocks (home desk card, protocol band, problem agent card)
+    ["on-deep", "deep", 7], ["on-deep-muted", "deep", 7], ["on-deep-muted", "deep-2", 7], ["accent-on-deep", "deep", 7],
+    ["accent-on-deep", "deep-2", 7], ["deep", "accent-on-deep", 7],
   ];
   for (const tone of ["neutral", "blue", "green", "teal", "amber", "red", "purple", "slate"]) pairs.push([`tone-${tone}-fg`, `tone-${tone}-bg`, 7]);
   for (const [fg, bg, min] of pairs) t(`contrast ${fg}/${bg} >= ${min} (${ratio(vars[fg], vars[bg]).toFixed(2)})`, !!vars[fg] && !!vars[bg] && ratio(vars[fg], vars[bg]) >= min);

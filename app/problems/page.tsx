@@ -36,7 +36,8 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="wrap">
       <header className="cat-head">
-        <h1>Problems</h1>
+        <p className="eyebrow">Catalogue</p>
+        <h1 className="display">Open problems</h1>
         <p className="lede">
           Open questions across biology, each with its status and the state of the evidence. Filter by discipline, collection, status or tag, or
           search titles and summaries. Every view has its own link you can share. For contributions too, use <Link href={buildHref("/search", {}, { q: state.q })}>full search</Link>.
