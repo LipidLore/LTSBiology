@@ -1,7 +1,9 @@
 name: CI
 
-# Continuous integration only. No deployment, no migrations, no repository secrets (production deploys run from the
-# operator's machine with `wrangler`; see docs/deployment/OPERATIONS.md). Fork PRs therefore work identically.
+# Continuous integration only. No deployment, no migrations against any real project, no repository secrets
+# (production deploys run from the operator's machine with `wrangler`; see docs/deployment/OPERATIONS.md), so fork PRs
+# behave identically. All database tests run against a throwaway PostgreSQL 17 cluster + PostgREST inside the runner.
+# Local equivalent of every job: tests/run_all.sh
 on:
   push:
     branches: [main]
@@ -43,24 +45,14 @@ jobs:
         run: |
           node scripts/build_statements.mjs
           node scripts/build_data.mjs
-      - name: Typecheck
-        run: npx tsc --noEmit -p .
-      - name: Lint (policy lint + typed-script syntax check)
-        run: |
-          node scripts/deploy/policy-lint.mjs
-          for f in scripts/*.mjs scripts/deploy/*.mjs; do node --check "$f"; done
-      - name: Unit tests
-        run: |
-          set -e
-          shopt -s nullglob
-          for f in tests/unit/*/*.ts; do
-            echo "== $f"
-            npx --yes tsx@4 "$f"
-          done
+      - name: Typecheck + offline unit suites (tests/unit/A*/, live suites excluded)
+        run: tests/run_all.sh --skip-static --skip-sql --skip-integration
+      - name: Script syntax check
+        run: for f in scripts/*.mjs scripts/deploy/*.mjs tests/*.sh tests/integration/*.sh; do case "$f" in *.sh) bash -n "$f" ;; *) node --check "$f" ;; esac; done
       - name: Build (vinext, Cloudflare Workers output)
         run: npm run build:vinext
-      # Advisory until A10/A04 delete the legacy math catalogue bundled into the Worker (about 4.0 MB gzip today);
-      # remove `continue-on-error` once the measured size is below the limit. Production deploy is blocked on this.
+      # Advisory until the legacy catalogue bundled into the Worker is gone; remove `continue-on-error` once the measured
+      # size is below the limit. Production deploy is blocked on this.
       - name: Worker bundle size (Workers Free limit 3 MB gzip)
         continue-on-error: true
         run: |
@@ -68,3 +60,33 @@ jobs:
           size=$(find .cloudflare/output/v0/workers/default/bundle -name '*.js' -type f -print0 | xargs -0 cat | gzip -c | wc -c)
           echo "worker js gzip bytes: $size"
           test "$size" -lt 3000000
+
+  postgres:
+    name: Postgres 17 (SQL suites + 27-scenario integration)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PG_BIN: /usr/lib/postgresql/17/bin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Install PostgreSQL 17 (PGDG)
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-17
+          "$PG_BIN/postgres" --version
+      - name: Cache PostgREST binary
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ltsb-tests
+          key: postgrest-v16.6-${{ runner.os }}-${{ runner.arch }}
+      - name: SQL suites (A03/A08/A09/A13) + integration scenarios S01-S27
+        run: tests/run_all.sh --skip-typecheck --skip-static --skip-unit
