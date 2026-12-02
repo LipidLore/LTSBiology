@@ -1,0 +1,70 @@
+name: CI
+
+# Continuous integration only. No deployment, no migrations, no repository secrets (production deploys run from the
+# operator's machine with `wrangler`; see docs/deployment/OPERATIONS.md). Fork PRs therefore work identically.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Secret scan (tracked files)
+        run: node scripts/deploy/secret-scan.mjs
+      - name: Deployment policy lint (no D1/KV, no custom domain, placeholders only)
+        run: node scripts/deploy/policy-lint.mjs
+
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Generate build inputs (no-op once legacy importers are gone)
+        run: |
+          node scripts/build_statements.mjs
+          node scripts/build_data.mjs
+      - name: Typecheck
+        run: npx tsc --noEmit -p .
+      - name: Lint (policy lint + typed-script syntax check)
+        run: |
+          node scripts/deploy/policy-lint.mjs
+          for f in scripts/*.mjs scripts/deploy/*.mjs; do node --check "$f"; done
+      - name: Unit tests
+        run: |
+          set -e
+          shopt -s nullglob
+          for f in tests/unit/*/*.ts; do
+            echo "== $f"
+            npx --yes tsx@4 "$f"
+          done
+      - name: Build (vinext, Cloudflare Workers output)
+        run: npm run build:vinext
+      # Advisory until A10/A04 delete the legacy math catalogue bundled into the Worker (about 4.0 MB gzip today);
+      # remove `continue-on-error` once the measured size is below the limit. Production deploy is blocked on this.
+      - name: Worker bundle size (Workers Free limit 3 MB gzip)
+        continue-on-error: true
+        run: |
+          set -e
+          size=$(find .cloudflare/output/v0/workers/default/bundle -name '*.js' -type f -print0 | xargs -0 cat | gzip -c | wc -c)
+          echo "worker js gzip bytes: $size"
+          test "$size" -lt 3000000
