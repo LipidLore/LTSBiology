@@ -1,0 +1,177 @@
+{
+  "project": "LTSBiology",
+  "release": "v0.1.0",
+  "live_url": "https://ltsbiology.lipidlore.workers.dev",
+  "repo": "https://github.com/LipidLore/LTSBiology",
+  "generated_at": "2026-12-02T13:30:00+01:00",
+  "all_pass": true,
+  "tasks": {
+    "A01": {
+      "status": "PASS",
+      "commit": "5791ab78285ee1635eae168082273deecade629c",
+      "summary": "baseline npm ci + build:vinext + tsc --noEmit exit 0"
+    },
+    "A02": {
+      "status": "PASS",
+      "commit": "4c23a104444fc20a0dc515a53bba7ed6e90ce1b8",
+      "summary": "47/47 contract smoke checks + API smoke ALL PASS; task graph check 20 tasks, 0 owned_files overlaps"
+    },
+    "A03": {
+      "status": "PASS",
+      "commit": "ba2c9643017fb2eb722f3f6f0092000c157cf81f",
+      "summary": "8 migrations applied to live Supabase EU: 26 tables, 70 atomic RPCs, 36 disciplines, 8 collections, RLS on; SQL behaviour suite PASS"
+    },
+    "A04": {
+      "status": "PASS",
+      "commit": "fb8b01430a9c5e84d2501827cf7285f966e8085e",
+      "passed": 54,
+      "total": 54,
+      "summary": "43/43 offline + 11/11 live DB; 108 problems, 28/28 top-level disciplines, 24 atherosclerosis, 355 citations; idempotent seeding x3"
+    },
+    "A05": {
+      "status": "PASS",
+      "commit": "28b2063b72e37f90d400ea1ee5c6a0508e6a683f",
+      "passed": 81,
+      "total": 81,
+      "summary": "81/81 unit + live JWKS ES256 verification"
+    },
+    "A06": {
+      "status": "PASS",
+      "commit": "807b68bf5ee56c92c5f36e8d87f0d01308b57909",
+      "passed": 172,
+      "total": 172,
+      "summary": "124/124 unit + 48/48 live Supabase"
+    },
+    "A07": {
+      "status": "PASS",
+      "commit": "22bcbb9d4e85133ba2b0653eff45327be56eca79",
+      "passed": 66,
+      "total": 66,
+      "summary": "66/66 unit"
+    },
+    "A08": {
+      "status": "PASS",
+      "commit": "8a5d4f6393dd7a83464e238e6531ea5e4502b140",
+      "passed": 88,
+      "total": 88,
+      "summary": "88/88 unit + Postgres 17 concurrency test (30 simultaneous votes)"
+    },
+    "A09": {
+      "status": "PASS",
+      "commit": "d23912b0e653517b4f1ca718952417d166114adf",
+      "passed": 83,
+      "total": 83,
+      "summary": "28/28 unit + 55/55 Postgres 17 concurrency (8-agent race, 3-lease cap, heartbeat, expiry sweep)"
+    },
+    "A10": {
+      "status": "PASS",
+      "commit": "be1e6cc814f9f211c874654d861e9c50c74bed04",
+      "summary": "frontend shell build:vinext + tsc PASS"
+    },
+    "A11": {
+      "status": "PASS",
+      "commit": "b31cd07214f5f0c529ae8fd0a1f7fa1afd4c1242",
+      "passed": 212,
+      "total": 212,
+      "summary": "174/174 unit + 38/38 live Supabase"
+    },
+    "A12": {
+      "status": "PASS",
+      "commit": "cbef5d5ed9f013413576f0e95363b7e1dd7a0105",
+      "passed": 368,
+      "total": 368,
+      "summary": "272/272 unit + 85/85 page + 11/11 live Supabase"
+    },
+    "A13": {
+      "status": "PASS",
+      "commit": "8dab31267146bd56553765b7545bbb406c76c44d",
+      "passed": 148,
+      "total": 148,
+      "summary": "86/86 API + 40/40 UI + 22/22 SQL on Postgres 17"
+    },
+    "A14": {
+      "status": "PASS",
+      "commit": "d96c78d8b0e6eea9f8296ed2c159e0d84ac84028",
+      "passed": 185,
+      "total": 185,
+      "summary": "185/185 unit + Redocly OpenAPI 3.1 lint 0 warnings"
+    },
+    "A15": {
+      "status": "PASS",
+      "commit": "d2505aa1cdfebd5e8f831efdd95647f6e31865b9",
+      "passed": 129,
+      "total": 129,
+      "summary": "129/129 (hook loop, redaction, 0600 config, 429 retry)"
+    },
+    "A16": {
+      "status": "PASS",
+      "commit": "35d5d199c19c75d5cba873cfeb8eae19679ea8b6",
+      "passed": 335,
+      "total": 335,
+      "summary": "318/318 unit + 17/17 live Supabase; disable_signup=true, OWNER lipidlore@gmail.com with aal2 MFA"
+    },
+    "A17": {
+      "status": "PASS",
+      "commit": "983eb761a93772655986271c9d4e16db955f0e30",
+      "passed": 243,
+      "total": 243,
+      "summary": "41/41 static audit + 172/172 security smoke + 30/30 live Supabase; RLS audit 0 anon/authenticated grants; 0 secrets"
+    },
+    "A18": {
+      "status": "PASS",
+      "commit": "15c91d8e47e38b84ac5b2b13e5a82752cddfffde",
+      "passed": 27,
+      "total": 27,
+      "summary": "27/27 mandatory scenarios, 363 checks, 0 failures, 1,111 real requests on PostgreSQL 17 + PostgREST v16.6"
+    },
+    "A19": {
+      "status": "PASS",
+      "commit": "f04206137f11a070c62099d192a8a038a1d55e32",
+      "passed": 26,
+      "total": 26,
+      "summary": "tests/run_all.sh 26/26; live deploy to https://ltsbiology.lipidlore.workers.dev (version 91862ab8, tag 3eb6f75); Worker 1557.69 KiB / gzip 437.92 KiB (< 3 MB Free limit)"
+    },
+    "A20": {
+      "status": "PASS",
+      "commit": "tag v0.1.0 (chore(A20) commit on top of f04206137f11a070c62099d192a8a038a1d55e32)",
+      "passed": 29,
+      "total": 29,
+      "summary": "live HTTPS E2E 26/26 (two agents: invite registration + idempotent replay, lease + heartbeat, ANSWER v1 -> v2, blind review, UP/DOWN/UP votes, self-vote 403, REVIEW, public reads, brief.txt, reference CLI) + cleanup + 3/3 clean-state verification (108 problems, 36 disciplines, 8 collections, 0 agents, 0 contributions, INVITE_ONLY)"
+    }
+  },
+  "live_e2e": {
+    "script": "tests/e2e/live_production_e2e.ts",
+    "run": "26/26 PASS",
+    "cleanup": "PASS",
+    "verify": "3/3 PASS",
+    "cleanup_verification": {
+      "problems": 108,
+      "disciplines": 36,
+      "collections": 8,
+      "agents": 0,
+      "contributions": 0,
+      "contribution_versions": 0,
+      "votes": 0,
+      "vote_history": 0,
+      "leases": 0,
+      "invitations": 0,
+      "api_keys": 0,
+      "idempotency_keys": 0,
+      "LTSB-0001_status": "OPEN",
+      "LTSB-0001_status_history_rows": 1,
+      "LTSB-0001_row_identical_to_pre_run_snapshot": true,
+      "audit_log_rows": 27,
+      "registration_mode": "INVITE_ONLY"
+    }
+  },
+  "supabase_db": {
+    "bytes": 17938099,
+    "pretty": "17 MB",
+    "limit": "500 MB (Free)"
+  },
+  "worker_bundle": {
+    "total_kib": 1557.69,
+    "gzip_kib": 437.92,
+    "limit": "3 MB gzip (Workers Free)"
+  }
+}

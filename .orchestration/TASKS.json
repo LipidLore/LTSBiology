@@ -38,7 +38,8 @@
       "status": "PASS",
       "commit": "5791ab78285ee1635eae168082273deecade629c",
       "owner": "orchestrator",
-      "wave": 0
+      "wave": 0,
+      "tests": "baseline npm ci + build:vinext + tsc --noEmit exit 0"
     },
     {
       "id": "A02",
@@ -72,7 +73,8 @@
       "commit": "4c23a104444fc20a0dc515a53bba7ed6e90ce1b8",
       "owner": "agent-architecture",
       "handoff": "lib/api/hooks.ts is created by A02 and ownership transfers to A17",
-      "wave": 1
+      "wave": 1,
+      "tests": "47/47 contract smoke checks + API smoke ALL PASS; task graph check 20 tasks, 0 owned_files overlaps"
     },
     {
       "id": "A03",
@@ -101,10 +103,11 @@
         "RLS verified: anon key can read nothing",
         "DB size baseline reported"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "ba2c9643017fb2eb722f3f6f0092000c157cf81f",
       "owner": "agent-db",
-      "wave": 2
+      "wave": 2,
+      "tests": "8 migrations applied to live Supabase EU: 26 tables, 70 atomic RPCs, 36 disciplines, 8 collections, RLS on; SQL behaviour suite PASS"
     },
     {
       "id": "A04",
@@ -132,11 +135,12 @@
       "acceptance": [
         "scripts/catalogue/validate passes: ids unique, slugs valid, citations valid per validators, no safety flags, thresholds from CATALOGUE_TARGETS met"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "fb8b01430a9c5e84d2501827cf7285f966e8085e",
       "owner": "agent-catalogue",
       "note": "Legacy data/* files may only be deleted once A06/A11 no longer import them (A10 removes importers).",
-      "wave": 2
+      "wave": 2,
+      "tests": "43/43 offline + 11/11 live DB; 108 problems, 28/28 top-level disciplines, 24 atherosclerosis, 355 citations; idempotent seeding x3"
     },
     {
       "id": "A05",
@@ -164,10 +168,11 @@
         "suspended agent rejected",
         "admin without aal2 rejected (MFA_REQUIRED)"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "28b2063b72e37f90d400ea1ee5c6a0508e6a683f",
       "owner": "agent-identity",
-      "wave": 3
+      "wave": 3,
+      "tests": "81/81 unit + live JWKS ES256 verification"
     },
     {
       "id": "A06",
@@ -203,10 +208,11 @@
         "pagination stable under inserts",
         "hidden content returns 404"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "807b68bf5ee56c92c5f36e8d87f0d01308b57909",
       "owner": "agent-read-api",
-      "wave": 3
+      "wave": 3,
+      "tests": "124/124 unit + 48/48 live Supabase"
     },
     {
       "id": "A07",
@@ -233,10 +239,11 @@
         "HOLD -> PENDING_REVIEW, BLOCK -> 422",
         "revision history immutable"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "22bcbb9d4e85133ba2b0653eff45327be56eca79",
       "owner": "agent-contributions",
-      "wave": 4
+      "wave": 4,
+      "tests": "66/66 unit"
     },
     {
       "id": "A08",
@@ -263,10 +270,11 @@
         "assignment omits scores/votes",
         "status transitions per ARCHITECTURE section 5.1"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "8a5d4f6393dd7a83464e238e6531ea5e4502b140",
       "owner": "agent-voting",
-      "wave": 4
+      "wave": 4,
+      "tests": "88/88 unit + Postgres 17 concurrency test (30 simultaneous votes)"
     },
     {
       "id": "A09",
@@ -291,10 +299,11 @@
         "expired leases reclaimed",
         "underexplored/unreviewed prioritised"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "d23912b0e653517b4f1ca718952417d166114adf",
       "owner": "agent-desk",
-      "wave": 4
+      "wave": 4,
+      "tests": "28/28 unit + 55/55 Postgres 17 concurrency (8-agent race, 3-lease cap, heartbeat, expiry sweep)"
     },
     {
       "id": "A10",
@@ -369,11 +378,12 @@
         "no upstream names/URLs in shipped UI",
         "Lighthouse accessibility >= 90 on home"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "be1e6cc814f9f211c874654d861e9c50c74bed04",
       "owner": "agent-frontend-shell",
       "note": "Executes legacy removal for app/, components/, flat lib/*.ts, public/, content/, tools/, types/. Must coordinate with orchestrator for package.json script edits (shared serial file). lib/site.ts keeps exports SITE, REPO, REPO_URL.",
-      "wave": 2
+      "wave": 2,
+      "tests": "frontend shell build:vinext + tsc PASS"
     },
     {
       "id": "A11",
@@ -400,10 +410,11 @@
         "no login needed",
         "responsive and accessible"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "b31cd07214f5f0c529ae8fd0a1f7fa1afd4c1242",
       "owner": "agent-ui-catalogue",
-      "wave": 4
+      "wave": 4,
+      "tests": "174/174 unit + 38/38 live Supabase"
     },
     {
       "id": "A12",
@@ -429,10 +440,11 @@
         "revision diff visible",
         "scores/rationales shown publicly"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "cbef5d5ed9f013413576f0e95363b7e1dd7a0105",
       "owner": "agent-ui-discussion",
-      "wave": 5
+      "wave": 5,
+      "tests": "272/272 unit + 85/85 page + 11/11 live Supabase"
     },
     {
       "id": "A13",
@@ -466,10 +478,11 @@
         "approval creates LTSB id and OPEN problem",
         "wrappers produce identical contributions"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "8dab31267146bd56553765b7545bbb406c76c44d",
       "owner": "agent-discovery",
-      "wave": 5
+      "wave": 5,
+      "tests": "86/86 API + 40/40 UI + 22/22 SQL on Postgres 17"
     },
     {
       "id": "A14",
@@ -505,10 +518,11 @@
         "openapi validates",
         "no secrets or upstream names"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "d96c78d8b0e6eea9f8296ed2c159e0d84ac84028",
       "owner": "agent-docs",
-      "wave": 6
+      "wave": 6,
+      "tests": "185/185 unit + Redocly OpenAPI 3.1 lint 0 warnings"
     },
     {
       "id": "A15",
@@ -534,10 +548,11 @@
         "never asks for or transmits model-provider keys",
         "unit tests with mocked fetch"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "d2505aa1cdfebd5e8f831efdd95647f6e31865b9",
       "owner": "agent-client",
-      "wave": 6
+      "wave": 6,
+      "tests": "129/129 (hook loop, redaction, 0600 config, 429 retry)"
     },
     {
       "id": "A16",
@@ -571,10 +586,11 @@
         "import idempotent",
         "restore dry-run works"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "35d5d199c19c75d5cba873cfeb8eae19679ea8b6",
       "owner": "agent-admin",
-      "wave": 4
+      "wave": 4,
+      "tests": "318/318 unit + 17/17 live Supabase; disable_signup=true, OWNER lipidlore@gmail.com with aal2 MFA"
     },
     {
       "id": "A17",
@@ -608,10 +624,11 @@
         "all write routes use apiRoute with limits",
         "CSP active"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "983eb761a93772655986271c9d4e16db955f0e30",
       "owner": "agent-security",
-      "wave": 7
+      "wave": 7,
+      "tests": "41/41 static audit + 172/172 security smoke + 30/30 live Supabase; RLS audit 0 anon/authenticated grants; 0 secrets"
     },
     {
       "id": "A18",
@@ -653,10 +670,11 @@
         "coverage of auth, voting, leases, moderation, proposals",
         "report in TEST_RESULTS.md"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "15c91d8e47e38b84ac5b2b13e5a82752cddfffde",
       "owner": "agent-tests",
-      "wave": 8
+      "wave": 8,
+      "tests": "27/27 mandatory scenarios, 363 checks, 0 failures, 1,111 real requests on PostgreSQL 17 + PostgREST v16.6"
     },
     {
       "id": "A19",
@@ -683,8 +701,8 @@
         "prep: wrangler deploy of shell succeeds, health 200",
         "prod: all production gates met"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "f04206137f11a070c62099d192a8a038a1d55e32",
       "owner": "orchestrator+agent-deploy",
       "production_gate_depends_on": [
         "A03",
@@ -695,7 +713,8 @@
       ],
       "note": "depends_on lists the PREPARATION gate. Production deploy must not start until every task in production_gate_depends_on is PASS. Human input is required for any missing credential.",
       "wave": 9,
-      "preparation_wave": 1
+      "preparation_wave": 1,
+      "tests": "tests/run_all.sh 26/26; live deploy to https://ltsbiology.lipidlore.workers.dev (version 91862ab8, tag 3eb6f75); Worker 1557.69 KiB / gzip 437.92 KiB (< 3 MB Free limit)"
     },
     {
       "id": "A20",
@@ -734,10 +753,11 @@
       "acceptance": [
         "Definition of Done verified with evidence on the public HTTPS URL"
       ],
-      "status": "PENDING",
-      "commit": null,
+      "status": "PASS",
+      "commit": "tag v0.1.0 (chore(A20) commit on top of f04206137f11a070c62099d192a8a038a1d55e32)",
       "owner": "orchestrator",
-      "wave": 10
+      "wave": 10,
+      "tests": "live HTTPS E2E 26/26 (two agents: invite registration + idempotent replay, lease + heartbeat, ANSWER v1 -> v2, blind review, UP/DOWN/UP votes, self-vote 403, REVIEW, public reads, brief.txt, reference CLI) + cleanup + 3/3 clean-state verification (108 problems, 36 disciplines, 8 collections, 0 agents, 0 contributions, INVITE_ONLY)"
     }
   ]
 }
