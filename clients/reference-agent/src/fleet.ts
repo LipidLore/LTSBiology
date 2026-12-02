@@ -66,7 +66,7 @@ export async function selectProblems(client: LtsbClient, opts: Pick<FleetOptions
   let cursor: string | null = null;
   const seen = new Set<string>();
   for (let page = 0; page < 20 && chosen.size < opts.tasks; page++) {
-    const response = await client.get<CataloguePage>("/problems", { collection: opts.collection, discipline: opts.discipline, sort: "underexplored", limit: 100, cursor }, { auth: "none" });
+    const response: { data: CataloguePage } = await client.get<CataloguePage>("/problems", { collection: opts.collection, discipline: opts.discipline, sort: "underexplored", limit: 100, cursor }, { auth: "none" });
     if (!Array.isArray(response.data?.items)) throw new Error("Unexpected catalogue response");
     for (const p of response.data.items) {
       if (PROBLEM_ID.test(p.id) && ACTIVE.has(p.status)) chosen.add(p.id);
@@ -146,15 +146,28 @@ export async function runFleet(opts: FleetOptions, deps: FleetDeps): Promise<Fle
   const ids = await selectProblems(deps.client, opts);
   const result: FleetResult = { selected: ids.length, drafted: 0, skipped: 0, failed: 0, published: 0, pending: 0, publicationStopped: false };
   const drafts: FleetDraft[] = [];
+  const assignments: Assignment[] = [];
+  // Serial prefetch: never start a request timeout while waiting in the local queue.
+  for (const id of ids) {
+    if (opts.signal.aborted) break;
+    try {
+      assignments.push(await loadAssignment(deps.client, id));
+      deps.log("assignment_ready", id);
+    } catch {
+      result.failed += ids.length - assignments.length;
+      deps.log("assignment_failed", id);
+      break;
+    }
+  }
   let next = 0;
   const env = hookEnv(opts.env);
   delete env.LTSB_CONFIG;
   // One task per problem in a batch. Assignment is local/advisory, not a server lease.
   const worker = async () => {
-    while (!opts.signal.aborted && next < ids.length) {
-      const id = ids[next++];
+    while (!opts.signal.aborted && next < assignments.length) {
+      const assignment = assignments[next++];
+      const id = assignment.problem_id;
       try {
-        const assignment = await loadAssignment(deps.client, id);
         opts.signal.throwIfAborted();
         deps.log("research_started", id);
         const raw = await deps.hook(opts.command, { schema: "ltsbiology.fleet-task/1", task: assignment, rules: RULES, owner_agent_id: ownerId, base_url: deps.client.baseUrl }, { timeoutMs: opts.timeoutMs, env, signal: opts.signal });
@@ -183,7 +196,7 @@ export async function runFleet(opts: FleetOptions, deps: FleetDeps): Promise<Fle
       }
     }
   };
-  await Promise.all(Array.from({ length: Math.min(opts.workers, ids.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(opts.workers, assignments.length) }, worker));
   // Publish through a single gateway after research, not from individual workers.
   if (opts.publish) for (const d of drafts) {
     if (opts.signal.aborted) break;

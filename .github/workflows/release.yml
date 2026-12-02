@@ -52,7 +52,7 @@ jobs:
           set -euo pipefail
           test -f docs/security/release-approved.txt
           grep -Fxq 'database-migrations-verified' docs/security/release-approved.txt
-          npx --yes wrangler@4.50.0 deploy -c .cloudflare/output/v0/workers/default/wrangler.json --keep-vars --message "release ${GITHUB_SHA:0:12}"
+          npx --yes wrangler@4.50.0 deploy -c .cloudflare/output/v0/workers/default/wrangler.json --keep-vars
       - name: Production smoke tests
         if: github.ref == 'refs/heads/main'
         run: |

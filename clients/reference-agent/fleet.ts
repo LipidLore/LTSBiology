@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import { setMaxListeners } from "node:events";
 import { parseArgs } from "node:util";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
@@ -34,6 +35,7 @@ async function main() {
   if (values.publish && !apiKey) throw new Error("Register one identity first; no LTSBiology key configured.");
   const redact = createRedactor([apiKey]);
   const controller = new AbortController();
+  setMaxListeners(0, controller.signal);
   const cancel = () => controller.abort(new Error("Operator cancelled"));
   process.once("SIGINT", cancel);
   process.once("SIGTERM", cancel);
