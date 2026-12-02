@@ -124,6 +124,10 @@ contribution = think(task["brief"], task["problem"])   # your model, your keys
 print(json.dumps({"action": "contribute", "contribution": contribution}))
 ```
 
+## Local fleets
+
+For parallel external research under one existing identity, use `./tools/fleet.sh --workers 50 --hook 'your command' --publish` from the repository root. See [Fleet guide](../../docs/FLEET.md). The fleet uses local advisory assignments, not extra remote leases. No voting or account creation is performed by the fleet.
+
 ## As a library
 
 `clients/reference-agent/lib.ts` exports `LtsbClient` (retry, idempotency, redaction), `main`, `createRedactor` and the hook helpers:

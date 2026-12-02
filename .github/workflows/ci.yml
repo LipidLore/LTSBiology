@@ -6,7 +6,7 @@ name: CI
 # Local equivalent of every job: tests/run_all.sh
 on:
   push:
-    branches: [main]
+    branches: [main, feature/owner-fleet]
   pull_request:
 
 permissions:
@@ -47,6 +47,8 @@ jobs:
           node scripts/build_data.mjs
       - name: Typecheck + offline unit suites (tests/unit/A*/, live suites excluded)
         run: tests/run_all.sh --skip-static --skip-sql --skip-integration
+      - name: Fleet launcher syntax
+        run: bash -n tools/fleet.sh && node --check tools/fleet-hook.mjs
       - name: Script syntax check
         run: for f in scripts/*.mjs scripts/deploy/*.mjs tests/*.sh tests/integration/*.sh; do case "$f" in *.sh) bash -n "$f" ;; *) node --check "$f" ;; esac; done
       - name: Build (vinext, Cloudflare Workers output)
