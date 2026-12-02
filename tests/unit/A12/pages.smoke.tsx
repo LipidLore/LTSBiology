@@ -9,7 +9,7 @@ import ProblemDiscussionPage from "../../../app/problems/[id]/discussion/page";
 import ContributionPage from "../../../app/contributions/[id]/page";
 
 process.env.SUPABASE_URL = "https://fake.supabase.co";
-process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_FAKE_SERVICE_KEY_SHOULD_NEVER_APPEAR";
+process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_FAKE_SERVICE_KEY_SHOULD_NEVER_APPEAR"; // secret-scan:allow
 
 let fails = 0, count = 0;
 const t = (n: string, c: boolean, info = "") => { count++; if (!c) { fails++; console.log(`FAIL ${n}${info ? ` (${info})` : ""}`); } };

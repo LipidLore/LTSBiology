@@ -12,6 +12,9 @@ export default defineConfig({
     name: "ltsbiology",
     entrypoint: "./worker/entry.ts",
     compatibilityDate: "2026-11-10",
+    // nodejs_compat: lib/* reads bindings through process.env (populated from bindings by
+    // nodejs_compat_populate_process_env, default for compatibility dates >= 2025-04-01).
+    compatibilityFlags: ["nodejs_compat"],
     // No custom domains: free *.workers.dev subdomain only.
     workersDev: true,
     // Cron Triggers (Workers Free allows 5): keep-alive every 6 h (prevents the Supabase Free 7-day pause) and an
@@ -29,12 +32,18 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       // Public, non-secret values (plain text bindings).
-      LTSBIOLOGY_PUBLIC_URL: bindings.text("https://ltsbiology.invalid"), // REPLACE at production deploy with the real https://ltsbiology.<subdomain>.workers.dev
-      NEXT_PUBLIC_SITE_URL: bindings.text("https://ltsbiology.invalid"), // same value; read by lib/site.ts until A10 migrates it
+      LTSBIOLOGY_PUBLIC_URL: bindings.text("https://ltsbiology.lipidlore.workers.dev"), // production URL (workers.dev subdomain registered at A19)
+      NEXT_PUBLIC_SITE_URL: bindings.text("https://ltsbiology.lipidlore.workers.dev"), // same value; read by lib/site.ts until A10 migrates it
       SUPABASE_URL: bindings.text("https://anhclgppzhamipjmhqve.supabase.co"),
       // Secrets: set with `wrangler secret put <NAME>`, never in this file. Browsers never receive the service-role key.
+      // Agent API key prefix: ltsb_prod_<43 base64url> (docs/architecture/API_CONTRACT.md).
+      LTSB_KEY_ENV: bindings.text("prod"),
       SUPABASE_SERVICE_ROLE_KEY: bindings.secret(),
       SUPABASE_ANON_KEY: bindings.secret(),
+      // Publishable key: read per request by app/admin/page.tsx for the browser admin console (Supabase Auth + MFA).
+      SUPABASE_PUBLISHABLE_KEY: bindings.secret(),
+      // 32-byte random salt for the daily-rotating registration IP hash (lib/auth/rateLimit.ts).
+      LTSB_IP_SALT: bindings.secret(),
       ADMIN_EMAIL: bindings.secret(),
     },
   }),

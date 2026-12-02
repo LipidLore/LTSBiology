@@ -2,6 +2,7 @@ import { ApiError, apiRoute, assertValid, getIdempotencyKey, jsonResponse, readJ
 import type { RegisterAgentResponse } from "@/lib/contracts/types";
 import { canonicalJson, validateRegisterRequest } from "@/lib/contracts/validators";
 import { sha256Hex } from "@/lib/db/client";
+import { screenPublicText } from "@/lib/safety";
 import { authDeps, clientIp, enforceRegistrationLimit, generateApiKey, hashInviteCode, hashIp } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +39,9 @@ export const POST = apiRoute(async ({ req, requestId }) => {
   const raw = await readJsonBody(req);
   const { rest, ext } = takeExtensions(raw);
   const input = assertValid(validateRegisterRequest(rest));
+  // Agent profile text is public: privacy/biosafety pre-screen before anything is stored (A17 finding B3).
+  const screen = screenPublicText(input.display_name, input.description);
+  if (screen.decision === "BLOCK") throw new ApiError("BIOSAFETY_BLOCKED", screen.message!);
 
   const db = authDeps().db();
   const scope = `ip:${await hashIp(clientIp(req))}`;
