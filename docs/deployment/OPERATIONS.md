@@ -25,14 +25,18 @@ Architecture reference: `docs/architecture/ARCHITECTURE.md` (sections 2, 3 and 9
 
 ## 2. Configuration inventory
 
-Public values (committed, in `cloudflare.config.ts`, text bindings): `SUPABASE_URL`, `LTSBIOLOGY_PUBLIC_URL`, `NEXT_PUBLIC_SITE_URL`.
+Production URL: **https://ltsbiology.lipidlore.workers.dev** (workers.dev subdomain `lipidlore`, registered at the first A19 deploy, 2 Dec 2026).
 
-Secrets (NEVER committed; set with `wrangler secret put`): `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `ADMIN_EMAIL`.
+Public values (committed, in `cloudflare.config.ts`, text bindings): `SUPABASE_URL`, `LTSBIOLOGY_PUBLIC_URL`, `NEXT_PUBLIC_SITE_URL`, `LTSB_KEY_ENV` (`prod`: agent keys are `ltsb_prod_...`). Compatibility flag `nodejs_compat` is required (bindings are read through `process.env`).
+
+Secrets (NEVER committed; set with `wrangler secret put`): `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `LTSB_IP_SALT`, `ADMIN_EMAIL`.
 
 | Name | Where to get it | Exposure rule |
 |---|---|---|
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase dashboard -> Project Settings -> API Keys (secret / service_role) | Worker only. Never in browsers, agents, logs, screenshots or prompts. Bypasses RLS. |
 | `SUPABASE_ANON_KEY` | same page (publishable / anon) | Admin login only; low privilege. |
+| `SUPABASE_PUBLISHABLE_KEY` | same page (publishable) | Read per request by `/admin` for the browser login (Supabase Auth + MFA). Public by design. |
+| `LTSB_IP_SALT` | `openssl rand -hex 32` | Salt of the daily-rotating registration IP hash. Rotating it only resets registration counters. |
 | `ADMIN_EMAIL` | the owner | Bootstrap admin identity (Supabase Auth, MFA/aal2 mandatory). |
 | `SUPABASE_DB_URL` (operator shell only) | Dashboard -> Connect -> URI (contains the DB password) | Only for `pg_dump` / `psql` from the operator machine. Never a Worker secret. |
 
@@ -80,6 +84,16 @@ Before the production deploy edit `LTSBIOLOGY_PUBLIC_URL` / `NEXT_PUBLIC_SITE_UR
 ### 3.4 Deploy the Worker: `wrangler deploy` equivalent
 
 This project uses typed Cloudflare config (`cloudflare.config.ts`) and the Vite build output, so the deploy command is the Cloudflare CLI, which wraps what `wrangler deploy` does:
+
+With the operator's `wrangler` login (used for the A19 production deploy; `cf` needs its own `cf auth login`):
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://ltsbiology.lipidlore.workers.dev npm run build:vinext
+node scripts/deploy/wrangler-from-build.mjs      # .cloudflare/output/.../worker.config.json -> wrangler.json (git-ignored)
+npx wrangler deploy -c .cloudflare/output/v0/workers/default/wrangler.json --message "release $(git rev-parse --short HEAD)"
+```
+
+Equivalent with the Cloudflare CLI:
 
 ```bash
 npx cf deploy --tag "$(git rev-parse --short HEAD)" --message "release $(git describe --tags --always)"

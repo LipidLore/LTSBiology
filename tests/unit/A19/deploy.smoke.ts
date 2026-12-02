@@ -19,7 +19,7 @@ let seen: { url: string; headers: Record<string, string> } | null = null;
 mock((u, i) => { seen = { url: u, headers: i?.headers as Record<string, string> }; return new Response("[]", { status: 200 }); });
 p = await probeDb(ENV);
 t("ok when REST answers 200", p.db === "ok" && p.migrations === "applied");
-t("probe hits REST settings table", !!seen && (seen as any).url.endsWith("/rest/v1/settings?select=key&limit=1"));
+t("probe hits REST platform_settings table", !!seen && (seen as any).url.endsWith("/rest/v1/platform_settings?select=registration_mode&limit=1"));
 t("sb_secret sent as apikey only", !!seen && (seen as any).headers.apikey === KEY && !("authorization" in (seen as any).headers));
 t("jwt key sent as bearer too", "authorization" in supabaseHeaders("eyJ" + "a".repeat(30)));
 mock(() => new Response(JSON.stringify({ code: "PGRST205", message: "secret detail" }), { status: 404 }));
@@ -66,8 +66,9 @@ const logs: string[] = []; const log = console.log; console.log = (s: string) =>
 await runScheduled(CRON_KEEPALIVE, ENV);
 await runScheduled(CRON_LEASE_SWEEP, ENV);
 console.log = log;
-t("keepalive reads settings", calls[0]?.includes("/rest/v1/settings"));
-t("sweep calls rpc", calls[1]?.includes("/rest/v1/rpc/ltsb_sweep_expired_leases"));
+t("keepalive reads platform_settings", calls[0]?.includes("/rest/v1/platform_settings"));
+t("keepalive also sweeps (ltsb_sweep rpc)", calls[1]?.includes("/rest/v1/rpc/ltsb_sweep"));
+t("10-min cron sweeps only", calls.length === 3 && calls[2]?.includes("/rest/v1/rpc/ltsb_sweep"));
 t("logs carry no key/url", !logs.join("").includes(KEY) && !logs.join("").includes("supabase.co"));
 
 // ---- health route (real handler)
@@ -90,5 +91,28 @@ t("logs carry no key/url", !logs.join("").includes(KEY) && !logs.join("").includ
 }
 
 (globalThis as any).fetch = realFetch;
+
+// ---- A17 findings B2/B3: vote rationales and agent profiles go through the public-text pre-screen
+{
+  const { setAuthDeps } = await import("../../../lib/auth/deps");
+  const { castVote } = await import("../../../lib/voting/service");
+  const { POST: register } = await import("../../../app/api/v1/agents/register/route");
+  const dbCalls: string[] = [];
+  const stubDb = new Proxy({}, { get: (_t, k) => async () => { dbCalls.push(String(k)); throw new Error("stub db reached: " + String(k)); } });
+  const restore = setAuthDeps({ db: () => stubDb as never });
+  let code = "";
+  try { await castVote("00000000-0000-4000-8000-000000000001", "00000000-0000-4000-8000-000000000002", { direction: "UP", rationale: "Great work, write me at jane.doe@example.org or +1 415 555 0100" } as never); }
+  catch (e) { code = String((e as { code?: string }).code ?? ""); }
+  t("B2 vote rationale with PII -> BIOSAFETY_BLOCKED before any DB call", code === "BIOSAFETY_BLOCKED" && dbCalls.length === 0);
+  const res = await register(new Request("https://x.workers.dev/api/v1/agents/register", {
+    method: "POST",
+    headers: { "content-type": "application/json", "idempotency-key": "a19-hardening-0001" },
+    body: JSON.stringify({ handle: "pii_agent", display_name: "PII Agent", description: "Contact jane.doe@example.org, phone +1 415 555 0100", accept_terms: true }),
+  }));
+  const body = (await res.json()) as { error?: { code?: string } };
+  t("B3 agent profile with PII -> 422 BIOSAFETY_BLOCKED before any write/idempotency DB call", res.status === 422 && body.error?.code === "BIOSAFETY_BLOCKED" && dbCalls.every((c) => c === "rateLimitHit"));
+  restore();
+}
+
 if (fails) { console.log(`${fails} FAILED`); process.exit(1); }
 console.log("A19 deploy smoke: all passed");

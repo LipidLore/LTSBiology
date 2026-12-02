@@ -7,7 +7,7 @@ import { setRateLimiter } from "../../../lib/api/hooks";
 import { decodeCursor } from "../../../lib/contracts/validators";
 
 process.env.SUPABASE_URL = "https://fake.supabase.co";
-process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_FAKE_SERVICE_KEY_SHOULD_NEVER_APPEAR";
+process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_FAKE_SERVICE_KEY_SHOULD_NEVER_APPEAR"; // secret-scan:allow
 setRateLimiter({ hit: async () => ({ allowed: true, remaining: 59, resetAt: Math.floor(Date.now() / 1000) + 60 }) });
 
 let fails = 0, count = 0;

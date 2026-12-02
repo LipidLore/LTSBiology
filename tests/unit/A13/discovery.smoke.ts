@@ -17,7 +17,7 @@ import { installFakePostgrest, type Fake } from "../A06/fake-postgrest";
 import { FakeDiscoveryDb, trgmSimilarity } from "./fakeDiscoveryDb";
 
 process.env.SUPABASE_URL = "https://fake.supabase.co";
-process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_FAKE_SERVICE_KEY_SHOULD_NEVER_APPEAR";
+process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_FAKE_SERVICE_KEY_SHOULD_NEVER_APPEAR"; // secret-scan:allow
 
 let pass = 0;
 let fails = 0;

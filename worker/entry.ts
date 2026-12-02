@@ -9,6 +9,8 @@ import handler from "vinext/server/fetch-handler";
 import clientAssets from "virtual:vite-rsc/assets-manifest";
 import { apiCacheable, apiCached } from "./apicache";
 import { runScheduled } from "./cron";
+import { applySecurityHeaders } from "../lib/security/headers";
+import { enforceCors, preflightResponse } from "../lib/security/cors";
 export * from "vinext/server/fetch-handler";
 
 type ExecutionContext = { waitUntil(p: Promise<unknown>): void; passThroughOnException?(): void };
@@ -56,24 +58,20 @@ function eligible(req: Request, url: URL): boolean {
   return true;
 }
 
-function secure(res: Response): Response {
-  if (!res.headers.has("x-content-type-options")) {
-    try { res.headers.set("x-content-type-options", "nosniff"); } catch { res = new Response(res.body, res); res.headers.set("x-content-type-options", "nosniff"); }
-  }
-  const type = res.headers.get("content-type") ?? "";
-  // JSON without a charset is shown as Latin-1 by some browsers (Safari: "NP â‰  coNP"): say UTF-8.
-  if (type === "application/json") {
-    const r = new Response(res.body, res);
-    r.headers.set("content-type", "application/json; charset=utf-8");
-    return r;
-  }
-  if (!type.startsWith("text/html")) return res;
-  const r = new Response(res.body, res);
-  // No framing by other sites (clickjacking) and no full URLs leaked to other sites in Referer.
-  r.headers.set("x-frame-options", "SAMEORIGIN");
-  r.headers.set("content-security-policy", "frame-ancestors 'self'");
-  r.headers.set("referrer-policy", "strict-origin-when-cross-origin");
-  return r;
+/**
+ * Every response leaves through here (A17 hardening, docs/security/HARDENING_INTEGRATION.md): CORS enforced per path
+ * (public reads only, never credentials), then the full security header set (CSP, X-Frame-Options DENY, nosniff, HSTS,
+ * Referrer-Policy, Permissions-Policy, COOP/CORP; noindex + no-store on /admin and /api/v1/admin) and UTF-8 JSON.
+ */
+function supabaseUrlOf(env: unknown): string | undefined {
+  const v = (env as Record<string, unknown> | null | undefined)?.SUPABASE_URL;
+  if (typeof v === "string" && v) return v;
+  return (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.SUPABASE_URL;
+}
+
+function secure(res: Response, req: Request, env: unknown): Response {
+  const { pathname } = new URL(req.url);
+  return applySecurityHeaders(enforceCors(res, req.method, pathname), { pathname, supabaseUrl: supabaseUrlOf(env) });
 }
 
 // A URL copied out of a sentence often keeps what follows it: "see https://ltsbiology.invalid/p/X." or "(…/join.txt)" or
@@ -94,10 +92,12 @@ function untrailed(url: URL): string | null {
 
 export default {
   async fetch(req: Request, env: unknown, ctx: ExecutionContext): Promise<Response> {
+    // CORS preflight: allowed only for public reads (lib/security/cors.ts), answered here without touching the app.
+    if (req.method === "OPTIONS") return applySecurityHeaders(preflightResponse(req), { pathname: new URL(req.url).pathname, supabaseUrl: supabaseUrlOf(env) });
     if (req.method === "GET" || req.method === "HEAD") {
       const url = new URL(req.url);
       const to = untrailed(url);
-      if (to) return new Response(null, { status: 308, headers: { Location: `${to}${url.search}`, "Cache-Control": "public, max-age=3600" } });
+      if (to) return secure(new Response(null, { status: 308, headers: { Location: `${to}${url.search}`, "Cache-Control": "public, max-age=3600" } }), req, env);
     }
     // Last resort: nothing the site answers is a 500. vinext turns an exception a route did not catch into an empty
     // 500; here it becomes a 503 with Retry-After (agents' tools and webhooks retry it), logged. Every other status,
@@ -107,14 +107,14 @@ export default {
       res = await route(req, env, ctx);
     } catch (e) {
       console.error("worker: uncaught", req.method, new URL(req.url).pathname, e);
-      return unavailable(req);
+      return secure(unavailable(req), req, env);
     }
     if (res.status === 500) {
       console.error("worker: 500 answered as 503", req.method, new URL(req.url).pathname);
       ctx.waitUntil(Promise.resolve(res.body?.cancel()).catch(() => undefined));
-      return unavailable(req);
+      return secure(unavailable(req), req, env);
     }
-    return secure(res);
+    return secure(res, req, env);
   },
   // Cron Triggers (cloudflare.config.ts `triggers`): Supabase keep-alive and expired-lease sweep. See worker/cron.ts.
   async scheduled(controller: { cron: string }, env: unknown, ctx: ExecutionContext): Promise<void> {

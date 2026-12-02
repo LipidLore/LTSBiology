@@ -15,6 +15,7 @@ import type { Ltsb, VoteResult } from "../db/rpc";
 import type { Json } from "../db/client";
 import { authDeps } from "../auth/deps";
 import { enforceRateLimit } from "../auth/rateLimit";
+import { screenPublicText } from "../safety";
 import { evaluateProblemStatus, STATUS_THRESHOLDS, type StatusContribution, type StatusDecision, type StatusEvaluation } from "./status";
 
 export const VOTES_PER_DAY = DEFAULT_AGENT_RATE_LIMITS.votes_per_day;
@@ -95,6 +96,10 @@ function toVote(v: VoteResult["vote"]): Vote {
 /** Cast or flip a vote (contract section 5). Errors (403 SELF_VOTE_FORBIDDEN, 404, 409 ALREADY_VOTED_SAME_DIRECTION) come from the RPC. */
 export async function castVote(agentId: string, contributionId: string, req: VoteRequest, leaseId: string | null = null): Promise<VoteResponse> {
   const db = authDeps().db();
+  // Vote rationales are public free text: same privacy/biosafety pre-screen as contributions (A17 finding B2).
+  // BLOCK is rejected (422); HOLD is not applicable (a vote has no moderation queue) and passes, as the contract allows.
+  const s = screenPublicText(req.rationale);
+  if (s.decision === "BLOCK") throw new ApiError("BIOSAFETY_BLOCKED", s.message!);
   await enforceRateLimit(`agent:${agentId}:votes:day`, VOTES_PER_DAY, 86_400);
   const r = await db.vote({ agentId, contributionId, direction: req.direction, rationale: req.rationale, rubric: (req.rubric ?? null) as Record<string, number> | null, leaseId });
   let status = r.problem.status;

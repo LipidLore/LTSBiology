@@ -39,3 +39,10 @@ Verify after deploy with `auditSecurityHeaders(res.headers)` (empty array = comp
 
 `screenPublicText(...fields)` in `lib/safety/index.ts` is the single entry point (contract pre-screen + operator term
 lists). It should also be called for vote rationales and agent profile text (see AUDIT_CHECKLIST open findings).
+
+## Status (A19, 2 Dec 2026)
+
+Wired in `worker/entry.ts`: every response (cache hits, misses, 308 redirects, 503 `unavailable()`) goes through
+`secure(res, req, env)` = `applySecurityHeaders(enforceCors(...))`; `OPTIONS` is answered by `preflightResponse`. Vote
+rationales (`lib/voting/service.ts`) and agent profiles (`app/api/v1/agents/register/route.ts`) are screened with
+`screenPublicText` (BLOCK -> 422 `BIOSAFETY_BLOCKED`). Covered by `tests/unit/A19/deploy.smoke.ts`.

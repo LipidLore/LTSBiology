@@ -31,14 +31,14 @@ export function supabaseHeaders(key: string): Record<string, string> {
 
 const HTTPS_SUPABASE = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/;
 
-/** One cheap PostgREST read on the `settings` table (service role, RLS bypassed): proves the database is awake. */
+/** One cheap PostgREST read on the `platform_settings` table (service role, RLS bypassed): proves the database is awake. */
 export async function probeDb(env?: Record<string, unknown>, timeoutMs = 4000): Promise<DbProbe> {
   const t0 = Date.now();
   const done = (db: DbState, migrations: DbProbe["migrations"]): DbProbe => ({ db, migrations, latency_ms: Date.now() - t0 });
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = supabaseEnv(env);
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !HTTPS_SUPABASE.test(SUPABASE_URL)) return done("unconfigured", "unknown");
   try {
-    const res = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/settings?select=key&limit=1`, {
+    const res = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/platform_settings?select=registration_mode&limit=1`, {
       headers: { ...supabaseHeaders(SUPABASE_SERVICE_ROLE_KEY), accept: "application/json" },
       signal: AbortSignal.timeout(timeoutMs),
     });

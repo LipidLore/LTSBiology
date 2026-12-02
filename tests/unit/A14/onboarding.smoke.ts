@@ -12,7 +12,7 @@ import * as agentRoute from "../../../app/agent.txt/route";
 import * as openapiRoute from "../../../app/openapi.json/route";
 import * as briefRoute from "../../../app/p/[id]/brief.txt/route";
 
-const SERVICE_KEY = "sb_secret_FAKE_SERVICE_KEY_SHOULD_NEVER_APPEAR";
+const SERVICE_KEY = "sb_secret_FAKE_SERVICE_KEY_SHOULD_NEVER_APPEAR"; // secret-scan:allow
 process.env.SUPABASE_URL = "https://fake.supabase.co";
 process.env.SUPABASE_SERVICE_ROLE_KEY = SERVICE_KEY;
 
