@@ -1,0 +1,1184 @@
+{
+ "format_version": 1,
+ "shard": "03-immunity-microbiology-microbiome",
+ "problem_count": 16,
+ "problems": [
+  {
+   "id": "LTSB-0044",
+   "slug": "immunological-memory-duration-determinants",
+   "title": "What determines the duration of humoral immune memory to different antigens?",
+   "scientific_question": "Why does antibody-mediated protection persist for decades after some exposures and wane within months after others?",
+   "background": {
+    "established_knowledge": "Serum antibody titres against several viral antigens persist for decades with long half-lives, while responses to other antigens decay rapidly; long-lived plasma cells in bone marrow sustain titres and memory B cells support recall.",
+    "open_questions": "The antigen and context features that determine plasma cell longevity, and whether niche availability or intrinsic programming dominates, remain unresolved."
+   },
+   "why_it_matters": "Vaccine durability is a central public health problem and is currently addressed empirically rather than mechanistically.",
+   "what_would_count_as_progress": "Predictive rules linking antigen properties and adjuvant context to plasma cell lifespan, validated prospectively in humans or primates.",
+   "primary_discipline": "immunology",
+   "secondary_disciplines": [
+    "physiology",
+    "virology"
+   ],
+   "collections": [],
+   "tags": [
+    "durability",
+    "immunological-memory",
+    "plasma-cells",
+    "vaccines"
+   ],
+   "relevant_observations": [
+    "Antibody half-lives differ by orders of magnitude across antigens within the same individuals.",
+    "Bone marrow plasma cell niches are limited in number and competitively occupied.",
+    "Multivalent antigen display improves response magnitude and apparent durability."
+   ],
+   "known_constraints": [
+    "Human bone marrow sampling is invasive, limiting longitudinal plasma cell studies.",
+    "Titre is an imperfect proxy for protection for many pathogens."
+   ],
+   "initial_references": [
+    {
+     "citekey": "amanna2007",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa066092",
+     "title": "Duration of Humoral Immunity to Common Viral and Vaccine Antigens",
+     "container_title": "New England Journal of Medicine",
+     "year": 2007,
+     "first_author": "Amanna"
+    },
+    {
+     "citekey": "slifka2019",
+     "id_type": "DOI",
+     "identifier": "10.3389/fimmu.2019.00956",
+     "title": "Role of Multivalency and Antigenic Threshold in Generating Protective Antibody Responses",
+     "container_title": "Frontiers in Immunology",
+     "year": 2019,
+     "first_author": "Slifka"
+    },
+    {
+     "citekey": "klein2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nri.2016.90",
+     "title": "Sex differences in immune responses",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2016,
+     "first_author": "Klein"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0045",
+   "slug": "t-cell-exhaustion-epigenetic-reversibility",
+   "title": "Can the exhausted T cell epigenetic state be durably reversed?",
+   "scientific_question": "Which chromatin features enforce the exhausted state, and is durable reprogramming possible without loss of specificity or safety?",
+   "background": {
+    "established_knowledge": "Exhausted T cells carry a distinct, largely stable chromatin landscape that limits the durability of checkpoint blockade-induced reinvigoration, and progenitor-like subsets sustain responses.",
+    "open_questions": "Whether the exhausted epigenome can be rewritten in vivo, and which factors are the minimal reprogramming set, remain unresolved."
+   },
+   "why_it_matters": "Durability, rather than initial response, limits immunotherapy benefit in most patients.",
+   "what_would_count_as_progress": "Demonstration of stable transcriptional and chromatin reversion in antigen-specific T cells in vivo with sustained functional output.",
+   "primary_discipline": "immunology",
+   "secondary_disciplines": [
+    "cancer-biology",
+    "epigenetics-gene-regulation"
+   ],
+   "collections": [],
+   "tags": [
+    "checkpoint-blockade",
+    "chromatin",
+    "reprogramming",
+    "t-cell-exhaustion"
+   ],
+   "relevant_observations": [
+    "Chromatin accessibility of exhausted cells is largely unchanged after PD-1 pathway blockade.",
+    "Progenitor exhausted cells retain proliferative capacity and respond better to blockade.",
+    "TOX and related factors are required to establish the exhaustion programme."
+   ],
+   "known_constraints": [
+    "Antigen-specific human T cells are rare and difficult to profile longitudinally.",
+    "Mouse chronic infection models may not reproduce human tumour-driven exhaustion."
+   ],
+   "initial_references": [
+    {
+     "citekey": "pauken2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf2807",
+     "title": "Epigenetic stability of exhausted T cells limits durability of reinvigoration by PD-1 blockade",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Pauken"
+    },
+    {
+     "citekey": "sen2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aae0491",
+     "title": "The epigenetic landscape of T cell exhaustion",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Sen"
+    },
+    {
+     "citekey": "sharma2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.01.017",
+     "title": "Primary, Adaptive, and Acquired Resistance to Cancer Immunotherapy",
+     "container_title": "Cell",
+     "year": 2017,
+     "first_author": "Sharma"
+    },
+    {
+     "citekey": "chen2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature21349",
+     "title": "Elements of cancer immunity and the cancer–immune set point",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Chen"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0046",
+   "slug": "cgas-sting-self-nonself-discrimination",
+   "title": "How does cytosolic DNA sensing discriminate self from non-self DNA?",
+   "scientific_question": "Which spatial, chemical and kinetic features allow cGAS to ignore abundant self DNA while responding to pathogen and damage-associated DNA?",
+   "background": {
+    "established_knowledge": "cGAS synthesises a cyclic dinucleotide second messenger on DNA binding in a largely sequence-independent manner, and nuclear tethering and nucleosome binding suppress activation; chronic activation drives autoinflammatory disease.",
+    "open_questions": "The quantitative rules that set the activation threshold in vivo, and why some self DNA in specific contexts activates the pathway, remain unresolved."
+   },
+   "why_it_matters": "The pathway sits at the intersection of antiviral defence, autoimmunity, senescence and cancer immunity.",
+   "what_would_count_as_progress": "A threshold model predicting activation from DNA length, concentration, compartment and nucleosome occupancy, validated with controlled DNA delivery in cells.",
+   "primary_discipline": "innate-immunity",
+   "secondary_disciplines": [
+    "molecular-biology",
+    "immunology"
+   ],
+   "collections": [],
+   "tags": [
+    "autoimmunity",
+    "cgas",
+    "dna-sensing",
+    "nucleosome",
+    "sting"
+   ],
+   "relevant_observations": [
+    "Nucleosome binding inhibits cGAS activation by genomic DNA.",
+    "Micronuclei rupture activates the pathway in dividing cells.",
+    "cGAS activity depends non-linearly on DNA length through liquid-like clustering."
+   ],
+   "known_constraints": [
+    "Transfection methods used to deliver DNA bypass physiological entry routes.",
+    "Mouse and human cGAS differ in DNA-length preference and inhibitor sensitivity."
+   ],
+   "initial_references": [
+    {
+     "citekey": "ablasser2019",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aat8657",
+     "title": "cGAS in action: Expanding roles in immunity and inflammation",
+     "container_title": "Science",
+     "year": 2019,
+     "first_author": "Ablasser"
+    },
+    {
+     "citekey": "sun2013",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1232458",
+     "title": "Cyclic GMP-AMP Synthase Is a Cytosolic DNA Sensor That Activates the Type I Interferon Pathway",
+     "container_title": "Science",
+     "year": 2013,
+     "first_author": "Sun"
+    },
+    {
+     "citekey": "netea2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41577-020-0285-6",
+     "title": "Defining trained immunity and its role in health and disease",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2020,
+     "first_author": "Netea"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0047",
+   "slug": "trained-immunity-tissue-stem-cells",
+   "title": "How general is inflammatory memory in tissue-resident stem cells?",
+   "scientific_question": "Which tissue stem cell compartments store inflammatory memory, through which chromatin mechanisms, and with what duration and functional consequence?",
+   "background": {
+    "established_knowledge": "Epidermal stem cells retain accessible chromatin at stress-response loci after inflammation and respond faster to subsequent insults; innate immune training is established in myeloid progenitors.",
+    "open_questions": "Whether comparable memory exists in other epithelia and mesenchymal compartments, and whether it is beneficial or pathogenic in chronic disease, is unresolved."
+   },
+   "why_it_matters": "Tissue memory could explain relapse patterns in inflammatory diseases and carcinogenesis after resolved inflammation.",
+   "what_would_count_as_progress": "Demonstration of durable, chromatin-encoded memory in at least two additional tissue stem cell compartments with causal functional readouts.",
+   "primary_discipline": "innate-immunity",
+   "secondary_disciplines": [
+    "stem-cells-regeneration",
+    "epigenetics-gene-regulation"
+   ],
+   "collections": [],
+   "tags": [
+    "chromatin",
+    "inflammatory-memory",
+    "stem-cells",
+    "trained-immunity"
+   ],
+   "relevant_observations": [
+    "Memory domains in epidermal stem cells persist long after inflammation resolves.",
+    "Training in myeloid cells involves metabolic rewiring coupled to histone modification.",
+    "Repeated inflammation increases cancer risk in several epithelia."
+   ],
+   "known_constraints": [
+    "Distinguishing cell-intrinsic memory from persistent niche signals requires transplantation.",
+    "Human tissue stem cells are hard to purify without altering their state."
+   ],
+   "initial_references": [
+    {
+     "citekey": "naik2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature24271",
+     "title": "Inflammatory memory sensitizes skin epithelial stem cells to tissue damage",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Naik"
+    },
+    {
+     "citekey": "netea2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41577-020-0285-6",
+     "title": "Defining trained immunity and its role in health and disease",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2020,
+     "first_author": "Netea"
+    },
+    {
+     "citekey": "christ2018",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.12.013",
+     "title": "Western Diet Triggers NLRP3-Dependent Innate Immune Reprogramming",
+     "container_title": "Cell",
+     "year": 2018,
+     "first_author": "Christ"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0048",
+   "slug": "autoimmunity-sex-bias-mechanism",
+   "title": "What causes the strong female bias of most autoimmune diseases?",
+   "scientific_question": "How do X chromosome dosage, X-inactivation machinery and hormonal signalling combine to produce female-biased autoimmunity?",
+   "background": {
+    "established_knowledge": "Most systemic autoimmune diseases are markedly more common in females; immune gene expression differs by sex, and the X-inactivation ribonucleoprotein complex itself can be an autoantigen source in model systems.",
+    "open_questions": "The relative contributions of gene dosage, the inactivation machinery, hormones and microchimerism, and why disease-specific ratios vary so widely, remain unresolved."
+   },
+   "why_it_matters": "Sex is the single largest risk factor for many autoimmune diseases and remains mechanistically unexplained.",
+   "what_would_count_as_progress": "Experimental separation of chromosomal from hormonal contributions with disease-specific attribution in at least two autoimmune models plus human genetic support.",
+   "primary_discipline": "immunology",
+   "secondary_disciplines": [
+    "genetics-genomics",
+    "physiology"
+   ],
+   "collections": [],
+   "tags": [
+    "autoimmunity",
+    "hormones",
+    "sex-bias",
+    "x-inactivation"
+   ],
+   "relevant_observations": [
+    "Xist ribonucleoprotein components are targeted by autoantibodies in female-biased models.",
+    "Escape from X inactivation affects several immune genes including TLR7.",
+    "Some autoimmune conditions show male predominance, limiting single-factor explanations."
+   ],
+   "known_constraints": [
+    "Four-core-genotype models separate chromosomes and hormones only partially.",
+    "Human autoantibody profiling cannot establish temporal precedence relative to disease onset."
+   ],
+   "initial_references": [
+    {
+     "citekey": "dou2024",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2023.12.037",
+     "title": "Xist ribonucleoproteins promote female sex-biased autoimmunity",
+     "container_title": "Cell",
+     "year": 2024,
+     "first_author": "Dou"
+    },
+    {
+     "citekey": "klein2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nri.2016.90",
+     "title": "Sex differences in immune responses",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2016,
+     "first_author": "Klein"
+    },
+    {
+     "citekey": "lanz2022",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-022-04432-7",
+     "title": "Clonally expanded B cells in multiple sclerosis bind EBV EBNA1 and GlialCAM",
+     "container_title": "Nature",
+     "year": 2022,
+     "first_author": "Lanz"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0049",
+   "slug": "ebv-multiple-sclerosis-causal-chain",
+   "title": "What is the causal chain from Epstein-Barr virus infection to multiple sclerosis?",
+   "scientific_question": "Which molecular and cellular steps connect near-universal Epstein-Barr virus infection to the rare development of multiple sclerosis?",
+   "background": {
+    "established_knowledge": "Longitudinal military cohort data show that multiple sclerosis risk rises sharply only after Epstein-Barr virus seroconversion, and expanded B cell clones in patients bind both viral EBNA1 and the central nervous system protein GlialCAM.",
+    "open_questions": "Why only a small fraction of infected individuals develop disease, the role of infection timing and dose, and whether molecular mimicry is sufficient, are unresolved."
+   },
+   "why_it_matters": "This is the strongest causal environmental link known for a major neuroinflammatory disease and implies a preventive vaccine strategy.",
+   "what_would_count_as_progress": "A mechanistic model specifying necessary co-factors beyond infection, tested by intervention in a model system or by vaccine-based prevention evidence.",
+   "primary_discipline": "virology",
+   "secondary_disciplines": [
+    "immunology",
+    "neuroscience"
+   ],
+   "collections": [],
+   "tags": [
+    "b-cells",
+    "ebv",
+    "molecular-mimicry",
+    "multiple-sclerosis"
+   ],
+   "relevant_observations": [
+    "Seronegative individuals almost never develop multiple sclerosis in large cohorts.",
+    "Cross-reactive antibodies are present in only a subset of patients.",
+    "B cell depletion therapy is effective in multiple sclerosis, consistent with a B cell-centred mechanism."
+   ],
+   "known_constraints": [
+    "Epstein-Barr virus lacks a tractable small-animal model of latency and reactivation.",
+    "Disease onset follows infection by years, complicating mechanistic sampling."
+   ],
+   "initial_references": [
+    {
+     "citekey": "bjornevik2022",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.abj8222",
+     "title": "Longitudinal analysis reveals high prevalence of Epstein-Barr virus associated with multiple sclerosis",
+     "container_title": "Science",
+     "year": 2022,
+     "first_author": "Bjornevik"
+    },
+    {
+     "citekey": "lanz2022",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-022-04432-7",
+     "title": "Clonally expanded B cells in multiple sclerosis bind EBV EBNA1 and GlialCAM",
+     "container_title": "Nature",
+     "year": 2022,
+     "first_author": "Lanz"
+    },
+    {
+     "citekey": "klein2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nri.2016.90",
+     "title": "Sex differences in immune responses",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2016,
+     "first_author": "Klein"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0050",
+   "slug": "virosphere-dark-matter-ecology",
+   "title": "What is the ecological and evolutionary role of the uncharacterised global virosphere?",
+   "scientific_question": "How do the vast numbers of uncharacterised viral lineages shape microbial population dynamics, gene flow and biogeochemical cycling?",
+   "background": {
+    "established_knowledge": "Metagenomics has revealed enormous viral diversity, with most sequences lacking homology to characterised genes, and viral lysis is known to redirect large nutrient fluxes in oceans. Invertebrate RNA virus surveys radically expanded known RNA virus diversity.",
+    "open_questions": "Host assignment, replication strategies and ecological functions remain unknown for most lineages, so their quantitative contribution to ecosystem processes is unconstrained."
+   },
+   "why_it_matters": "Viruses are a principal top-down control on microbial life and a major reservoir of genetic novelty.",
+   "what_would_count_as_progress": "Host-linked functional characterisation of a representative sample of uncharacterised viral clades with quantified ecological effect.",
+   "primary_discipline": "virology",
+   "secondary_disciplines": [
+    "ecology",
+    "microbiology"
+   ],
+   "collections": [],
+   "tags": [
+    "biogeochemistry",
+    "host-assignment",
+    "metagenomics",
+    "virome"
+   ],
+   "relevant_observations": [
+    "A majority of viral metagenomic sequences cannot be assigned to known families.",
+    "RNA virus diversity in invertebrates spans deep evolutionary distances.",
+    "Viral lysis releases dissolved organic matter in quantitatively significant amounts."
+   ],
+   "known_constraints": [
+    "Most viruses cannot be cultivated because their hosts cannot be cultivated.",
+    "Metagenomic assembly fragments viral genomes and misassigns mobile elements."
+   ],
+   "initial_references": [
+    {
+     "citekey": "paez2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature19094",
+     "title": "Uncovering Earth’s virome",
+     "container_title": "Nature",
+     "year": 2016,
+     "first_author": "Paez-Espino"
+    },
+    {
+     "citekey": "shi2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature20167",
+     "title": "Redefining the invertebrate RNA virosphere",
+     "container_title": "Nature",
+     "year": 2016,
+     "first_author": "Shi"
+    },
+    {
+     "citekey": "koonin2015",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.virol.2015.02.039",
+     "title": "Origins and evolution of viruses of eukaryotes: The ultimate modularity",
+     "container_title": "Virology",
+     "year": 2015,
+     "first_author": "Koonin"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0051",
+   "slug": "microbial-dark-matter-cultivation",
+   "title": "Why do most microbial lineages resist cultivation and what would make them tractable?",
+   "scientific_question": "Which growth requirements and interdependencies prevent cultivation of the majority of microbial lineages, and can they be predicted from genomes?",
+   "background": {
+    "established_knowledge": "Single-cell and metagenomic sequencing revealed many candidate phyla without cultured representatives, and some lineages show reduced genomes indicating dependence on partners. Deep-branching archaea have been cultivated after years-long enrichment.",
+    "open_questions": "General rules for predicting cultivation requirements from genome content, and the extent of obligate syntrophy, are unresolved."
+   },
+   "why_it_matters": "Uncultivated lineages dominate most environments and hold unknown metabolic and biotechnological capacity.",
+   "what_would_count_as_progress": "Genome-informed prediction of growth requirements validated by cultivation of previously uncultured lineages at above-chance success rate.",
+   "primary_discipline": "microbiology",
+   "secondary_disciplines": [
+    "ecology",
+    "bioinformatics-computational-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "archaea",
+    "genome-prediction",
+    "syntrophy",
+    "uncultivated"
+   ],
+   "relevant_observations": [
+    "Many candidate phyla radiation genomes lack complete biosynthetic pathways for essential metabolites.",
+    "Co-culture restores growth for some previously uncultivable organisms.",
+    "Extremely slow growth rates frustrate standard enrichment protocols."
+   ],
+   "known_constraints": [
+    "Metagenome-assembled genomes may be incomplete or chimeric, biasing requirement prediction.",
+    "Long enrichment timescales limit experimental throughput."
+   ],
+   "initial_references": [
+    {
+     "citekey": "rinke2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature12352",
+     "title": "Insights into the phylogeny and coding potential of microbial dark matter",
+     "container_title": "Nature",
+     "year": 2013,
+     "first_author": "Rinke"
+    },
+    {
+     "citekey": "hug2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nmicrobiol.2016.48",
+     "title": "A new view of the tree of life",
+     "container_title": "Nature Microbiology",
+     "year": 2016,
+     "first_author": "Hug"
+    },
+    {
+     "citekey": "imachi2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1916-6",
+     "title": "Isolation of an archaeon at the prokaryote–eukaryote interface",
+     "container_title": "Nature",
+     "year": 2020,
+     "first_author": "Imachi"
+    },
+    {
+     "citekey": "price2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-018-0124-0",
+     "title": "Mutant phenotypes for thousands of bacterial genes of unknown function",
+     "container_title": "Nature",
+     "year": 2018,
+     "first_author": "Price"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0052",
+   "slug": "bacterial-persistence-mechanism",
+   "title": "What mechanistically defines bacterial persisters and how do they form?",
+   "scientific_question": "Which physiological states underlie antibiotic persistence, and are they generated stochastically, by environmental triggers, or both in defined proportions?",
+   "background": {
+    "established_knowledge": "Persistence is a non-inherited, reversible tolerance phenotype distinct from resistance, with agreed definitions and biphasic killing signatures. Dormancy and reduced metabolic activity are implicated.",
+    "open_questions": "Whether a unified molecular mechanism exists, or many routes converge on tolerance, and what determines persister frequency in infection, remains open."
+   },
+   "why_it_matters": "Persisters likely underlie relapse of chronic infections and shape resistance evolution by extending exposure time.",
+   "what_would_count_as_progress": "A measurable molecular signature that prospectively identifies persister cells before antibiotic exposure, validated across species and drug classes.",
+   "primary_discipline": "microbiology",
+   "secondary_disciplines": [
+    "antimicrobial-resistance",
+    "systems-biology"
+   ],
+   "collections": [
+    "antimicrobial-resistance-frontier"
+   ],
+   "tags": [
+    "antibiotics",
+    "dormancy",
+    "persistence",
+    "tolerance"
+   ],
+   "relevant_observations": [
+    "Toxin-antitoxin systems once proposed as the central mechanism were later shown to be dispensable in key studies.",
+    "Persister frequency increases after stress exposure in many species.",
+    "Tolerance can precede and facilitate resistance evolution in experimental evolution."
+   ],
+   "known_constraints": [
+    "Persisters are rare and defined retrospectively by survival, impeding prospective study.",
+    "Single-cell metabolic measurement during antibiotic exposure is technically demanding."
+   ],
+   "initial_references": [
+    {
+     "citekey": "balaban2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41579-019-0196-3",
+     "title": "Definitions and guidelines for research on antibiotic persistence",
+     "container_title": "Nature Reviews Microbiology",
+     "year": 2019,
+     "first_author": "Balaban"
+    },
+    {
+     "citekey": "fisher2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrmicro.2017.42",
+     "title": "Persistent bacterial infections and persister cells",
+     "container_title": "Nature Reviews Microbiology",
+     "year": 2017,
+     "first_author": "Fisher"
+    },
+    {
+     "citekey": "andersson2010",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrmicro2319",
+     "title": "Antibiotic resistance and its cost: is it possible to reverse resistance?",
+     "container_title": "Nature Reviews Microbiology",
+     "year": 2010,
+     "first_author": "Andersson"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0053",
+   "slug": "sub-mic-selection-environmental-resistance",
+   "title": "How much antibiotic resistance selection occurs at sub-inhibitory environmental concentrations?",
+   "scientific_question": "What is the quantitative contribution of sub-inhibitory antibiotic concentrations in environmental compartments to the emergence and spread of clinically relevant resistance?",
+   "background": {
+    "established_knowledge": "Resistant mutants can be selected at concentrations far below minimum inhibitory concentrations, and environmental compartments such as wastewater contain antibiotics at these levels along with diverse resistance genes.",
+    "open_questions": "The flux from environmental selection to clinical resistance, and which compartments and concentrations matter most, remain unresolved."
+   },
+   "why_it_matters": "Mitigation policy depends on whether environmental selection is a major source or a minor contributor relative to clinical use.",
+   "what_would_count_as_progress": "Quantitative source attribution linking environmental selection pressure to clinical resistance gene emergence, using longitudinal genomic surveillance.",
+   "primary_discipline": "antimicrobial-resistance",
+   "secondary_disciplines": [
+    "ecology",
+    "microbiology"
+   ],
+   "collections": [
+    "antimicrobial-resistance-frontier"
+   ],
+   "tags": [
+    "environment",
+    "resistance-evolution",
+    "sub-mic",
+    "wastewater"
+   ],
+   "relevant_observations": [
+    "Selective windows below inhibitory concentrations extend over several orders of magnitude.",
+    "Resistance gene abundance in sediments correlates with antibiotic manufacturing discharge.",
+    "Mobile element transfer rates vary widely between environmental and clinical settings."
+   ],
+   "known_constraints": [
+    "Linking environmental genes to clinical isolates requires sequence-level evidence of transfer that is rarely available.",
+    "Mesocosm experiments compress timescales relative to real environments."
+   ],
+   "initial_references": [
+    {
+     "citekey": "gullberg2011",
+     "id_type": "DOI",
+     "identifier": "10.1371/journal.ppat.1002158",
+     "title": "Selection of Resistant Bacteria at Very Low Antibiotic Concentrations",
+     "container_title": "PLoS Pathogens",
+     "year": 2011,
+     "first_author": "Gullberg"
+    },
+    {
+     "citekey": "larsson2022",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41579-021-00649-x",
+     "title": "Antibiotic resistance in the environment",
+     "container_title": "Nature Reviews Microbiology",
+     "year": 2021,
+     "first_author": "Larsson"
+    },
+    {
+     "citekey": "andersson2010",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrmicro2319",
+     "title": "Antibiotic resistance and its cost: is it possible to reverse resistance?",
+     "container_title": "Nature Reviews Microbiology",
+     "year": 2010,
+     "first_author": "Andersson"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0054",
+   "slug": "resistance-cost-reversibility",
+   "title": "Under what conditions is antibiotic resistance reversible in populations?",
+   "scientific_question": "Which fitness-cost and compensatory-evolution parameters determine whether reducing antibiotic use reverses resistance in real populations?",
+   "background": {
+    "established_knowledge": "Resistance mutations often impose measurable fitness costs that are frequently ameliorated by compensatory mutations without loss of resistance, and reductions in antibiotic use have produced inconsistent reversals in practice.",
+    "open_questions": "A predictive framework linking measured costs, compensation rates and transmission dynamics to population-level reversibility is lacking."
+   },
+   "why_it_matters": "Antibiotic stewardship policy assumes reversibility that may not hold for many resistance determinants.",
+   "what_would_count_as_progress": "A model calibrated by measured cost and compensation parameters that successfully predicts observed reversal or persistence in independent populations.",
+   "primary_discipline": "antimicrobial-resistance",
+   "secondary_disciplines": [
+    "evolutionary-biology",
+    "microbiology"
+   ],
+   "collections": [
+    "antimicrobial-resistance-frontier"
+   ],
+   "tags": [
+    "compensation",
+    "fitness-cost",
+    "reversibility",
+    "stewardship"
+   ],
+   "relevant_observations": [
+    "Compensatory mutations typically restore fitness while retaining resistance.",
+    "Plasmid-borne resistance can persist without selection through co-selection and addiction systems.",
+    "Measured costs in laboratory media often exceed costs in host environments."
+   ],
+   "known_constraints": [
+    "Fitness measurement environment strongly affects cost estimates.",
+    "Population-level data confound stewardship with infection control measures."
+   ],
+   "initial_references": [
+    {
+     "citekey": "andersson2010",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrmicro2319",
+     "title": "Antibiotic resistance and its cost: is it possible to reverse resistance?",
+     "container_title": "Nature Reviews Microbiology",
+     "year": 2010,
+     "first_author": "Andersson"
+    },
+    {
+     "citekey": "melnyk2015",
+     "id_type": "DOI",
+     "identifier": "10.1111/eva.12196",
+     "title": "The fitness costs of antibiotic resistance mutations",
+     "container_title": "Evolutionary Applications",
+     "year": 2014,
+     "first_author": "Melnyk"
+    },
+    {
+     "citekey": "larsson2022",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41579-021-00649-x",
+     "title": "Antibiotic resistance in the environment",
+     "container_title": "Nature Reviews Microbiology",
+     "year": 2021,
+     "first_author": "Larsson"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0055",
+   "slug": "microbiome-causality-standards",
+   "title": "What evidence standard can establish causality for human microbiome-disease associations?",
+   "scientific_question": "Which experimental designs can demonstrate that a microbiome configuration causes a human phenotype rather than reflecting it?",
+   "background": {
+    "established_knowledge": "Human microbiota transplantation into rodents reproduces some phenotypes, but engraftment is partial and host-microbe mismatch is substantial; diet and host physiology confound most association studies.",
+    "open_questions": "A generally accepted causal inference framework, including controls for diet, engraftment and reverse causation, does not exist."
+   },
+   "why_it_matters": "Microbiome claims influence clinical practice and consumer products far ahead of causal evidence.",
+   "what_would_count_as_progress": "A published, adopted framework with explicit controls, applied to re-evaluate at least one high-profile claimed causal association.",
+   "primary_discipline": "microbiome-biology",
+   "secondary_disciplines": [
+    "microbiology",
+    "metabolic-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "causality",
+    "confounding",
+    "engraftment",
+    "gnotobiotic"
+   ],
+   "relevant_observations": [
+    "Human-derived communities colonise rodents incompletely and shift composition within days.",
+    "Several widely cited transplantation phenotypes have variable replication across facilities.",
+    "Diet changes microbiome composition faster and more strongly than most interventions tested."
+   ],
+   "known_constraints": [
+    "Germ-free animals have abnormal immune and gut development, affecting phenotype interpretation.",
+    "Human faecal sampling captures luminal rather than mucosal communities."
+   ],
+   "initial_references": [
+    {
+     "citekey": "walter2020",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2019.12.025",
+     "title": "Establishing or Exaggerating Causality for the Gut Microbiome: Lessons from Human Microbiota-Associated Rodents",
+     "container_title": "Cell",
+     "year": 2020,
+     "first_author": "Walter"
+    },
+    {
+     "citekey": "turnbaugh2006",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature05414",
+     "title": "An obesity-associated gut microbiome with increased capacity for energy harvest",
+     "container_title": "Nature",
+     "year": 2006,
+     "first_author": "Turnbaugh"
+    },
+    {
+     "citekey": "coyte2015",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aad2602",
+     "title": "The ecology of the microbiome: Networks, competition, and stability",
+     "container_title": "Science",
+     "year": 2015,
+     "first_author": "Coyte"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0056",
+   "slug": "colonisation-resistance-mechanisms",
+   "title": "Which mechanisms of colonisation resistance can be reconstituted with defined consortia?",
+   "scientific_question": "What minimal, defined microbial consortia restore resistance to enteric pathogen colonisation, and through which mechanisms?",
+   "background": {
+    "established_knowledge": "An intact microbiota resists pathogen colonisation through nutrient competition, bile acid transformation and immune priming, and faecal transplantation effectively treats recurrent Clostridioides difficile infection.",
+    "open_questions": "The minimal sufficient consortium and the relative weight of each mechanism across pathogens are unresolved."
+   },
+   "why_it_matters": "Defined consortia would replace undefined faecal material with a controllable, safer intervention.",
+   "what_would_count_as_progress": "A defined consortium that reproduces transplantation-level protection in humans with its mechanism of action demonstrated.",
+   "primary_discipline": "microbiome-biology",
+   "secondary_disciplines": [
+    "immunology",
+    "microbiology"
+   ],
+   "collections": [],
+   "tags": [
+    "bile-acids",
+    "colonisation-resistance",
+    "consortia",
+    "pathogens"
+   ],
+   "relevant_observations": [
+    "Specific bile acid-modifying taxa correlate with protection against C. difficile.",
+    "Nutrient niche overlap predicts competitive exclusion in gnotobiotic models.",
+    "Protection can be strain-specific rather than taxon-level."
+   ],
+   "known_constraints": [
+    "Strain-level function is not predictable from 16S taxonomy.",
+    "Human trials of defined consortia require regulatory pathways that constrain iteration."
+   ],
+   "initial_references": [
+    {
+     "citekey": "buffie2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nri3535",
+     "title": "Microbiota-mediated colonization resistance against intestinal pathogens",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2013,
+     "first_author": "Buffie"
+    },
+    {
+     "citekey": "coyte2015",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aad2602",
+     "title": "The ecology of the microbiome: Networks, competition, and stability",
+     "container_title": "Science",
+     "year": 2015,
+     "first_author": "Coyte"
+    },
+    {
+     "citekey": "wahlstrom2016",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cmet.2016.05.005",
+     "title": "Intestinal Crosstalk between Bile Acids and Microbiota and Its Impact on Host Metabolism",
+     "container_title": "Cell Metabolism",
+     "year": 2016,
+     "first_author": "Wahlström"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0057",
+   "slug": "microbiome-drug-metabolism-mapping",
+   "title": "How much inter-individual drug response variation is attributable to microbial drug metabolism?",
+   "scientific_question": "Which drugs are substantially transformed by gut bacteria in vivo, and how much of the variation in exposure and toxicity does this explain?",
+   "background": {
+    "established_knowledge": "Gut bacteria metabolise many drugs, and specific bacterial gene products have been mapped to individual transformations; conversely many non-antibiotic drugs inhibit gut bacterial growth.",
+    "open_questions": "The in vivo quantitative contribution of microbial transformation to pharmacokinetic variation in humans is unresolved for nearly all drugs."
+   },
+   "why_it_matters": "Microbial metabolism could explain part of the unexplained variance in drug efficacy and toxicity between individuals.",
+   "what_would_count_as_progress": "In vivo attribution for a set of drugs using microbiome-targeted interventions and gene-level markers that predict exposure.",
+   "primary_discipline": "pharmacology-toxicology",
+   "secondary_disciplines": [
+    "microbiome-biology",
+    "metabolic-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "drug-metabolism",
+    "gut-bacteria",
+    "pharmacomicrobiomics",
+    "variability"
+   ],
+   "relevant_observations": [
+    "Bacterial gene products that transform specific drugs have been identified and validated in vitro.",
+    "Many non-antibiotic drugs show antibacterial activity against gut commensals.",
+    "Germ-free and antibiotic-treated animals show altered pharmacokinetics for some agents."
+   ],
+   "known_constraints": [
+    "Antibiotic pretreatment alters host physiology as well as microbiota.",
+    "Human studies cannot easily isolate microbial from hepatic metabolism."
+   ],
+   "initial_references": [
+    {
+     "citekey": "zimmermann2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1291-3",
+     "title": "Mapping human microbiome drug metabolism by gut bacteria and their genes",
+     "container_title": "Nature",
+     "year": 2019,
+     "first_author": "Zimmermann"
+    },
+    {
+     "citekey": "maier2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature25979",
+     "title": "Extensive impact of non-antibiotic drugs on human gut bacteria",
+     "container_title": "Nature",
+     "year": 2018,
+     "first_author": "Maier"
+    },
+    {
+     "citekey": "kullak2017",
+     "id_type": "DOI",
+     "identifier": "10.1136/gutjnl-2016-313369",
+     "title": "Drug-induced liver injury: recent advances in diagnosis and risk assessment",
+     "container_title": "Gut",
+     "year": 2017,
+     "first_author": "Kullak-Ublick"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0058",
+   "slug": "idiosyncratic-drug-toxicity-prediction",
+   "title": "Can idiosyncratic drug-induced liver injury be predicted before exposure?",
+   "scientific_question": "Which combinations of immune genotype, drug chemistry and metabolic context predict rare idiosyncratic hepatotoxicity?",
+   "background": {
+    "established_knowledge": "Strong HLA associations exist for several drugs, consistent with an adaptive immune mechanism, and reactive metabolite formation is a recognised contributor.",
+    "open_questions": "Prediction remains poor because the positive predictive value of HLA alleles is low and the required co-factors are unknown."
+   },
+   "why_it_matters": "Idiosyncratic hepatotoxicity is a leading cause of drug withdrawal and cannot be detected in standard preclinical testing.",
+   "what_would_count_as_progress": "A prospectively validated multi-factor model with clinically useful positive predictive value for at least one drug class.",
+   "primary_discipline": "pharmacology-toxicology",
+   "secondary_disciplines": [
+    "immunology",
+    "physiology"
+   ],
+   "collections": [],
+   "tags": [
+    "dili",
+    "hla",
+    "prediction",
+    "reactive-metabolites"
+   ],
+   "relevant_observations": [
+    "HLA-B*57:01 strongly associates with flucloxacillin-induced liver injury yet most carriers are unaffected.",
+    "Covalent binding burden correlates imperfectly with clinical hepatotoxicity.",
+    "Latency periods of weeks to months are typical, consistent with adaptive immunity."
+   ],
+   "known_constraints": [
+    "Event rates are extremely low, requiring very large cohorts.",
+    "Human hepatocyte models lack immune components needed to reproduce the mechanism."
+   ],
+   "initial_references": [
+    {
+     "citekey": "daly2009",
+     "id_type": "DOI",
+     "identifier": "10.1038/ng.379",
+     "title": "HLA-B*5701 genotype is a major determinant of drug-induced liver injury due to flucloxacillin",
+     "container_title": "Nature Genetics",
+     "year": 2009,
+     "first_author": "?"
+    },
+    {
+     "citekey": "kullak2017",
+     "id_type": "DOI",
+     "identifier": "10.1136/gutjnl-2016-313369",
+     "title": "Drug-induced liver injury: recent advances in diagnosis and risk assessment",
+     "container_title": "Gut",
+     "year": 2017,
+     "first_author": "Kullak-Ublick"
+    },
+    {
+     "citekey": "zimmermann2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1291-3",
+     "title": "Mapping human microbiome drug metabolism by gut bacteria and their genes",
+     "container_title": "Nature",
+     "year": 2019,
+     "first_author": "Zimmermann"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  },
+  {
+   "id": "LTSB-0059",
+   "slug": "gut-brain-axis-causal-pathways",
+   "title": "Which gut-brain signalling pathways causally affect behaviour in mammals?",
+   "scientific_question": "Through which defined neural, immune and metabolite routes does the gut microbiota causally influence behaviour, and with what effect sizes?",
+   "background": {
+    "established_knowledge": "Microbiota influence neurodevelopment and behaviour in gnotobiotic rodents, with candidate routes including vagal signalling, microbial metabolites and immune mediators.",
+    "open_questions": "Causal attribution in humans, effect sizes, and the relative importance of each route remain unresolved, with several high-profile findings replicating inconsistently."
+   },
+   "why_it_matters": "Claims in this area are influential clinically and commercially while mechanistic grounding remains thin.",
+   "what_would_count_as_progress": "Route-specific interventions, such as selective vagal manipulation or metabolite replacement, with preregistered behavioural endpoints and replication across laboratories.",
+   "primary_discipline": "microbiome-biology",
+   "secondary_disciplines": [
+    "neuroscience",
+    "immunology"
+   ],
+   "collections": [],
+   "tags": [
+    "behaviour",
+    "gut-brain",
+    "metabolites",
+    "vagus"
+   ],
+   "relevant_observations": [
+    "Germ-free animals show altered stress responses and blood-brain barrier properties.",
+    "Some reported behavioural transfers from human donors to rodents have weak replication.",
+    "Microbial metabolites such as short-chain fatty acids reach the circulation at measurable levels."
+   ],
+   "known_constraints": [
+    "Behavioural assays in rodents have limited construct validity for human symptoms.",
+    "Blinding is difficult in microbiota transfer experiments."
+   ],
+   "initial_references": [
+    {
+     "citekey": "cryan2019",
+     "id_type": "DOI",
+     "identifier": "10.1152/physrev.00018.2018",
+     "title": "The Microbiota-Gut-Brain Axis",
+     "container_title": "Physiological Reviews",
+     "year": 2019,
+     "first_author": "Cryan"
+    },
+    {
+     "citekey": "sharon2019",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2019.05.004",
+     "title": "Human Gut Microbiota from Autism Spectrum Disorder Promote Behavioral Symptoms in Mice",
+     "container_title": "Cell",
+     "year": 2019,
+     "first_author": "Sharon"
+    },
+    {
+     "citekey": "walter2020",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2019.12.025",
+     "title": "Establishing or Exaggerating Causality for the Gut Microbiome: Lessons from Human Microbiota-Associated Rodents",
+     "container_title": "Cell",
+     "year": 2020,
+     "first_author": "Walter"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "03-immunity-microbiology-microbiome"
+   }
+  }
+ ]
+}

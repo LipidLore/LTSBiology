@@ -1,0 +1,1536 @@
+{
+ "format_version": 1,
+ "shard": "05-evolution-ecology-plants-origins-computation",
+ "problem_count": 21,
+ "problems": [
+  {
+   "id": "LTSB-0072",
+   "slug": "eukaryogenesis-order-of-events",
+   "title": "What was the order of events in eukaryogenesis?",
+   "scientific_question": "Did mitochondrial endosymbiosis precede or follow the acquisition of complex cellular architecture in the host lineage?",
+   "background": {
+    "established_knowledge": "Asgard archaea are the closest known archaeal relatives of eukaryotes and encode eukaryotic signature proteins, and one lineage has been cultivated showing protrusion-based interaction with partners. Mitochondria derive from an alphaproteobacterial endosymbiont.",
+    "open_questions": "Whether the host possessed phagocytosis-like capacity before endosymbiosis, and the sequence of nuclear envelope and endomembrane acquisition, remain unresolved."
+   },
+   "why_it_matters": "Eukaryogenesis is a singular transition that structures all complex life and constrains the plausibility of independent origins elsewhere.",
+   "what_would_count_as_progress": "Cultivation and cell-biological characterisation of additional Asgard lineages, or phylogenomic reconstruction that orders acquisitions with quantified support.",
+   "primary_discipline": "evolutionary-biology",
+   "secondary_disciplines": [
+    "microbiology",
+    "cell-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "asgard-archaea",
+    "endosymbiosis",
+    "eukaryogenesis",
+    "phagocytosis"
+   ],
+   "relevant_observations": [
+    "The cultivated Asgard archaeon lacks recognisable phagocytic machinery but forms extensive protrusions.",
+    "Eukaryotic signature proteins in Asgard genomes include cytoskeletal and trafficking components.",
+    "Mitochondrial gene content indicates substantial gene transfer to the nucleus after acquisition."
+   ],
+   "known_constraints": [
+    "Asgard archaea grow extremely slowly in culture, limiting experimentation.",
+    "Deep phylogenies suffer from long-branch artefacts and model misspecification."
+   ],
+   "initial_references": [
+    {
+     "citekey": "zaremba2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature21031",
+     "title": "Asgard archaea illuminate the origin of eukaryotic cellular complexity",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Zaremba-Niedzwiedzka"
+    },
+    {
+     "citekey": "imachi2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1916-6",
+     "title": "Isolation of an archaeon at the prokaryote–eukaryote interface",
+     "container_title": "Nature",
+     "year": 2020,
+     "first_author": "Imachi"
+    },
+    {
+     "citekey": "hug2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nmicrobiol.2016.48",
+     "title": "A new view of the tree of life",
+     "container_title": "Nature Microbiology",
+     "year": 2016,
+     "first_author": "Hug"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0073",
+   "slug": "predictability-of-evolution",
+   "title": "How predictable is evolution and over what timescales?",
+   "scientific_question": "Under which conditions is the trajectory of adaptive evolution predictable from population parameters and fitness landscape structure?",
+   "background": {
+    "established_knowledge": "Experimental evolution shows repeatable adaptation at the pathway level with contingency at the mutation level, and historical contingency can gate major innovations. Theoretical frameworks exist for short-term prediction of antigenic evolution.",
+    "open_questions": "The limits of predictability for longer timescales, and how to measure the relevant fitness landscape features in natural populations, remain unresolved."
+   },
+   "why_it_matters": "Prediction underpins vaccine strain selection, resistance management and conservation planning.",
+   "what_would_count_as_progress": "Prospective, preregistered predictions of evolutionary outcomes in natural or clinical populations validated against observed trajectories.",
+   "primary_discipline": "evolutionary-biology",
+   "secondary_disciplines": [
+    "bioinformatics-computational-biology",
+    "microbiology"
+   ],
+   "collections": [],
+   "tags": [
+    "contingency",
+    "experimental-evolution",
+    "fitness-landscape",
+    "predictability"
+   ],
+   "relevant_observations": [
+    "Citrate utilisation in a long-term Escherichia coli experiment required a specific potentiating background.",
+    "Parallel adaptation is common at gene level and rare at nucleotide level.",
+    "Influenza antigenic evolution is partially predictable one season ahead."
+   ],
+   "known_constraints": [
+    "Fitness landscapes are high dimensional and measurable only in small sub-spaces.",
+    "Natural populations experience fluctuating selection that is rarely characterised."
+   ],
+   "initial_references": [
+    {
+     "citekey": "lassig2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41559-017-0077",
+     "title": "Predicting evolution",
+     "container_title": "Nature Ecology &amp; Evolution",
+     "year": 2017,
+     "first_author": "Lässig"
+    },
+    {
+     "citekey": "blount2008",
+     "id_type": "DOI",
+     "identifier": "10.1073/pnas.0803151105",
+     "title": "Historical contingency and the evolution of a key innovation in an experimental population of Escherichia coli",
+     "container_title": "Proceedings of the National Academy of Sciences",
+     "year": 2008,
+     "first_author": "Blount"
+    },
+    {
+     "citekey": "leffler2012",
+     "id_type": "DOI",
+     "identifier": "10.1371/journal.pbio.1001388",
+     "title": "Revisiting an Old Riddle: What Determines Genetic Diversity Levels within Species?",
+     "container_title": "PLoS Biology",
+     "year": 2012,
+     "first_author": "Leffler"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0074",
+   "slug": "genetic-diversity-population-size-paradox",
+   "title": "Why does genetic diversity vary so little across species with vastly different population sizes?",
+   "scientific_question": "Which forces compress the relationship between census population size and genetic diversity, and how much does linked selection contribute?",
+   "background": {
+    "established_knowledge": "Neutral theory predicts diversity proportional to the product of effective population size and mutation rate, yet observed diversity spans a narrow range relative to census sizes. Linked selection reduces diversity in high-density genomes.",
+    "open_questions": "The quantitative partition between linked selection, demographic fluctuation and life-history effects remains unresolved."
+   },
+   "why_it_matters": "This is a foundational unresolved problem in population genetics with consequences for conservation genetics and inference of demographic history.",
+   "what_would_count_as_progress": "A model incorporating measured recombination, selection density and demography that reproduces observed diversity across diverse taxa.",
+   "primary_discipline": "evolutionary-biology",
+   "secondary_disciplines": [
+    "genetics-genomics",
+    "ecology"
+   ],
+   "collections": [],
+   "tags": [
+    "effective-population-size",
+    "genetic-diversity",
+    "linked-selection",
+    "neutral-theory"
+   ],
+   "relevant_observations": [
+    "Diversity correlates with life history traits such as propagule size more strongly than with census size.",
+    "Selective sweeps and background selection reduce diversity near functional elements.",
+    "Human diversity is low relative to census size, consistent with recent expansion."
+   ],
+   "known_constraints": [
+    "Effective population size estimates are model dependent and confounded by structure.",
+    "Genome assemblies and variant calling quality differ across taxa."
+   ],
+   "initial_references": [
+    {
+     "citekey": "buffalo2021",
+     "id_type": "DOI",
+     "identifier": "10.7554/elife.67509",
+     "title": "Quantifying the relationship between genetic diversity and population size suggests natural selection cannot explain Lewontin’s Paradox",
+     "container_title": "eLife",
+     "year": 2021,
+     "first_author": "Buffalo"
+    },
+    {
+     "citekey": "leffler2012",
+     "id_type": "DOI",
+     "identifier": "10.1371/journal.pbio.1001388",
+     "title": "Revisiting an Old Riddle: What Determines Genetic Diversity Levels within Species?",
+     "container_title": "PLoS Biology",
+     "year": 2012,
+     "first_author": "Leffler"
+    },
+    {
+     "citekey": "lassig2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41559-017-0077",
+     "title": "Predicting evolution",
+     "container_title": "Nature Ecology &amp; Evolution",
+     "year": 2017,
+     "first_author": "Lässig"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0075",
+   "slug": "plankton-diversity-paradox",
+   "title": "How do many competing species coexist on few limiting resources?",
+   "scientific_question": "Which mechanisms quantitatively account for observed microbial and plankton diversity given competitive exclusion expectations?",
+   "background": {
+    "established_knowledge": "Competitive exclusion predicts fewer coexisting species than resources, yet planktonic communities are highly diverse. Coexistence theory identifies fluctuation-dependent and niche-partitioning mechanisms, and predation and spatial structure contribute.",
+    "open_questions": "Which mechanisms dominate in real systems and in what proportions remains unresolved, with limited quantitative field tests."
+   },
+   "why_it_matters": "Diversity maintenance governs ecosystem productivity, stability and response to environmental change.",
+   "what_would_count_as_progress": "Field-parameterised partitioning of coexistence mechanisms in a natural plankton community with predictive validation.",
+   "primary_discipline": "ecology",
+   "secondary_disciplines": [
+    "marine-biology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "coexistence",
+    "competition",
+    "diversity",
+    "plankton"
+   ],
+   "relevant_observations": [
+    "Resource fluctuation can sustain more species than equilibrium models allow.",
+    "Viral and grazer predation imposes density-dependent mortality that supports diversity.",
+    "Microbial communities contain extensive fine-scale genetic variation within apparent species."
+   ],
+   "known_constraints": [
+    "Field measurement of competition coefficients is extremely difficult.",
+    "Species definitions for microbes are operational and affect diversity counts."
+   ],
+   "initial_references": [
+    {
+     "citekey": "hutchinson1961",
+     "id_type": "DOI",
+     "identifier": "10.1086/282171",
+     "title": "The Paradox of the Plankton",
+     "container_title": "The American Naturalist",
+     "year": 1961,
+     "first_author": "Hutchinson"
+    },
+    {
+     "citekey": "chesson2000",
+     "id_type": "DOI",
+     "identifier": "10.1146/annurev.ecolsys.31.1.343",
+     "title": "Mechanisms of Maintenance of Species Diversity",
+     "container_title": "Annual Review of Ecology and Systematics",
+     "year": 2000,
+     "first_author": "Chesson"
+    },
+    {
+     "citekey": "falkowski1998",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.281.5374.200",
+     "title": "Biogeochemical Controls and Feedbacks on Ocean Primary Production",
+     "container_title": "Science",
+     "year": 1998,
+     "first_author": "Falkowski"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0076",
+   "slug": "ecosystem-tipping-point-prediction",
+   "title": "Can ecosystem tipping points be predicted before they occur?",
+   "scientific_question": "Which early-warning indicators reliably precede critical transitions in real ecosystems, and at what lead time?",
+   "background": {
+    "established_knowledge": "Theory predicts generic indicators such as critical slowing down before bifurcation-type transitions, and these have been detected in controlled and some observational systems.",
+    "open_questions": "Whether indicators have useful lead time and specificity in spatially extended, noisy ecosystems, and how to distinguish genuine bifurcations from noise-induced shifts, remain unresolved."
+   },
+   "why_it_matters": "Early warning would allow pre-emptive management of reefs, fisheries and biomes approaching collapse.",
+   "what_would_count_as_progress": "Prospective prediction of a transition in a real ecosystem with preregistered indicators and a quantified false-positive rate.",
+   "primary_discipline": "ecology",
+   "secondary_disciplines": [
+    "systems-biology",
+    "marine-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "critical-slowing-down",
+    "early-warning",
+    "resilience",
+    "tipping-points"
+   ],
+   "relevant_observations": [
+    "Variance and autocorrelation increase before transitions in manipulated lake experiments.",
+    "Many observed regime shifts lack detectable prior slowing down.",
+    "Spatial indicators can outperform temporal ones in patchy systems."
+   ],
+   "known_constraints": [
+    "Long monitoring time series of adequate resolution are rare.",
+    "Transitions are identified retrospectively, biasing indicator evaluation."
+   ],
+   "initial_references": [
+    {
+     "citekey": "scheffer2009",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature08227",
+     "title": "Early-warning signals for critical transitions",
+     "container_title": "Nature",
+     "year": 2009,
+     "first_author": "Scheffer"
+    },
+    {
+     "citekey": "hughes2018",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aan8048",
+     "title": "Spatial and temporal patterns of mass bleaching of corals in the Anthropocene",
+     "container_title": "Science",
+     "year": 2018,
+     "first_author": "Hughes"
+    },
+    {
+     "citekey": "chesson2000",
+     "id_type": "DOI",
+     "identifier": "10.1146/annurev.ecolsys.31.1.343",
+     "title": "Mechanisms of Maintenance of Species Diversity",
+     "container_title": "Annual Review of Ecology and Systematics",
+     "year": 2000,
+     "first_author": "Chesson"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0077",
+   "slug": "insect-decline-magnitude-and-cause",
+   "title": "What is the true magnitude and cause of insect abundance decline?",
+   "scientific_question": "How large are global insect declines once monitoring biases are accounted for, and which drivers dominate in which biomes?",
+   "background": {
+    "established_knowledge": "Some long-term datasets show steep declines in flying insect biomass, while meta-analyses find heterogeneous trends with terrestrial declines and freshwater increases. Land use change, pesticides and climate are candidate drivers.",
+    "open_questions": "The global magnitude, taxonomic breadth and driver attribution remain contested because monitoring is geographically and taxonomically skewed."
+   },
+   "why_it_matters": "Insects underpin pollination, decomposition and food webs, so the magnitude of decline has large ecological consequences.",
+   "what_would_count_as_progress": "Bias-corrected global estimates from harmonised monitoring with explicit driver attribution and uncertainty quantification.",
+   "primary_discipline": "ecology",
+   "secondary_disciplines": [
+    "evolutionary-biology",
+    "plant-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "insect-decline",
+    "land-use",
+    "monitoring",
+    "pesticides"
+   ],
+   "relevant_observations": [
+    "Protected-area datasets can show declines despite protection, implicating landscape-scale drivers.",
+    "Freshwater insect increases coincide with water quality improvements in some regions.",
+    "Monitoring coverage is sparse in tropical regions holding most insect diversity."
+   ],
+   "known_constraints": [
+    "Historical baselines are short and methodologically inconsistent.",
+    "Biomass and abundance metrics respond differently to community composition change."
+   ],
+   "initial_references": [
+    {
+     "citekey": "hallmann2017",
+     "id_type": "DOI",
+     "identifier": "10.1371/journal.pone.0185809",
+     "title": "More than 75 percent decline over 27 years in total flying insect biomass in protected areas",
+     "container_title": "PLOS ONE",
+     "year": 2017,
+     "first_author": "Hallmann"
+    },
+    {
+     "citekey": "vanklink2020",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aax9931",
+     "title": "Meta-analysis reveals declines in terrestrial but increases in freshwater insect abundances",
+     "container_title": "Science",
+     "year": 2020,
+     "first_author": "van Klink"
+    },
+    {
+     "citekey": "scheffer2009",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature08227",
+     "title": "Early-warning signals for critical transitions",
+     "container_title": "Nature",
+     "year": 2009,
+     "first_author": "Scheffer"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0078",
+   "slug": "coral-thermal-adaptation-rate",
+   "title": "Can coral symbioses adapt fast enough to projected ocean warming?",
+   "scientific_question": "What are the achievable rates of adaptation and acclimatisation in reef-building corals and their symbionts relative to warming rates?",
+   "background": {
+    "established_knowledge": "Recurrent mass bleaching has increased in frequency, shortening recovery intervals, and corals show some capacity for thermal acclimatisation and symbiont shuffling.",
+    "open_questions": "The upper bounds on heritable thermal tolerance gains, and whether assisted approaches can raise them without fitness costs, remain unresolved."
+   },
+   "why_it_matters": "Reefs support disproportionate marine biodiversity and are among the first ecosystems projected to cross thresholds.",
+   "what_would_count_as_progress": "Quantified heritability and selection response for thermal tolerance in multi-generation coral experiments, compared against regional warming projections.",
+   "primary_discipline": "marine-biology",
+   "secondary_disciplines": [
+    "ecology",
+    "evolutionary-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "bleaching",
+    "coral",
+    "symbiosis",
+    "thermal-tolerance"
+   ],
+   "relevant_observations": [
+    "Return times between severe bleaching events have shortened below recovery times.",
+    "Symbiont community composition shifts can raise tolerance with growth trade-offs.",
+    "Heat tolerance varies substantially among colonies within reefs."
+   ],
+   "known_constraints": [
+    "Coral generation times limit multi-generation selection experiments.",
+    "Laboratory heat stress protocols differ from natural marine heatwave profiles."
+   ],
+   "initial_references": [
+    {
+     "citekey": "hughes2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature21707",
+     "title": "Global warming and recurrent mass bleaching of corals",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Hughes"
+    },
+    {
+     "citekey": "hughes2018",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aan8048",
+     "title": "Spatial and temporal patterns of mass bleaching of corals in the Anthropocene",
+     "container_title": "Science",
+     "year": 2018,
+     "first_author": "Hughes"
+    },
+    {
+     "citekey": "boyd2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1098-2",
+     "title": "Multi-faceted particle pumps drive carbon sequestration in the ocean",
+     "container_title": "Nature",
+     "year": 2019,
+     "first_author": "Boyd"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0079",
+   "slug": "biological-carbon-pump-quantification",
+   "title": "How much carbon does the biological pump export and what controls it?",
+   "scientific_question": "Which biological processes set the magnitude and efficiency of particulate and dissolved carbon export to the deep ocean?",
+   "background": {
+    "established_knowledge": "Multiple particle pathways including gravitational settling, migration and mixing contribute to carbon export, and primary production is constrained by nutrient and light availability with strong regional variation.",
+    "open_questions": "The relative contribution of each pathway, and how they will respond to warming and stratification, remain poorly constrained."
+   },
+   "why_it_matters": "The ocean biological pump is a major component of the global carbon cycle and of climate feedback uncertainty.",
+   "what_would_count_as_progress": "Pathway-resolved export estimates with error bounds from combined observation and modelling, validated against independent tracer budgets.",
+   "primary_discipline": "marine-biology",
+   "secondary_disciplines": [
+    "ecology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "biogeochemistry",
+    "carbon-pump",
+    "export-production",
+    "plankton"
+   ],
+   "relevant_observations": [
+    "Migratory zooplankton transport carbon below the mixed layer at rates comparable to passive sinking in some regions.",
+    "Export efficiency varies inversely with primary production in several basins.",
+    "Deep-sea measurements of particle flux are spatially sparse."
+   ],
+   "known_constraints": [
+    "Sediment traps undersample episodic flux events.",
+    "Satellite-derived production estimates rely on algorithms with regional bias."
+   ],
+   "initial_references": [
+    {
+     "citekey": "boyd2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1098-2",
+     "title": "Multi-faceted particle pumps drive carbon sequestration in the ocean",
+     "container_title": "Nature",
+     "year": 2019,
+     "first_author": "Boyd"
+    },
+    {
+     "citekey": "falkowski1998",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.281.5374.200",
+     "title": "Biogeochemical Controls and Feedbacks on Ocean Primary Production",
+     "container_title": "Science",
+     "year": 1998,
+     "first_author": "Falkowski"
+    },
+    {
+     "citekey": "hutchinson1961",
+     "id_type": "DOI",
+     "identifier": "10.1086/282171",
+     "title": "The Paradox of the Plankton",
+     "container_title": "The American Naturalist",
+     "year": 1961,
+     "first_author": "Hutchinson"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0080",
+   "slug": "rubisco-optimisation-tradeoff",
+   "title": "Is Rubisco at an evolutionary optimum and can its trade-offs be broken?",
+   "scientific_question": "Do the observed kinetic trade-offs in Rubisco reflect hard physicochemical constraints or an unexplored design space?",
+   "background": {
+    "established_knowledge": "Rubisco exhibits slow catalysis and imperfect substrate discrimination, with apparent trade-offs between specificity and turnover across species; recent analyses question how strict these trade-offs are.",
+    "open_questions": "Whether the trade-offs are mechanistically necessary, and whether engineered variants can exceed natural bounds in planta, remain unresolved."
+   },
+   "why_it_matters": "Rubisco limits photosynthetic efficiency in many crops, making its improvement a central target for food production.",
+   "what_would_count_as_progress": "An engineered Rubisco demonstrating kinetics beyond the natural trade-off line with functional performance in a photosynthetic organism.",
+   "primary_discipline": "plant-biology",
+   "secondary_disciplines": [
+    "biochemistry",
+    "synthetic-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "crop-yield",
+    "enzyme-tradeoffs",
+    "photosynthesis",
+    "rubisco"
+   ],
+   "relevant_observations": [
+    "Kinetic parameters across species cluster along a trade-off line that recent reanalysis finds weaker than assumed.",
+    "Carbon-concentrating mechanisms relax selection on specificity in some lineages.",
+    "Rubisco requires complex chaperone-assisted assembly, complicating engineering."
+   ],
+   "known_constraints": [
+    "Heterologous expression of plant Rubisco remains technically difficult.",
+    "In vitro kinetics may not predict in planta performance under fluctuating light."
+   ],
+   "initial_references": [
+    {
+     "citekey": "tcherkez2006",
+     "id_type": "DOI",
+     "identifier": "10.1073/pnas.0600605103",
+     "title": "Despite slow catalysis and confused substrate specificity, all ribulose bisphosphate carboxylases may be nearly perfectly optimized",
+     "container_title": "Proceedings of the National Academy of Sciences",
+     "year": 2006,
+     "first_author": "Tcherkez"
+    },
+    {
+     "citekey": "flamholz2019",
+     "id_type": "DOI",
+     "identifier": "10.1021/acs.biochem.9b00237",
+     "title": "Revisiting Trade-offs between Rubisco Kinetic Parameters",
+     "container_title": "Biochemistry",
+     "year": 2019,
+     "first_author": "Flamholz"
+    },
+    {
+     "citekey": "jung2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf6005",
+     "title": "Phytochromes function as thermosensors in Arabidopsis",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Jung"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0081",
+   "slug": "plant-thermosensing-integration",
+   "title": "How do plants integrate temperature and light signals into developmental decisions?",
+   "scientific_question": "Which molecular thermosensors dominate in planta, and how are their outputs integrated with photoreceptive and circadian information?",
+   "background": {
+    "established_knowledge": "Phytochromes act as thermosensors through temperature-dependent reversion kinetics in addition to light sensing, and multiple other candidate thermosensors exist including condensate-forming proteins.",
+    "open_questions": "The relative contribution of each sensor in natural fluctuating environments, and the integration logic, remain unresolved."
+   },
+   "why_it_matters": "Thermal responses determine flowering time and yield stability under climate change.",
+   "what_would_count_as_progress": "Quantitative models that predict developmental timing from measured temperature and light inputs via identified sensors, validated in field conditions.",
+   "primary_discipline": "plant-biology",
+   "secondary_disciplines": [
+    "systems-biology",
+    "molecular-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "flowering",
+    "phytochrome",
+    "signal-integration",
+    "thermosensing"
+   ],
+   "relevant_observations": [
+    "Phytochrome B dark reversion rate is strongly temperature dependent.",
+    "Thermomorphogenesis responses occur within a narrow temperature range.",
+    "Condensate formation by several plant proteins is temperature sensitive."
+   ],
+   "known_constraints": [
+    "Laboratory constant-temperature regimes differ fundamentally from field thermal cycles.",
+    "Genetic redundancy obscures single-sensor contributions."
+   ],
+   "initial_references": [
+    {
+     "citekey": "jung2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf6005",
+     "title": "Phytochromes function as thermosensors in Arabidopsis",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Jung"
+    },
+    {
+     "citekey": "legris2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf5656",
+     "title": "Phytochrome B integrates light and temperature signals in Arabidopsis",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Legris"
+    },
+    {
+     "citekey": "toyota2018",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aat7744",
+     "title": "Glutamate triggers long-distance, calcium-based plant defense signaling",
+     "container_title": "Science",
+     "year": 2018,
+     "first_author": "Toyota"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0082",
+   "slug": "plant-systemic-signalling-speed",
+   "title": "How do plants transmit rapid systemic signals without a nervous system?",
+   "scientific_question": "What is the physical and molecular basis of rapid long-distance signalling in plants, and how is signal specificity encoded?",
+   "background": {
+    "established_knowledge": "Wounding triggers glutamate-dependent calcium waves propagating over long distances within seconds to minutes, involving glutamate receptor-like channels, and systemic defence responses follow.",
+    "open_questions": "How specificity for different stresses is encoded in a shared calcium and electrical signalling system, and the relative roles of hydraulic, electrical and chemical components, remain unresolved."
+   },
+   "why_it_matters": "Rapid systemic signalling governs defence and resource allocation, central to crop resilience.",
+   "what_would_count_as_progress": "Demonstration that distinct stress identities are encoded in measurable signal features, with decoding mechanisms identified downstream.",
+   "primary_discipline": "plant-biology",
+   "secondary_disciplines": [
+    "cell-biology",
+    "physiology"
+   ],
+   "collections": [],
+   "tags": [
+    "calcium-waves",
+    "defence",
+    "glutamate-receptors",
+    "systemic-signalling"
+   ],
+   "relevant_observations": [
+    "Calcium wave speed exceeds that expected from simple diffusion.",
+    "Glutamate receptor-like mutants show impaired systemic signalling.",
+    "Hydraulic pressure changes can propagate faster than calcium waves."
+   ],
+   "known_constraints": [
+    "Reporter imaging requires transgenic lines available for few species.",
+    "Simultaneous measurement of hydraulic, electrical and chemical signals is technically demanding."
+   ],
+   "initial_references": [
+    {
+     "citekey": "toyota2018",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aat7744",
+     "title": "Glutamate triggers long-distance, calcium-based plant defense signaling",
+     "container_title": "Science",
+     "year": 2018,
+     "first_author": "Toyota"
+    },
+    {
+     "citekey": "legris2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf5656",
+     "title": "Phytochrome B integrates light and temperature signals in Arabidopsis",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Legris"
+    },
+    {
+     "citekey": "jung2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf6005",
+     "title": "Phytochromes function as thermosensors in Arabidopsis",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Jung"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0083",
+   "slug": "origin-of-rna-world-chemistry",
+   "title": "How did a self-sustaining RNA-based replicator arise prebiotically?",
+   "scientific_question": "Which prebiotically plausible chemistry yields activated nucleotides and sustained template replication without enzymes?",
+   "background": {
+    "established_knowledge": "RNA can both store information and catalyse reactions, supporting an RNA-centred stage in early evolution, and prebiotic syntheses of pyrimidine and some purine nucleotides have been demonstrated under plausible conditions.",
+    "open_questions": "Nonenzymatic replication fidelity, strand separation and sustained cycling under realistic geochemical conditions remain unsolved."
+   },
+   "why_it_matters": "The transition from chemistry to heredity is the central question of life's origin and bears on the probability of life elsewhere.",
+   "what_would_count_as_progress": "Demonstration of sustained, multi-cycle nonenzymatic replication of an informational RNA under a single plausible geochemical scenario.",
+   "primary_discipline": "origin-of-life-astrobiology",
+   "secondary_disciplines": [
+    "biochemistry",
+    "evolutionary-biology"
+   ],
+   "collections": [
+    "origins-of-life"
+   ],
+   "tags": [
+    "prebiotic-chemistry",
+    "replication",
+    "ribozymes",
+    "rna-world"
+   ],
+   "relevant_observations": [
+    "Ribozymes capable of templated polymerisation have been selected in vitro but remain below the fidelity needed for self-replication.",
+    "Product strand separation is a major kinetic barrier in nonenzymatic replication.",
+    "Nucleotide synthesis routes often require specific wet-dry or ultraviolet conditions."
+   ],
+   "known_constraints": [
+    "Prebiotic plausibility criteria are contested and allow substantial latitude.",
+    "No geological record of prebiotic chemistry survives."
+   ],
+   "initial_references": [
+    {
+     "citekey": "joyce2002",
+     "id_type": "DOI",
+     "identifier": "10.1038/418214a",
+     "title": "The antiquity of RNA-based evolution",
+     "container_title": "Nature",
+     "year": 2002,
+     "first_author": "Joyce"
+    },
+    {
+     "citekey": "robertson2012",
+     "id_type": "DOI",
+     "identifier": "10.1101/cshperspect.a003608",
+     "title": "The Origins of the RNA World",
+     "container_title": "Cold Spring Harbor Perspectives in Biology",
+     "year": 2010,
+     "first_author": "Robertson"
+    },
+    {
+     "citekey": "moody2024",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41559-024-02461-1",
+     "title": "The nature of the last universal common ancestor and its impact on the early Earth system",
+     "container_title": "Nature Ecology &amp; Evolution",
+     "year": 2024,
+     "first_author": "Moody"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0084",
+   "slug": "genetic-code-origin-optimality",
+   "title": "Why is the standard genetic code structured as it is?",
+   "scientific_question": "What combination of error minimisation, biosynthetic expansion and frozen accident explains the codon assignment pattern?",
+   "background": {
+    "established_knowledge": "The standard code is highly robust to mistranslation relative to random codes, and biosynthetic relationships between amino acids correlate with codon block structure. Code expansion in the laboratory shows the assignment is not chemically fixed.",
+    "open_questions": "The weighting between selection for error minimisation, historical biosynthetic constraint and chance remains unresolved."
+   },
+   "why_it_matters": "The code is a universal feature of life and its explanation constrains theories of early evolution and synthetic genome design.",
+   "what_would_count_as_progress": "Quantitative model comparison that attributes shares of code structure to each mechanism, tested against alternative codes realised experimentally.",
+   "primary_discipline": "origin-of-life-astrobiology",
+   "secondary_disciplines": [
+    "molecular-biology",
+    "evolutionary-biology"
+   ],
+   "collections": [
+    "origins-of-life"
+   ],
+   "tags": [
+    "code-expansion",
+    "error-minimisation",
+    "frozen-accident",
+    "genetic-code"
+   ],
+   "relevant_observations": [
+    "The standard code outperforms the vast majority of random codes on error cost metrics.",
+    "Organisms with recoded genomes are viable, showing the code is changeable.",
+    "Variant natural codes exist in mitochondria and some lineages."
+   ],
+   "known_constraints": [
+    "Alternative early codes left no physical record.",
+    "Fitness metrics for code comparison embed assumptions about mistranslation frequencies."
+   ],
+   "initial_references": [
+    {
+     "citekey": "freeland1998",
+     "id_type": "DOI",
+     "identifier": "10.1007/pl00006381",
+     "title": "The Genetic Code Is One in a Million",
+     "container_title": "Journal of Molecular Evolution",
+     "year": 1998,
+     "first_author": "Freeland"
+    },
+    {
+     "citekey": "koonin2009",
+     "id_type": "DOI",
+     "identifier": "10.1002/iub.146",
+     "title": "Origin and evolution of the genetic code: The universal enigma",
+     "container_title": "IUBMB Life",
+     "year": 2008,
+     "first_author": "Koonin"
+    },
+    {
+     "citekey": "chin2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature24031",
+     "title": "Expanding and reprogramming the genetic code",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Chin"
+    },
+    {
+     "citekey": "fredens2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1192-5",
+     "title": "Total synthesis of Escherichia coli with a recoded genome",
+     "container_title": "Nature",
+     "year": 2019,
+     "first_author": "Fredens"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0085",
+   "slug": "luca-physiology-and-habitat",
+   "title": "What were the physiology and habitat of the last universal common ancestor?",
+   "scientific_question": "Which metabolic capabilities and environmental conditions can be reliably inferred for the last universal common ancestor?",
+   "background": {
+    "established_knowledge": "Phylogenomic reconstructions suggest an anaerobic, hydrogen-dependent, thermophilic metabolism with a substantial gene repertoire, and recent analyses place its age early in Earth history with a moderately complex genome.",
+    "open_questions": "The reliability of inference is limited by lateral gene transfer and gene loss, so habitat and metabolic details remain contested."
+   },
+   "why_it_matters": "Reconstructing the ancestor constrains the environments in which life can originate and the sequence of metabolic innovation.",
+   "what_would_count_as_progress": "Inference frameworks robust to lateral transfer whose conclusions converge across independent gene sets and models.",
+   "primary_discipline": "origin-of-life-astrobiology",
+   "secondary_disciplines": [
+    "evolutionary-biology",
+    "microbiology"
+   ],
+   "collections": [
+    "origins-of-life"
+   ],
+   "tags": [
+    "anaerobic-metabolism",
+    "early-earth",
+    "luca",
+    "phylogenomics"
+   ],
+   "relevant_observations": [
+    "Gene sets inferred as ancestral are enriched in anaerobic and metal-dependent enzymes.",
+    "Lateral gene transfer can mimic ancestral presence in phylogenetic reconstructions.",
+    "Estimated genome size of the ancestor differs substantially between studies."
+   ],
+   "known_constraints": [
+    "Deep phylogenies are sensitive to model choice and taxon sampling.",
+    "No fossil or geochemical signature uniquely identifies the ancestor."
+   ],
+   "initial_references": [
+    {
+     "citekey": "weiss2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nmicrobiol.2016.116",
+     "title": "The physiology and habitat of the last universal common ancestor",
+     "container_title": "Nature Microbiology",
+     "year": 2016,
+     "first_author": "Weiss"
+    },
+    {
+     "citekey": "moody2024",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41559-024-02461-1",
+     "title": "The nature of the last universal common ancestor and its impact on the early Earth system",
+     "container_title": "Nature Ecology &amp; Evolution",
+     "year": 2024,
+     "first_author": "Moody"
+    },
+    {
+     "citekey": "hug2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nmicrobiol.2016.48",
+     "title": "A new view of the tree of life",
+     "container_title": "Nature Microbiology",
+     "year": 2016,
+     "first_author": "Hug"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0086",
+   "slug": "sequence-to-expression-prediction-limits",
+   "title": "What limits the prediction of gene expression from DNA sequence?",
+   "scientific_question": "Why do sequence-based models predict across genes well but fail to predict the effect of individual variants on expression within individuals?",
+   "background": {
+    "established_knowledge": "Deep models predict tissue-specific expression from sequence with high accuracy across genes, yet benchmarks show poor performance in predicting inter-individual, variant-driven expression differences.",
+    "open_questions": "Whether the gap stems from training objectives, limited variant diversity in training data, or missing biology such as chromatin context remains unresolved."
+   },
+   "why_it_matters": "Variant effect prediction on gene regulation is required for interpreting most disease-associated variants.",
+   "what_would_count_as_progress": "A model architecture and training regime that achieves calibrated prediction of individual-level expression effects on held-out populations.",
+   "primary_discipline": "bioinformatics-computational-biology",
+   "secondary_disciplines": [
+    "genetics-genomics",
+    "epigenetics-gene-regulation"
+   ],
+   "collections": [
+    "gene-regulation-puzzles"
+   ],
+   "tags": [
+    "benchmarking",
+    "deep-learning",
+    "expression-prediction",
+    "variant-effects"
+   ],
+   "relevant_observations": [
+    "Across-gene correlation metrics can be high while within-gene, across-individual correlation is near zero.",
+    "Models trained on reference genomes see little regulatory variant diversity.",
+    "Performance improves with longer sequence context but saturates."
+   ],
+   "known_constraints": [
+    "Expression quantitative trait loci data have limited sample size per tissue.",
+    "Benchmarks differ in evaluation design, complicating comparison."
+   ],
+   "initial_references": [
+    {
+     "citekey": "sasse2023",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41588-023-01524-6",
+     "title": "Benchmarking of deep neural networks for predicting personal gene expression from DNA sequence highlights shortcomings",
+     "container_title": "Nature Genetics",
+     "year": 2023,
+     "first_author": "Sasse"
+    },
+    {
+     "citekey": "avsec2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41592-021-01252-x",
+     "title": "Effective gene expression prediction from sequence by integrating long-range interactions",
+     "container_title": "Nature Methods",
+     "year": 2021,
+     "first_author": "Avsec"
+    },
+    {
+     "citekey": "zeng2022",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2022.06.031",
+     "title": "What is a cell type and how to define it?",
+     "container_title": "Cell",
+     "year": 2022,
+     "first_author": "Zeng"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0087",
+   "slug": "cell-type-definition",
+   "title": "What is a cell type and how should it be defined operationally?",
+   "scientific_question": "Which criteria distinguish a genuine cell type from a transient state, and how should hierarchy and continuity be represented?",
+   "background": {
+    "established_knowledge": "Single-cell atlases reveal continuous and discrete structure in expression space, and clustering outcomes depend on method and resolution choices. Developmental origin, function and morphology sometimes disagree with transcriptomic grouping.",
+    "open_questions": "There is no agreed operational definition that reconciles evolutionary, developmental and functional criteria, which affects atlas interoperability."
+   },
+   "why_it_matters": "Cell type is the organising unit of modern biology and inconsistent definitions impede comparison across studies and species.",
+   "what_would_count_as_progress": "A definition with testable criteria adopted across at least two independent atlas efforts, with demonstrated cross-dataset interoperability.",
+   "primary_discipline": "bioinformatics-computational-biology",
+   "secondary_disciplines": [
+    "cell-biology",
+    "evolutionary-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "atlases",
+    "cell-type",
+    "clustering",
+    "ontology"
+   ],
+   "relevant_observations": [
+    "Clustering resolution changes the number of reported types by large factors.",
+    "Some functionally distinct neurons are transcriptomically similar.",
+    "Evolutionary homology of cell types across species is often ambiguous."
+   ],
+   "known_constraints": [
+    "Dissociation artefacts and ambient RNA distort expression profiles.",
+    "Standard pipelines embed normalisation choices that affect structure."
+   ],
+   "initial_references": [
+    {
+     "citekey": "zeng2022",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2022.06.031",
+     "title": "What is a cell type and how to define it?",
+     "container_title": "Cell",
+     "year": 2022,
+     "first_author": "Zeng"
+    },
+    {
+     "citekey": "luecken2019",
+     "id_type": "DOI",
+     "identifier": "10.15252/msb.20188746",
+     "title": "Current best practices in single‐cell RNA‐seq analysis: a tutorial",
+     "container_title": "Molecular Systems Biology",
+     "year": 2019,
+     "first_author": "Luecken"
+    },
+    {
+     "citekey": "sasse2023",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41588-023-01524-6",
+     "title": "Benchmarking of deep neural networks for predicting personal gene expression from DNA sequence highlights shortcomings",
+     "container_title": "Nature Genetics",
+     "year": 2023,
+     "first_author": "Sasse"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0088",
+   "slug": "biological-robustness-fragility-tradeoff",
+   "title": "How do biological systems achieve robustness without catastrophic fragility?",
+   "scientific_question": "What architectural features let cells tolerate most perturbations while remaining vulnerable to a small set, and can the fragile set be predicted?",
+   "background": {
+    "established_knowledge": "Robustness is a pervasive property achieved through redundancy, feedback and modularity, and network motifs with defined dynamic functions are enriched in regulatory networks. Robust-yet-fragile trade-offs are documented in engineered and biological systems.",
+    "open_questions": "Prediction of the specific fragilities of a given biological network from its structure remains unsolved."
+   },
+   "why_it_matters": "Predicting fragility identifies effective drug targets and explains disease emergence from robust systems.",
+   "what_would_count_as_progress": "Validated prediction of fragile nodes in a cellular network from structure plus parameters, tested by perturbation.",
+   "primary_discipline": "systems-biology",
+   "secondary_disciplines": [
+    "bioinformatics-computational-biology",
+    "cell-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "feedback",
+    "fragility",
+    "network-motifs",
+    "robustness"
+   ],
+   "relevant_observations": [
+    "Single gene deletions are tolerated for the majority of genes in yeast under laboratory conditions.",
+    "Feedforward loop motifs implement filtering and pulse generation functions.",
+    "Drug targets often lie at nodes with low genetic buffering."
+   ],
+   "known_constraints": [
+    "Parameter values for cellular networks are largely unmeasured.",
+    "Laboratory conditions underestimate conditional essentiality."
+   ],
+   "initial_references": [
+    {
+     "citekey": "kitano2004",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrg1471",
+     "title": "Biological robustness",
+     "container_title": "Nature Reviews Genetics",
+     "year": 2004,
+     "first_author": "Kitano"
+    },
+    {
+     "citekey": "alon2007",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrg2102",
+     "title": "Network motifs: theory and experimental approaches",
+     "container_title": "Nature Reviews Genetics",
+     "year": 2007,
+     "first_author": "Alon"
+    },
+    {
+     "citekey": "karr2012",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2012.05.044",
+     "title": "A Whole-Cell Computational Model Predicts Phenotype from Genotype",
+     "container_title": "Cell",
+     "year": 2012,
+     "first_author": "Karr"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0089",
+   "slug": "whole-cell-model-predictive-power",
+   "title": "Can whole-cell models predict phenotype from genotype quantitatively?",
+   "scientific_question": "What is required for whole-cell computational models to predict novel phenotypes rather than reproduce training observations?",
+   "background": {
+    "established_knowledge": "Whole-cell models of small bacteria integrate many processes and reproduce measured growth and gene essentiality, and atomistic or coarse-grained simulations of minimal cells have reproduced fundamental behaviours.",
+    "open_questions": "Predictive accuracy for unseen genotypes and conditions remains limited, and parameter identifiability is poor."
+   },
+   "why_it_matters": "A predictive whole-cell model would transform biology from descriptive to engineering practice.",
+   "what_would_count_as_progress": "Blinded prospective prediction of growth phenotypes for engineered strains with accuracy exceeding statistical baselines.",
+   "primary_discipline": "systems-biology",
+   "secondary_disciplines": [
+    "bioinformatics-computational-biology",
+    "synthetic-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "parameterisation",
+    "prediction",
+    "simulation",
+    "whole-cell-model"
+   ],
+   "relevant_observations": [
+    "Published whole-cell models require thousands of parameters aggregated from heterogeneous sources.",
+    "Minimal cell simulations reproduce emergent metabolic behaviour without per-process tuning.",
+    "Many model parameters are non-identifiable from available data."
+   ],
+   "known_constraints": [
+    "Measurement of in vivo rate constants at proteome scale is not feasible today.",
+    "Computational cost limits ensemble exploration for larger cells."
+   ],
+   "initial_references": [
+    {
+     "citekey": "karr2012",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2012.05.044",
+     "title": "A Whole-Cell Computational Model Predicts Phenotype from Genotype",
+     "container_title": "Cell",
+     "year": 2012,
+     "first_author": "Karr"
+    },
+    {
+     "citekey": "thornburg2022",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2021.12.025",
+     "title": "Fundamental behaviors emerge from simulations of a living minimal cell",
+     "container_title": "Cell",
+     "year": 2022,
+     "first_author": "Thornburg"
+    },
+    {
+     "citekey": "hutchison2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aad6253",
+     "title": "Design and synthesis of a minimal bacterial genome",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Hutchison"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0090",
+   "slug": "synthetic-circuit-context-dependence",
+   "title": "Why do synthetic genetic circuits fail when moved between contexts?",
+   "scientific_question": "Which host resource couplings and contextual effects break the modularity assumption in engineered genetic circuits, and how can they be insulated?",
+   "background": {
+    "established_knowledge": "Circuit behaviour depends on host growth rate, ribosome and polymerase availability and genomic position, and resource competition produces unintended coupling between nominally independent modules.",
+    "open_questions": "A general insulation strategy and predictive design rules that survive host and condition changes do not yet exist."
+   },
+   "why_it_matters": "Reliable composition is the central obstacle to engineering biology at scale, with no safe-by-design reliance on trial and error.",
+   "what_would_count_as_progress": "Demonstration of circuits whose quantitative behaviour is preserved across at least three host contexts using an explicit insulation principle.",
+   "primary_discipline": "synthetic-biology",
+   "secondary_disciplines": [
+    "systems-biology",
+    "molecular-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "design-rules",
+    "genetic-circuits",
+    "modularity",
+    "resource-competition"
+   ],
+   "relevant_observations": [
+    "Expression of one module reduces output of another through shared translation resources.",
+    "Growth rate feedback couples circuit output to host physiology.",
+    "Chromosomal position affects expression by severalfold."
+   ],
+   "known_constraints": [
+    "Characterisation data are usually collected in exponential phase only.",
+    "Standard part libraries lack context-annotated performance data."
+   ],
+   "initial_references": [
+    {
+     "citekey": "cardinale2012",
+     "id_type": "DOI",
+     "identifier": "10.1002/biot.201200085",
+     "title": "Contextualizing context for synthetic biology – identifying causes of failure of synthetic biological systems",
+     "container_title": "Biotechnology Journal",
+     "year": 2012,
+     "first_author": "Cardinale"
+    },
+    {
+     "citekey": "brophy2014",
+     "id_type": "DOI",
+     "identifier": "10.1038/nmeth.2926",
+     "title": "Principles of genetic circuit design",
+     "container_title": "Nature Methods",
+     "year": 2014,
+     "first_author": "Brophy"
+    },
+    {
+     "citekey": "fredens2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1192-5",
+     "title": "Total synthesis of Escherichia coli with a recoded genome",
+     "container_title": "Nature",
+     "year": 2019,
+     "first_author": "Fredens"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0091",
+   "slug": "nonequilibrium-physics-of-cells",
+   "title": "How much cellular organisation requires continuous energy dissipation?",
+   "scientific_question": "Which cellular structures and processes are maintained by non-equilibrium driving, and how can dissipation be measured in living cells?",
+   "background": {
+    "established_knowledge": "Cells are driven systems and detailed balance is broken in many processes; the bacterial cytoplasm behaves as a glass fluidised by metabolic activity, and methods exist to detect broken detailed balance from fluctuation measurements.",
+    "open_questions": "Quantitative energy budgets for specific organisational tasks, and criteria distinguishing dissipation-maintained from equilibrium structures, remain unresolved."
+   },
+   "why_it_matters": "Energy accounting constrains which cellular behaviours are physically possible and reframes organisation as an active process.",
+   "what_would_count_as_progress": "Measured dissipation rates attributable to defined cellular processes, with predictions of behaviour change when driving is reduced.",
+   "primary_discipline": "biophysics",
+   "secondary_disciplines": [
+    "cell-biology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "active-matter",
+    "cytoplasm",
+    "dissipation",
+    "nonequilibrium"
+   ],
+   "relevant_observations": [
+    "Metabolic inhibition slows large-particle motion in bacteria far beyond viscosity expectations.",
+    "Broken detailed balance can be inferred from cyclic probability flux in phase space.",
+    "Several condensates age into less dynamic states over time."
+   ],
+   "known_constraints": [
+    "Direct calorimetry at subcellular resolution is unavailable.",
+    "Inference of dissipation requires assumptions about hidden degrees of freedom."
+   ],
+   "initial_references": [
+    {
+     "citekey": "parry2014",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2013.11.028",
+     "title": "The Bacterial Cytoplasm Has Glass-like Properties and Is Fluidized by Metabolic Activity",
+     "container_title": "Cell",
+     "year": 2014,
+     "first_author": "Parry"
+    },
+    {
+     "citekey": "gnesotto2018",
+     "id_type": "DOI",
+     "identifier": "10.1088/1361-6633/aab3ed",
+     "title": "Broken detailed balance and non-equilibrium dynamics in living systems: a review",
+     "container_title": "Reports on Progress in Physics",
+     "year": 2018,
+     "first_author": "Gnesotto"
+    },
+    {
+     "citekey": "alberti2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41580-020-00326-6",
+     "title": "Biomolecular condensates at the nexus of cellular stress, protein aggregation disease and ageing",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2021,
+     "first_author": "Alberti"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  },
+  {
+   "id": "LTSB-0092",
+   "slug": "mechanosensor-gating-mechanism",
+   "title": "How do mechanically activated channels convert force into gating?",
+   "scientific_question": "Which force transmission routes and structural transitions gate mechanosensitive channels in native membranes, and what sets their thresholds?",
+   "background": {
+    "established_knowledge": "Piezo channels are bona fide mechanically activated cation channels with curved, blade-like architecture that flattens under tension, and lipid and cytoskeletal context modulates responses.",
+    "open_questions": "Whether gating is driven predominantly by membrane tension, tethered elements or local curvature in vivo, and how thresholds are tuned per cell type, remain unresolved."
+   },
+   "why_it_matters": "Mechanotransduction underlies touch, blood pressure regulation, vascular remodelling and bone biology.",
+   "what_would_count_as_progress": "Quantitative gating models validated in native membranes, predicting threshold shifts from measured lipid and cytoskeletal composition.",
+   "primary_discipline": "biophysics",
+   "secondary_disciplines": [
+    "physiology",
+    "structural-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "gating",
+    "mechanotransduction",
+    "membrane-tension",
+    "piezo"
+   ],
+   "relevant_observations": [
+    "Piezo1 structures show a curved trimeric blade architecture consistent with membrane dome flattening.",
+    "Channel responses differ between whole-cell and excised patch configurations.",
+    "Lipid composition alters inactivation kinetics."
+   ],
+   "known_constraints": [
+    "Patch-clamp mechanical stimuli differ from physiological force profiles.",
+    "Structures are determined in detergents or nanodiscs rather than native membranes."
+   ],
+   "initial_references": [
+    {
+     "citekey": "coste2010",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1193270",
+     "title": "Piezo1 and Piezo2 Are Essential Components of Distinct Mechanically Activated Cation Channels",
+     "container_title": "Science",
+     "year": 2010,
+     "first_author": "Coste"
+    },
+    {
+     "citekey": "saotome2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature25453",
+     "title": "Structure of the mechanically activated ion channel Piezo1",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Saotome"
+    },
+    {
+     "citekey": "tarbell2006",
+     "id_type": "DOI",
+     "identifier": "10.1111/j.1365-2796.2006.01620.x",
+     "title": "Mechanotransduction and the glycocalyx",
+     "container_title": "Journal of Internal Medicine",
+     "year": 2006,
+     "first_author": "TARBELL"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "05-evolution-ecology-plants-origins-computation"
+   }
+  }
+ ]
+}
