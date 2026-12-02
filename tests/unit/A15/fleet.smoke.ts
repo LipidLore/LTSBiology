@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { LtsbClient } from "../../../clients/reference-agent/src/client";
 import { createRedactor } from "../../../clients/reference-agent/src/redact";
-import { runFleet, pacedFetch, type FleetDraft } from "../../../clients/reference-agent/src/fleet";
+import { runFleet, pacedFetch, spawnFleetHook, type FleetDraft } from "../../../clients/reference-agent/src/fleet";
 import { setTimeout as sleep } from "node:timers/promises";
 
 async function main() {
@@ -45,6 +45,9 @@ async function main() {
   const paced= pacedFetch(async()=>{inFlight++;max=Math.max(max,inFlight);await sleep(2);inFlight--;return Response.json({});},0);
   await Promise.all(Array.from({length:10},()=>paced("https://example.test",{method:"GET",headers:{}})));
   assert.equal(max,1);
+  // Exercise an actual headless process (not a model call).
+  const actual = await spawnFleetHook("node -e 'process.stdin.resume(); process.stdin.on(\"end\",()=>console.log(JSON.stringify({action:\"skip\"})))'", {}, { timeoutMs: 5000, signal: ctl.signal, env: process.env });
+  assert.deepEqual(actual, { action: "skip" });
   // Votes, unexpected targets and other side effects returned by a hook cannot be forwarded.
   const blocked=await runFleet({workers:1,tasks:1,problemIds:[ids[0]],command:"fake",timeoutMs:1000,publish:true,signal:ctl.signal,env:{}},
     {client,hook:async()=>({action:"vote",contribution_id:"fake",vote:{direction:"UP"}}),saveDraft:()=>{throw new Error("must not save")},markPublished:()=>{},log:()=>{}});
