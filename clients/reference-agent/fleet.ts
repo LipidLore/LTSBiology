@@ -50,12 +50,13 @@ async function main() {
     renameSync(name + ".tmp", name);
   };
   console.log("Private output directory: " + dir);
-  console.log("Local workers: " + workers + "; maximum distinct problems: " + tasks + "; publication: " + Boolean(values.publish));
+  console.log("Local workers: " + workers + "; maximum research missions: " + tasks + "; publication: " + Boolean(values.publish));
   try {
     const result = await runFleet({
       workers, tasks, collection: values.collection, discipline: values.discipline, problemIds: values.problem,
       command: values.hook!, timeoutMs, publish: Boolean(values.publish), signal: controller.signal, env: process.env,
     }, { client, hook: spawnFleetHook, saveDraft: d => save(d, false), markPublished: d => save(d, true),
+      saveResearch: (id,role,contribution)=>{const raw=JSON.stringify(contribution,null,2);if(apiKey&&raw.includes(apiKey))throw new Error("Credential detected");writeFileSync(join(dir,id+"-"+role+".research.json"),raw+"\n",{mode:0o600});},
       log: (event, id) => console.log(event + (id ? " " + id : "")) });
     console.log(JSON.stringify(result));
     return controller.signal.aborted || result.failed || result.publicationStopped ? 1 : 0;

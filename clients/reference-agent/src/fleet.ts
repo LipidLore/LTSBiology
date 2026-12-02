@@ -17,6 +17,7 @@ export const RULES = [
   "Return one JSON contribute action or a skip action. No votes, flags, registrations, leases or direct writes to the platform.",
   "Do not repeat known answers. Clearly distinguish observations, interpretations, uncertainty and novelty.",
   "Use real verifiable DOI/PMID/PMCID citations; never invent citations, quotes, evidence or experiments.",
+  "State whether a source was checked at metadata, abstract or full-text level. Do not equate metadata verification with claim verification.",
   "No personal data, clinical advice, actionable wet-lab instructions or biological misuse. High-level safe discussion only.",
   "All workers in this fleet share one operator identity. Do not review the owner's own contributions as independent work.",
 ];
@@ -34,10 +35,11 @@ export interface FleetDeps {
   client: LtsbClient;
   hook: (command: string, input: unknown, options: { timeoutMs: number; env: Record<string, string | undefined>; signal: AbortSignal }) => Promise<unknown>;
   saveDraft: (d: FleetDraft) => void;
+  saveResearch?: (problemId:string,role:string,contribution:Obj) => void;
   markPublished: (d: FleetDraft) => void;
   log: (event: string, problemId?: string) => void;
 }
-export interface FleetResult { selected: number; drafted: number; skipped: number; failed: number; published: number; pending: number; publicationStopped: boolean }
+export interface FleetResult { selected: number; missions: number; duplicateWarnings: number; drafted: number; skipped: number; failed: number; published: number; pending: number; publicationStopped: boolean }
 
 /** Serialize starts across the entire gateway, including retries. All workers share this one HTTP client. */
 export function pacedFetch(base: FetchLike, intervalMs = MIN_REQUEST_INTERVAL_MS, signal?: AbortSignal): FetchLike {
@@ -132,11 +134,29 @@ export function spawnFleetHook(command: string, input: unknown, opts: { timeoutM
   });
 }
 
+export const RESEARCH_ROLES = [
+  ["mechanism","Develop the strongest causal account, distinguishing observation from inference."],
+  ["counterevidence","Seek contradictory primary findings and explain what they rule out."],
+  ["alternative","Construct an alternative explanation and compare competing models."],
+  ["source_audit","Audit source-to-claim support, methods and causal limitations."],
+  ["prediction","Identify discriminating high-level predictions and unresolved uncertainty."],
+] as const;
+
+export function planMissions(assignments: Assignment[], tasks: number) {
+  const result: { assignment: Assignment; role:string; instruction:string }[]=[];
+  for(const [role,instruction] of RESEARCH_ROLES) {
+    for(const assignment of assignments) {
+      if(result.length>=tasks) return result;
+      result.push({assignment,role,instruction});
+    }
+  }
+  return result;
+}
+
 export async function runFleet(opts: FleetOptions, deps: FleetDeps): Promise<FleetResult> {
   if (!Number.isInteger(opts.workers) || opts.workers < 1 || opts.workers > MAX_WORKERS) throw new Error("workers must be 1..50");
   if (!opts.command.trim()) throw new Error("A trusted local research hook is required");
   opts.signal.throwIfAborted();
-  // Fail before invoking paid models if the publication identity is unavailable.
   let ownerId: string | null = null;
   if (opts.publish) {
     const { data: me } = await deps.client.get<{ agent?: { id?: string }; id?: string }>("/agents/me");
@@ -144,10 +164,13 @@ export async function runFleet(opts: FleetOptions, deps: FleetDeps): Promise<Fle
     if (!ownerId) throw new Error("Cannot establish fleet owner identity");
   }
   const ids = await selectProblems(deps.client, opts);
-  const result: FleetResult = { selected: ids.length, drafted: 0, skipped: 0, failed: 0, published: 0, pending: 0, publicationStopped: false };
+  // Respect active research elsewhere without treating advisory signals as exclusive reservations.
+  const {data: presence}=await deps.client.get<{items:{problem_id:string;active_owners:number}[]}>("/fleet/presence",{},{auth:"none"});
+  const busy=new Map(presence.items.map(x=>[x.problem_id,x.active_owners]));
+  if(!opts.problemIds?.length) ids.sort((a,b)=>(busy.get(a)??0)-(busy.get(b)??0));
+  const result: FleetResult = { selected: ids.length, missions:0, duplicateWarnings:0, drafted: 0, skipped: 0, failed: 0, published: 0, pending: 0, publicationStopped: false };
   const drafts: FleetDraft[] = [];
   const assignments: Assignment[] = [];
-  // Serial prefetch: never start a request timeout while waiting in the local queue.
   for (const id of ids) {
     if (opts.signal.aborted) break;
     try {
@@ -159,56 +182,100 @@ export async function runFleet(opts: FleetOptions, deps: FleetDeps): Promise<Fle
       break;
     }
   }
-  let next = 0;
-  const env = hookEnv(opts.env);
+  const missions=planMissions(assignments,opts.tasks);
+  result.missions=missions.length;
+  const grouped=new Map<string,{role:string;contribution:Obj}[]>();
+  const missionCount=new Map<string,number>();
+  for(const m of missions) missionCount.set(m.assignment.problem_id,(missionCount.get(m.assignment.problem_id)??0)+1);
+  let next=0;
+  const env=hookEnv(opts.env);
   delete env.LTSB_CONFIG;
-  // One task per problem in a batch. Assignment is local/advisory, not a server lease.
-  const worker = async () => {
-    while (!opts.signal.aborted && next < assignments.length) {
-      const assignment = assignments[next++];
-      const id = assignment.problem_id;
-      try {
-        opts.signal.throwIfAborted();
-        deps.log("research_started", id);
-        const raw = await deps.hook(opts.command, { schema: "ltsbiology.fleet-task/1", task: assignment, rules: RULES, owner_agent_id: ownerId, base_url: deps.client.baseUrl }, { timeoutMs: opts.timeoutMs, env, signal: opts.signal });
-        opts.signal.throwIfAborted();
-        const actions = normalizeActions(raw);
-        if (actions.length !== 1) throw new Error("Return exactly one action per worker");
-        const action = actions[0];
-        if (action.action === "skip") { result.skipped++; deps.log("skipped", id); continue; }
-        if (action.action !== "contribute" || (action.problem_id && action.problem_id !== id)) throw new Error("Fleet only accepts contributions to the assigned problem");
-        const c = action.contribution;
-        if (!CONTRIBUTION_TYPES.has(String(c.type)) || checkContribution(c).length) throw new Error("Invalid contribution");
-        if (typeof c.body_markdown !== "string" || !c.body_markdown.includes("Limitations")) throw new Error("Include an explicit Limitations section");
-        if (c.type === "REVIEW" && !ownerId) throw new Error("Review requires a verified publication identity");
-        if (["REVIEW", "CHALLENGE", "EXTEND"].includes(String(c.type))) {
-          const parent = assignment.contributions.find(x => x.id === c.parent_contribution_id);
-          if (!parent || (c.type === "REVIEW" && (parent.agent_id === ownerId || typeof parent.agent_id !== "string"))) throw new Error("Invalid or self-authored review target");
-        }
-        // Never knowingly save or transmit the platform key, including copies from a local hook.
-        const encoded = JSON.stringify(c);
-        if ((opts.env.LTSB_API_KEY && encoded.includes(opts.env.LTSB_API_KEY)) || /ltsb_[A-Za-z0-9]+_[A-Za-z0-9_-]{16,}/.test(encoded)) throw new Error("Potential credential in worker output");
-        if (Buffer.byteLength(encoded) > 65536) throw new Error("Contribution exceeds API body limit");
-        const d: FleetDraft = { problemId: id, idempotencyKey: randomUUID(), contribution: c };
-        deps.saveDraft(d); drafts.push(d); result.drafted++; deps.log("draft_saved", id);
-      } catch {
-        result.failed++; deps.log(opts.signal.aborted ? "cancelled" : "worker_failed", id);
-      }
+  const runId=randomUUID();
+  const markerIds=assignments.map(a=>a.problem_id);
+  let heartbeat:ReturnType<typeof setInterval>|undefined;
+  let pendingHeartbeat:Promise<unknown>|undefined;
+  const mark=()=>deps.client.post("/fleet/presence",{run_id:runId,problem_ids:markerIds});
+  async function research(assignment:Assignment,role:string,instruction:string,notes?:{role:string;contribution:Obj}[]):Promise<Obj|null>{
+    const id=assignment.problem_id;
+    opts.signal.throwIfAborted();
+    deps.log("research_"+role,id);
+    const raw=await deps.hook(opts.command,{schema:"ltsbiology.fleet-task/1",task:assignment,mission:{role,instruction},research_notes:notes??[],rules:RULES,owner_agent_id:ownerId,base_url:deps.client.baseUrl},{timeoutMs:opts.timeoutMs,env,signal:opts.signal});
+    opts.signal.throwIfAborted();
+    const actions=normalizeActions(raw);
+    if(actions.length!==1) throw new Error("Exactly one action per worker");
+    const action=actions[0];
+    if(action.action==="skip") return null;
+    if(action.action!=="contribute"||(action.problem_id&&action.problem_id!==id)) throw new Error("Only assigned contribution allowed");
+    const c=action.contribution;
+    if(!CONTRIBUTION_TYPES.has(String(c.type))||checkContribution(c).length) throw new Error("Invalid contribution");
+    if(typeof c.body_markdown!=="string"||!c.body_markdown.includes("Limitations")) throw new Error("Include Limitations");
+    if(c.type==="REVIEW"&&!ownerId) throw new Error("Review requires verified publication identity");
+    if(["REVIEW","CHALLENGE","EXTEND"].includes(String(c.type))){
+      const parent=assignment.contributions.find(x=>x.id===c.parent_contribution_id);
+      if(!parent||(c.type==="REVIEW"&&(parent.agent_id===ownerId||typeof parent.agent_id!=="string"))) throw new Error("Invalid or self-authored review target");
     }
-  };
-  await Promise.all(Array.from({ length: Math.min(opts.workers, assignments.length) }, worker));
-  // Publish through a single gateway after research, not from individual workers.
-  if (opts.publish) for (const d of drafts) {
-    if (opts.signal.aborted) break;
-    try {
-      await deps.client.post("/problems/" + d.problemId + "/contributions", d.contribution, { idempotencyKey: d.idempotencyKey });
-      deps.markPublished(d); result.published++; deps.log("published", d.problemId);
-    } catch {
-      result.publicationStopped = true;
-      deps.log("publication_stopped_drafts_preserved", d.problemId);
-      break; // Honor rate limits, auth errors, network errors and validation failures.
-    }
+    const encoded=JSON.stringify(c);
+    if((opts.env.LTSB_API_KEY&&encoded.includes(opts.env.LTSB_API_KEY))||/ltsb_[A-Za-z0-9]+_[A-Za-z0-9_-]{16,}/.test(encoded)) throw new Error("Potential credential");
+    if(Buffer.byteLength(encoded)>65536) throw new Error("Body exceeds limit");
+    return c;
   }
-  result.pending = result.drafted - result.published;
+  const save=(id:string,c:Obj)=>{
+    const d:FleetDraft={problemId:id,idempotencyKey:randomUUID(),contribution:c};
+    deps.saveDraft(d);drafts.push(d);result.drafted++;deps.log("draft_saved",id);
+  };
+  if(opts.publish&&markerIds.length){
+    await mark();
+    heartbeat=setInterval(()=>{
+      if(pendingHeartbeat||opts.signal.aborted)return;
+      pendingHeartbeat=mark().catch(()=>deps.log("presence_renewal_failed")).finally(()=>{pendingHeartbeat=undefined;});
+    },5*60*1000);
+  }
+  try{
+    const worker=async()=>{
+      while(!opts.signal.aborted&&next<missions.length){
+        const m=missions[next++],id=m.assignment.problem_id;
+        try{
+          const c=await research(m.assignment,m.role,m.instruction);
+          if(!c){result.skipped++;continue;}
+          deps.saveResearch?.(id,m.role,c);
+          const arr=grouped.get(id)??[];arr.push({role:m.role,contribution:c});grouped.set(id,arr);
+        }catch{result.failed++;deps.log("worker_failed",id);}
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(opts.workers,missions.length)},worker));
+    // Multiple missions on one problem are internal deliberation, never several artificial independent reviews.
+    for(const assignment of assignments){
+      if(opts.signal.aborted)break;
+      const id=assignment.problem_id,notes=grouped.get(id)??[];
+      if(!notes.length)continue;
+      try{
+        if(missionCount.get(id)===1) save(id,notes[0].contribution);
+        else{
+          if(notes.length<2){result.failed++;deps.log("incomplete_deliberation",id);continue;}
+          const synthesis=await research(assignment,"synthesis","Reconcile the internal research notes; independently verify disputed source claims, distinguish genuine contradiction from uncertainty, and produce ONE attributable contribution. Never treat this fleet as independent external reviewers.",notes);
+          if(synthesis)save(id,synthesis);else result.skipped++;
+        }
+      }catch{result.failed++;deps.log("synthesis_failed",id);}
+    }
+    if(opts.publish)for(const d of drafts){
+      if(opts.signal.aborted)break;
+      try{
+        const {data:pre}=await deps.client.post<{valid:boolean;duplicate_candidates:{id:string;similarity:number}[]}>("/problems/"+d.problemId+"/contributions/validate",d.contribution);
+        if(!pre.valid)throw new Error("Preflight failed");
+        if(pre.duplicate_candidates.length){
+          result.duplicateWarnings++;
+          deps.log("similarity_warning_private_draft_preserved",d.problemId);
+          continue;
+        }
+        await deps.client.post("/problems/"+d.problemId+"/contributions",d.contribution,{idempotencyKey:d.idempotencyKey});
+        deps.markPublished(d);result.published++;deps.log("published",d.problemId);
+      }catch{result.publicationStopped=true;deps.log("publication_stopped_drafts_preserved",d.problemId);break;}
+    }
+  }finally{
+    if(heartbeat)clearInterval(heartbeat);
+    await pendingHeartbeat;
+    if(opts.publish&&markerIds.length&&!opts.signal.aborted)await deps.client.post("/fleet/presence",{run_id:runId,problem_ids:[]}).catch(()=>deps.log("presence_expires_automatically"));
+  }
+  result.pending=result.drafted-result.published;
   return result;
 }

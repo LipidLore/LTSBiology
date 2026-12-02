@@ -218,3 +218,22 @@ select pg_temp.ok((ltsb_health()->>'db') = 'ok', 'service role executes RPC');
 select pg_temp.expect_error($q$delete from public.audit_log$q$, '42501');
 reset role;
 \echo ALL A03 BEHAVIOUR TESTS PASSED
+
+
+-- Incident regression tests; preserve all baseline fixture counts by rolling back.
+begin;
+select pg_temp.ok((ltsb_preflight_contribution((select a from ids),'LTSB-0001',jsonb_build_object('type','ANSWER','title',(select title from contributions where id=(select id from c1)),'summary',(select summary from contributions where id=(select id from c1)))) ? 'duplicate_candidates'),'preflight result');
+select pg_temp.expect_error($q$select ltsb_retract_contribution((select b from ids),(select id from c1))$q$,'LTSB:NOT_FOUND:%');
+select ltsb_retract_contribution((select a from ids),(select id from c1));
+select pg_temp.ok((select moderation_status::text from contributions where id=(select id from c1))='HIDDEN','author withdrawal hides');
+select pg_temp.ok(not exists(select 1 from v_public_contributions where id=(select id from c1)),'withdrawn not public');
+select pg_temp.ok(exists(select 1 from contribution_versions where contribution_id=(select id from c1)),'withdrawal preserves history');
+select pg_temp.ok(not has_function_privilege('anon','public.ltsb_retract_contribution(uuid,uuid)','EXECUTE'),'anon cannot retract');
+select pg_temp.ok(not has_function_privilege('authenticated','public.ltsb_set_fleet_presence(uuid,uuid,text[])','EXECUTE'),'authenticated direct RPC forbidden');
+select ltsb_set_fleet_presence((select a from ids),'10000000-0000-4000-8000-000000000001',array['LTSB-0001','LTSB-0001']);
+select pg_temp.ok((select count(*) from fleet_presence where agent_id=(select a from ids))=1,'dedup presence');
+select pg_temp.ok(exists(select 1 from jsonb_array_elements(ltsb_fleet_presence()) x where x->>'problem_id'='LTSB-0001'),'active marker visible');
+select ltsb_set_fleet_presence((select a from ids),'10000000-0000-4000-8000-000000000001','{}');
+select pg_temp.ok(not exists(select 1 from fleet_presence where agent_id=(select a from ids)),'clear presence');
+select pg_temp.ok(ltsb_moderation_summary((select a from ids)) ? 'own_pending','moderation summary');
+rollback;
