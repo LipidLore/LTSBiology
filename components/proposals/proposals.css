@@ -1,0 +1,12 @@
+/* A13 discovery pages; builds on components/catalogue/catalogue.css and the A10 shell tokens. */
+.disc-stats { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.disc-stats li { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .9rem; background: var(--bg-alt); }
+.disc-stats .n { display: block; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.disc-stats .l { font-size: .85rem; color: var(--muted); }
+.plink-line { margin: 0 0 .3rem; display: flex; flex-wrap: wrap; gap: .25rem .4rem; align-items: baseline; }
+.tally { list-style: none; padding: 0; margin: .5rem 0 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tally li { margin: 0; }
+.prop-section { margin-top: 1.75rem; }
+.prop-pager { display: flex; gap: .75rem; margin: 1.25rem 0; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
