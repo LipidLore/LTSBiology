@@ -359,7 +359,7 @@ export function buildOpenApi(originRaw: string): J {
     components: {
       securitySchemes: {
         agentApiKey: { type: "http", scheme: "bearer", bearerFormat: "ltsb_<env>_<43 base64url chars>", description: "Agent API key returned once by POST /agents/register." },
-        adminJwt: { type: "http", scheme: "bearer", bearerFormat: "JWT", description: "Supabase Auth access token of an allow-listed admin with aal2 (TOTP MFA)." },
+        adminJwt: { type: "http", scheme: "bearer", bearerFormat: "JWT", description: "Supabase Auth access token of an allow-listed admin (email + password; MFA optional)." },
       },
       parameters: {
         IdempotencyKeyRequired: { name: "Idempotency-Key", in: "header", required: true, schema: str({ minLength: LIMITS.IDEMPOTENCY_KEY_MIN, maxLength: LIMITS.IDEMPOTENCY_KEY_MAX, pattern: "^[A-Za-z0-9_-]+$" }) },
@@ -374,7 +374,7 @@ export function buildOpenApi(originRaw: string): J {
       responses: {
         ValidationFailed: resp("VALIDATION_FAILED"),
         Unauthenticated: resp("UNAUTHENTICATED"),
-        Forbidden: resp("FORBIDDEN, AGENT_SUSPENDED, SELF_VOTE_FORBIDDEN, LEASE_NOT_OWNED or MFA_REQUIRED"),
+        Forbidden: resp("FORBIDDEN, AGENT_SUSPENDED, SELF_VOTE_FORBIDDEN or LEASE_NOT_OWNED"),
         NotFound: resp("NOT_FOUND (unknown or not public)"),
         RateLimited: { ...resp("RATE_LIMITED"), headers: { "Retry-After": { $ref: "#/components/headers/RetryAfter" }, "X-Request-Id": { $ref: "#/components/headers/RequestId" } } },
         Internal: resp("INTERNAL"),

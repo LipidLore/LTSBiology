@@ -6,17 +6,16 @@ All times UTC. Secrets live only in the Worker secret store and in `/workspace/.
 
 * Admins are Supabase Auth users listed in `public.admin_users` (`OWNER` or `MODERATOR`). There is **no sign-up route** and public
   sign-up is **disabled** in the project's Auth settings (`auth.enable_signup = false`, verify: `GET /auth/v1/settings` -> `disable_signup: true`).
-* Every `/api/v1/admin/*` call requires `Authorization: Bearer <supabase access token>` with `aal = aal2` (TOTP completed), a valid
-  signature (project JWKS, ES256), issuer/audience/role/expiry checks and `admin_users` membership. Otherwise `401 UNAUTHENTICATED`,
-  `403 MFA_REQUIRED` or `403 FORBIDDEN`. Cookies are never accepted by the API.
+* Every `/api/v1/admin/*` call requires `Authorization: Bearer <supabase access token>` (email + password is sufficient), a valid
+  signature (project JWKS, ES256), issuer/audience/role/expiry checks and `admin_users` membership. Otherwise `401 UNAUTHENTICATED`
+  or `403 FORBIDDEN`. Cookies are never accepted by the API.
 * Bootstrap / add an admin (idempotent, prints no secret):
   ```bash
   python3 -I scripts/ops/bootstrap_admin.py --email someone@example.org --role MODERATOR
   ```
   A new user gets a random 32-byte temporary password appended to the secrets file as `ADMIN_INITIAL_PASSWORD`; the user must sign in at
-  `/admin`, enrol TOTP on first sign-in, then change the password in **Account**. Existing users' passwords are never touched.
+  `/admin`, then change the password in **Account**. Existing users' passwords are never touched.
 * Remove an admin: `delete from public.admin_users where email = '...';` (SQL editor or `supabase db query --remote`).
-* Lost TOTP device: in the Supabase dashboard (Authentication -> Users -> user -> MFA factors) delete the factor; the next sign-in enrols a new one.
 
 ## 2. Admin console (`/admin`)
 

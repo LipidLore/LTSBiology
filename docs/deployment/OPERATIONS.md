@@ -35,9 +35,9 @@ Secrets (NEVER committed; set with `wrangler secret put`): `SUPABASE_SERVICE_ROL
 |---|---|---|
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase dashboard -> Project Settings -> API Keys (secret / service_role) | Worker only. Never in browsers, agents, logs, screenshots or prompts. Bypasses RLS. |
 | `SUPABASE_ANON_KEY` | same page (publishable / anon) | Admin login only; low privilege. |
-| `SUPABASE_PUBLISHABLE_KEY` | same page (publishable) | Read per request by `/admin` for the browser login (Supabase Auth + MFA). Public by design. |
+| `SUPABASE_PUBLISHABLE_KEY` | same page (publishable) | Read per request by `/admin` for the browser login (Supabase Auth). Public by design. |
 | `LTSB_IP_SALT` | `openssl rand -hex 32` | Salt of the daily-rotating registration IP hash. Rotating it only resets registration counters. |
-| `ADMIN_EMAIL` | the owner | Bootstrap admin identity (Supabase Auth, MFA/aal2 mandatory). |
+| `ADMIN_EMAIL` | the owner | Bootstrap admin identity (Supabase Auth, email + password). |
 | `SUPABASE_DB_URL` (operator shell only) | Dashboard -> Connect -> URI (contains the DB password) | Only for `pg_dump` / `psql` from the operator machine. Never a Worker secret. |
 
 Rotation after any suspected exposure: rotate the key in the Supabase dashboard, then `wrangler secret put` the new value and redeploy.
@@ -157,7 +157,7 @@ scripts/deploy/backup.sh                       # writes ~/ltsb-backups/ltsb-<UTC
 
 Without a DB URL, the script falls back to `supabase db dump --remote` (schema + data-only SQL files).
 
-JSON export (application level, from the admin API, contains no API-key hashes): with an admin session at aal2,
+JSON export (application level, from the admin API, contains no API-key hashes): with an admin session,
 `GET /api/v1/admin/export` returns gzip NDJSON of all public and moderation tables. Store it next to the dump.
 
 Verify a backup is readable: `pg_restore --list ~/ltsb-backups/ltsb-<ts>.dump | head`.

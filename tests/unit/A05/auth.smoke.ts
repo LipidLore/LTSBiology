@@ -214,8 +214,10 @@ async function main() {
   t("admin: aal2 OWNER ok", ok.kind === "admin" && ok.userId === adminId && ok.role === "OWNER" && ok.aal === "aal2" && ok.email === "lipidlore@gmail.com");
   await authenticateAdmin(adminReq(good));
   t("admin: JWKS cached", jwksFetches === 1);
-  t("admin: aal1 -> MFA_REQUIRED", (await code(authenticateAdmin(adminReq(await es256(kp.privateKey, H, claims(adminId, { aal: "aal1" })))))) === "MFA_REQUIRED");
-  t("admin: no aal claim -> MFA_REQUIRED", (await code(authenticateAdmin(adminReq(await es256(kp.privateKey, H, claims(adminId, { aal: undefined })))))) === "MFA_REQUIRED");
+  const aal1ok = await authenticateAdmin(adminReq(await es256(kp.privateKey, H, claims(adminId, { aal: "aal1" }))));
+  t("admin: aal1 OWNER ok", aal1ok.kind === "admin" && aal1ok.userId === adminId && aal1ok.role === "OWNER" && aal1ok.aal === "aal1");
+  const noAal = await authenticateAdmin(adminReq(await es256(kp.privateKey, H, claims(adminId, { aal: undefined }))));
+  t("admin: no aal claim accepted as aal1", noAal.kind === "admin" && noAal.aal === "aal1");
   t("admin: non-admin aal2 -> FORBIDDEN", (await code(authenticateAdmin(adminReq(await es256(kp.privateKey, H, claims(strangerId)))))) === "FORBIDDEN");
   t("admin: moderator ok", (await authenticateAdmin(adminReq(await es256(kp.privateKey, H, claims(modId))))).role === "MODERATOR");
   t("admin: moderator ownerOnly -> FORBIDDEN", (await code(authenticateAdmin(adminReq(await es256(kp.privateKey, H, claims(modId))), { ownerOnly: true }))) === "FORBIDDEN");
@@ -236,7 +238,7 @@ async function main() {
   const hsGood = await hs256(env.SUPABASE_JWT_SECRET, { alg: "HS256", typ: "JWT" }, claims(adminId));
   t("admin: HS256 with secret ok", (await code(authenticateAdmin(adminReq(hsGood)))) === "OK");
   t("admin: HS256 wrong secret -> UNAUTHENTICATED", (await code(authenticateAdmin(adminReq(await hs256("wrong-secret", { alg: "HS256" }, claims(adminId)))))) === "UNAUTHENTICATED");
-  t("admin: HS256 aal1 -> MFA_REQUIRED", (await code(authenticateAdmin(adminReq(await hs256(env.SUPABASE_JWT_SECRET, { alg: "HS256" }, claims(adminId, { aal: "aal1" })))))) === "MFA_REQUIRED");
+  t("admin: HS256 aal1 ok", (await code(authenticateAdmin(adminReq(await hs256(env.SUPABASE_JWT_SECRET, { alg: "HS256" }, claims(adminId, { aal: "aal1" })))))) === "OK");
   delete env.SUPABASE_JWT_SECRET;
   t("admin: HS256 without secret -> remote validation rejects", (await code(authenticateAdmin(adminReq(hsGood)))) === "UNAUTHENTICATED");
 

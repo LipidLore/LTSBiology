@@ -1,18 +1,18 @@
 "use client";
 /**
  * LTSBiology admin console (task A16). Client-only: nothing admin-related is rendered on the server.
- * Sign-in = Supabase Auth email + password, then TOTP MFA (enrol on first sign-in, verify afterwards). Only an `aal2`
- * session reaches the panels, and every panel call goes to /api/v1/admin/* with `Authorization: Bearer`, where the
- * server re-verifies the JWT, aal2 and admin_users membership. No sign-up exists.
+ * Sign-in = Supabase Auth email + password. Every panel call goes to /api/v1/admin/* with `Authorization: Bearer`,
+ * where the server re-verifies the JWT and admin_users membership. No sign-up exists. MFA is optional and is not
+ * required to reach the dashboard.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { makeAuth, tokenAal, type Enrollment, type Session } from "./supabaseAuth";
+import { makeAuth, type Session } from "./supabaseAuth";
 import { AdminApiProvider, type AdminApi } from "./api";
 import Panels from "./Panels";
 
 const STORE = "ltsb_admin_session";
 
-type Stage = { s: "signin" } | { s: "enroll"; aal1: Session; enrollment: Enrollment } | { s: "verify"; aal1: Session; factorId: string } | { s: "ready"; session: Session; me: { email: string | null; role: string } };
+type Stage = { s: "signin" } | { s: "ready"; session: Session; me: { email: string | null; role: string } };
 
 export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl: string | null; publishableKey: string | null }) {
   const auth = useMemo(() => (supabaseUrl && publishableKey ? makeAuth({ url: supabaseUrl, publishableKey }) : null), [supabaseUrl, publishableKey]);
@@ -40,7 +40,7 @@ export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl:
     setStage({ s: "ready", session, me: { email: body.email, role: body.role } });
   }, []);
 
-  // Resume an aal2 session from this tab (sessionStorage only: closing the tab signs out).
+  // Resume a session from this tab (sessionStorage only: closing the tab signs out).
   useEffect(() => {
     if (!auth) return;
     const raw = sessionStorage.getItem(STORE);
@@ -49,7 +49,6 @@ export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl:
       try {
         let s = JSON.parse(raw) as Session;
         if (s.expires_at - 60 < Date.now() / 1000) s = await auth.refresh(s.refresh_token);
-        if (tokenAal(s.access_token) !== "aal2") throw new Error("MFA required");
         await enter(s);
       } catch {
         sessionStorage.removeItem(STORE);
@@ -57,7 +56,7 @@ export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl:
     })();
   }, [auth, enter]);
 
-  // Keep the session fresh (refresh 2 minutes before expiry). A refreshed token keeps aal2.
+  // Keep the session fresh (refresh 2 minutes before expiry).
   useEffect(() => {
     if (stage.s !== "ready" || !auth) return;
     const id = setInterval(async () => {
@@ -106,23 +105,6 @@ export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl:
     setError(null); setBusy(true);
     try {
       const s = await auth!.signIn(String(f.get("email") ?? "").trim(), String(f.get("password") ?? ""));
-      const factors = await auth!.factors(s.access_token);
-      const verified = factors.find((x) => x.status === "verified");
-      if (verified) { setStage({ s: "verify", aal1: s, factorId: verified.id }); return; }
-      for (const stale of factors.filter((x) => x.status === "unverified")) await auth!.unenroll(s.access_token, stale.id).catch(() => null);
-      setStage({ s: "enroll", aal1: s, enrollment: await auth!.enroll(s.access_token) });
-    } catch (err) { fail(err); } finally { setBusy(false); }
-  }
-
-  async function onCode(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (stage.s !== "enroll" && stage.s !== "verify") return;
-    const code = String(new FormData(e.currentTarget).get("code") ?? "").replace(/\s+/g, "");
-    setError(null); setBusy(true);
-    try {
-      const factorId = stage.s === "enroll" ? stage.enrollment.id : stage.factorId;
-      const s = await auth!.verify(stage.aal1.access_token, factorId, code);
-      if (tokenAal(s.access_token) !== "aal2") throw new Error("MFA verification did not complete.");
       await enter(s);
     } catch (err) { fail(err); } finally { setBusy(false); }
   }
@@ -133,7 +115,7 @@ export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl:
       {stage.s === "signin" ? (
         <section className="section" aria-labelledby="signin-h">
           <h2 id="signin-h">Administrator sign-in</h2>
-          <p className="muted">Restricted to allow-listed administrators. Two-factor authentication (TOTP) is mandatory. There is no public registration.</p>
+          <p className="muted">Restricted to allow-listed administrators. There is no public registration.</p>
           <form className="admin-form" onSubmit={onSignIn}>
             <label>Email<input name="email" type="email" autoComplete="username" required /></label>
             <label>Password<input name="password" type="password" autoComplete="current-password" required minLength={8} /></label>
@@ -141,35 +123,10 @@ export default function AdminApp({ supabaseUrl, publishableKey }: { supabaseUrl:
           </form>
         </section>
       ) : null}
-      {stage.s === "enroll" ? (
-        <section className="section" aria-labelledby="enroll-h">
-          <h2 id="enroll-h">Set up two-factor authentication</h2>
-          <p>Scan this code with an authenticator app (1Password, Authy, Google Authenticator…), then enter the 6-digit code.</p>
-          {/* qr_code is an SVG data URI generated by Supabase Auth for this enrolment. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="admin-qr" src={stage.enrollment.qr_code} alt="TOTP enrolment QR code" />
-          <p className="small">Manual setup key: <span className="admin-secret">{stage.enrollment.secret}</span></p>
-          <form className="admin-form" onSubmit={onCode}>
-            <label>6-digit code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" required /></label>
-            <button className="btn primary" type="submit" disabled={busy}>Verify and continue</button>
-          </form>
-          <p><button className="btn small" type="button" onClick={signOut}>Cancel</button></p>
-        </section>
-      ) : null}
-      {stage.s === "verify" ? (
-        <section className="section" aria-labelledby="verify-h">
-          <h2 id="verify-h">Two-factor authentication</h2>
-          <form className="admin-form" onSubmit={onCode}>
-            <label>6-digit code from your authenticator<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" required autoFocus /></label>
-            <button className="btn primary" type="submit" disabled={busy}>Verify</button>
-          </form>
-          <p><button className="btn small" type="button" onClick={signOut}>Cancel</button></p>
-        </section>
-      ) : null}
       {stage.s === "ready" ? (
         <AdminApiProvider value={api}>
           <div className="admin-bar">
-            <span>Signed in as <strong>{stage.me.email ?? "administrator"}</strong> · role <strong>{stage.me.role}</strong> · MFA verified</span>
+            <span>Signed in as <strong>{stage.me.email ?? "administrator"}</strong> · role <strong>{stage.me.role}</strong></span>
             <button className="btn small" type="button" onClick={signOut}>Sign out</button>
           </div>
           <Panels role={stage.me.role} />

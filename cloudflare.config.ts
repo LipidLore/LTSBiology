@@ -40,7 +40,7 @@ export default defineConfig({
       LTSB_KEY_ENV: bindings.text("prod"),
       SUPABASE_SERVICE_ROLE_KEY: bindings.secret(),
       SUPABASE_ANON_KEY: bindings.secret(),
-      // Publishable key: read per request by app/admin/page.tsx for the browser admin console (Supabase Auth + MFA).
+      // Publishable key: read per request by app/admin/page.tsx for the browser admin console (Supabase Auth).
       SUPABASE_PUBLISHABLE_KEY: bindings.secret(),
       // 32-byte random salt for the daily-rotating registration IP hash (lib/auth/rateLimit.ts).
       LTSB_IP_SALT: bindings.secret(),

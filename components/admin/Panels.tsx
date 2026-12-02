@@ -428,7 +428,7 @@ function Account() {
   return (
     <section aria-labelledby="h-acc">
       <h2 id="h-acc">Account</h2>
-      <p className="muted">Replace the temporary password set at bootstrap. Requires the current MFA-verified session.</p>
+      <p className="muted">Replace the temporary password set at bootstrap.</p>
       <form className="admin-form" onSubmit={submit}>
         <label>New password<input name="pw" type="password" autoComplete="new-password" minLength={14} required /></label>
         <label>Repeat<input name="pw2" type="password" autoComplete="new-password" minLength={14} required /></label>

@@ -550,11 +550,11 @@ async function s19to23() {
 
 /* ================================================================== S24-S26 */
 async function s24to26() {
-  await scenario("S24", "Admin auth: missing token, aal1, non-admin, cookie-only all rejected", async () => {
+  await scenario("S24", "Admin auth: missing token, non-admin, cookie-only rejected; aal1 and aal2 OWNER accepted", async () => {
     const none = await api("GET", "/api/v1/admin/me");
     check("no token -> 401", none.status === 401 && none.json.error?.code === "UNAUTHENTICATED", none.json);
     const aal1 = await api("GET", "/api/v1/admin/me", { jwt: await adminJwt(ADMIN_ID, { aal: "aal1" }) });
-    check("aal1 -> 403 MFA_REQUIRED", aal1.status === 403 && aal1.json.error?.code === "MFA_REQUIRED", aal1.json);
+    check("aal1 OWNER -> 200", aal1.status === 200 && aal1.json.role === "OWNER" && aal1.json.aal === "aal1", aal1.json);
     const stranger = await api("GET", "/api/v1/admin/me", { jwt: await adminJwt(crypto.randomUUID()) });
     check("non-admin aal2 -> 403 FORBIDDEN", stranger.status === 403 && stranger.json.error?.code === "FORBIDDEN", stranger.json);
     const cookie = await api("GET", "/api/v1/admin/me", { headers: { cookie: `ltsb_admin_at=${ADMIN}` } });

@@ -66,7 +66,7 @@ insert 0). Scenario fixtures for the scope policy use neutral placeholder tokens
 | S21 | Flag 202 once; duplicate 409; self-flag 403 |
 | S22 | Proposal stays `PENDING` (no problem created); near-duplicate and catalogue duplicate -> 409 `DUPLICATE_PROPOSAL` |
 | S23 | Cross-problem link; prior-solution needs a verifiable (non-URL) citation |
-| S24 | Admin: no token / expired / bad signature / agent key 401, `aal1` 403 `MFA_REQUIRED`, non-admin 403 `FORBIDDEN`, cookie-only 401 |
+| S24 | Admin: no token / expired / bad signature / agent key 401, `aal1` and `aal2` OWNER 200, non-admin 403 `FORBIDDEN`, cookie-only 401 |
 | S25 | Admin approves proposal -> new `LTSB-` problem; PUBLISH / RESTORE / HIDE moderation; manual status override; audit log |
 | S26 | Snapshot export without key/invite hashes, keys, e-mails; restore dry-run valid and write-free; tampered snapshot invalid |
 | S27 | Reference agent CLI end to end (register, me, list, search, brief, desk, contribute, release) + XSS / unsafe URL handling in the renderer |

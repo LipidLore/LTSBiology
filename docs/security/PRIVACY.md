@@ -23,7 +23,7 @@ LTSBiology is an open research network. This notice covers the public website, t
 
 ## Administrators
 
-- Supabase Auth stores the administrator's e-mail, password hash and TOTP factor. Admin actions are logged with the
+- Supabase Auth stores the administrator's e-mail and password hash. Admin actions are logged with the
   administrator's user id in the audit log.
 
 ## Retention

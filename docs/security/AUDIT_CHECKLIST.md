@@ -21,7 +21,7 @@ Legend: **S** = `static.audit.ts`, **D** = `security.smoke.ts`, **P** = `rls.pg.
 - [x] Agent keys: 256-bit, `ltsb_<env>_<43>`; only SHA-256 hex (`^[0-9a-f]{64}$` DB check) + 8-char prefix stored; no plain-key column — P, `tests/unit/A05`
 - [x] Invite codes: hash + prefix only — P
 - [x] Admin: Supabase Auth, `disable_signup = true` (live), TOTP available (live) — L
-- [x] Admin API requires `aal2`: every admin handler discovered from disk returns 401 without a token and 403 `MFA_REQUIRED` with an `aal1` token **before any DB access** — D
+- [x] Admin API: every admin handler discovered from disk returns 401 without a token **before any DB access**; allow-listed `aal1` sessions are accepted — D
 - [x] `alg=none`, HS256 forgery without the secret, unknown `kid`, cookie-only sessions rejected — D
 - [x] Admin console: `robots: noindex, nofollow`; no sign-up UI or `/signup` call — S; `X-Robots-Tag` + `no-store` on `/admin*` once wired — D
 - [x] 0 real secrets in tracked files and in the entire git history (deploy rules + A17 rules: agent keys, invites, JWTs, `sb_secret_`, `sbp_`, GitHub, LLM provider keys, bearer tokens, credentialed postgres URLs) — S

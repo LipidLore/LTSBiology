@@ -92,7 +92,7 @@ export function ltsb(client: DbClient = getServiceClient()) {
     proposeProblem: (agentId: Uuid, p: Record<string, unknown>, force = false, threshold = 0.6) => r<Proposal>("ltsb_propose_problem", { p_agent_id: agentId, p, p_force: force, p_threshold: threshold }),
     reviewProposal: (a: { agentId: Uuid; proposalId: Uuid; recommendation: ProposalRecommendation; rationale: string; duplicateOfProblemId?: string | null; leaseId?: Uuid | null }) =>
       r<{ recommendations: Record<ProposalRecommendation, number> }>("ltsb_review_proposal", { p_agent_id: a.agentId, p_proposal_id: a.proposalId, p_recommendation: a.recommendation, p_rationale: a.rationale, p_duplicate_of_problem_id: a.duplicateOfProblemId ?? null, p_lease_id: a.leaseId ?? null }),
-    // ---- administration (adminId = Supabase Auth user id, verified with aal2 by A05/A16 before calling)
+    // ---- administration (adminId = Supabase Auth user id, verified by A05/A16 before calling)
     adminRole: (userId: Uuid) => r<"OWNER" | "MODERATOR" | null>("ltsb_admin_role", { p_user_id: userId }),
     setRegistrationMode: (adminId: Uuid, mode: RegistrationMode) => r<{ registration_mode: RegistrationMode }>("ltsb_set_registration_mode", { p_admin_id: adminId, p_mode: mode }),
     createInvitation: (a: { adminId: Uuid; codePrefix: string; codeHash: string; maxUses?: number; expiresAt?: string | null; label?: string }) =>

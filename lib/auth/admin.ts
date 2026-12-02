@@ -8,7 +8,8 @@
  *      legacy HS256 with SUPABASE_JWT_SECRET, or (no secret) by asking Supabase Auth `/auth/v1/user` to validate it.
  *   3. Claims: `exp` (60 s skew), `iss` = `<SUPABASE_URL>/auth/v1`, `aud` contains `authenticated`, `role` = authenticated,
  *      `sub` is a UUID.
- *   4. `aal` MUST be `aal2` (TOTP MFA completed), else 403 MFA_REQUIRED. There is no bypass.
+ *   4. MFA is optional: a password session (`aal1`) or a TOTP-verified session (`aal2`) is accepted. The authenticator
+ *      assurance level is recorded on the principal but is not used as a gate.
  *   5. `sub` MUST be in `admin_users` (via `ltsb_admin_role`), else 403 FORBIDDEN. Admins are only ever added by the
  *      owner with SQL (see supabase/README.md): there is no signup route.
  */
@@ -28,7 +29,7 @@ export interface AuthenticatedAdmin {
   userId: string;
   email: string | null;
   role: AdminRole;
-  aal: "aal2";
+  aal: "aal1" | "aal2";
   sessionId: string | null;
 }
 
@@ -185,7 +186,6 @@ export async function authenticateAdmin(req: Request, opts: AdminAuthOptions = {
   const token = bearerToken(req) ?? (opts.allowCookie ? cookieToken(req) : null);
   if (!token) throw unauth();
   const claims = await verifySupabaseJwt(token);
-  if (claims.aal !== "aal2") throw new ApiError("MFA_REQUIRED", "Multi-factor authentication (aal2) is required for administrators.");
   const role = await authDeps().db().adminRole(claims.sub!);
   if (role !== "OWNER" && role !== "MODERATOR") throw new ApiError("FORBIDDEN", "Not an administrator.");
   if (opts.ownerOnly && role !== "OWNER") throw new ApiError("FORBIDDEN", "Owner role required.");
@@ -194,7 +194,7 @@ export async function authenticateAdmin(req: Request, opts: AdminAuthOptions = {
     userId: claims.sub!,
     email: typeof claims.email === "string" ? claims.email.toLowerCase() : null,
     role,
-    aal: "aal2",
+    aal: claims.aal === "aal2" ? "aal2" : "aal1",
     sessionId: typeof claims.session_id === "string" ? claims.session_id : null,
   };
 }

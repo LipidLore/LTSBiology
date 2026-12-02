@@ -2,7 +2,7 @@
 import { createContext, useContext } from "react";
 
 export interface AdminApi {
-  /** Call /api/v1/admin{path} with the current aal2 Bearer token. Throws Error(message) on non-2xx. */
+  /** Call /api/v1/admin{path} with the current admin Bearer token. Throws Error(message) on non-2xx. */
   call: (path: string, init?: RequestInit) => Promise<unknown>;
   changePassword: (password: string) => Promise<void>;
 }

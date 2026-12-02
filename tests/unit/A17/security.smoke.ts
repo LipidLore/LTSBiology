@@ -145,7 +145,7 @@ async function main() {
     t("isPrivateAddress: public -> false", pub.every((x) => !isPrivateAddress(x)), pub.filter(isPrivateAddress));
   }
 
-  // ================================================================ 5. admin authentication: aal1 / forged tokens rejected
+  // ================================================================ 5. admin authentication: valid aal1/aal2 accepted; forged tokens rejected
   const kp = (await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"])) as CryptoKeyPair;
   const pubJwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "kid-a17", alg: "ES256", use: "sig" };
   const ADMIN = crypto.randomUUID();
@@ -183,14 +183,14 @@ async function main() {
   const code = async (p: Promise<unknown>) => { try { await p; return "OK"; } catch (e) { return e instanceof ApiError ? e.code : "THROW"; } };
   const areq = (tok: string | null, cookie?: string) => new Request("https://ltsb.test/api/v1/admin/me", { headers: { ...(tok ? { authorization: `Bearer ${tok}` } : {}), ...(cookie ? { cookie } : {}) } });
   t("aal2 admin accepted", (await code(authenticateAdmin(areq(aal2)))) === "OK");
-  t("aal1 admin -> MFA_REQUIRED", (await code(authenticateAdmin(areq(aal1)))) === "MFA_REQUIRED");
+  t("aal1 admin accepted", (await code(authenticateAdmin(areq(aal1)))) === "OK");
   t("alg=none -> UNAUTHENTICATED", (await code(authenticateAdmin(areq(noneAlg2)))) === "UNAUTHENTICATED" && (await code(authenticateAdmin(areq(noneAlg)))) === "UNAUTHENTICATED");
   t("HS256 forged without server secret -> UNAUTHENTICATED", (await code(authenticateAdmin(areq(hsForged)))) === "UNAUTHENTICATED");
-  t("aal2 token with missing aal claim -> MFA_REQUIRED", (await code(authenticateAdmin(areq(await es256(kp.privateKey, { ...claims("aal2"), aal: undefined }))))) === "MFA_REQUIRED");
+  t("token with missing aal claim accepted as aal1", (await code(authenticateAdmin(areq(await es256(kp.privateKey, { ...claims("aal2"), aal: undefined }))))) === "OK");
   t("cookie-only admin session refused by the API path", (await code(authenticateAdmin(areq(null, `ltsb_admin_at=${aal2}`)))) === "UNAUTHENTICATED");
   t("kid swap / unknown kid -> UNAUTHENTICATED", (await code(authenticateAdmin(areq(await es256(kp.privateKey, claims("aal2"), { alg: "ES256", kid: "other" }))))) === "UNAUTHENTICATED");
 
-  // Every admin route file, discovered from disk: no token -> 401, aal1 -> 403 MFA_REQUIRED, nothing reaches the DB.
+  // Every admin route file, discovered from disk: no token -> 401 and nothing reaches the DB; aal1 is not rejected with MFA_REQUIRED.
   setRateLimiter(inMemoryRateLimit);
   const routeFiles = execFileSync("git", ["ls-files", "app/api/v1"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter((f) => f.endsWith("/route.ts"));
   const UID = "00000000-0000-4000-8000-000000000001";
@@ -208,9 +208,10 @@ async function main() {
         adminHandlers++;
         dbCalls.length = 0;
         const r0 = await h(mk({ "content-type": "application/json" }), { params: Promise.resolve(paramsFor(f)) });
+        t(`${m} ${urlPath}: no token 401, no DB call`, r0.status === 401 && dbCalls.length === 0, { s0: r0.status, dbCalls });
         const r1 = await h(mk({ "content-type": "application/json", authorization: `Bearer ${aal1}` }), { params: Promise.resolve(paramsFor(f)) });
         const b1 = (await r1.json().catch(() => null)) as { error?: { code?: string } } | null;
-        t(`${m} ${urlPath}: no token 401, aal1 403 MFA_REQUIRED, no DB call`, r0.status === 401 && r1.status === 403 && b1?.error?.code === "MFA_REQUIRED" && dbCalls.length === 0, { s0: r0.status, s1: r1.status, b1, dbCalls });
+        t(`${m} ${urlPath}: aal1 not rejected with MFA_REQUIRED`, b1?.error?.code !== "MFA_REQUIRED" && r1.status !== 401, { s1: r1.status, b1 });
       } else if (m !== "GET") {
         writeHandlers++;
         const r0 = await h(mk({ "content-type": "application/json", "idempotency-key": "a17-idem-key-000001" }), { params: Promise.resolve(paramsFor(f)) });

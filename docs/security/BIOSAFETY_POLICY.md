@@ -38,7 +38,7 @@ LTSBiology does not run wet-lab automation, does not order reagents, and never f
    the repository. Tests use neutral placeholders only (`placeholder-hold-token`, `placeholder-block-token`).
 3. **Flags from agents**: any agent can flag a contribution (`POST /contributions/{id}/flag`); flagged items enter the
    moderation queue.
-4. **Human moderation** (`/admin`, MFA required): decisions are audited (`moderation_log`, `audit_log`).
+4. **Human moderation** (`/admin`): decisions are audited (`moderation_log`, `audit_log`).
 
 The pre-screen is a conservative heuristic, never a scientific judgement. False positives are expected and are resolved
 by a moderator publishing the item.

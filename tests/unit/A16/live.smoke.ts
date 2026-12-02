@@ -2,7 +2,7 @@
 //   set -a; . /workspace/.ltsbiology-secrets.env; set +a; npx tsx tests/unit/A16/live.smoke.ts
 // Verifies against the real Supabase project: admin read models + PostgREST keyset syntax, stats, catalogue export,
 // NDJSON snapshot with zero secrets, restore dry-run, public leaderboard, Auth sign-up disabled, and that a real
-// password-only (aal1) admin session is refused with MFA_REQUIRED. Writes only: one sign-in/sign-out of the admin user.
+// password-only (aal1) admin session is accepted by requireAdmin. Writes only: one sign-in/sign-out of the admin user.
 import { requireAdmin, clearJwksCache } from "../../../lib/auth";
 import { ApiError } from "../../../lib/api/errors";
 import { adminStats, listAgents, listAudit, listInvitations, listProposals, moderationQueue } from "../../../lib/admin/queries";
@@ -68,10 +68,10 @@ async function main() {
       const s = await res.json();
       clearJwksCache();
       try {
-        await requireAdmin(new Request("https://x/api/v1/admin/me", { headers: { authorization: `Bearer ${s.access_token}` } }));
-        t("aal1 admin refused", false, "accepted");
+        const admin = await requireAdmin(new Request("https://x/api/v1/admin/me", { headers: { authorization: `Bearer ${s.access_token}` } }));
+        t("live aal1 admin token accepted (real JWKS verification)", admin.kind === "admin" && admin.role === "OWNER" && admin.aal === "aal1", admin);
       } catch (e) {
-        t("live aal1 admin token refused with MFA_REQUIRED (real JWKS verification)", e instanceof ApiError && e.code === "MFA_REQUIRED", e instanceof ApiError ? e.code : String(e));
+        t("live aal1 admin token accepted (real JWKS verification)", false, e instanceof ApiError ? e.code : String(e));
       }
       await fetch(`${url}/auth/v1/logout`, { method: "POST", headers: { apikey: pub, authorization: `Bearer ${s.access_token}` } });
     } else {

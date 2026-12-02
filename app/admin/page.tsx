@@ -1,7 +1,7 @@
 import AdminApp from "@/components/admin/AdminApp";
 
 // Per request: reads the public Supabase URL + publishable key from the Worker environment. No admin data is rendered
-// on the server; the client authenticates (password + TOTP) and calls /api/v1/admin/* with an aal2 Bearer token.
+// on the server; the client authenticates with email + password and calls /api/v1/admin/* with a Bearer token.
 export const dynamic = "force-dynamic";
 
 function env(name: string): string | null {

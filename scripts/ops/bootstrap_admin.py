@@ -97,7 +97,7 @@ def main():
     uid = user["id"]
     # 2. admin_users membership (ON CONFLICT DO NOTHING)
     st, body = call("POST", f"{url}/rest/v1/admin_users?on_conflict=user_id", svc,
-                    [{"user_id": uid, "email": email, "role": a.role, "require_mfa": True}],
+                    [{"user_id": uid, "email": email, "role": a.role, "require_mfa": False}],
                     {"prefer": "resolution=ignore-duplicates,return=minimal"})
     if st not in (200, 201, 204):
         sys.exit(f"admin_users insert failed: HTTP {st} {(body or {}).get('code', '')}")

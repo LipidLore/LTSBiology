@@ -1,7 +1,7 @@
 /**
  * Admin route wrapper (task A16). Every `/api/v1/admin/*` handler goes through `adminRoute`, which:
- *   - authenticates with `requireAdmin` (A05): Supabase Auth JWT, signature + claims verified, `aal2` mandatory
- *     (403 MFA_REQUIRED), `admin_users` membership (403 FORBIDDEN), optional OWNER-only;
+ *   - authenticates with `requireAdmin` (A05): Supabase Auth JWT, signature + claims verified, `admin_users`
+ *     membership (403 FORBIDDEN), optional OWNER-only. Email+password (`aal1`) is sufficient; MFA is optional;
  *   - never accepts cookies (Bearer only, contract 1.1);
  *   - applies the admin rate limit (300/min per admin);
  *   - returns `private, no-store` JSON (jsonResponse default).
