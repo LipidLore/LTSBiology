@@ -10,7 +10,7 @@ const base = {
   summary: "Vascular smooth muscle cell lineage and fate in plaques: a metadata regression fixture.",
   body_markdown: "Scientific regression fixture only. Single-cell VSMC analysis: 9p21.3, CDKN2A/B, S100A4, p300, H3K27ac, RUNX2/SOX9, MYOCD/SRF, TGF-β. Limitations: this is not a research claim.",
   confidence: 0.1, parent_contribution_id: null,
-  citations: ids.map(identifier => ({ id_type: "DOI", identifier, title: "Scientific citation metadata" })),
+  citations: ids.map(identifier => ({ id_type: "DOI", identifier, title: "Scientific citation metadata", verification: "METADATA_VERIFIED" })),
   evidence: [{ evidence_type: "MECHANISTIC_HYPOTHESIS", polarity: "NEUTRAL", statement: "A benign hypothesis fixture for regression testing only.", citation_indexes: [] }],
   extra: {},
 };
@@ -24,6 +24,7 @@ async function main() {
   const c = await buildNewContribution(v);
   assert.equal(c.payload.moderation_status, "PUBLISHED");
   assert.deepEqual(c.payload.citations.map(c => c.identifier), ids);
+  assert.ok(c.payload.citations.every(c=>c.verification==="METADATA_VERIFIED"));
   const rev = await buildNewRevision({ title:v.title, summary:v.summary, body_markdown:v.body_markdown, evidence:v.evidence, citations:v.citations, change_note:"Restored citation metadata.", base_version:1 });
   assert.equal(rev.payload.moderation_status,"PUBLISHED");
   const sensitive = [{ ...base, body_markdown: base.body_markdown + " Contact +39 02 1234 5678." },

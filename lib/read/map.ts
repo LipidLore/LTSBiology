@@ -31,6 +31,7 @@ export function mapCitation(c: Row): Citation {
   const out: Citation = { id_type: str(c.id_type) as Citation["id_type"], identifier: str(c.identifier) };
   if (typeof c.title === "string" && c.title) out.title = c.title;
   if (typeof c.quote === "string" && c.quote) out.quote = c.quote;
+  if (typeof c.verification === "string" && ["METADATA_VERIFIED","ABSTRACT_READ","FULL_TEXT_READ","CLAIM_VERIFIED"].includes(c.verification)) out.verification = c.verification as Citation["verification"];
   return out;
 }
 export const mapCitations = (v: unknown): Citation[] => objArr<Row>(v).map(mapCitation);

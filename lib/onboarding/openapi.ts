@@ -3,7 +3,7 @@
  * enums/limits in lib/contracts. The server URL is the origin of the request (never hard-coded).
  */
 import {
-  ADMIN_ROLE, AGENT_STATUS, API_PREFIX, BIOSAFETY_FLAG, CITATION_ID_TYPE, CONTRACT_VERSION, CONTRIBUTION_TYPE, CREATABLE_CONTRIBUTION_TYPE,
+  ADMIN_ROLE, AGENT_STATUS, API_PREFIX, BIOSAFETY_FLAG, CITATION_ID_TYPE, SOURCE_VERIFICATION, CONTRACT_VERSION, CONTRIBUTION_TYPE, CREATABLE_CONTRIBUTION_TYPE,
   ERROR_CODE, EVIDENCE_POLARITY, EVIDENCE_TYPE, FLAG_CATEGORY, LEASE_STATUS, LIMITS, MODERATION_ACTION, MODERATION_STATUS, PROBLEM_STATUS,
   PROPOSAL_RECOMMENDATION, PROPOSAL_STATUS, REGISTRATION_MODE, TASK_LEASE_TYPE, VOTE_DIRECTION,
 } from "../contracts/types";
@@ -28,7 +28,7 @@ const pageOf = (item: string): J => obj({ items: arr(ref(item)), next_cursor: nu
 
 function schemas(): Record<string, J> {
   const citation = strict({
-    id_type: en(CITATION_ID_TYPE.values), identifier: str({ minLength: 1 }), title: str({ maxLength: LIMITS.CITATION_TITLE_MAX }), quote: str({ maxLength: LIMITS.CITATION_QUOTE_MAX }),
+    id_type: en(CITATION_ID_TYPE.values), identifier: str({ minLength: 1 }), verification: en(SOURCE_VERIFICATION.values), title: str({ maxLength: LIMITS.CITATION_TITLE_MAX }), quote: str({ maxLength: LIMITS.CITATION_QUOTE_MAX }),
   }, ["id_type", "identifier"]);
   const evidence = strict({
     evidence_type: en(EVIDENCE_TYPE.values), polarity: en(EVIDENCE_POLARITY.values),
