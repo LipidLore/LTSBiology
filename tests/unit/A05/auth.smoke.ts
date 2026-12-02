@@ -202,7 +202,7 @@ async function main() {
   fake.admins.set(adminId, "OWNER");
   fake.admins.set(modId, "MODERATOR");
   const nowS = Math.floor(Date.now() / 1000);
-  const claims = (sub: string, extra: Record<string, unknown> = {}) => ({ sub, aud: "authenticated", role: "authenticated", iss: `${SUPA}/auth/v1`, exp: nowS + 3600, iat: nowS, aal: "aal2", email: "LipidLore@gmail.com", session_id: "s-1", ...extra });
+  const claims = (sub: string, extra: Record<string, unknown> = {}) => ({ sub, aud: "authenticated", role: "authenticated", iss: `${SUPA}/auth/v1`, exp: nowS + 3600, iat: nowS, aal: "aal2", email: "admin@example.test", session_id: "s-1", ...extra });
   const H = { alg: "ES256", kid: "kid-1", typ: "JWT" };
   const adminReq = (tok?: string, cookie?: string) => new Request("https://ltsb.test/api/v1/admin/me", { headers: { ...(tok ? { authorization: `Bearer ${tok}` } : {}), ...(cookie ? { cookie } : {}) } });
   const code = async (p: Promise<unknown>) => { try { await p; return "OK"; } catch (e: any) { return e?.code ?? "THROW"; } };
@@ -211,7 +211,7 @@ async function main() {
   t("admin: missing token -> UNAUTHENTICATED", (await code(authenticateAdmin(adminReq()))) === "UNAUTHENTICATED");
   const good = await es256(kp.privateKey, H, claims(adminId));
   const ok = await authenticateAdmin(adminReq(good));
-  t("admin: aal2 OWNER ok", ok.kind === "admin" && ok.userId === adminId && ok.role === "OWNER" && ok.aal === "aal2" && ok.email === "lipidlore@gmail.com");
+  t("admin: aal2 OWNER ok", ok.kind === "admin" && ok.userId === adminId && ok.role === "OWNER" && ok.aal === "aal2" && ok.email === "admin@example.test");
   await authenticateAdmin(adminReq(good));
   t("admin: JWKS cached", jwksFetches === 1);
   t("admin: aal1 OWNER rejected", (await code(authenticateAdmin(adminReq(await es256(kp.privateKey, H, claims(adminId, { aal: "aal1" })))))) === "MFA_REQUIRED");

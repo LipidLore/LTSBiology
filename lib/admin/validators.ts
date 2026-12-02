@@ -1,9 +1,9 @@
 /** Request validators for /api/v1/admin/* (task A16). Pure, no I/O. Unknown fields are rejected (contract 10). */
 import {
   LIMITS, MODERATION_ACTION, PROBLEM_ID_RE, PROBLEM_STATUS, REGISTRATION_MODE,
-  type ModerationDecision, type ProblemStatus, type RegistrationMode,
+  type ModerationDecision, type ProblemStatus, type RegistrationMode, type Citation,
 } from "../contracts/types";
-import { isUuid, type Issue, type Result } from "../contracts/validators";
+import { isUuid, validateCitations, type Issue, type Result } from "../contracts/validators";
 import { DISCIPLINE_SLUGS, COLLECTION_SLUGS } from "../contracts/taxonomy";
 import type { ImportProblem } from "../db/rpc";
 
@@ -121,10 +121,15 @@ export function validateRejectProposal(input: unknown, forceDuplicate = false): 
   return ok({ reason, status, duplicate_of_problem_id: dup as string | null });
 }
 
-export interface ProblemStatusRequest { status: ProblemStatus; note: string; resolution_note: string | null }
+export interface ResolutionEvidence {
+  evidence_type: "EXPERIMENTAL_RESULT" | "DIRECT_EMPIRICAL_OBSERVATION";
+  statement: string;
+  citations: Citation[];
+}
+export interface ProblemStatusRequest { status: ProblemStatus; note: string; resolution_note: string | null; evidence: ResolutionEvidence[] }
 
 export function validateProblemStatus(input: unknown): Result<ProblemStatusRequest> {
-  const o = obj(input, ["status", "note", "resolution_note"]);
+  const o = obj(input, ["status", "note", "resolution_note", "evidence"]);
   if (!o.ok) return fail(o.issues);
   const issues: Issue[] = [];
   const st = o.value.status;
@@ -132,8 +137,25 @@ export function validateProblemStatus(input: unknown): Result<ProblemStatusReque
   const note = text(o.value.note, "note", REASON_MIN, REASON_MAX, issues);
   const rn = text(o.value.resolution_note, "resolution_note", 0, REASON_MAX, issues, false);
   if (st === "EMPIRICALLY_SUPPORTED_RESOLUTION" && rn.length < 20) issues.push({ field: "resolution_note", issue: "is required (>= 20 characters) for EMPIRICALLY_SUPPORTED_RESOLUTION" });
+  const evidence: ResolutionEvidence[] = [];
+  if (o.value.evidence !== undefined) {
+    if (!Array.isArray(o.value.evidence) || o.value.evidence.length > 10) issues.push({ field: "evidence", issue: "must be an array of at most 10 evidence items" });
+    else o.value.evidence.forEach((raw, i) => {
+      const field = "evidence[" + i + "]";
+      const item = obj(raw, ["evidence_type", "statement", "citations"]);
+      if (!item.ok) { issues.push({ field, issue: "invalid evidence item" }); return; }
+      const type = item.value.evidence_type;
+      if (type !== "EXPERIMENTAL_RESULT" && type !== "DIRECT_EMPIRICAL_OBSERVATION") { issues.push({ field, issue: "must be empirical or experimental evidence" }); return; }
+      const statement = text(item.value.statement, field + ".statement", 20, 2000, issues);
+      const citations = validateCitations(item.value.citations, field + ".citations", 10);
+      if (!citations.ok) issues.push(...citations.issues);
+      else if (!citations.value.length) issues.push({ field: field + ".citations", issue: "at least one source is required" });
+      else evidence.push({ evidence_type: type, statement, citations: citations.value });
+    });
+  }
+  if (st === "EMPIRICALLY_SUPPORTED_RESOLUTION" && !evidence.length) issues.push({ field: "evidence", issue: "at least one cited experimental result or direct observation is required" });
   if (issues.length) return fail(issues);
-  return ok({ status: st as ProblemStatus, note, resolution_note: rn || null });
+  return ok({ status: st as ProblemStatus, note, resolution_note: rn || null, evidence });
 }
 
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;

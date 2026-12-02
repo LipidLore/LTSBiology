@@ -358,6 +358,7 @@ function ProblemStatus() {
       const body: Row = { status: f.get("status"), note: String(f.get("note") ?? "") };
       const rn = String(f.get("resolution_note") ?? "").trim();
       if (rn) body.resolution_note = rn;
+      if (body.status === "EMPIRICALLY_SUPPORTED_RESOLUTION") body.evidence = [{ evidence_type: f.get("evidence_type"), statement: rn, citations: [{ id_type: f.get("citation_type"), identifier: String(f.get("citation_id") ?? "").trim() }] }];
       const r = (await api.call(`/problems/${encodeURIComponent(id)}/status`, { method: "PUT", body: JSON.stringify(body) })) as Row;
       return `${r.id}: ${r.previous_status ?? "?"} → ${r.status}${r.changed === false ? " (unchanged)" : ""}.`;
     });
@@ -371,6 +372,9 @@ function ProblemStatus() {
         <label>New status<select name="status">{STATUSES.map((s) => <option key={s}>{s}</option>)}</select></label>
         <label>Note (required)<textarea name="note" required minLength={3} maxLength={2000} rows={3} /></label>
         <label>Resolution note (required for EMPIRICALLY_SUPPORTED_RESOLUTION)<textarea name="resolution_note" maxLength={2000} rows={3} /></label>
+        <label>Empirical evidence type<select name="evidence_type"><option>EXPERIMENTAL_RESULT</option><option>DIRECT_EMPIRICAL_OBSERVATION</option></select></label>
+        <label>Source type<select name="citation_type"><option>DOI</option><option>PMID</option><option>PMCID</option><option>URL</option></select></label>
+        <label>Source identifier (required for empirical resolution)<input name="citation_id" maxLength={2048} /></label>
         <button className="btn primary" type="submit" disabled={act.busy}>Apply</button>
       </form>
       <Msg ok={act.ok} err={act.err} />

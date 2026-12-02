@@ -125,7 +125,7 @@ export default {
     try {
       res = await route(req, env, ctx);
     } catch (e) {
-      console.error("worker: uncaught", req.method, new URL(req.url).pathname, e);
+      console.error("worker: uncaught", req.method, new URL(req.url).pathname, e instanceof Error ? e.name : "unknown");
       return secure(unavailable(req), req, env);
     }
     if (res.status === 404 && new URL(req.url).pathname.startsWith("/api/") && !(res.headers.get("content-type") ?? "").includes("json")) {
@@ -157,7 +157,8 @@ function unavailable(req: Request): Response {
   const headers: Record<string, string> = { "Retry-After": "30", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" };
   const head = req.method === "HEAD";
   if (path.startsWith("/api/")) {
-    return new Response(head ? null : JSON.stringify({ error: "temporarily_unavailable", hint: "Retry in 30 seconds." }), { status: 503, headers: { ...headers, "Content-Type": "application/json" } });
+    const r = errorResponse(new ApiError("SERVICE_UNAVAILABLE", "Service temporarily unavailable.", { retryAfterSeconds: 30 }), newRequestId());
+    return head ? new Response(null, r) : r;
   }
   const html = (req.headers.get("accept") ?? "").includes("text/html") && !req.headers.has("rsc") && !path.endsWith(".txt");
   if (html) return new Response(head ? null : DOWN_HTML, { status: 503, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
@@ -238,12 +239,6 @@ async function route(req: Request, env: unknown, ctx: ExecutionContext): Promise
       const until = Number(hit.headers.get(FRESH_UNTIL) ?? 0);
       const stale = until > 0 && Date.now() > until;
       if (stale) { await hit.body?.cancel(); return inner.fetch(req, env, ctx).then(res => { store(req, url, res, bot, key, cache, ctx); return res; }); }
-      if (stale && !refreshing.has(key.url)) {
-        refreshing.add(key.url);
-        ctx.waitUntil(refreshCopy(url, new Headers(req.headers), bot, key, cache, env, ctx)
-          .catch(() => undefined)
-          .finally(() => refreshing.delete(key.url)));
-      }
       const r = new Response(hit.body, hit);
       r.headers.set("cache-control", "public, max-age=0, must-revalidate");
       r.headers.set("x-page-cache", stale ? "STALE" : "HIT");

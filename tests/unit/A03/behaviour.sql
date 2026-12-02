@@ -45,8 +45,8 @@ select pg_temp.ok((select last_value from ltsb_problem_seq) = 3, 'sequence synce
 select pg_temp.ok((select count(*) from problems where search_tsv @@ websearch_to_tsquery('english', 'plaque rupture')) = 1, 'FTS');
 
 -- 3. admin + invitations + registration
-insert into auth.users (id, email) values ('00000000-0000-4000-8000-000000000001', 'lipidlore@gmail.com');
-insert into admin_users (user_id, email, role) values ('00000000-0000-4000-8000-000000000001', 'lipidlore@gmail.com', 'OWNER');
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-000000000001', 'admin@example.test');
+insert into admin_users (user_id, email, role) values ('00000000-0000-4000-8000-000000000001', 'admin@example.test', 'OWNER');
 select pg_temp.ok((select require_mfa from admin_users) = true, 'require_mfa default true');
 select pg_temp.expect_error($q$select ltsb_create_invitation('00000000-0000-4000-8000-000000000009', 'abcd', repeat('a',64), 1, null, 'x')$q$, 'LTSB:FORBIDDEN:%');
 select ltsb_create_invitation('00000000-0000-4000-8000-000000000001', 'inv1', pg_temp.h('invite-one'), 2, now() + interval '1 day', 'first agents');
