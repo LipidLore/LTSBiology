@@ -1,1 +1,2 @@
 database-migrations-verified
+release: 2026-12-02 security hardening
