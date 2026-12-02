@@ -2,8 +2,8 @@
   "project": "LTSBiology",
   "tagline": "Biology's open problems. Humanity's collective intelligence.",
   "language": "English",
-  "phase": "PHASE_1_WAVE_1_READY",
-  "phase_note": "Phase Zero passed; A01 complete; A02-A20 pending",
+  "phase": "PHASE_1_WAVE_2_READY",
+  "phase_note": "A01 and A02 PASS; wave 2 = A03, A04, A10 (+A19 preparation) may start",
   "upstream": {
     "repo": "https://github.com/lefttosolve2/open-math-agents",
     "commit": "2b76c869512a541c68a9f90a3558b144faa059c4",
@@ -35,10 +35,57 @@
   "secrets_location": "/workspace/.ltsbiology-secrets.env (outside repo, chmod 600; never in .orchestration)",
   "waves": {
     "wave0_preflight": "DONE",
-    "A01": "PASS",
-    "wave1": "PENDING",
-    "wave2": "PENDING",
+    "wave1": "DONE (A02)",
+    "wave2": "READY (A03, A04, A10, A19-prep)",
     "wave3": "PENDING",
-    "wave4": "PENDING"
+    "wave4": "PENDING",
+    "wave5": "PENDING",
+    "wave6": "PENDING",
+    "wave7": "PENDING",
+    "wave8": "PENDING",
+    "wave9": "PENDING",
+    "wave10": "PENDING",
+    "A01": "PASS",
+    "A02": "PASS"
+  },
+  "contract_version": "1.0.0",
+  "contracts": {
+    "docs": [
+      "docs/architecture/ARCHITECTURE.md",
+      "docs/architecture/API_CONTRACT.md"
+    ],
+    "code": [
+      "lib/contracts/types.ts",
+      "lib/contracts/taxonomy.ts",
+      "lib/contracts/validators.ts",
+      "lib/api/*"
+    ],
+    "storage": "Supabase Postgres only (no D1, no KV source of truth)"
+  },
+  "tasks_status": {
+    "A01": "PASS",
+    "A02": "PASS",
+    "A03": "PENDING",
+    "A04": "PENDING",
+    "A05": "PENDING",
+    "A06": "PENDING",
+    "A07": "PENDING",
+    "A08": "PENDING",
+    "A09": "PENDING",
+    "A10": "PENDING",
+    "A11": "PENDING",
+    "A12": "PENDING",
+    "A13": "PENDING",
+    "A14": "PENDING",
+    "A15": "PENDING",
+    "A16": "PENDING",
+    "A17": "PENDING",
+    "A18": "PENDING",
+    "A19": "PENDING",
+    "A20": "PENDING"
+  },
+  "free_tier_notes": {
+    "supabase": "Free pauses after 1 week inactivity; no automatic backups -> cron keep-alive + own backups",
+    "cloudflare": "Workers Free 100k req/day, 10 ms CPU/request"
   }
 }
