@@ -353,10 +353,10 @@ export interface Vote {
 
 export interface ReviewAssignment {
   lease_id: Uuid;
-  contribution: Omit<Contribution, "score" | "upvotes" | "downvotes">;
+  contribution: Omit<Contribution, "score" | "upvotes" | "downvotes" | "review_count">;
   problem: ProblemSummary;
   expires_at: IsoTimestamp;
-  /** Scores, vote counts and other reviewers' verdicts are deliberately omitted for independent review. */
+  /** Scores and counts are omitted from this assignment; public reads remain accessible. */
   blind: true;
 }
 
