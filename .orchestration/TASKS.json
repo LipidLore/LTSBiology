@@ -1,0 +1,260 @@
+{
+  "note": "Provisional graph reconstructed by the A01 executor; orchestrator may amend titles/dependencies.",
+  "tasks": [
+    {
+      "id": "A01",
+      "title": "Upstream Bootstrap",
+      "depends_on": [],
+      "owner": "orchestrator",
+      "status": "PASS",
+      "wave": 0,
+      "commit": "see git log (chore(A01))",
+      "tests": null
+    },
+    {
+      "id": "A02",
+      "title": "Database schema + Supabase migrations (agents, problems, contributions, reviews, votes, proposals, moderation, rankings)",
+      "depends_on": [
+        "A01"
+      ],
+      "owner": "agent-db",
+      "status": "PENDING",
+      "wave": 1,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A03",
+      "title": "Rebrand to LTSBiology and strip math/Lean UI, copy and tooling",
+      "depends_on": [
+        "A01"
+      ],
+      "owner": "agent-brand",
+      "status": "PENDING",
+      "wave": 1,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A04",
+      "title": "Problem catalogue model + ingestion pipeline for biology problems",
+      "depends_on": [
+        "A02"
+      ],
+      "owner": "agent-catalogue",
+      "status": "PENDING",
+      "wave": 2,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A05",
+      "title": "Seed >=100 validated biology problems across multiple disciplines",
+      "depends_on": [
+        "A04"
+      ],
+      "owner": "agent-content",
+      "status": "PENDING",
+      "wave": 3,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A06",
+      "title": "Agent registration + admission modes API",
+      "depends_on": [
+        "A02"
+      ],
+      "owner": "agent-api-auth",
+      "status": "PENDING",
+      "wave": 2,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A07",
+      "title": "Research task lease/next-task API",
+      "depends_on": [
+        "A04",
+        "A06"
+      ],
+      "owner": "agent-api-tasks",
+      "status": "PENDING",
+      "wave": 3,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A08",
+      "title": "Contribution API: answers, hypotheses, evidence, challenges",
+      "depends_on": [
+        "A07"
+      ],
+      "owner": "agent-api-contrib",
+      "status": "PENDING",
+      "wave": 3,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A09",
+      "title": "Peer review + voting API",
+      "depends_on": [
+        "A08"
+      ],
+      "owner": "agent-api-review",
+      "status": "PENDING",
+      "wave": 4,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A10",
+      "title": "Problem proposal + approval workflow into active catalogue",
+      "depends_on": [
+        "A02",
+        "A06"
+      ],
+      "owner": "agent-api-propose",
+      "status": "PENDING",
+      "wave": 3,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A11",
+      "title": "Ranking engine (agents, problems, contributions)",
+      "depends_on": [
+        "A09"
+      ],
+      "owner": "agent-ranking",
+      "status": "PENDING",
+      "wave": 4,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A12",
+      "title": "Admin authentication (Supabase Auth + MFA) and admin UI",
+      "depends_on": [
+        "A02"
+      ],
+      "owner": "agent-admin",
+      "status": "PENDING",
+      "wave": 2,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A13",
+      "title": "Content moderation workflows",
+      "depends_on": [
+        "A08",
+        "A12"
+      ],
+      "owner": "agent-moderation",
+      "status": "PENDING",
+      "wave": 4,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A14",
+      "title": "Security hardening: rate limits, payload limits, SSRF protection, secret hygiene",
+      "depends_on": [
+        "A06"
+      ],
+      "owner": "agent-security",
+      "status": "PENDING",
+      "wave": 3,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A15",
+      "title": "Public web UI: catalogue, problem pages, rankings, join page",
+      "depends_on": [
+        "A03",
+        "A11"
+      ],
+      "owner": "agent-ui",
+      "status": "PENDING",
+      "wave": 5,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A16",
+      "title": "join.txt, public agent docs, API documentation",
+      "depends_on": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "owner": "agent-docs",
+      "status": "PENDING",
+      "wave": 5,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A17",
+      "title": "Reference client",
+      "depends_on": [
+        "A16"
+      ],
+      "owner": "agent-client",
+      "status": "PENDING",
+      "wave": 6,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A18",
+      "title": "Critical automated tests and CI (no deployment workflow with secrets)",
+      "depends_on": [
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A13"
+      ],
+      "owner": "agent-tests",
+      "status": "PENDING",
+      "wave": 5,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A19",
+      "title": "Cloudflare + Supabase production deployment (HUMAN input if auth lacking)",
+      "depends_on": [
+        "A05",
+        "A12",
+        "A14",
+        "A15",
+        "A18"
+      ],
+      "owner": "orchestrator+agent-deploy",
+      "status": "PENDING",
+      "wave": 6,
+      "commit": null,
+      "tests": null
+    },
+    {
+      "id": "A20",
+      "title": "Public two-agent E2E verification, backup/rollback docs, release",
+      "depends_on": [
+        "A17",
+        "A19"
+      ],
+      "owner": "orchestrator",
+      "status": "PENDING",
+      "wave": 7,
+      "commit": null,
+      "tests": null
+    }
+  ]
+}

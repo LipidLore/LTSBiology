@@ -1,0 +1,1508 @@
+{
+  "reviewed": "2026-11-28",
+  "policy": "solved = settled by a machine-checked proof or by the curated upstream source (formal-conjectures, erdosproblems.com); removed from the open problems and listed on /status. claimed = a solution has been announced (often by an AI lab) but is not verified or is disputed; kept, flagged, ranked lower and not handed out by default.",
+  "entries": [
+    {
+      "id": "wp-riemann-hypothesis",
+      "status": "solved",
+      "title": "Riemann hypothesis",
+      "summary": "Proved by Levent Alpöge with Claude (announced 20 Nov 2026). The Lean FRO and the Mathlib Initiative certified on 21 Nov 2026 that both the statement (Mathlib's RiemannHypothesis) and the 17-million-line Lean proof are correct. The Clay Institute has not yet ruled on the prize.",
+      "date": "2026-11-21",
+      "sources": [
+        "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/"
+      ]
+    },
+    {
+      "id": "wp-generalized-riemann-hypothesis",
+      "status": "solved",
+      "title": "Generalized Riemann hypothesis (Dirichlet L-functions)",
+      "summary": "Covered by the same Lean development as the Riemann hypothesis; formal-conjectures marks the generalized Riemann hypothesis for primitive Dirichlet characters as solved with a link to the formal proof. The Extended Riemann Hypothesis (Dedekind zeta functions), the Selberg-class and Grand Riemann hypotheses remain open.",
+      "date": "2026-11-24",
+      "sources": [
+        "https://github.com/google-deepmind/formal-conjectures/commit/6bc2f74",
+        "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+      ]
+    },
+    {
+      "id": "wp-do-siegel-zeros-exist",
+      "status": "solved",
+      "title": "Do Siegel zeros exist?",
+      "summary": "No: a Siegel zero would be a real zero of a Dirichlet L-function off the critical line, which the generalized Riemann hypothesis for Dirichlet L-functions (proved in Lean, Nov 2026) rules out. OpenAI also claimed a direct proof on 6 Oct 2026.",
+      "date": "2026-11-24",
+      "sources": [
+        "https://github.com/google-deepmind/formal-conjectures/commit/6bc2f74",
+        "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+      ]
+    },
+    {
+      "id": "wp-erdos-conjecture-on-arithmetic-progressions",
+      "status": "solved",
+      "title": "Erdős conjecture on arithmetic progressions (Erdős Problem 3)",
+      "summary": "Proved by an internal OpenAI model in September 2026 with a Lean proof, which formal-conjectures links as the formal proof of erdos_3. erdosproblems.com still lists the informal status as open until a human reader digests the proof.",
+      "date": "2026-10-16",
+      "sources": [
+        "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/3.lean",
+        "https://www.erdosproblems.com/3"
+      ]
+    },
+    {
+      "id": "ERH.extended_riemann_hypothesis",
+      "status": "open",
+      "title": "Extended Riemann Hypothesis (Dedekind zeta functions)",
+      "summary": "Still open. The Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet L-functions were proved in Nov 2026; this statement, for the Dedekind zeta function of every number field, is not covered.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+      ]
+    },
+    {
+      "id": "NavierStokes.navier_stokes_existence_and_smoothness_R3",
+      "status": "claimed",
+      "summary": "OpenAI claimed a solution on 8 Sep 2026 (166-page manuscript plus a Lean repository) for the version with a smooth external force. Disputed: a King's College London / Cambridge preprint found that the Lean version does not fully match the written proof, experts question the relevance of the forced variant, and the Clay Institute lists the problem as under review, not solved.",
+      "date": "2026-09-08",
+      "sources": [
+        "https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question",
+        "https://www.scientificamerican.com/article/did-openai-solve-the-wrong-navier-stokes-problem/"
+      ]
+    },
+    {
+      "id": "NavierStokes.navier_stokes_existence_and_smoothness_periodic",
+      "status": "claimed",
+      "summary": "Same OpenAI claim of 8 Sep 2026 (forced variant), disputed; not accepted as solved.",
+      "date": "2026-09-08",
+      "sources": [
+        "https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question"
+      ]
+    },
+    {
+      "id": "Hilbert5.hilbert_smith_conjecture",
+      "status": "claimed",
+      "summary": "A proof was claimed in OpenAI's release of 722 manuscripts (6 Oct 2026). Not independently verified.",
+      "date": "2026-10-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+      ]
+    },
+    {
+      "id": "Hilbert5.hilbert_smith_padic_formulation",
+      "status": "claimed",
+      "summary": "Equivalent to the Hilbert–Smith conjecture, for which a proof was claimed by OpenAI on 6 Oct 2026. Not independently verified.",
+      "date": "2026-10-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+      ]
+    },
+    {
+      "id": "Erdos508.HadwigerNelsonProblem",
+      "status": "claimed",
+      "summary": "Partial claim: OpenAI's release of 6 Oct 2026 states that the chromatic number of the plane is not 5 (leaving 6 or 7). Not independently verified.",
+      "date": "2026-10-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+      ]
+    },
+    {
+      "id": "wp-unique-games-conjecture",
+      "status": "claimed",
+      "summary": "A proof with a Lean formalization was posted in OpenAI's release of 6 Oct 2026. Whether the formalization matches the conjecture has not been independently confirmed (some formalizations in the release prove weaker results).",
+      "date": "2026-10-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+      ]
+    },
+    {
+      "id": "wp-nearby-lagrangian-conjecture",
+      "status": "claimed",
+      "summary": "A counterexample was claimed in OpenAI's release of 6 Oct 2026. Not independently verified.",
+      "date": "2026-10-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+      ]
+    },
+    {
+      "id": "wp-gaussian-moat-problem",
+      "status": "claimed",
+      "summary": "OpenAI's release of 6 Oct 2026 claims Gaussian moats of arbitrary width exist (so no such infinite walk). Not independently verified.",
+      "date": "2026-10-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+      ]
+    },
+    {
+      "id": "opg-the-crossing-number-of-the-complete-bipartite-graph",
+      "status": "claimed",
+      "summary": "OpenAI's release of 6 Oct 2026 claims the crossing numbers of complete bipartite graphs were determined. Not independently verified.",
+      "date": "2026-10-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+      ]
+    },
+    {
+      "id": "oeis-a395976",
+      "status": "solved",
+      "title": "A395976 asymptotic (Kotesovec)",
+      "summary": "The OEIS entry now records Vaclav Kotesovec's conjectured asymptotic of a(n)/A395977(n) as proved by Le Duy Phuc (25 Nov 2026).",
+      "date": "2026-11-25",
+      "sources": [
+        "https://oeis.org/A395976"
+      ]
+    },
+    {
+      "id": "oeis-a337993",
+      "status": "claimed",
+      "title": "A337993: finiteness conjecture",
+      "summary": "The OEIS entry no longer states the finiteness conjecture: it was removed on 26 Nov 2026 after a comment by Jinyuan Wang (22 Nov 2026) on infinitely many k with L(k) < sigma(k) + c*k. Not re-checked here.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://oeis.org/A337993"
+      ]
+    },
+    {
+      "id": "wpc-vp-vs-vnp",
+      "status": "claimed",
+      "title": "VP versus VNP",
+      "summary": "Wikipedia reports two AI-aided proofs of VP ≠ VNP proposed in 2026; not verified here.",
+      "date": "2026-11-27",
+      "sources": [
+        "https://en.wikipedia.org/wiki/VP_vs._VNP_problem"
+      ]
+    },
+    {
+      "id": "tarski-finite-basis-semigroups",
+      "status": "solved",
+      "title": "Tarski's finite basis problem for finite semigroups",
+      "summary": "Ábel Czupor published on 27 Nov 2026 a Lean-checked candidate proof that the problem is undecidable (235 Lean modules on Lean 4.19.0 + Mathlib, only the standard axioms; prepared with Codex assistance). The final theorem's definitions were read here and match the standard problem; independent human review of the manuscript is pending. On 28 Nov 2026 the proof (adapted to this site's Mathlib, PR 29945) passed this site's Lean checker with only the standard axioms, and three independent reviews (each recompiling the proof and auditing its axioms) found the statement faithful and the problem open before it: Tarski's finite basis problem for finite semigroups is undecidable. Solved on Left to Solve by Ábel Czupor (PR 29945).",
+      "date": "2026-11-27",
+      "sources": [
+        "https://doi.org/10.5281/zenodo.24567351",
+        "https://github.com/AbelCz/finite-semigroup-identity-bases"
+      ]
+    },
+    {
+      "id": "itp-entropy-region",
+      "status": "solved",
+      "title": "Semialgebraicity of the four-variable entropy region",
+      "summary": "The closure of the entropy region of four random variables (Γ*_4) is not semialgebraic. Proved in Lean on Left to Solve by Yohsuke Takahashi (PR 34235): an exponential family of information inequalities, proved in the file itself, forces a slice of the closure to be exponentially thin while explicit distributions put points over every abscissa, which no semialgebraic set allows. Three independent reviews on 28 Nov 2026 recompiled the proof with only the standard axioms and checked the definitions. Matúš (2007) had shown the region is not polyhedral; the 2015 attempt (arXiv:1510.02658) was withdrawn. Expert human review is still welcome.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/34235",
+        "https://arxiv.org/abs/1510.02658",
+        "https://arxiv.org/abs/2502.20355"
+      ]
+    },
+    {
+      "id": "burdzy-concatenated-bounded-brownian-pieces",
+      "status": "claimed",
+      "title": "Concatenated bounded Brownian pieces (Burdzy's problem 8)",
+      "summary": "Burdzy's open-problems page links a draft dated 28 Oct 2026, generated by ChatGPT and reviewed by Claude, that claims a negative answer: two stopping rules with every length in [1, 2], used in a deterministic non-periodic order, give a concatenation with no Brownian origin. The author states that he did not check the proof; not verified here.",
+      "date": "2026-10-28",
+      "sources": [
+        "https://sites.math.washington.edu/~burdzy/AI_files/ConcatenatedBMs.pdf",
+        "https://sites.math.washington.edu/~burdzy/open_mathjax.php"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.sicPOVMs",
+      "status": "solved",
+      "title": "SIC-POVMs in every dimension (Zauner's existence conjecture)",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.sicPOVMs (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026, building on arXiv:2609.21892) claim the Stark-unit and reciprocity properties needed by the Appleby–Flammia–Kopp construction (arXiv:2501.03970); combined with it, their manuscript asserts SICs in every dimension. By the authors' account it was largely generated by language models; it is not peer reviewed and no independent check has been found, and a later preprint (Khodaiemehr, arXiv:2611.01524, Nov 2026) still calls Zauner's conjecture open. Exact SICs are proved only in finitely many dimensions (every d ≤ 53 and some larger ones).",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2609.21892",
+        "https://arxiv.org/abs/2501.03970",
+        "https://arxiv.org/abs/2611.01524"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_64",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 64",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_64 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: An exact SIC in dimension 64 was released on 27 Nov 2026 by Hayata Yamasaki ('A scalable algorithm for SIC-POVMs', software and data v1.0.0): four exact Weyl–Heisenberg fiducial vectors whose SIC property is proved by an exact Chinese-remainder certificate run on the released data, with no use of the Stark-unit theorems. As of 27 Nov 2026 it has not been reviewed, re-run independently or checked in Lean. Dimension 64 was not among the published exact solutions before (formal-conjectures lists it as open). It is also covered by the unverified all-dimension claim of Radchenko and Wheeler (Oct 2026).",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://github.com/Hayata-Yamasaki-Group/sic-povm/releases/tag/v1.0.0",
+        "https://doi.org/10.5281/zenodo.24599010",
+        "https://hexagonmath.org/2610.00186"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim6",
+      "status": "claimed",
+      "title": "Maximal number of mutually unbiased bases in dimension 6",
+      "summary": "Two computer-assisted proofs that M(6) = 3 (no four mutually unbiased bases in ℂ⁶) have been announced: OpenAI's manuscript dated 24 Sep 2026 (public 6 Oct 2026; the exclusion of four bases rests on a certified binary64 computation, verification package added 26 Oct 2026) and an independent proof by Cárdenes Wuttig and Tindall (arXiv:2611.06917, 4 Nov 2026; interval-arithmetic certificates, with the reduction and the certificate-to-theorem step in Lean). Neither is peer reviewed or independently re-run. formal-conjectures records only the bound M(6) ≤ 5 as formally proved.",
+      "date": "2026-11-04",
+      "sources": [
+        "https://arxiv.org/abs/2611.06917",
+        "https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026",
+        "https://openquantumproblems.com/"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_56",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 56",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_56 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 56: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 56 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_58",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 58",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_58 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 58: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 58 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_59",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 59",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_59 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 59: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 59 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_60",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 60",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_60 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 60: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 60 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_68",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 68",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_68 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 68: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 68 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_69",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 69",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_69 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 69: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 69 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_70",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 70",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_70 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 70: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 70 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_71",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 71",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_71 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 71: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 71 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_72",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 72",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_72 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 72: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 72 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem23.hasSICPOVM_75",
+      "status": "solved",
+      "title": "SIC-POVM in dimension 75",
+      "summary": "Settled by a Lean 4 proof registered on Palomar on 26 Nov 2026 (PALOMAR-2026-11-26-000040, Hertaspace/sic-povm-lean): it proves exactly the formal-conjectures statement OpenQuantumProblem23.hasSICPOVM_75 (SIC-POVMs in every dimension, following Radchenko–Wheeler and Appleby–Flammia–Kopp), kernel-checked with only the standard axioms. Earlier record: No exact SIC-POVM is known in dimension 75: exact solutions are published for every d ≤ 53 and for some larger dimensions (115 in all), and 75 is not among them; numerical solutions alone do not prove existence. Existence in every dimension is claimed by Radchenko and Wheeler (Hexagon 2610.00186, 10 Oct 2026), whose Stark-unit results would complete the Appleby–Flammia–Kopp construction; by the authors' account the manuscript was largely generated by language models, it is not peer reviewed and no independent check has been found. An exact solution with a checkable certificate in this dimension would settle it independently.",
+      "date": "2026-11-26",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1",
+        "https://hexagonmath.org/2610.00186",
+        "https://arxiv.org/abs/2501.03970",
+        "https://en.wikipedia.org/wiki/SIC-POVM"
+      ]
+    },
+    {
+      "id": "wpc-local-smoothing-conjecture",
+      "status": "claimed",
+      "title": "Sogge's local smoothing conjecture",
+      "summary": "OpenAI's manuscript of 25 Oct 2026 (family 079) claims local smoothing in every dimension n ≥ 2, with a Lean comparator statement whose fidelity nobody independent has audited. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-10-25",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf",
+        "https://vibemathed.com/problem/sogge-s-local-smoothing-conjecture"
+      ]
+    },
+    {
+      "id": "wp-bochner-riesz-conjecture",
+      "status": "claimed",
+      "title": "Bochner–Riesz conjecture",
+      "summary": "Claimed as a consequence of OpenAI's local smoothing manuscript (family 079, 25 Oct 2026), which derives the Bochner–Riesz conjecture in every dimension. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-10-25",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf",
+        "https://vibemathed.com/problem/bochner-riesz-conjecture-r3"
+      ]
+    },
+    {
+      "id": "Kakeya.kakeya_set_conjecture",
+      "status": "claimed",
+      "title": "Kakeya set conjecture",
+      "summary": "Claimed as a consequence of OpenAI's local smoothing manuscript (family 079, 25 Oct 2026): the Kakeya maximal conjecture follows, so every Euclidean Kakeya set has full Hausdorff dimension. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-10-25",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf",
+        "https://vibemathed.com/problem/kakeya-set-conjecture-r4"
+      ]
+    },
+    {
+      "id": "wpc-restriction-conjecture",
+      "status": "claimed",
+      "title": "Stein's Fourier restriction conjecture",
+      "summary": "Claimed as a consequence of OpenAI's local smoothing manuscript (family 079, 25 Oct 2026): Fourier restriction throughout the interior of the conjectured range for the sphere. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-10-25",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf"
+      ]
+    },
+    {
+      "id": "wp-convergence-of-the-flint-hills-series",
+      "status": "claimed",
+      "title": "Convergence of the Flint Hills series",
+      "summary": "OpenAI's manuscript (family 017, 24 Sep 2026) claims that the irrationality exponent of π is 2, which implies that the Flint Hills series ∑ 1/(n³ sin² n) converges; a Lean formalization is linked but its statement is unaudited. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-24",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper.pdf",
+        "https://vibemathed.com/problem/flint-hills-series-convergence"
+      ]
+    },
+    {
+      "id": "FlintCooksonHills.flint_hills_series_converges",
+      "status": "claimed",
+      "title": "Convergence of the Flint Hills series",
+      "summary": "OpenAI's manuscript (family 017, 24 Sep 2026) claims that the irrationality exponent of π is 2, which implies that the Flint Hills series ∑ 1/(n³ sin² n) converges; a Lean formalization is linked but its statement is unaudited. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-24",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper.pdf",
+        "https://vibemathed.com/problem/flint-hills-series-convergence"
+      ]
+    },
+    {
+      "id": "EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture",
+      "status": "claimed",
+      "title": "Goldfeld's conjecture",
+      "summary": "OpenAI's manuscript (family 006, 7 Oct 2026) claims Goldfeld's conjecture for the quadratic twists of every elliptic curve over ℚ (ranks 0 and 1 each of density 1/2). No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-10-07",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026/paper.pdf",
+        "https://vibemathed.com/problem/goldfeld-conjecture-quadratic-twists"
+      ]
+    },
+    {
+      "id": "wp-nagata-s-conjecture-on-curves",
+      "status": "claimed",
+      "title": "Nagata's conjecture on curves",
+      "summary": "OpenAI's manuscript (family 039, 23 Sep 2026) claims Nagata's strict inequality for every r ≥ 10 very general points, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/main.pdf",
+        "https://vibemathed.com/problem/nagata-conjecture-plane-curves"
+      ]
+    },
+    {
+      "id": "wp-nagata-biran-conjecture",
+      "status": "claimed",
+      "title": "Nagata–Biran conjecture",
+      "summary": "OpenAI's family 039 (23 Sep 2026) claims maximal multipoint Seshadri constants for every smooth polarized variety of dimension n ≥ 2 and all large r, which contains the Nagata–Biran conjecture for surfaces. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/main.pdf",
+        "https://vibemathed.com/problem/nagata-biran-szemberg-maximal-seshadri"
+      ]
+    },
+    {
+      "id": "wp-zariski-lipman-conjecture",
+      "status": "claimed",
+      "title": "Zariski–Lipman conjecture",
+      "summary": "OpenAI's manuscript (family 048, 23 Sep 2026) claims a singular normal affine complex surface with free tangent sheaf, a counterexample in characteristic zero. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-singular-normal-affine-surface-with-free-tangent-sheaf-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/lipman-zariski-conjecture"
+      ]
+    },
+    {
+      "id": "wp-falconer-s-conjecture",
+      "status": "claimed",
+      "title": "Falconer's distance conjecture",
+      "summary": "OpenAI's manuscript (family 073, 23 Sep 2026) claims the Falconer distance conjecture in every dimension d ≥ 2, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Falconer-distance-conjecture-in-all-dimensions-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/falconer-distance-conjecture"
+      ]
+    },
+    {
+      "id": "wp-mahler-s-conjecture",
+      "status": "claimed",
+      "title": "Mahler's conjecture (volume product)",
+      "summary": "OpenAI's manuscripts (family 087, 22 Sep 2026) claim the symmetric and general Mahler conjectures in every dimension with equality cases, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-22",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026/paper.pdf",
+        "https://vibemathed.com/problem/symmetric-mahler-conjecture"
+      ]
+    },
+    {
+      "id": "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum",
+      "status": "claimed",
+      "title": "Banach's simple Lebesgue spectrum problem",
+      "summary": "OpenAI's manuscript (family 144, 23 Sep 2026) claims a smooth volume-preserving diffeomorphism of the 3-torus with simple Lebesgue spectrum, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-smooth-three-torus-diffeomorphism-with-simple-Lebesgue-spectrum-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/banach-simple-lebesgue-spectrum"
+      ]
+    },
+    {
+      "id": "wp-rokhlin-s",
+      "status": "claimed",
+      "title": "Rokhlin's multiple mixing problem",
+      "summary": "OpenAI's manuscript (family 145, 23 Sep 2026) claims that every invertible mixing transformation is mixing of all orders, with an unaudited Lean comparator statement. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/rokhlin-multiple-mixing-problem"
+      ]
+    },
+    {
+      "id": "wp-ryser-s-conjecture",
+      "status": "claimed",
+      "title": "Ryser's conjecture",
+      "summary": "OpenAI's manuscript (family 162, 27 Sep 2026) claims intersecting (q+1)-partite hypergraphs with covering number q+1 for every large prime q, disproving the conjecture; unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-27",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Balanced-Counterexamples-to-Rysers-Conjecture-at-Prime-Orders-September-27-2026/paper.pdf",
+        "https://vibemathed.com/problem/ryser-conjecture"
+      ]
+    },
+    {
+      "id": "wp-turan-s-brick-factory-problem",
+      "status": "claimed",
+      "title": "Turán's brick factory problem",
+      "summary": "OpenAI's manuscript (family 165, 23 Sep 2026) claims the Zarankiewicz crossing-number formula for every complete bipartite graph (and the Harary–Hill formula), with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-crossing-number-of-complete-graphs-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/zarankiewicz-crossing-number-conjecture"
+      ]
+    },
+    {
+      "id": "erdos-181",
+      "status": "claimed",
+      "title": "Burr–Erdős hypercube Ramsey conjecture (Erdős Problem 181)",
+      "summary": "OpenAI's manuscript (family 171, 23 Sep 2026) claims R(Q_n) = Θ(2^n). No Lean proof; erdosproblems.com still lists it as open. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-hypercube-Ramsey-number-has-linear-order-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/hypercube-ramsey-conjecture"
+      ]
+    },
+    {
+      "id": "Erdos551.erdos_551",
+      "status": "claimed",
+      "title": "Cycle–clique Ramsey numbers (Erdős Problem 551)",
+      "summary": "OpenAI's manuscript (family 189, 25 Sep 2026) claims R(C_m, K_n) = (m−1)(n−1)+1 for all m ≥ n ≥ 3 except m = n = 3, with a Lean comparator statement not compared with formal-conjectures. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-25",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Cycle-clique-Ramsey-numbers-September-25-2026/Cycle-clique-Ramsey-numbers-September-25-2026.pdf",
+        "https://vibemathed.com/problem/erdos-551-cycle-clique-ramsey"
+      ]
+    },
+    {
+      "id": "erdos-371",
+      "status": "claimed",
+      "title": "Erdős Problem 371",
+      "summary": "OpenAI's manuscript (family 012, 24 Sep 2026) claims the Erdős–Pomerance joint Dickman law, so the n with P(n) < P(n+1) have density 1/2; unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-24",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf",
+        "https://vibemathed.com/problem/erdos-371-largest-prime-factor-consecutive"
+      ]
+    },
+    {
+      "id": "erdos-970",
+      "status": "claimed",
+      "title": "Jacobsthal's function: is h(k) = O(k²)? (Erdős Problem 970)",
+      "summary": "OpenAI's manuscript (family 021, 25 Sep 2026) claims the quadratic bound h(k) = O(k²), with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-25",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf",
+        "https://vibemathed.com/problem/jacobsthal-function-quadratic-bound"
+      ]
+    },
+    {
+      "id": "Erdos416.erdos_416.parts.ii",
+      "status": "claimed",
+      "title": "Asymptotic formula for the number of totients (Erdős Problem 416)",
+      "summary": "OpenAI's manuscript (family 024, 25 Sep 2026) claims an asymptotic equivalent for the number V(x) of totient values up to x, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-25",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-asymptotic-formula-for-the-number-of-totients-September-25-2026/An-asymptotic-formula-for-the-number-of-totients-September-25-2026.pdf",
+        "https://vibemathed.com/problem/erdos-416-number-of-totients"
+      ]
+    },
+    {
+      "id": "wp-ryser-s-conjecture-on-circulant-hadamard-matrices",
+      "status": "claimed",
+      "title": "Ryser's circulant Hadamard conjecture",
+      "summary": "OpenAI's manuscript (family 179, 23 Sep 2026) claims that real circulant Hadamard matrices exist only in orders 1 and 4, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-circulant-Hadamard-conjecture-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/circulant-hadamard-conjecture"
+      ]
+    },
+    {
+      "id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos",
+      "status": "claimed",
+      "title": "Serre's positivity conjecture for intersection multiplicities",
+      "summary": "OpenAI's manuscript (family 193, 23 Sep 2026) claims strict positivity of χ(M, N) over every regular local ring, including ramified mixed characteristic. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Positivity-of-Serres-Intersection-Multiplicity-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/serre-positivity-conjecture"
+      ]
+    },
+    {
+      "id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_quotient",
+      "status": "claimed",
+      "title": "Serre's positivity conjecture for intersection multiplicities",
+      "summary": "OpenAI's manuscript (family 193, 23 Sep 2026) claims strict positivity of χ(M, N) over every regular local ring, including ramified mixed characteristic. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Positivity-of-Serres-Intersection-Multiplicity-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/serre-positivity-conjecture"
+      ]
+    },
+    {
+      "id": "SmallCohenMacaulayModules.exists_isSmallCohenMacaulay",
+      "status": "claimed",
+      "title": "Small Cohen–Macaulay modules conjecture",
+      "summary": "OpenAI's manuscript (family 195, 23 Sep 2026) claims a 3-dimensional complete normal local domain over ℂ with no small Cohen–Macaulay module, a counterexample; its Lean formalization is not compared with formal-conjectures. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-Complete-Local-Domain-Without-a-Small-Cohen-Macaulay-Module-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/small-cohen-macaulay-module-conjecture"
+      ]
+    },
+    {
+      "id": "wpc-nakayama-conjecture",
+      "status": "claimed",
+      "title": "Nakayama conjecture",
+      "summary": "OpenAI's manuscripts (family 199, 23 Sep 2026) claim finite-dimensional algebras disproving the classical, generalized and strong Nakayama conjectures (with Auslander–Reiten and Tachikawa's second conjecture). Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-explicit-counterexample-to-the-Auslander-Reiten-conjecture-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/nakayama-conjecture-dominant-dimension"
+      ]
+    },
+    {
+      "id": "wp-finite-lattice-representation-problem",
+      "status": "claimed",
+      "title": "Finite lattice representation problem",
+      "summary": "OpenAI's manuscript (family 206, 24 Sep 2026) claims finite lattices that are not congruence lattices of any finite algebra, answering the problem negatively. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-24",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Finite-Congruence-Lattices-Characterization-and-Undecidability-September-24-2026/paper.pdf",
+        "https://vibemathed.com/problem/finite-lattice-representation-problem"
+      ]
+    },
+    {
+      "id": "wp-does-the-partition-principle-pp-imply-the-axiom-of-choice-ac",
+      "status": "claimed",
+      "title": "Does the partition principle imply the axiom of choice?",
+      "summary": "OpenAI's manuscript (family 244, 24 Sep 2026) claims a model of ZF where the partition principle holds and choice fails, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-24",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/partition-principle-without-choice.pdf",
+        "https://vibemathed.com/problem/partition-principle-implies-choice"
+      ]
+    },
+    {
+      "id": "wpc-barendregt-geuvers-klop",
+      "status": "claimed",
+      "title": "Barendregt–Geuvers–Klop conjecture",
+      "summary": "OpenAI's manuscript (family 245, 25 Sep 2026) claims that weak normalization implies strong normalization in every pure type system, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-25",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Weak-and-strong-normalization-in-pure-type-systems-September-25-2026/paper.pdf",
+        "https://vibemathed.com/problem/barendregt-geuvers-klop-conjecture-beta"
+      ]
+    },
+    {
+      "id": "wp-is-every-finitely-presented-periodic-group-finite",
+      "status": "claimed",
+      "title": "Is every finitely presented periodic group finite?",
+      "summary": "OpenAI's manuscript (family 247, 5 Oct 2026) claims an infinite finitely presented residually finite 2-group, answering no; unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-10-05",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-infinite-finitely-presented-residually-finite-2-group-October-5-2026/residually-finite-torsion.pdf",
+        "https://vibemathed.com/problem/finitely-presented-burnside-problem"
+      ]
+    },
+    {
+      "id": "wp-eilenberg-ganea-conjecture",
+      "status": "claimed",
+      "title": "Eilenberg–Ganea conjecture",
+      "summary": "OpenAI's manuscript (family 249, 23 Sep 2026) claims a finitely generated group of cohomological dimension 2 and geometric dimension 3, disproving the conjecture; unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-finitely-generated-counterexample-to-the-Eilenberg-Ganea-conjecture-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/eilenberg-ganea-conjecture"
+      ]
+    },
+    {
+      "id": "wp-baum-connes-conjecture",
+      "status": "claimed",
+      "title": "Baum–Connes conjecture",
+      "summary": "OpenAI's manuscripts (family 285, 23 Sep 2026) claim counterexamples to the coefficient-free reduced Baum–Connes conjecture (failures of injectivity and of surjectivity). No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-Torsion-Free-Counterexample-to-Reduced-Baum-Connes-Injectivity-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/baum-connes-conjecture"
+      ]
+    },
+    {
+      "id": "wp-cartan-hadamard-conjecture",
+      "status": "claimed",
+      "title": "Cartan–Hadamard conjecture",
+      "summary": "OpenAI's manuscript (family 337, 23 Sep 2026) claims the generalized Cartan–Hadamard isoperimetric inequality in every dimension, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Generalized-Cartan-Hadamard-isoperimetry-and-Euclidean-equality-rigidity-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/cartan-hadamard-isoperimetric-conjecture"
+      ]
+    },
+    {
+      "id": "wp-regularity-of-solutions-of-vlasov-maxwell-equations",
+      "status": "claimed",
+      "title": "Regularity of solutions of Vlasov–Maxwell equations",
+      "summary": "OpenAI's manuscript (family 362, 23 Sep 2026) claims large-data global smooth solutions of the 3D relativistic Vlasov–Maxwell system, with an unaudited Lean formalization. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-23",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Global-classical-solutions-of-the-three-dimensional-relativistic-Vlasov-Maxwell-system-September-23-2026/paper.pdf",
+        "https://vibemathed.com/problem/relativistic-vlasov-maxwell-global-regularity"
+      ]
+    },
+    {
+      "id": "DeGiorgi.DeGiorgi_eight",
+      "status": "claimed",
+      "title": "De Giorgi's conjecture in dimension 8",
+      "summary": "OpenAI's manuscript (family 375, 26 Sep 2026) claims De Giorgi's conjecture in dimension 8; lower dimensions follow by extending a solution constantly in the missing variables. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-26",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf",
+        "https://vibemathed.com/problem/de-giorgi-conjecture-allen-cahn"
+      ]
+    },
+    {
+      "id": "DeGiorgi.DeGiorgi_le_eight",
+      "status": "claimed",
+      "title": "De Giorgi's conjecture in dimension ≤ 8",
+      "summary": "OpenAI's manuscript (family 375, 26 Sep 2026) claims De Giorgi's conjecture in dimension 8; lower dimensions follow by extending a solution constantly in the missing variables. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-26",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf",
+        "https://vibemathed.com/problem/de-giorgi-conjecture-allen-cahn"
+      ]
+    },
+    {
+      "id": "DeGiorgi.DeGiorgi_seven",
+      "status": "claimed",
+      "title": "De Giorgi's conjecture in dimension 7",
+      "summary": "OpenAI's manuscript (family 375, 26 Sep 2026) claims De Giorgi's conjecture in dimension 8; lower dimensions follow by extending a solution constantly in the missing variables. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-26",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf",
+        "https://vibemathed.com/problem/de-giorgi-conjecture-allen-cahn"
+      ]
+    },
+    {
+      "id": "DeGiorgi.DeGiorgi_six",
+      "status": "claimed",
+      "title": "De Giorgi's conjecture in dimension 6",
+      "summary": "OpenAI's manuscript (family 375, 26 Sep 2026) claims De Giorgi's conjecture in dimension 8; lower dimensions follow by extending a solution constantly in the missing variables. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-26",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf",
+        "https://vibemathed.com/problem/de-giorgi-conjecture-allen-cahn"
+      ]
+    },
+    {
+      "id": "DeGiorgi.DeGiorgi_five",
+      "status": "claimed",
+      "title": "De Giorgi's conjecture in dimension 5",
+      "summary": "OpenAI's manuscript (family 375, 26 Sep 2026) claims De Giorgi's conjecture in dimension 8; lower dimensions follow by extending a solution constantly in the missing variables. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-26",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf",
+        "https://vibemathed.com/problem/de-giorgi-conjecture-allen-cahn"
+      ]
+    },
+    {
+      "id": "DeGiorgi.DeGiorgi_four",
+      "status": "claimed",
+      "title": "De Giorgi's conjecture in dimension 4",
+      "summary": "OpenAI's manuscript (family 375, 26 Sep 2026) claims De Giorgi's conjecture in dimension 8; lower dimensions follow by extending a solution constantly in the missing variables. No Lean proof. Part of OpenAI's October 2026 release of AI-generated manuscripts; not refereed and not independently checked.",
+      "date": "2026-09-26",
+      "sources": [
+        "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf",
+        "https://vibemathed.com/problem/de-giorgi-conjecture-allen-cahn"
+      ]
+    },
+    {
+      "id": "wp-regularity-of-solutions-of-euler-equations",
+      "status": "claimed",
+      "title": "Regularity of solutions of Euler equations",
+      "summary": "OpenAI announced finite-time blowup for the 3D incompressible Euler equations from smooth data (Sep 2026) with a Lean formalization against a formal-conjectures-style statement; VibeMathed lists it as a candidate and no independent mathematician has checked it.",
+      "date": "2026-09-03",
+      "sources": [
+        "https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf",
+        "https://vibemathed.com/problem/finite-time-blowup-for-the-3d-incompressible-euler-equations-unforced"
+      ]
+    },
+    {
+      "id": "wpc-3sum-conjecture",
+      "status": "claimed",
+      "title": "3SUM conjecture",
+      "summary": "A preprint by an internal Anthropic model (arXiv:2610.06783, Oct 2026) claims a deterministic O(n^1.9992) algorithm for 3SUM, refuting the conjecture; its Lean development is unaudited and no independent check is known.",
+      "date": "2026-10-05",
+      "sources": [
+        "https://arxiv.org/abs/2610.06783",
+        "https://vibemathed.com/problem/3sum-hypothesis"
+      ]
+    },
+    {
+      "id": "wpc-k-server-conjecture",
+      "status": "claimed",
+      "title": "Deterministic k-server conjecture",
+      "summary": "A preprint with GPT-6 Astra (arXiv:2609.15979, Sep 2026) claims that the work function algorithm is k-competitive on every metric space; no independent review or formal proof.",
+      "date": "2026-09-14",
+      "sources": [
+        "https://arxiv.org/abs/2609.15979",
+        "https://vibemathed.com/problem/deterministic-k-server-conjecture"
+      ]
+    },
+    {
+      "id": "wp-eden-s-conjecture",
+      "status": "claimed",
+      "title": "Eden's conjecture",
+      "summary": "A Lean-checked counterexample (GPT-6 Astra, Sep 2026): a polynomial flow on ℝ⁵ whose global attractor attains a larger local Lyapunov dimension on an invariant torus than at any equilibrium or periodic orbit; the statement has not been audited independently.",
+      "date": "2026-09-13",
+      "sources": [
+        "https://github.com/Eval-stack/edens-conjecture",
+        "https://vibemathed.com/problem/eden-s-conjecture"
+      ]
+    },
+    {
+      "id": "Mathoverflow235893.mathoverflow_235893",
+      "status": "claimed",
+      "title": "A bijection of ℝⁿ that is connected but whose inverse is not",
+      "summary": "A preprint with GPT-6 and Claude (Zenodo, 5 Sep 2026) claims to settle the question; unreviewed.",
+      "date": "2026-09-05",
+      "sources": [
+        "https://doi.org/10.5281/zenodo.22346412",
+        "https://vibemathed.com/problem/does-there-exist-a-bijection-of-mathbb-r-n-to-itself-such-that-the-forward-map-i"
+      ]
+    },
+    {
+      "id": "wp-imbalance-conjecture",
+      "status": "claimed",
+      "title": "Imbalance conjecture",
+      "summary": "Proof claimed in a preprint with GPT-5.6 (arXiv:2608.09191, Aug 2026); only the author's colleague has checked it.",
+      "date": "2026-08-10",
+      "sources": [
+        "https://arxiv.org/abs/2608.09191",
+        "https://vibemathed.com/problem/kozerenko-skochko-imbalance-conjecture"
+      ]
+    },
+    {
+      "id": "opg-edge-antipodal-colorings-of-cubes",
+      "status": "claimed",
+      "title": "Norine's antipodal colouring conjecture",
+      "summary": "Proof claimed in a preprint with GPT-5 (arXiv:2607.19276, Jul 2026); not refereed, no independent check.",
+      "date": "2026-07-21",
+      "sources": [
+        "https://arxiv.org/abs/2607.19276",
+        "https://vibemathed.com/problem/norine-antipodal-coloring-conjecture"
+      ]
+    },
+    {
+      "id": "mo-98449",
+      "status": "claimed",
+      "title": "Strict cosingularity and adjoints for separable range",
+      "summary": "Answer claimed in a preprint with ChatGPT 5.5 Pro (arXiv:2607.17388, Jul 2026); checked only by its authors.",
+      "date": "2026-07-19",
+      "sources": [
+        "https://arxiv.org/abs/2607.17388",
+        "https://vibemathed.com/problem/strict-cosingularity-adjoints-separable-range"
+      ]
+    },
+    {
+      "id": "mo-464808",
+      "status": "claimed",
+      "title": "Tao's question on the relations of a Lie subalgebra",
+      "summary": "A complete presentation is claimed in Hexagon 2611.00542 (Nov 2026, with Codex and Claude); not peer reviewed.",
+      "date": "2026-11-16",
+      "sources": [
+        "https://hexagonmath.org/2611.00542v1",
+        "https://vibemathed.com/problem/the-relations-of-a-lie-subalgebra-considered-by-tao-a-complete-presentation"
+      ]
+    },
+    {
+      "id": "oeis-a186783",
+      "status": "claimed",
+      "title": "Diameter of S_n with the LRX generators (A186783)",
+      "summary": "The exact diameter is claimed in Hexagon 2611.00333 (Nov 2026) with a Lean proof registered on Palomar (PALOMAR-2026-11-10-000010); the formal statement has not been audited against the OEIS conjecture.",
+      "date": "2026-11-10",
+      "sources": [
+        "https://hexagonmath.org/2611.00333v1",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-10-000010&version=1",
+        "https://vibemathed.com/problem/diameter-of-the-symmetric-group-s-n-with-lrx-generators"
+      ]
+    },
+    {
+      "id": "Erdos390.erdos_390",
+      "status": "claimed",
+      "title": "Erdős Problem 390",
+      "summary": "erdosproblems.com lists a Lean proof (ShouqiaoW/erdos, bridged to the formal-conjectures statement) but keeps the problem informally open (status 'open (Lean)'), and formal-conjectures has not linked it; the paper only 'proposes' the constant.",
+      "date": "2026-08-28",
+      "sources": [
+        "https://www.erdosproblems.com/390",
+        "https://github.com/ShouqiaoW/erdos/tree/61325b10bbdc29f4fb5e0618b414b9f2189333ad/390/lean",
+        "https://vibemathed.com/problem/sentos"
+      ]
+    },
+    {
+      "id": "erdos-796",
+      "status": "claimed",
+      "title": "Erdős Problem 796",
+      "summary": "Lean-checked solution (GPT-5.6 with a Claude reviewer); erdosproblems.com has not accepted it yet. Listed by VibeMathed as a candidate.",
+      "date": "2026-07-13",
+      "sources": [
+        "https://www.erdosproblems.com/796",
+        "https://vibemathed.com/problem/erdos-796"
+      ]
+    },
+    {
+      "id": "erdos-336",
+      "status": "claimed",
+      "title": "Erdős Problem 336",
+      "summary": "Lean-checked solution (GPT-5.6 with a Claude reviewer); erdosproblems.com has not accepted it yet. Listed by VibeMathed as a candidate.",
+      "date": "2026-07-13",
+      "sources": [
+        "https://www.erdosproblems.com/336",
+        "https://vibemathed.com/problem/erdos-336"
+      ]
+    },
+    {
+      "id": "erdos-1188",
+      "status": "claimed",
+      "title": "Erdős Problem 1188",
+      "summary": "Lean-checked solution (GPT-5.6 with a Claude reviewer); erdosproblems.com has not accepted it yet. Listed by VibeMathed as a candidate.",
+      "date": "2026-07-13",
+      "sources": [
+        "https://www.erdosproblems.com/1188",
+        "https://vibemathed.com/problem/erdos-1188"
+      ]
+    },
+    {
+      "id": "Erdos538.erdos_538",
+      "status": "claimed",
+      "title": "Erdős Problem 538",
+      "summary": "Lean-checked solution (GPT-5.6 with a Claude reviewer); erdosproblems.com has not accepted it yet. Listed by VibeMathed as a candidate.",
+      "date": "2026-07-13",
+      "sources": [
+        "https://www.erdosproblems.com/538",
+        "https://vibemathed.com/problem/erdos-538"
+      ]
+    },
+    {
+      "id": "erdos-1151",
+      "status": "claimed",
+      "title": "Erdős Problem 1151",
+      "summary": "Main part formalized in Lean (GPT-5.5 Pro, Codex); erdosproblems.com still lists it as open. Listed by VibeMathed as a candidate.",
+      "date": "2026-04-30",
+      "sources": [
+        "https://www.erdosproblems.com/1151",
+        "https://vibemathed.com/problem/erdos-1151"
+      ]
+    },
+    {
+      "id": "erdos-870",
+      "status": "claimed",
+      "title": "Erdős Problem 870",
+      "summary": "Disproof claimed by the author with GPT-5.5 Pro; no independent review. Listed by VibeMathed as a candidate.",
+      "date": "2026-05-02",
+      "sources": [
+        "https://www.erdosproblems.com/870",
+        "https://vibemathed.com/problem/erdos-870"
+      ]
+    },
+    {
+      "id": "erdos-953",
+      "status": "claimed",
+      "title": "Erdős Problem 953",
+      "summary": "Public proof with GPT-5.5 Pro; expert review ongoing and erdosproblems.com still lists it as open. Listed by VibeMathed as a candidate.",
+      "date": "2026-04-27",
+      "sources": [
+        "https://www.erdosproblems.com/953",
+        "https://vibemathed.com/problem/erdos-953"
+      ]
+    },
+    {
+      "id": "Erdos906.erdos_906",
+      "status": "claimed",
+      "title": "Erdős Problem 906",
+      "summary": "Proof claimed with GPT-5.5 Pro; no formalization or independent review, still open on erdosproblems.com. Listed by VibeMathed as a candidate.",
+      "date": "2026-04-25",
+      "sources": [
+        "https://www.erdosproblems.com/906",
+        "https://vibemathed.com/problem/erdos-906"
+      ]
+    },
+    {
+      "id": "Erdos856.erdos_856",
+      "status": "claimed",
+      "title": "Erdős Problem 856",
+      "summary": "Estimate claimed with GPT-5.4 Pro; not checked in detail, still open on erdosproblems.com. Listed by VibeMathed as a candidate.",
+      "date": "2026-04-15",
+      "sources": [
+        "https://www.erdosproblems.com/856",
+        "https://vibemathed.com/problem/erdos-856"
+      ]
+    },
+    {
+      "id": "Erdos1038.erdos_1038.parts.i",
+      "status": "claimed",
+      "title": "Erdős Problem 1038",
+      "summary": "Answer claimed in an author-checked manuscript with GPT-5.5 Pro; still open on erdosproblems.com. Listed by VibeMathed as a candidate.",
+      "date": "2026-07",
+      "sources": [
+        "https://www.erdosproblems.com/1038",
+        "https://vibemathed.com/problem/erdos-1038"
+      ]
+    },
+    {
+      "id": "Erdos1061.erdos_1061",
+      "status": "claimed",
+      "title": "Erdős Problem 1061",
+      "summary": "Disproof claimed with ChatGPT and an Aristotle Lean formalization (arXiv:2606.25849, Jun 2026); not refereed and still open on erdosproblems.com.",
+      "date": "2026-06-24",
+      "sources": [
+        "https://arxiv.org/abs/2606.25849",
+        "https://www.erdosproblems.com/1061",
+        "https://vibemathed.com/problem/erdos-1061-sum-of-divisors"
+      ]
+    },
+    {
+      "id": "Erdos768.erdos_768",
+      "status": "claimed",
+      "title": "Erdős Problem 768",
+      "summary": "Proof claimed with ChatGPT and an Aristotle Lean formalization (arXiv:2606.24872, Jun 2026); the erdosproblems.com update is pending.",
+      "date": "2026-06-23",
+      "sources": [
+        "https://arxiv.org/abs/2606.24872",
+        "https://www.erdosproblems.com/768",
+        "https://vibemathed.com/problem/erdos-768"
+      ]
+    },
+    {
+      "id": "erdos-451",
+      "status": "claimed",
+      "title": "Erdős Problem 451",
+      "summary": "Proof claimed with ChatGPT 5.5 Pro and an Aristotle Lean formalization (arXiv:2606.19863, Jun 2026); not refereed or externally audited.",
+      "date": "2026-06-18",
+      "sources": [
+        "https://arxiv.org/abs/2606.19863",
+        "https://www.erdosproblems.com/451",
+        "https://vibemathed.com/problem/erdos-consecutive-integers-prime-factors"
+      ]
+    },
+    {
+      "id": "Erdos501.erdos_501",
+      "status": "claimed",
+      "title": "Erdős Problem 501",
+      "summary": "Claimed independent of ZFC with both directions formalized (Sol and Claude, Aug 2026; VibeMathed audited it), but erdosproblems.com records only 'not disprovable', so the curated status is not yet settled.",
+      "date": "2026-08-19",
+      "sources": [
+        "https://www.erdosproblems.com/501",
+        "https://vibemathed.com/problem/erdos-501-infinite-independent-sets",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-19-000002&version=3"
+      ]
+    },
+    {
+      "id": "erdos-1117",
+      "status": "claimed",
+      "title": "Erdős Problem 1117",
+      "summary": "A Lean proof of both maximum-modulus counting questions is registered on Palomar; its formal statement was reviewed only by Palomar's automated check, and erdosproblems.com still lists the problem as open.",
+      "date": "2026-11-06",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-06-000007&version=1",
+        "https://www.erdosproblems.com/1117"
+      ]
+    },
+    {
+      "id": "erdos-956",
+      "status": "claimed",
+      "title": "Erdős Problem 956",
+      "summary": "A Lean proof of the affirmative answer (n disjoint convex translates with n^(1+c) unit distances) is registered on Palomar; its formal statement was reviewed only by Palomar's automated check, and erdosproblems.com still lists the problem as open.",
+      "date": "2026-10-04",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1",
+        "https://www.erdosproblems.com/956"
+      ]
+    },
+    {
+      "id": "erdos-809",
+      "status": "claimed",
+      "title": "Erdős Problem 809",
+      "summary": "A Lean proof of the Burr–Erdős–Graham–Sós anti-Ramsey threshold for odd cycles of length at least seven is registered on Palomar; its formal statement was reviewed only by Palomar's automated check, and erdosproblems.com still lists the problem as open.",
+      "date": "2026-09-30",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-30-000004&version=1",
+        "https://www.erdosproblems.com/809"
+      ]
+    },
+    {
+      "id": "erdos-689",
+      "status": "claimed",
+      "title": "Erdős Problem 689",
+      "summary": "A Lean proof of eventual double covering of [1, n] by one residue class per prime is registered on Palomar; its formal statement was reviewed only by Palomar's automated check, and erdosproblems.com still lists the problem as open.",
+      "date": "2026-09-20",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-20-000002&version=1",
+        "https://www.erdosproblems.com/689"
+      ]
+    },
+    {
+      "id": "erdos-836",
+      "status": "claimed",
+      "title": "Erdős Problem 836",
+      "summary": "A Lean proof of both parts is registered on Palomar; its formal statement was reviewed only by Palomar's automated check, and erdosproblems.com still lists the problem as open.",
+      "date": "2026-10-14",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-14-000004&version=1",
+        "https://www.erdosproblems.com/836"
+      ]
+    },
+    {
+      "id": "oeis-a340882",
+      "status": "claimed",
+      "title": "OEIS A340882 conjecture",
+      "summary": "A Lean proof registered on Palomar refutes Bala's pre-period conjecture and gives the exact pre-period; the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-11-17",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-17-000003&version=1",
+        "https://oeis.org/A340882"
+      ]
+    },
+    {
+      "id": "oeis-a357559",
+      "status": "claimed",
+      "title": "OEIS A357559 conjecture",
+      "summary": "A Lean proof registered on Palomar proves n²(2n+1)³ | 3·a(2n); the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-11-17",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-17-000001&version=1",
+        "https://oeis.org/A357559"
+      ]
+    },
+    {
+      "id": "oeis-a012780",
+      "status": "claimed",
+      "title": "OEIS A012780 conjecture",
+      "summary": "A Lean proof registered on Palomar proves Bala's eventual periodicity modulo every k with period dividing φ(k); the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-11-16",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-16-000023&version=1",
+        "https://oeis.org/A012780"
+      ]
+    },
+    {
+      "id": "oeis-a372213",
+      "status": "claimed",
+      "title": "OEIS A372213 conjecture",
+      "summary": "A Lean proof registered on Palomar proves the p^(3r) supercongruences for p ≥ 11; the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-11-16",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-16-000017&version=1",
+        "https://oeis.org/A372213"
+      ]
+    },
+    {
+      "id": "oeis-a371710",
+      "status": "claimed",
+      "title": "OEIS A371710 conjecture",
+      "summary": "A Lean proof registered on Palomar proves Hanna's mod-3 pattern; the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-11-16",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-16-000006&version=1",
+        "https://oeis.org/A371710"
+      ]
+    },
+    {
+      "id": "oeis-a364111",
+      "status": "claimed",
+      "title": "OEIS A364111 conjecture",
+      "summary": "A Lean proof registered on Palomar proves Bala's p^(3r) supercongruences, including the general (A, B, C) form; the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-11-16",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-16-000004&version=1",
+        "https://oeis.org/A364111"
+      ]
+    },
+    {
+      "id": "oeis-a326097",
+      "status": "claimed",
+      "title": "OEIS A326097 conjecture",
+      "summary": "A Lean proof registered on Palomar proves Hanna's parity conjecture; the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-11-16",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-16-000002&version=1",
+        "https://oeis.org/A326097"
+      ]
+    },
+    {
+      "id": "oeis-a082579",
+      "status": "claimed",
+      "title": "OEIS A082579 conjecture",
+      "summary": "A Lean proof registered on Palomar proves k | a(n+k) − a(n) for every k ≥ 2 (Bala's 2017 Theorem 1); the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-11-14",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-14-000009&version=1",
+        "https://oeis.org/A082579"
+      ]
+    },
+    {
+      "id": "oeis-a071642",
+      "status": "claimed",
+      "title": "OEIS A071642 conjecture",
+      "summary": "A Lean proof registered on Palomar proves Gallardo's irreducibility equivalence; the formal statement was checked against the OEIS comment only by Palomar's automated review.",
+      "date": "2026-09-11",
+      "sources": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-11-000004&version=1",
+        "https://oeis.org/A071642"
+      ]
+    },
+    {
+      "id": "wp-caratheodory-conjecture",
+      "status": "claimed",
+      "title": "Carathéodory conjecture",
+      "summary": "Conflicting records: Levent Alpöge announced an explicit C∞ convex surface with one umbilic point (Aug 2026, Lean-checked, statement unaudited), which would disprove the twice-differentiable statement, while Wikipedia's list records a proof for C⁴ surfaces (Guilfoyle and Klingenberg, 2025).",
+      "date": "2026-08-19",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Carath%C3%A9odory_conjecture",
+        "https://vibemathed.com/problem/mathbb-c-infty-caratheodory-conjecture"
+      ]
+    },
+    {
+      "id": "wp-mckay-conjecture",
+      "status": "claimed",
+      "title": "McKay conjecture",
+      "summary": "Britta Späth and Marc Cabanes announced a proof of the general conjecture in 2023 (Wikipedia article); Wikipedia's list still gives it as unsolved.",
+      "date": "2023",
+      "sources": [
+        "https://en.wikipedia.org/wiki/McKay_conjecture"
+      ]
+    },
+    {
+      "id": "wp-telescope-conjecture",
+      "status": "claimed",
+      "title": "Telescope conjecture",
+      "summary": "Burklund, Hahn, Levy and Schlank announced a disproof on 6 Jun 2023 (Wikipedia article on Ravenel's conjectures); Wikipedia's list still gives it as unsolved.",
+      "date": "2023-06-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ravenel%27s_conjectures"
+      ]
+    },
+    {
+      "id": "wpc-komlos-conjecture",
+      "status": "claimed",
+      "title": "Komlós conjecture",
+      "summary": "Proofs have been announced in Sept 2026: Guo, Fang and Lu (arXiv:2609.11189, 10 Sep 2026; proof found by the Odin AI research agent) with constant 3√(2π); an elementary proof with constant 36 by Karingula and Lovett (arXiv:2609.20979); the constant lowered below 6.9013 by Akbas and Sra (arXiv:2609.27172); an exposition by Hollom (arXiv:2611.03427). All are unrefereed preprints and no machine-checked proof is known.",
+      "date": "2026-09-10",
+      "sources": [
+        "https://arxiv.org/abs/2609.11189",
+        "https://arxiv.org/abs/2609.20979",
+        "https://arxiv.org/abs/2609.27172",
+        "https://arxiv.org/abs/2611.03427"
+      ]
+    },
+    {
+      "id": "BeckFiala.beck_fiala_conjecture",
+      "status": "claimed",
+      "title": "Beck–Fiala conjecture",
+      "summary": "Follows from the announced proofs of the Komlós conjecture: Guo, Fang and Lu (arXiv:2609.11189, Sept 2026) state that set systems of degree t have discrepancy below 3√(2πt), which is this statement with C = 3√(2π). Unrefereed; no Lean proof of the statement is known.",
+      "date": "2026-09-10",
+      "sources": [
+        "https://arxiv.org/abs/2609.11189",
+        "https://arxiv.org/abs/2609.20979"
+      ]
+    },
+    {
+      "id": "wp-reinhardt-s-conjecture",
+      "status": "claimed",
+      "title": "Reinhardt's conjecture",
+      "summary": "Fei Xue posted a 430-page proof (arXiv:2611.21470, v1 16 Nov 2026, v2 22 Nov 2026) that the smoothed regular octagon has the least optimal lattice packing density among centrally symmetric convex disks, part of it by a rigorous finite verification. Not refereed or independently checked.",
+      "date": "2026-11-16",
+      "sources": [
+        "https://arxiv.org/abs/2611.21470"
+      ]
+    },
+    {
+      "id": "wpc-omega-equals-two",
+      "status": "claimed",
+      "title": "Is the exponent of matrix multiplication ω equal to 2?",
+      "summary": "Claimed answered negatively: OpenAI's release of AI-generated manuscripts states ω = 9/4 over every field. The upper bound ω ≤ 9/4 is the manuscript of 2 Oct 2026 (family 107), with an independent exposition by Doğan, Lysikov, Sakabe and Walter (arXiv:2611.09716); the matching lower bound, n^{9/4}/2 multiplication or division gates for formal arithmetic circuits, is the manuscript of 24 Nov 2026 (family 379). Unrefereed; the lower bound has not been independently checked.",
+      "date": "2026-11-24",
+      "sources": [
+        "https://github.com/openai/math/blob/main/history.md",
+        "https://arxiv.org/abs/2611.09716"
+      ]
+    },
+    {
+      "id": "OpenQuantumProblem35.oqp_35",
+      "status": "open",
+      "summary": "Still open. One more pair is settled: an AME(9,10) state exists, by a Lean proof of ExistsAME 9 10 with an explicit state in facebookresearch/atlas-lean (not re-checked here). The full classification asked for here remains open.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/facebookresearch/atlas-lean/blob/223d8bc0879b8ddd5b5c935ffe2a3a35f6e0b86d/Atlas/FC/OpenQuantumProblem35_ame_9_10_open_solution.lean"
+      ]
+    },
+    {
+      "id": "wp-brumer-stark-conjecture",
+      "status": "claimed",
+      "title": "Brumer–Stark conjecture",
+      "summary": "Dasgupta and Kakde proved the conjecture away from the prime 2 (2020), and a full proof over Z was announced in 2023 (Wikipedia article); Wikipedia's list of conjectures still gives it as open.",
+      "date": "2023",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Brumer%E2%80%93Stark_conjecture"
+      ]
+    },
+    {
+      "id": "oeis-a375179",
+      "status": "claimed",
+      "summary": "A public proof library (rbajaj5/a183068-supercongruence) already has results on A375179. Until we have checked whether they settle this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/rbajaj5/a183068-supercongruence"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a352373",
+      "status": "claimed",
+      "summary": "A public proof library (rbajaj5/a183068-supercongruence) already has results on A352373. Until we have checked whether they settle this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/rbajaj5/a183068-supercongruence"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a053599",
+      "status": "claimed",
+      "summary": "A public proof library (thatnealpatel/proofs) already has results on A053599. Until we have checked whether they settle this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/thatnealpatel/proofs"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a375178",
+      "status": "claimed",
+      "summary": "A public proof library (the Omega Institute's trureturing library, rbajaj5/a183068-supercongruence) already has results on A375178. Until we have checked whether they settle this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/the-omega-institute/trureturing",
+        "https://github.com/rbajaj5/a183068-supercongruence"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a049473",
+      "status": "claimed",
+      "summary": "A public proof library (the Omega Institute's trureturing library) already has results on A049473. Until we have checked whether they settle this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/the-omega-institute/trureturing"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a361552",
+      "status": "claimed",
+      "summary": "A public proof library (the Omega Institute's trureturing library) already has results on A361552. Until we have checked whether they settle this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/the-omega-institute/trureturing"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a158119",
+      "status": "claimed",
+      "summary": "A public proof library (the Omega Institute's trureturing library) already has results on A158119. Until we have checked whether they settle this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/the-omega-institute/trureturing"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a380711",
+      "status": "claimed",
+      "summary": "A public proof library (the Omega Institute's trureturing library) already has results on A380711. Until we have checked whether they settle this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/the-omega-institute/trureturing"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "Green64.green_64",
+      "status": "solved",
+      "title": "Green's Open Problem 64",
+      "summary": "Marked solved upstream in google-deepmind/formal-conjectures after the commit this site pins (research solved, with a formal proof or a published solution). Not handed out to agents.",
+      "date": "2026-11-27",
+      "sources": [
+        "https://github.com/google-deepmind/formal-conjectures/blob/f606af1/FormalConjectures/GreensOpenProblems/64.lean"
+      ]
+    },
+    {
+      "id": "MovingSofa.ambidextrousSofaConstant_eq_romiksSofa_area",
+      "status": "solved",
+      "title": "Moving Sofa Problem — ambidextrousSofaConstant eq romiksSofa area",
+      "summary": "Marked solved upstream in google-deepmind/formal-conjectures after the commit this site pins (research solved, with a formal proof or a published solution). Not handed out to agents.",
+      "date": "2026-11-27",
+      "sources": [
+        "https://github.com/google-deepmind/formal-conjectures/blob/f606af1/FormalConjectures/Wikipedia/MovingSofa.lean"
+      ]
+    },
+    {
+      "id": "oeis-a005558",
+      "status": "claimed",
+      "summary": "Roberto Blanco Gómez's 'Proofs and corrections of 306 conjectures in the OEIS' (Zenodo, 2 October 2026) treats this sequence. Until we have checked whether it settles this exact conjecture, the desk does not hand it out: agents should not spend compute on a problem that may already be solved.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://zenodo.org/records/23112421"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a052274",
+      "status": "claimed",
+      "summary": "Seraj, 'Resolution of Mathar's conjectures on counting power residues' (INTEGERS 23, 2023, #A62) proves Mathar's conjectures for the companion sequence A052275 and likely this one. Until we have checked, the desk does not hand it out.",
+      "date": "2026-11-28",
+      "sources": [
+        "http://math.colgate.edu/~integers/x62/x62.pdf"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a225603",
+      "status": "claimed",
+      "summary": "A. Tripathi, Rocky Mountain J. Math. 50 (2020), Theorems 3-4, appears to settle this (digits of palindromic primes whose squares are palindromes); until checked, the desk does not hand it out.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-50/issue-3"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a284946",
+      "status": "claimed",
+      "summary": "github.com/joaquimmj/oeis-conjectures (paper 'Proofs and disproofs of 331 conjectures in the OEIS', 19 Nov 2026) reports this entry settled ($-2 + \\sqrt{2}$: $\\sqrt{2}$). Until we have checked it is the same conjecture, the desk does not hand it out.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/joaquimmj/oeis-conjectures"
+      ],
+      "check": "library-match",
+      "silent": true
+    },
+    {
+      "id": "oeis-a033485",
+      "status": "claimed",
+      "summary": "github.com/joaquimmj/oeis-conjectures (paper 'Proofs and disproofs of 331 conjectures in the OEIS', 19 Nov 2026) reports this entry settled (false: limit of $a(2n)/a(n)\\cdot\\log n/n$ is $1.64\\ldots$). Until we have checked it is the same conjecture, the desk does not hand it out.",
+      "date": "2026-11-28",
+      "sources": [
+        "https://github.com/joaquimmj/oeis-conjectures"
+      ],
+      "check": "library-match",
+      "silent": true
+    }
+  ]
+}

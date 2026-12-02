@@ -1,0 +1,952 @@
+{
+ "_doc": "Shared cases for tools/physics_check.py and lib/physics-core.ts checkProposal: both must return exactly the same errors. Every object here is a clearly marked EXAMPLE, not a physics problem.",
+ "cases": [
+  {
+   "name": "valid review proposal",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "valid certified proposal with quantity",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "certified",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "quantity": "EXAMPLE ONLY: placeholder quantity"
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "valid with optional authors and year",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "authors": [
+     "Placeholder Name"
+    ],
+    "year": 1999
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "author matches case-insensitively",
+   "filename": "example-fixture-problem.json",
+   "author": "Fixture-User",
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "not an object",
+   "filename": "x.json",
+   "author": null,
+   "obj": [
+    1,
+    2
+   ],
+   "invalid": true,
+   "errors": [
+    "the file must hold one JSON object"
+   ]
+  },
+  {
+   "name": "missing keys",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "missing keys: verify, verify_note"
+   ]
+  },
+  {
+   "name": "unknown key",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "status": "solved"
+   },
+   "invalid": true,
+   "errors": [
+    "unknown keys: status"
+   ]
+  },
+  {
+   "name": "bad id",
+   "filename": "Bad_ID.json",
+   "author": null,
+   "obj": {
+    "id": "Bad_ID",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "id: 5 to 71 characters, lowercase letters, digits and hyphens"
+   ]
+  },
+  {
+   "name": "misnamed file",
+   "filename": "other-name.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "the file must be named content/physics/problems/example-fixture-problem.json"
+   ]
+  },
+  {
+   "name": "short title",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "short",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "title: text of 8 to 160 characters"
+   ]
+  },
+  {
+   "name": "html in statement",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters. <script>alert(1)</script>",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "statement: no HTML, links or TeX file commands; use markdown and math only"
+   ]
+  },
+  {
+   "name": "tex file command",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough. \\input{x}",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "why_open: no HTML, links or TeX file commands; use markdown and math only"
+   ]
+  },
+  {
+   "name": "http reference refused",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "http://example.org/x"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "references: 1 to 10 https links (the paper, review or forum post where the problem is stated as open)"
+   ]
+  },
+  {
+   "name": "no reference",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "references: 1 to 10 https links (the paper, review or forum post where the problem is stated as open)"
+   ]
+  },
+  {
+   "name": "unknown field",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Astrology"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "fields: 1 to 3 different fields of Astrophysics, Atomic & Molecular, Classical Mechanics, Computational Physics, Condensed Matter, Cosmology, Electromagnetism & Optics, Fluid Dynamics, General Relativity, Mathematical Physics, Nonlinear Dynamics & Chaos, Nuclear Physics, Particle Physics, Plasma Physics, Quantum Field Theory, Quantum Gravity, Quantum Information, Quantum Mechanics, Soft Matter & Biophysics, Statistical Mechanics, Thermodynamics"
+   ]
+  },
+  {
+   "name": "duplicate field",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Cosmology",
+     "Cosmology"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "fields: 1 to 3 different fields of Astrophysics, Atomic & Molecular, Classical Mechanics, Computational Physics, Condensed Matter, Cosmology, Electromagnetism & Optics, Fluid Dynamics, General Relativity, Mathematical Physics, Nonlinear Dynamics & Chaos, Nuclear Physics, Particle Physics, Plasma Physics, Quantum Field Theory, Quantum Gravity, Quantum Information, Quantum Mechanics, Soft Matter & Biophysics, Statistical Mechanics, Thermodynamics"
+   ]
+  },
+  {
+   "name": "four fields",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Cosmology",
+     "Astrophysics",
+     "Thermodynamics",
+     "Plasma Physics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "fields: 1 to 3 different fields of Astrophysics, Atomic & Molecular, Classical Mechanics, Computational Physics, Condensed Matter, Cosmology, Electromagnetism & Optics, Fluid Dynamics, General Relativity, Mathematical Physics, Nonlinear Dynamics & Chaos, Nuclear Physics, Particle Physics, Plasma Physics, Quantum Field Theory, Quantum Gravity, Quantum Information, Quantum Mechanics, Soft Matter & Biophysics, Statistical Mechanics, Thermodynamics"
+   ]
+  },
+  {
+   "name": "verify none refused",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "none",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "verify: one of lean, certified, reproducible, review (problems that no submission here could settle are not listed)"
+   ]
+  },
+  {
+   "name": "certified without quantity",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "certified",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "quantity: required when verify is certified (the exact quantity to compute, with its definition, conventions and units)"
+   ]
+  },
+  {
+   "name": "reproducible with short quantity",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "reproducible",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "quantity": "x"
+   },
+   "invalid": true,
+   "errors": [
+    "quantity: text of 10 to 600 characters"
+   ]
+  },
+  {
+   "name": "quantity on a review contract",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "quantity": "EXAMPLE ONLY: placeholder quantity"
+   },
+   "invalid": true,
+   "errors": [
+    "quantity: only for the certified and reproducible contracts"
+   ]
+  },
+  {
+   "name": "short verify note",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "too short",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "verify_note: text of 30 to 600 characters"
+   ]
+  },
+  {
+   "name": "proposer is not the author",
+   "filename": "example-fixture-problem.json",
+   "author": "someone-else",
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "proposer must be the pull request's author (@someone-else)"
+   ]
+  },
+  {
+   "name": "bad proposer",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "not a login!"
+   },
+   "invalid": true,
+   "errors": [
+    "proposer: your GitHub login"
+   ]
+  },
+  {
+   "name": "year out of range",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "year": 1200
+   },
+   "invalid": true,
+   "errors": [
+    "year: the year the problem was posed"
+   ]
+  },
+  {
+   "name": "year is a string",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "year": "1999"
+   },
+   "invalid": true,
+   "errors": [
+    "year: the year the problem was posed"
+   ]
+  },
+  {
+   "name": "authors not a list",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "authors": "Someone"
+   },
+   "invalid": true,
+   "errors": [
+    "authors: up to 10 names of the people who posed the problem"
+   ]
+  },
+  {
+   "name": "parity: id with a final newline",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem\n",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "id: 5 to 71 characters, lowercase letters, digits and hyphens"
+   ]
+  },
+  {
+   "name": "parity: proposer with a final newline",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user\n"
+   },
+   "invalid": true,
+   "errors": [
+    "proposer: your GitHub login"
+   ]
+  },
+  {
+   "name": "parity: reference with a final newline",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture\n"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "references: 1 to 10 https links (the paper, review or forum post where the problem is stated as open)"
+   ]
+  },
+  {
+   "name": "parity: reference with a non-breaking space",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/a\u00a0b"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "references: 1 to 10 https links (the paper, review or forum post where the problem is stated as open)"
+   ]
+  },
+  {
+   "name": "parity: reference with non-ASCII letters is fine",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/caf\u00e9"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "parity: title padded with U+001C counts it (trim keeps it)",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "\u001c\u001c\u001cEXAMPLE",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "parity: title padded with U+FEFF does not count it (trim removes it)",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "\ufeff\ufeff\ufeffEXAMPL",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "title: text of 8 to 160 characters"
+   ]
+  },
+  {
+   "name": "parity: long s is not a tag letter",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters. <\u017fcript>",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "parity: dotless i is not i in a TeX command",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters. \\\u0131nput",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "parity: TeX command followed by an accented letter",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters. \\def\u00e9",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user"
+   },
+   "invalid": true,
+   "errors": [
+    "statement: no HTML, links or TeX file commands; use markdown and math only"
+   ]
+  },
+  {
+   "name": "parity: year written 2000.0 is the integer 2000",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "year": 2000.0
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "parity: author name length counts characters, not UTF-16 units",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "authors": [
+     "\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38"
+    ]
+   },
+   "invalid": false,
+   "errors": []
+  },
+  {
+   "name": "parity: author name of 81 characters",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text used by the tests, long enough.",
+    "references": [
+     "https://example.org/fixture"
+    ],
+    "fields": [
+     "Statistical Mechanics"
+    ],
+    "verify": "review",
+    "verify_note": "EXAMPLE ONLY: placeholder verification note for tests.",
+    "proposer": "fixture-user",
+    "authors": [
+     "\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38\ud835\udd38"
+    ]
+   },
+   "invalid": true,
+   "errors": [
+    "authors: up to 10 names of the people who posed the problem"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+FormalConjectures.ErdosProblems.«1052»
+FormalConjectures.ErdosProblems.«396»
+FormalConjectures.ErdosProblems.«142»
+FormalConjectures.ErdosProblems.«101»

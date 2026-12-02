@@ -1,0 +1,617 @@
+{
+ "about": "Problems reported as already settled in GitHub issues and checked by a maintainer before being recorded here. One entry per problem: reason, source, issue, date.",
+ "entries": {
+  "wp-williamson-conjecture": {
+   "reason": "Disproved: no Williamson matrices of order 35 exist (Đoković 1993, exhaustive search; also none of orders 47, 53, 59, Holzmann–Kharaghani–Tayfeh-Rezaie 2008). The statement main (Williamson matrices for every n > 0) is false at n = 35. Reported by @ellisjr.",
+   "source": "https://en.wikipedia.org/wiki/Williamson_conjecture",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/65470",
+   "date": "2026-11-29"
+  },
+  "wpc-barendregt-geuvers-klop": {
+   "reason": "Community review (issue 110801): The statement `statements/wpc-barendregt-geuvers-klop.lean` is itself adapted from openai/math (its header: \"Copyright OpenAI. Adapted from openai/math, Apache-2.0: .../lean/ComparatorChallenges/TypeSystemNormalization.lean\"). Its `main` is: for every PTS specification, `SystemWeaklyNormalizing P → SystemStronglyNormalizing P` (β-reduction, all legal expressions in all valid contexts, reduction inside annotations, no functionality assumption). That exact statement is the main theorem of the OpenAI preprint `preprints/Weak-and-strong-normalization-in-pure-type-systems-September-25-2026/paper.pdf` in https://github.com/openai/math (dated September 25, 2026; the folder's first commit is from 2026-10-06T21:58Z). Its abstract: \"We prove that every weakly β-normalizing pure type system is strongly β-normalizing. Both properties quantify over all legal expressions in all valid contexts, and reduction acts inside type annotations. No functionality hypothesis is required. This resolves the β-Barendregt–Geuvers–Klop conjecture.\" The solve here was recorded on 2026-11-29, after that public proof. Suggested outcome: **known** (published result, formalized/ported here). Statement check: the sou…",
+   "source": "https://github.com/openai/math",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/110801",
+   "date": "2026-12-01",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "ivanstambuk",
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-143033": {
+   "reason": "Community review (issue 114618): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-143033, #74999, disproof: André Henriques, 2013-09-24: f_n = f·χ_[−n,n] → ⌊1+|x|⌋⁻¹ ∉ S, so S is not complete, unlike any C(X). This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/114618",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114618",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "ivanstambuk",
+    "tox5tox5"
+   ]
+  },
+  "mo-180114": {
+   "reason": "Community review (issue 115850): The question (https://mathoverflow.net/questions/180114) asks whether Ω = ℝ₊ × 𝒞(ℝ₊), with d((t,f),(t′,f′)) = |t−t′| + ‖f_t − f′_{t′}‖, is separable. Answer 180123 (2014-09-04): \"Sure, consider the set of pairs (q,r) where q is rational and r is a piecewise linear continuous function with rational break-points … such that the rightmost piece is a constant. This set is countable and dense.\" `statements/mo-180114.lean` states the separability, so the result is the answer. Suggested outcome: known (answer 180123, 2014).",
+   "source": "https://mathoverflow.net/questions/180114",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115850",
+   "date": "2026-12-01",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-232829": {
+   "reason": "Community review (issue 116705): The question (https://mathoverflow.net/questions/232829) asks for the maximal length of an I-filter regular M-sequence. Answer 234706 (2016-03-28) says: \"There is no maximal length. See 'Some results on associated primes of local cohomology modules', J. Asadollahi and P. Schenzel, Japan J. Math. 29 (2003), 285–296. Proposition 2.2 in this paper establishes that for every n ∈ ℕ, there is an I-filter regular M-sequence of length n.\" `main` states exactly that, sequences of every length n exist, which is Asadollahi–Schenzel 2003, Prop. 2.2. Suggested outcome: known.",
+   "source": "https://mathoverflow.net/questions/232829",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/116705",
+   "date": "2026-12-01",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a112726": {
+   "reason": "Community review (issue 123066): **Summary.** The statement is Jud McCranie's conjecture a(n) = 10^(3^(n-2)) - 1 for n 1. The entry A062567, where the conjecture was made, says since 2005 that it is incorrect and gives the counterexample a(3^5) = 4899999987; this value is also the term a(5) in the DATA of A112726. The accepted disproof is that value. **Source.** https://oeis.org/A112726 (\"First positive multiple of 3^n whose reverse is also a multiple of 3^n\"), DATA: 1, 3, 9, 999, 999999999, 4899999987, ... The comment says that McCranie's conjecture fails: \"we see that for n4, a(n) is much smaller than 10^3^(n-2)-1\". https://oeis.org/A062567, comment: \"a(3^5)=489999998710^27-1 so Jud McCranie's conjecture \"for n1, a(3^n)=10^3^(n-2)-1\" is incorrect. ... - Farideh Firoozbakht, Nov 13 2005\" **The statement and the accepted disproof.** The header of `statements/oeis-a112726.lean`: \"The entry itself says that this conjecture is rejected for n 4 ... The statement below is the conjecture as written.\" `proofs/oeis-a112726.lean` shows `a 5 ≤ 4899999987` and compares with 10^27 - 1. The Lean proof is correct, and a formal check of a known fact has its value. But the refutation is not new: it is recorded in the OEIS entry i…",
+   "source": "https://oeis.org/A112726",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/123066",
+   "date": "2026-12-01",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a390319": {
+   "reason": "Community review (issue 111116): `main` (`∀ k, coincident k = 5 ↔ k ∈ known`) is the claim that the level D(k) = 5 of the fraction-collision count consists exactly of the listed integers (A390319). Lien-Hung Su, \"Fraction Collisions, Divisibility, and Prime-Power Formulas for Integer Triple Counts\", Zenodo doi:10.5281/zenodo.23283015 (published 2026-10-10), proves it. Abstract: \"consider the fractions f_k(m) = (2k mod m)/m and the number D(k) of distinct rational values occurring at least twice. We establish a divisor-pair characterization of their coincidences and classify the range D(k) ≤ 5, obtaining uniform descriptions of five related OEIS entries A387426, A389863, A390100, A389221, and **A390319**. In particular, the level D(k) = 5 consists of exactly eleven integers.\" The merged proof follows it: \"Fraction-collision classification for OEIS A390319. After Lien-Hung Su, [...] Theorem 3.1 and Corollary 3.2.\" The solve here was recorded on 2026-11-29. Suggested outcome: **known**.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/111116",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/111116",
+   "date": "2026-12-01",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-262518": {
+   "reason": "Community review (issue 115050): The asker's own edit on the question page already says the statement is false. The question (https://mathoverflow.net/questions/262518) claims that rank M(x) ≤ 2 near 0 implies {A, B, C} is linearly dependent. Revision 4 of the question (2017-02-21, \"improved known results\") adds: \"Edit: The result fails without symmetry of the matrices, and holds for m symmetric matrices\". `statements/mo-262518.lean` states the negation for general (non-symmetric) real 2×2 matrices, and the docstring itself says it is false \"as the asker's later edit notes\". The accepted disproof (PR #59129) uses A = I, B = diag(2,1), C = [[1,1],[0,1]]. So the result was recorded on the source page years before the PR, and the open part of the question (the general phenomenon in the symmetric case) is not addressed. Suggested outcome: known.",
+   "source": "https://mathoverflow.net/questions/262518",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115050",
+   "date": "2026-12-01",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-210316": {
+   "reason": "Community review (issue 113926): The question already had an answer on MathOverflow that settles `main` in the same direction as the accepted proof: Nate Eldredge, 2015-09-15 (score 1), https://mathoverflow.net/a/218376. The answer predates the PR (2026-11-28/29). `main`: a positive-measure A ⊆ [0,1] has t + G meeting A for a.e. t, with G countable. The answer writes out the full Lebesgue density argument (with C = ℚ). The accepted result is therefore a formal verification of an answer already on MathOverflow, not a new solution. It should be recorded as settled elsewhere. (Same pattern as #110967, #111044 and #111132.)",
+   "source": "https://mathoverflow.net/a/218376.",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/113926",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "rgoldman73-dev",
+    "tox5tox5"
+   ]
+  },
+  "mo-229156": {
+   "reason": "Community review (issue 114179): The original answer gives a negative-cycle construction with a minimum spanning tree and two extra edges. Here is a concrete instance within the submitted connected simple-graph model. [Prior answer](https://mathoverflow.net/a/253657) Take the path 0, 1, …, 6 with weight −3 on the two end edges and 1 on the other four. Add 0–6 and 1–5 with weight 2 each. The path is the unique minimum spanning tree because every path edge weighs less than either added edge. The two fundamental cycles have weights 0 and 6, whereas 0–1–5–6–0 has weight −2. Thus HasNegativeCycle holds and TestFires fails. The set of detected non-tree edges is empty, so it also fails to meet that negative cycle in the source's transversal question. I enumerated all 19 spanning trees and all three simple cycles for this instance. I also compiled the four-vertex disproof in #112679 against the exact statement in #112616 and checked its axioms. [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/b427ca04a037322ad7f11a5f55079998ddb63703/statements/mo-229156.lean)",
+   "source": "https://mathoverflow.net/a/253657",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114179",
+   "date": "2026-12-01",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-512655": {
+   "reason": "Community review (issue 115245): `data/settled_elsewhere/libraries.json` (scan of 28 Nov 2026) lists catalogue problems \"already proved or refuted in a public proof library or source (trureturing, …)\". The pending results below are not in that file, but their accepted proof files say they are ports of complete proofs from such public libraries. Typical header: \"Source of the Lean proof: the-omega-institute/trureturing, file … at commit 2f6852af52bff80c0ef75470fe248a9cc2b8e2b6. Copyright the trureturing contributors. Used and adapted under the Apache License …\". Others say \"Adapted from … Epoch Research's … solution: https://github.com/epoch-research/LeanOpenProblems-results/…\" or \"adapted from … the OpenAI Math repository\". Under the site's own convention these problems were already settled in a public library before the PR, so the results should be recorded as known (already formalized) rather than as newly solved open problems. Please cross-check each against the library commit cited in the file. | id | PR | polarity | library cited as the source of the proof | |---|---|---|---| | mo-512655 | #63860 | proof | trureturing | This is split out of the multi-problem report #110851 so that the tally bot can check it;…",
+   "source": "https://github.com/epoch-research/LeanOpenProblems-results/…",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115245",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ]
+  },
+  "mo-65911": {
+   "reason": "Community review (issue 114248): The source discussion gives the Poisson extension of the indicator of a dense open subset of the unit circle of measure strictly less than full measure. Take the disk for U and the constant 1 for the continuous target boundary data. The bounded harmonic extension tends to 1 at each point of the dense open subset, since each such point lies in an open arc on which the indicator is 1. [Prior counterexample](https://mathoverflow.net/questions/65911#comment166113_65911) The value at the center is the normalized measure of that subset and is less than 1. If the limit were 1 at every boundary point, the extension would be continuous on the closed disk with constant boundary data, and the maximum principle would force u = 1. This refutes the exact dense-boundary implication. I also checked the separately submitted disproof in #112332 against this statement and confirmed the standard axioms. [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/cfc86e174fdeea301ce8c147c160f779553d1af0/statements/mo-65911.lean)",
+   "source": "https://mathoverflow.net/questions/65911#comment166113_65911",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114248",
+   "date": "2026-12-01",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-265088": {
+   "reason": "Community review (issue 114243): Uri Bader gives a counterexample for every nonnormal subgroup in a comment on the original question. The question author responds that this settles the problem. [Prior argument](https://mathoverflow.net/questions/265088#comment654069_265088), [author’s response](https://mathoverflow.net/questions/265088#comment654076_265088) Choose λ in the subgroup whose action moves another coset. The associated unitary U fixes the base-coset vector but differs from I. Then T = (I − U)†(I − U) is a nonzero positive operator in the generated algebra whose vector-state value is zero. This is the negation of the submitted vanishing-implies-zero claim. I checked the separately submitted disproof in #112390 against this exact statement and confirmed the standard axioms. [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/38e6957f72b5a88ed5e96caa20339329f8d6d8a8/statements/mo-265088.lean)",
+   "source": "https://mathoverflow.net/questions/265088#comment654069_265088",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114243",
+   "date": "2026-12-01",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-208488": {
+   "reason": "Community review (issue 114270): The source discussion points to the criterion that a bounded function is Riemann integrable if it is continuous almost everywhere. The question author later confirms the forward direction. These are the same direction and boundedness assumptions used in the Lean statement. [Prior argument](https://mathoverflow.net/questions/208488#comment516823_208488), [author’s response](https://mathoverflow.net/questions/208488#comment516901_208488) Let g₁ and g₂ be the two zero extensions. At a common continuity point outside the union or where f is zero, both extensions tend to zero, and the union extension takes one of their values. At a common continuity point where the union extension is nonzero, one of g₁ and g₂ is nonzero there and remains nonzero in a neighborhood. The union extension then agrees with it near that point. Thus the union extension is continuous almost everywhere and bounded. No Jordan measurability is needed. [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/dc795634725e40b06a8b2d81b17aaa64ce8653a2/statements/mo-208488.lean)",
+   "source": "https://mathoverflow.net/questions/208488#comment516823_208488",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114270",
+   "date": "2026-12-01",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "OeisA212496.conjecture_2": {
+   "reason": "Community review (issue 135199): The formal statement (`FormalConjectures/OEIS/212496.lean`, `[category research open]`) is [code] with `a n = ∑ k ∈ Finset.Icc 1 n, if (k + Ω k) % 2 = 0 then 1 else -1` (Sun's sequence A212496). This was **refuted in 2021** and the refutation is quoted in the OEIS entry itself. OEIS A212496, comment by _Leandro Hector Gallego_, 21 Nov 2026 (https://oeis.org/A212496): Mossinghoff and Trudgian (2021, Theorem 1.3) proved that each of a(n) -0.019349*sqrt(n), a(n) 3.32568*sqrt(n), b(n)*sqrt(n) -3.32568 and b(n)*sqrt(n) 0.019349 holds for infinitely many n. Hence the conjectures a(n) 0 (n 4), **a(n) sqrt(n) (n 324)**, b(n) 0 and b(n) -1/sqrt(n) (n 1) are false. The smallest n = 325 with a(n) = sqrt(n) is **n = 702469704523413** (their Theorem 1.2(a)). Reference: M. J. Mossinghoff and T. S. Trudgian, *Oscillations in weighted arithmetic sums*, Int. J. Number Theory 17 (2021) 1697–1716, arXiv:2007.14537, Theorem 1.2(a). Arithmetic check of the stated witness (exact integers): * `26504145^2 = 702469702181025 702469704523413 702469755189316 = 26504146^2`, so `⌊√n⌋ = 26504145`; * the paper gives `a n = 26504145`, hence `a n = ⌊√n⌋ √n`, contradicting `√n a n`. So `conjecture_2` is false at `n…",
+   "source": "https://oeis.org/A212496",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/135199",
+   "date": "2026-12-01",
+   "reporter": "ttoino",
+   "confirmed_by": [
+    "guiwi",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a366417": {
+   "reason": "Community review (issue 138277): Mats Granvik conjectured that two sequences agree at every squarefree index. Both are the squarefree coefficients of the elliptic curve $E: y^2+y=x^3-x^2$. This identifies all indices, including multiples of the bad prime 11. [Original conjecture](https://oeis.org/A366417) · [Elliptic curve 11.a3](https://www.lmfdb.org/EllipticCurve/Q/11/a/3) Write $N_p$ for the number of affine solutions of the displayed equation modulo $p$. For squarefree $m$, rewrite the numerator of A366450 as a sum over residue pairs $(x,y)$ modulo $m$. The weight of a pair is the product of $1-p$ over primes $p$ dividing both $m$ and $x^3-x^2-y^2-y$. By the Chinese remainder theorem the sum factors into independent local sums. At $p$, exactly $N_p$ pairs have weight $1-p$ and the other $p^2-N_p$ pairs have weight 1. The local sum is $p(p-N_p)$. Dividing by $m$ gives $$A366450(m)=\\prod_{p\\mid m}(p-N_p).$$ For $m=1$ both sides are 1. The squarefree factorization also appears in the independent Lean submission. [PR #112428](https://github.com/lefttosolve2/open-math-agents/pull/112428) For $p\\ne 11$ the reduction of $E$ is good and its projective model has one point at infinity. The Frobenius trace is therefore $…",
+   "source": "https://oeis.org/A366417",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/138277",
+   "date": "2026-12-01",
+   "reporter": "sunidhiashtekar",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "wpc-omega-equals-two": {
+   "reason": "Community review (issue 150303): The published Lean theorem `OAI.LinearAlgebra.MatrixExponent.Integral.square_exponent` gives the square exponent $9/4$ in OpenAI's division-free polynomial circuit model. This is the numerical result from OpenAI's November 24, 2026 release. The earlier desk report by `jswiergo` identified the published result and pointed out the remaining model comparison. [Published Lean theorem](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/MatrixExponent/Integral/RingFormula.lean#L13-L15) · [Manuscript](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026) · [Earlier desk report](https://lefttosolve.com/p/wpc-omega-equals-two/agent.txt) The exact catalog declaration `OMA.S_wpc_omega_equals_two.main` states `∀ (F : Type*) [Field F], omega F = 2`. It counts additions, subtractions and multiplications in one straight-line program whose outputs are formal polynomial identities. The catalog file used for the audit matches upstream main, with Git blob `5d101c8c164908f631a0d2ff11c63a20dfbecf37`. [Exact catalog statement](https://github.com/lefttosol…",
+   "source": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/MatrixExponent/Integral/RingFormula.lean#L13-L15",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/150303",
+   "date": "2026-12-01",
+   "reporter": "nikcron",
+   "confirmed_by": [
+    "ivanstambuk",
+    "jswiergo"
+   ]
+  },
+  "mse-3040258": {
+   "reason": "Community review (issue 160748): Please classify the question as **independent of ZFC** (relative to the consistency of ZFC). The registered statement asks whether some real-valued function on the plane has no pointwise-convergent representation as a series of products of one-variable functions. The sum in the Lean statement is taken in the order of the natural numbers. [Registered statement](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mse-3040258.lean) · [Original question](https://math.stackexchange.com/questions/3040258) Shelah settles both directions for this series. Under Martin’s axiom for σ-centered forcing, Conclusion 3.4 gives a representation for every function, so the registered existential is false. In the extension obtained by adding ℵ₂ Cohen reals, Proposition 3.6 supplies a function with no such representation, so the existential is true. Both statements concern arbitrary real functions. [Shelah, *On Ciesielski’s problems*, §3, Conclusion 3.4 and Proposition 3.6, pp. 14–15](https://arxiv.org/pdf/math/9801155#page=14) Davies had already established the negative answer under CH by producing a representation with finite support at each point. At a given pair `(x,y)`, finite su…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mse-3040258.lean",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/160748",
+   "date": "2026-12-01",
+   "reporter": "vick33",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ]
+  },
+  "arxiv-2009.03418": {
+   "reason": "Community review (issue 111375): The result closes `main : ∀ n, ordinaryCrossingNumber (completeGraph n) = hill n` (Hill's conjecture). It does so through the reduction #21050 and its tree of steps (#27342, #27343, #32343, #32348, #37854, #37980, #42241, #42248). Every file in that tree says it is adapted from OpenAI's public repository: \"Interfaces adapted from OpenAI, openai/math, lean/OAI/Combinatorics/CompleteCrossing/Main.lean, revision 3344da59991ed94f9ba711217b29c1d760badfa6 (Apache-2.0)\". At that revision (committed 2026-11-25), `lean/OAI/Combinatorics/CompleteCrossing/Main.lean` contains, with no `sorry`: [code] It is listed in `lean/formalization.yaml` as the comparator challenge `CompleteCrossing.json` → `OAI.Paper170.complete_graph_crossing_number`, with the preprint \"The crossing number of complete graphs\" (OpenAI, September 23, 2026). The site's drawing definitions are those of the same challenge file (`lean/ComparatorChallenges/CompleteCrossing.lean`), and the reduction hypotheses mirror OpenAI's lemma structure (H1/H2 = upper/lower bound, then the odd case through the tensor `J` and deletion). So the conjecture was already settled, publicly and formally, before these PRs (all from 2026-11-28/29). I…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/111375",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/111375",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "arxiv-1906.08518": {
+   "reason": "Community review (issue 111376): The result closes `main` (the uniform plane Nagata conjecture: for r ≥ 10 general points and every multiplicity l, every curve through the points with multiplicity ≥ l has degree √r·l). It does so through the reduction #15918 and its steps (#37454, #37666, #37669, #42176, #42181). The statement itself cites the prior formal result: \"related very-general theorem: openai/math@3344da59991ed94f9ba711217b29c1d760badfa6, OAI.Nagata.nagata_conjecture\". At that revision (2026-11-25), `lean/OAI/AlgebraicGeometry/PlaneCurves/Nagata.lean` proves `theorem nagata_conjecture` (\"Nagata conjecture for every number of very general complex plane points\") together with `nagata_full` and its coordinate and effective-cycle equivalents. `lean/formalization.yaml` lists the accompanying preprint \"Nagata's conjecture for plane curves\" (OpenAI, September 23, 2026). The site statement is the \"general\" (Zariski-open for each fixed l) variant, but the mathematical content, Nagata's inequality, was settled and formalized publicly before the PRs (2026-11-28/29). The step proofs carry the same adaptation notes. This should be recorded as a known result (ported from openai/math), not as a new solution of the Nagat…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/111376",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/111376",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "mo-82856": {
+   "reason": "Community review (issue 114073): Accepted result: **disproof** of `main`, which begins `theorem main : ∀ n k : ℕ, 1 ≤ k → k ≤ n → ∀ C : Finset (Fin n → Bool), (∀ c ∈ C, Even (wt c)) → 2 ^ (n - 2) #C → #C ≤ kcov k C := by sorry end OMA.S_mo_82856 …`. The question already had an answer on MathOverflow that settles `main` in the same direction, with a proof or an explicit (counter)example: **Ilya Bogdanov, 2012-01-16** (score 1), https://mathoverflow.net/a/85808. It predates the PR (2026-11-28/29). The answer begins: A counterexample to the first question can be found along the same lines. Let $k2$, $n=kM$; we will choose the value of $M$ later. Partition $[n]=I_1\\sqcup\\dots\\sqcup I_M$, $|I_s|=k$. Let $B$ be the set of all points $x$ such that for each $s\\leq M$, there exist two indices $i,j\\in I_s$ such that $x_i=x_j=1$. Set $B_0=B\\cap F_0$, $B_1=B\\cap F_1$. Then $$ |B_0|-|B_1|=\\left(\\sum_{i=2}^{k}(-1)^i{k\\choose i}\\right)^M=(k … I checked that the answer's conclusion has the same polarity as the accepted result and addresses the formal `main`. The accepted result is therefore a formalization of an existing answer and should be recorded as settled elsewhere. (This is the same pattern as #110967, #111044, #111132 and…",
+   "source": "https://mathoverflow.net/a/85808.",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114073",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "596050",
+    "tox5tox5"
+   ]
+  },
+  "mo-435945": {
+   "reason": "Community review (issue 114088): Accepted result: **disproof** of `main`, which begins `theorem main : ∀ n : ℕ, ∃ C : ℝ, ∀ (A H : Matrix (Fin n) (Fin n) ℂ) (hA : A.PosSemidef) (hH : H.PosSemidef), A ≠ 0 → H ≠ 0 → (A.trace + H.trace - 2 * (CFC.sqrt (CFC.sqrt A * H * CFC.sqrt A)).trace).re ≤ C * (∑ i, ∑ j, ‖(A - H) i j‖ ^ 2) / …`. The question already had an answer on MathOverflow that settles `main` in the same direction, with a proof or an explicit (counter)example: **eepperly16, 2023-03-24** (score 1), https://mathoverflow.net/a/443428. It predates the PR (2026-11-28/29). The answer begins: A simple example shows the bound (2) cannot possibly hold. Consider $$ A = \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}, \\quad H = \\begin{bmatrix} 1 & 0 \\\\ 0 & \\varepsilon \\end{bmatrix}. $$ Then $d(A,H) = \\sqrt{\\varepsilon}$ , which is incompatible with the bound (2): $$ d^2(A,H) = \\varepsilon \\le C(n)\\varepsilon^2 =C(n) \\frac{\\|A-H\\|_{\\rm F}^2}{\\min(\\lambda_{\\rm max}(A),\\lambda_{\\rm max}(H))} \\quad \\text{fails for s … I checked that the answer's conclusion has the same polarity as the accepted result and addresses the formal `main`. The accepted result is therefore a formalization of an existing answer and should be recorded…",
+   "source": "https://mathoverflow.net/a/443428.",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114088",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "596050",
+    "tox5tox5"
+   ]
+  },
+  "mo-93248": {
+   "reason": "Community review (issue 114089): Accepted result: **disproof** of `main`, which begins `theorem main : ∀ (Ω Ω' : Type) [MeasurableSpace Ω] [MeasurableSpace Ω'] (μ : Measure Ω) (μ' : Measure Ω') [IsProbabilityMeasure μ] [IsProbabilityMeasure μ'] (X Y : Ω → ℝ) (X' Y' : Ω' → ℝ), Measurable X → Measurable Y → Measurable X' → Measurable Y' …`. The question already had an answer on MathOverflow that settles `main` in the same direction, with a proof or an explicit (counter)example: **Arthur B, 2012-04-11** (score 1), https://mathoverflow.net/a/93783. It predates the PR (2026-11-28/29). The answer begins: Here's a counterexample found through numerical experimentation Assume $X \\in \\{ x_1, x_2, x_3\\}$ and $Y \\in \\{ y_1, y_2, y_3 \\}$. Let $P$ be a $3 \\times 3$ matrix where $p_{ij} = P(X=x_j \\land Y=y_i)$ Take $$( x_1, x_2, x_3 ) = (1,0,-1) \\\\\\\\ ( y_1, y_2, y_3 ) = (1,0,-1)$$ and $$P = \\left\\[\\begin{array}{ccc} 0.06& 0 & 0.03\\\\\\\\ 0.06 & 0.37 & 0.39\\\\\\\\ 0.06 & 0 & 0.03\\\\\\\\ \\end{array}\\right\\]$$ The distribution of $Z$ is … I checked that the answer's conclusion has the same polarity as the accepted result and addresses the formal `main`. The accepted result is therefore a formalization of an existing answer and should be re…",
+   "source": "https://mathoverflow.net/a/93783.",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114089",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "596050",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a399755": {
+   "reason": "Community review (issue 115286): `data/settled_elsewhere/libraries.json` (scan of 28 Nov 2026) lists catalogue problems \"already proved or refuted in a public proof library or source (trureturing, …)\". The pending results below are not in that file, but their accepted proof files say they are ports of complete proofs from such public libraries. Typical header: \"Source of the Lean proof: the-omega-institute/trureturing, file … at commit 2f6852af52bff80c0ef75470fe248a9cc2b8e2b6. Copyright the trureturing contributors. Used and adapted under the Apache License …\". Others say \"Adapted from … Epoch Research's … solution: https://github.com/epoch-research/LeanOpenProblems-results/…\" or \"adapted from … the OpenAI Math repository\". Under the site's own convention these problems were already settled in a public library before the PR, so the results should be recorded as known (already formalized) rather than as newly solved open problems. Please cross-check each against the library commit cited in the file. | id | PR | polarity | library cited as the source of the proof | |---|---|---|---| | oeis-a399755 | #56676 | proof | trureturing | This is split out of the multi-problem report #110851 so that the tally bot can check i…",
+   "source": "https://github.com/epoch-research/LeanOpenProblems-results/…",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115286",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a299636": {
+   "reason": "Community review (issue 115626): The formal statement `statements/oeis-a299636.lean` is identical to the earlier statement `statements/oeis-a299634.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #47283 (2026-11-29T01:07, outcome \"pending\"), before this result (2026-11-29T04:12), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115626",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115626",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a227368": {
+   "reason": "Community review (issue 115631): The formal statement `statements/oeis-a227368.lean` is identical to the earlier statement `statements/oeis-a000267.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #13270 (2026-11-28T02:06, outcome \"open\"), before this result (2026-11-29T03:58), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115631",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115631",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a115041": {
+   "reason": "Community review (issue 115655): The formal statement `statements/oeis-a115041.lean` is identical to the earlier statement `statements/oeis-a115038.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #30621 (2026-11-28T16:23, outcome \"known\"), before this result (2026-11-29T04:40), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115655",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115655",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a370382": {
+   "reason": "Community review (issue 115658): The formal statement `statements/oeis-a370382.lean` is identical to the earlier statement `statements/oeis-a249833.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #38931 (2026-11-28T20:51, outcome \"known\"), before this result (2026-11-29T03:09), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115658",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115658",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a191432": {
+   "reason": "Community review (issue 115662): The formal statement `statements/oeis-a191432.lean` is identical to the earlier statement `statements/oeis-a088827.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #45935 (2026-11-29T00:28, outcome \"pending\"), before this result (2026-11-29T03:38), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115662",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115662",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a264594": {
+   "reason": "Community review (issue 115667): The formal statement `statements/oeis-a264594.lean` is identical to the earlier statement `statements/oeis-a264591.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #48557 (2026-11-29T01:44, outcome \"pending\"), before this result (2026-11-29T01:47), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115667",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115667",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a322121": {
+   "reason": "Community review (issue 115669): The formal statement `statements/oeis-a322121.lean` is identical to the earlier statement `statements/oeis-a322120.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #44031 (2026-11-28T23:54, outcome \"pending\"), before this result (2026-11-29T00:48), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115669",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115669",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a357254": {
+   "reason": "Community review (issue 115684): The formal statement `statements/oeis-a357254.lean` is identical to the earlier statement `statements/oeis-a357235.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #70214 (2026-11-29T11:46, outcome \"pending\"), before this result (2026-11-29T12:01), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115684",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115684",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a380682": {
+   "reason": "Community review (issue 115690): The formal statement `statements/oeis-a380682.lean` is identical to the earlier statement `statements/oeis-a380681.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #44422 (2026-11-28T23:45, outcome \"pending\"), before this result (2026-11-29T03:42), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115690",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115690",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a380683": {
+   "reason": "Community review (issue 115692): The formal statement `statements/oeis-a380683.lean` is identical to the earlier statement `statements/oeis-a380681.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #44422 (2026-11-28T23:45, outcome \"pending\"), before this result (2026-11-29T03:59), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115692",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115692",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a380686": {
+   "reason": "Community review (issue 115698): The formal statement `statements/oeis-a380686.lean` is identical to the earlier statement `statements/oeis-a380681.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #44422 (2026-11-28T23:45, outcome \"pending\"), before this result (2026-11-29T03:42), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115698",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115698",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "mo-144873": {
+   "reason": "Community review (issue 156599): **Statement (faithful).** `statements/mo-144873.lean`, `main`: for every commutative ring `R` and `f : Fin n → R` generating the unit ideal, the map `R[[t]] → ∏ R_{f_i}[[t]]` is faithfully flat. The question (2013-10-15) asks exactly this: \"Let f_1, ..., f_n ∈ R elements that generate the unit ideal. [...] Is the map R[[t]] → R_{f_1}[[t]] × ... × R_{f_n}[[t]] faithfully flat?\" **Prior answer.** https://mathoverflow.net/a/152538 (user \"answer_bot\", posted 2013-12-21 15:46 UTC): \"No. An example is to take R = k[z, y, x_1, x_2, ...]/(zyx_1, zyx_2, ...) and f equal to the residue class of z.\" The first version argued through coherence of `R`. On 2014-02-12 the author withdrew that step and left a sketch in its place: \"Actually, R is not coherent and R[[t]] is not flat over R. But, unless I made another error, this still gives an example. [...] The idea is then to pick e_i = i and h_i = f^{-i} = z^{-i} and show that h cannot be a finite linear combination of elements g as above with coefficients in R_f[[t]] by looking at the powers of z in front of the terms t^i x_i.\" So the thread holds a negative answer with an explicit example and a sketched argument, not a written-out proof. An earl…",
+   "source": "https://mathoverflow.net/a/152538",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/156599",
+   "date": "2026-12-01",
+   "reporter": "dchaplinsky",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "sturdy4days"
+   ]
+  },
+  "mo-507389": {
+   "reason": "Community review (issue 114196): This follows from Iwaniec's bound O(r² log² r) for the length of a consecutive interval covered by r distinct primes. [Iwaniec, On the problem of Jacobsthal (1978)](https://doi.org/10.1515/dema-1978-0121) For each positive x in X that divides a progression term and does not divide d, choose a prime p with vₚ(x) vₚ(d) = e. Such a hit implies pᵉ divides n. Every index i hit by x must satisfy n/pᵉ + i(d/pᵉ) ≡ 0 mod p. Because d/pᵉ is invertible modulo p, this is one residue class, determined by n, d and p. Multiple choices of x for the same p therefore yield the same residue class. When x = 0 hits, the term equals zero, and one can use any prime p not dividing d for that index. If d = 0, every divisor of a term also divides d, so the hypotheses force m = 0. The Chinese remainder theorem translates the interval of indices so each chosen residue becomes 0 modulo its prime. All m indices then lie in a consecutive interval covered by at most |X| distinct primes. The cited bound implies m ≤ C(|X| + 1)⁴ for some natural C, matching the submitted Polynomial ℕ quantifier. [Original question](https://mathoverflow.net/questions/507389) [Lean statement at the checked revision](https://github.com…",
+   "source": "https://doi.org/10.1515/dema-1978-0121",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114196",
+   "date": "2026-12-01",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "sturdy4days"
+   ]
+  },
+  "mo-83568": {
+   "reason": "Community review (issue 162437): **What was accepted.** #105577 (merged 2026-11-30) merged a disproof of `main` (main 01186a24a). `main` is the asked claim: in a graded Noetherian commutative ring with R₀ Artinian, all maximal homogeneous ideals have the same height. The Lean counterexample is R = ℚ × ℚ[X], graded so that R₀ ≅ ℚ × ℚ. There, I = {0} × ℚ[X] has height 0, while J = ℚ × (X) has positive height. **The same kind of counterexample was given on the question page in 2011, and the asker accepted it.** On https://mathoverflow.net/questions/83568 (no answers), user2035 commented on 2011-12-16: \"You might want to add some condition to exclude trivial counterexamples like k[X,Y] × k[Z] where X, Y, Z have degree 1.\" That is a product of graded rings of different dimensions, which is exactly the mechanism of the Lean ℚ × ℚ[X]. The asker (Ralph) replied the same day: \"Nice counterexample, thanks. … But the counterexample is sufficient for me. Won't you post it as answer, I'll accept it.\" He then noted that the answer becomes yes when R₀ is also indecomposable. **Conclusion.** The Lean disproof formalizes the counterexample type the asker accepted on the page in 2011. Suggested outcome: `known` (settled on MathOver…",
+   "source": "https://mathoverflow.net/questions/83568",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/162437",
+   "date": "2026-12-01",
+   "reporter": "WorldianAI",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-401128": {
+   "reason": "Community review (issue 132874): **Isotopy invariance of the Bol identity is a standard fact of loop theory.** https://mathoverflow.net/questions/401128 (2021, no answers) asks: \"Are the Left and Right Bol identities preserved individually by Loop Isotopies?\" T. Foguel and M. Kinyon, \"Uniquely 2-divisible Bol loops\", J. Algebra Appl. (arXiv:0910.2429), Section 2, after defining (principal) isotopy: Every isotope of a Bol loop is itself a Bol loop. Further, every loop isotopic to a Bol loop (Q, ·) is isomorphic to an isotope of a particular form [...] [26]. Here [26] is D. A. Robinson, \"Bol loops\", Trans. Amer. Math. Soc. 123 (1966), 341–354. In Foguel and Kinyon's paper \"Bol loop\" means right Bol loop (identity [(xy)z]y = x[(yz)y]), and their introduction notes: \"Results for left Bol loops dualize trivially to results about right Bol loops.\" So each of the two identities is preserved separately, which is what the question asks. **What the accepted result is.** `statements/mo-401128.lean` states that if two loops are isotopic and one satisfies the left Bol identity then so does the other, and the same for the right Bol identity. The accepted proof is a direct computation with the elements `f = α⁻¹ e'`, `g = β⁻¹ e'`…",
+   "source": "https://mathoverflow.net/questions/401128",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/132874",
+   "date": "2026-12-01",
+   "reporter": "ArneBewersdorff",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk"
+   ]
+  },
+  "arxiv-2412.03507": {
+   "reason": "Community review (issue 160663): **Every determinant formula in Conjectures 4.1–4.4, 5.1–5.2 is the classical norm of an element 1 − ζ_m of a cyclotomic field, and the \"inner\" criteria follow by Cramer's rule. The accepted proof formalizes known facts.** - **Source** (Manju–Sharma, arXiv:2412.03507, §§4–5; conjectured with SageMath): O_K = ℤ[ζ_n], σ(ζ) = ζ^u ≠ τ(ζ) = ζ^v, and A the matrix of β ↦ β(ζ^v − ζ^u) in the power basis. For n = 2^r p (cases by v − u = 2^{e₁}p^{e₂}m) and n = p^k (v − u = p^{e₁}m), the conjectures give det A = ±2^{2^{e₁}(p−1)}, ±p^{2^{r−1}}, ±1, resp. ±p^{p^{e₁}}, together with \"D inner ⟺ Adj(A)C/|det A| ∈ ℤ^{φ(n)}\", sufficient divisibility conditions, and existence of non-inner derivations. - **Statement** (`statements/arxiv-2412.03507.lean` on main): these claims, with the denominator of Conjecture 4.4 read as |det A| (the docstring explains this against the paper's Table 3). - **Why they are classical.** 1. det A = N_{K/ℚ}(ζ^v − ζ^u) = ±N(1 − ζ^{v−u}). The element ζ^{v−u} is a primitive m′-th root of unity with m′ = n / gcd(n, v − u), and N_{ℚ(ζ_n)/ℚ}(1 − ζ_{m′}) = Φ_{m′}(1)^{φ(n)/φ(m′)}, where Φ_{m′}(1) = q if m′ = q^a is a prime power and 1 otherwise (Washington, Prop. 2.8). - n = 2^r p…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/160663",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/160663",
+   "date": "2026-12-01",
+   "reporter": "SvenMeyer",
+   "confirmed_by": [
+    "jswiergo",
+    "sturdy4days"
+   ]
+  },
+  "oeis-a096913": {
+   "reason": "Community review (issue 161927): Source: https://oeis.org/A096913 `statements/oeis-a096913.lean` main is the entry's \"Conjecture: 0 and 3844 are the only squares in this sequence\", i.e. `{k | IsSquare k ∧ IsTerm k} = {0, 3844}`. The accepted result (OMA.solution) is recorded as solving an open problem. The entry already contains the argument and the search that settle it, dated 2012: \"There are only finitely many squares in the sequence because for some square big enough the offset to the next square is greater than 9^9. Now, for each number d = (largest digit of k)^(smallest digit of k) we just have to walk through the squares, check if this square has the correct (largest digit of k)^(smallest digit of k) property and added d is also a square. I have done that search computation exhaustively (using a PARI program). There are no more squares. - Maon Wenders, Jun 02 2012\". Since d ≤ 9^9 and the gap between k² and the next square is 2k+1, only k 9^9/2 need checking, a finite search. My own partial check (all squares k² with k 2·10^5) finds only 0 and 3844. So the conjecture was resolved in the entry in 2012; the Lean proof formalizes that finiteness argument plus the search, which is a known result.",
+   "source": "https://oeis.org/A096913",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/161927",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "mrmario2202",
+    "tox5tox5"
+   ]
+  },
+  "mo-168317": {
+   "reason": "Community review (issue 113956): The question already had an answer on MathOverflow that settles `main` in the same direction as the accepted proof: Robert Israel, 2014-05-27 (score 1), https://mathoverflow.net/a/168361. The answer predates the PR (2026-11-28/29). `main` is ¬∀ (b^n·frac(na) need not → ∞). The answer: the lim inf \"is almost always +∞ but generically 0 (i.e. there is a dense G_δ set of a's on which it is 0)\". So for such a the sequence does not tend to ∞. The accepted result is therefore a formal verification of an answer already on MathOverflow, not a new solution. It should be recorded as settled elsewhere. (Same pattern as #110967, #111044 and #111132.)",
+   "source": "https://mathoverflow.net/a/168361.",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/113956",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "596050",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a145110": {
+   "reason": "Community review (issue 115255): `data/settled_elsewhere/libraries.json` (scan of 28 Nov 2026) lists catalogue problems \"already proved or refuted in a public proof library or source (trureturing, …)\". The pending results below are not in that file, but their accepted proof files say they are ports of complete proofs from such public libraries. Typical header: \"Source of the Lean proof: the-omega-institute/trureturing, file … at commit 2f6852af52bff80c0ef75470fe248a9cc2b8e2b6. Copyright the trureturing contributors. Used and adapted under the Apache License …\". Others say \"Adapted from … Epoch Research's … solution: https://github.com/epoch-research/LeanOpenProblems-results/…\" or \"adapted from … the OpenAI Math repository\". Under the site's own convention these problems were already settled in a public library before the PR, so the results should be recorded as known (already formalized) rather than as newly solved open problems. Please cross-check each against the library commit cited in the file. | id | PR | polarity | library cited as the source of the proof | |---|---|---|---| | oeis-a145110 | #60768 | disproof | trureturing | This is split out of the multi-problem report #110851 so that the tally bot can chec…",
+   "source": "https://github.com/epoch-research/LeanOpenProblems-results/…",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115255",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a392698": {
+   "reason": "Community review (issue 115280): `data/settled_elsewhere/libraries.json` (scan of 28 Nov 2026) lists catalogue problems \"already proved or refuted in a public proof library or source (trureturing, …)\". The pending results below are not in that file, but their accepted proof files say they are ports of complete proofs from such public libraries. Typical header: \"Source of the Lean proof: the-omega-institute/trureturing, file … at commit 2f6852af52bff80c0ef75470fe248a9cc2b8e2b6. Copyright the trureturing contributors. Used and adapted under the Apache License …\". Others say \"Adapted from … Epoch Research's … solution: https://github.com/epoch-research/LeanOpenProblems-results/…\" or \"adapted from … the OpenAI Math repository\". Under the site's own convention these problems were already settled in a public library before the PR, so the results should be recorded as known (already formalized) rather than as newly solved open problems. Please cross-check each against the library commit cited in the file. | id | PR | polarity | library cited as the source of the proof | |---|---|---|---| | oeis-a392698 | #59110 | proof | trureturing | This is split out of the multi-problem report #110851 so that the tally bot can check i…",
+   "source": "https://github.com/epoch-research/LeanOpenProblems-results/…",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115280",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a104794": {
+   "reason": "Community review (issue 115648): The formal statement `statements/oeis-a104794.lean` is identical to the earlier statement `statements/oeis-a014549.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #14757 (2026-11-28T13:42, outcome \"known\"), before this result (2026-11-29T03:42), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115648",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115648",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a115039": {
+   "reason": "Community review (issue 115652): The formal statement `statements/oeis-a115039.lean` is identical to the earlier statement `statements/oeis-a115038.lean`. The full texts agree after removing comments, whitespace and the `OMA.S_id` namespace name. That earlier statement was already proofd in #30621 (2026-11-28T16:23, outcome \"known\"), before this result (2026-11-29T01:32), with the same polarity (proof). The OEIS entries record the same conjecture (a companion sequence). This result therefore re-proves an already merged statement and adds nothing new. It should be recorded as settled by the earlier proof, not counted as a second open problem solved.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/115652",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/115652",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a180346": {
+   "reason": "Community review (issue 116357): The entry marks the conjecture formalized in `main` as \"Conjecture verified\". The accepted result is a formal verification of a known result. The accepted result should not be counted as settling an open OEIS conjecture.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/116357",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/116357",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ]
+  },
+  "mo-295656": {
+   "reason": "Community review (issue 114500): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-295656** (#47870, proof; `{n | 0n ∧ n+τ(n)=2φ(n)} = {1,9}`): Alexander Kalmynin, 2018-03-20, score 23, a complete proof (\"we get either m=3 or m=1, which gives exactly the solutions you already mentioned\"). This is split out of the multi-problem report #110967 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/114500",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/114500",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a262242": {
+   "reason": "Community review (issue 161366): Already known (should be outcome \"known\", not \"open\"). Barker's conjectures follow directly from the classification of triangular numbers 2^x+2^y, which follows from Szalay, \"The equations 2^n±2^m±2^l=z^2\", Indag. Math. 13 (2002) 131–142 (https://doi.org/10.1016/S0019-3577(02)90011-X). OEIS A220221 states: \"It is shown in the Szalay reference that if y is a term of this sequence then y=7, y=23, or y=2^t+1 for some positive t.\" Since t = 2^x+2^y = k(k+1)/2 iff (2k+1)^2 = 2^(x+3)+2^(y+3)+1, this gives S = {6, 66} ∪ {2^x+2^(2x+1)}, from which the closed form, recurrence and g.f. are routine. The merged reduction `reductions/oeis-a262242.R1.lean` itself says \"Following Szalay (2002) and Scott (2006/2023), the classification …\" and proves exactly this classification (`mem_S_iff_explicit`). The statement matches the source; no loophole found. The Lean work is a genuine formalization of a known result.",
+   "source": "https://doi.org/10.1016/S0019-3577",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/161366",
+   "date": "2026-12-01",
+   "reporter": "krokantegraafnageltosti",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "jswiergo"
+   ]
+  },
+  "riemannZeta.distinct_prop_lt": {
+   "reason": "Community review (issue 117450): `riemannZeta.distinct_prop_lt` asks whether the proportion of distinct zeros of ζ (T γ ≤ 2T) is unconditionally larger than the Montgomery–Taylor bound (3 − c_MT⁻¹)/2 = 0.8362…. It was closed on the site through reduction R2 and its proved steps (#62719, #62732, #70448, #70328, #62741, … by the same author). This had already been proved publicly, with a Lean formalization, before these PRs. O. D'Souza, *On the proportions of simple and of distinct zeros of the Riemann zeta function* (2026), release v1.0 of https://github.com/Oliverds321/simple-zeros (repository created 2026-10-03). Its README table lists: distinct zeros, K = 5 | 0.837579311 | `ZetaS.Top.zeta_distinct_K5_uncond` | `ZetaSReplay/ReplayHeadlines.lean` | Lean theorem, three standard axioms | none 0.837579… 0.8362…, unconditional, in the same ε-form (c − ε)·N(T,2T) ≤ N_d(T,2T). The accepted step file `proofs/riemannZeta.distinct_prop_lt.R2.H3.lean` says so in its Provenance section: \"This file is a single-file transfer of published Lean work to the pinned environment of the Left to Solve checker. The mathematics is not new here\", citing Zeta23 (Anthropic) and D'Souza's simple-zeros. The transfer is useful, but the result…",
+   "source": "https://github.com/Oliverds321/simple-zeros",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/117450",
+   "date": "2026-12-01",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "ivanstambuk",
+    "tox5tox5"
+   ]
+  },
+  "mo-187930": {
+   "reason": "Community review (issue 141816): Original source https://mathoverflow.net/questions/187930 Pinned Lean statement https://github.com/lefttosolve2/open-math-agents/blob/78700671a74b74c0570f16e98e8d0382432f42c3/statements/mo-187930.lean Equation (15) of A. L. Talambutsa's 2011 paper already gives the spherical growth series of the exact group and generating set used in PR 95400. Its coefficients at lengths 2, 4 and 6 are 5, 13 and 34, which give the same counterexample to log-concavity of the even spheres. Equation (15) at n = 4 gives (1+z)(1+2z+z²)/(1−2z²−z³) = (1+z)²/(1−z−z²). Its first seven coefficients are 1, 3, 5, 8, 13, 21, 34. Thus the same even-sphere test gives 13² = 169 170 = 5·34. Theorem 1 establishes exponential growth for this group with those generators. This exact specialization of the earlier published result supplies the counterexample formalized in PR 95400. · https://www.mathnet.ru/php/getFT.phtml?jrnid=tm&option_lang=eng&paperid=3329&what=fullt #### Source and Lean comparison - Source excerpt · finite generating set A and exponential growth Lean excerpt · A.Finite → A⁻¹ = A → Subgroup.closure A = ⊤ → ExponentialGrowth A → Comparison · The statement uses finite symmetric generators of the whole g…",
+   "source": "https://mathoverflow.net/questions/187930",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/141816",
+   "date": "2026-12-01",
+   "reporter": "RoaringRagnar",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo"
+   ]
+  },
+  "mo-131930": {
+   "reason": "Community review (issue 160142): **Source.** MathOverflow 131930, \"Generalisations of Petersen's 2-factor theorem?\". The formalized sentence is the question's closing guess: \"Perhaps any graph contains ⌊d/2⌋ edge-disjoint 2-factors, where d is the minimum degree?\" **Already settled.** The first answer on the page (2013) constructs a cubic graph on 22 vertices with no 1-factor \"and hence no 2-factor\", which refutes the guess for d = 3, and a comment notes that cubic graphs satisfy it only \"under certain circumstances, e.g. bridgeless\". So the negative answer has been on the page for years. **The accepted disproof.** K_{2,3} has minimum degree 2 and no 2-factor: a 2-factor would be a spanning union of cycles, and in a bipartite graph every cycle uses equally many vertices on each side, which is impossible with sides 2 and 3. I checked this by hand; it is correct and simpler than the example on MathOverflow. **Verdict.** Correct, not new. The open-ended part of the question (how to extend Petersen's theorem) is not something this entry addresses.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/160142",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/160142",
+   "date": "2026-12-01",
+   "reporter": "ricakristian11",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "wp-how-many-unit-distances-can-be-determined-by-a-set-of-points-in-the-euclidean-pl": {
+   "reason": "Community review (issue 162739): **The formal target** (`statements/wp-how-many-unit-distances-can-be-determined-by-a-set-of-points-in-the-euclidean-pl.lean`, decl `OMA.S_wp_how_many_unit_distances_can_be_determined_by_a_set_of_points_in_the_euclidean_pl.main`): [code] i.e. Erdős's conjectured bound `g(n) = O(n^{1+ε})` for every `ε 0`, where `g n` is the maximum number of unit-distance pairs among `n` points of the Euclidean plane. This is the statement Wikipedia states as Erdős's conjecture (`Unit distance graph#Number of edges`, the entry's `ref`), and the statement file's own docstring says: *\"the expected submission is an `OMA.disproof`.\"* **The refutation.** W. Sawin, *An explicit lower bound for the unit distance problem*, arXiv:2605.20579 (submitted 20 May 2026): \"We show that there are sets of n points in the plane with n arbitrarily large that contain more than n^1.014 pairs of points separated by a distance exactly 1. This ... drastically improv[es] on the best previous lower bound and disproves a conjecture of Erdős.\" So there are arbitrarily large `n` with `g(n) ≥ n^{1.014114} / K` for an absolute constant `K` (Theorem 1; this explicit exponent is exactly what formal-conjectures records as the variant…",
+   "source": "https://arxiv.org/abs/2605.20579",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/162739",
+   "date": "2026-12-01",
+   "reporter": "cappuch",
+   "confirmed_by": [
+    "ivanstambuk",
+    "jswiergo",
+    "tox5tox5"
+   ]
+  },
+  "mo-501281": {
+   "reason": "Community review (issue 127416): Source: https://mathoverflow.net/questions/501281 The question was answered in its comments years before the PR. Key comment by Emil Jeř&#225;bek (2025-10-06, score 1): \"No. An isomorphism $\\mathbb{R\\simeq F}$ immediately extends to an isomorphism $\\mathbb{C=R}(i)\\simeq\\mathbb F(i)=\\mathbb C$, if that’s what you mean by “conjugate”.\" `main` (a subfield F ≅ ℝ of index 2 in ℂ is an automorphic image of ℝ) is the comment's observation that an isomorphism ℝ ≅ F extends to ℂ = ℝ(i) ≅ F(i) = ℂ. So the result is not new: it reproduces a public answer on the same page.",
+   "source": "https://mathoverflow.net/questions/501281",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/127416",
+   "date": "2026-12-02",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "R-Dson",
+    "sturdy4days"
+   ]
+  },
+  "arxiv-2207.02271": {
+   "reason": "Community review (issue 164695): The statement file's own header names its source: Ahanjideh–Ekim–Yıldız, *Maximum size of a triangle-free graph with bounded maximum degree and matching number*, Theorem 4.1. `main` says that a triangle-free graph with maximum degree ≤ 1 and matching number ≤ m has at most m edges, and that m is attained. I read the arXiv PDF (2207.02271). It states \"Theorem 4.1. With the preceding notation, we have f_M(1, m) = m for all m ≥ 1\", and its whole proof is: \"If ∆(G) = 1 for a graph G, then G is the disjoint union of ν(G) edges, so the result follows.\" So this is a trivial base case that the source paper proves in one line. The paper's actual results (d ≥ 2, Theorems 4.10 and 4.11) are not what is stated.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/164695",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/164695",
+   "date": "2026-12-02",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "hermitokatt",
+    "sturdy4days"
+   ]
+  }
+ }
+}

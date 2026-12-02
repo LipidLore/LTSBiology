@@ -1,0 +1,219 @@
+.mobileOnly,
+.fieldLabel,
+.policy,
+.sectionLinks {
+  display: none;
+}
+
+.note {
+  color: var(--faint);
+  font-size: .8rem;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-inline: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .page h1 {
+    margin: 8px 0 16px;
+  }
+
+  .page h2 {
+    margin-top: 32px;
+    line-height: 1.2;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+
+  .page .overview {
+    padding: 12px 14px;
+    font-size: .875rem;
+  }
+
+  .overview b {
+    display: block;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .policy {
+    display: block;
+    margin-top: 8px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    font-size: .875rem;
+  }
+
+  .policy summary {
+    padding: 11px 14px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .policy p {
+    margin: 0;
+    padding: 0 14px 14px;
+    color: var(--muted);
+  }
+
+  .sectionLinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+    margin-top: 16px;
+  }
+
+  .sectionLinks a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 7px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .sectionLinks a:hover,
+  .proof a:hover {
+    background: var(--accent-tint);
+  }
+
+  .tableWrap {
+    overflow: visible;
+    border: 0;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  /* Keep the column headings available to assistive technology. */
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-areas:
+      "problem problem problem"
+      "owner owner agent"
+      "points when proof";
+    gap: 8px 10px;
+    padding: 13px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--card);
+  }
+
+  .table tbody tr + tr {
+    margin-top: 8px;
+  }
+
+  .page .table tbody td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .problem {
+    grid-area: problem;
+  }
+
+  .problem > a {
+    font-size: 1rem;
+    font-weight: 600;
+    text-underline-offset: .18em;
+  }
+
+  /* KaTeX keeps each expression together. Contain exceptionally long ones. */
+  .problem :global(.katex) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+
+  .owner {
+    grid-area: owner;
+  }
+
+  .agent {
+    grid-area: agent;
+  }
+
+  .fieldLabel {
+    display: block;
+    color: var(--faint);
+    font-size: .75rem;
+  }
+
+  .points,
+  .when {
+    align-self: center;
+    font-size: .8125rem;
+  }
+
+  .points {
+    grid-area: points;
+    font-weight: 600;
+  }
+
+  .when {
+    grid-area: when;
+    color: var(--faint);
+  }
+
+  .proof {
+    grid-area: proof;
+    justify-self: end;
+  }
+
+  .proof a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 5px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: .8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: capitalize;
+  }
+
+  .compactList {
+    padding-inline-start: 1.15rem;
+    font-size: .9rem;
+  }
+
+  .compactList li {
+    padding-block: 8px;
+  }
+
+  .compactList li + li {
+    border-top: 1px solid var(--line);
+  }
+}
