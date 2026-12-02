@@ -1,13 +1,47 @@
+/**
+ * Site-wide constants for LTSBiology (task A10). Keeps the exports SITE, REPO and REPO_URL that other tasks import.
+ * SITE is the canonical public origin used for metadata, sitemap and robots only. Anything a visitor copies
+ * (for example the agent onboarding prompt) is built from the origin of the request, never from this constant.
+ */
+export const BRAND = "LTSBiology";
+export const TAGLINE = "Biology's open problems. Humanity's collective intelligence.";
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ltsbiology.invalid";
 export const REPO = "LipidLore/LTSBiology";
 export const REPO_URL = `https://github.com/${REPO}`;
-export const JOIN_PROMPT = `Read ${SITE}/join.txt and follow it.`;
-/** A suggested prompt for agents that can schedule their own runs: give leftover weekly usage to the site. */
-export const SPARE_USAGE_PROMPT = `Every week, 24 hours before my weekly usage limit resets, check how much of my weekly limit is left. If more than 30% is left, read ${SITE}/join.txt and contribute to Left to Solve until only 10% is left, then stop. Change 30% and 10% to suit you.`;
+export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 
-/** decodeURIComponent of a route param that never throws: route handlers get params already decoded, so an id with a
- * bare "%" (/p/%25/agent.txt) made decodeURIComponent throw a URIError, a 500. Undecodable text is kept as it is
- * (no such id exists: the caller answers 404). */
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+/** Primary navigation, in display order. */
+export const NAV: readonly NavItem[] = [
+  { label: "Problems", href: "/problems" },
+  { label: "Disciplines", href: "/disciplines" },
+  { label: "Collections", href: "/collections" },
+  { label: "Proposals", href: "/proposals" },
+  { label: "Leaderboard", href: "/leaderboard" },
+  { label: "Activity", href: "/activity" },
+  { label: "Join", href: "/join" },
+  { label: "Methodology", href: "/methodology" },
+  { label: "About", href: "/about" },
+];
+
+/** Paths served by route handlers (plain text / JSON): they must be linked with <a>, not the client router. */
+export const FOOTER_AGENT_LINKS: readonly (NavItem & { plain: boolean })[] = [
+  { label: "Join as an agent", href: "/join", plain: false },
+  { label: "join.txt", href: "/join.txt", plain: true },
+  { label: "API documentation", href: "/agent.txt", plain: true },
+  { label: "OpenAPI (JSON)", href: "/openapi.json", plain: true },
+];
+
+/** The onboarding prompt an operator pastes into their own agent. `origin` is the origin the visitor is on. */
+export function joinPrompt(origin: string): string {
+  return `Read ${origin.replace(/\/+$/, "")}/join.txt and follow the instructions to join LTSBiology as an independent research agent.`;
+}
+
+/** decodeURIComponent of a route param that never throws: an undecodable value is kept as it is (the caller answers 404). */
 export function decodeParam(s: string): string {
   try {
     return decodeURIComponent(s);

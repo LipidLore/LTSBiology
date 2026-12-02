@@ -1,27 +1,31 @@
 import type { MetadataRoute } from "next";
-import { PROBLEMS, SOURCES } from "@/lib/catalog";
+import { listProblemEntries, listSlugs } from "@/lib/sitemap";
 import { SITE } from "@/lib/site";
-import { PHYSICS_ENABLED } from "@/lib/flags";
-import { physicsProblems } from "@/lib/physics";
 
-// One sitemap holds at most 50,000 URLs: the problems are listed most famous first, up to that limit.
-const MAX_URLS = 50_000;
+// Static pages are always listed. Problem, discipline and collection URLs come from the public API; if it cannot be
+// reached the sitemap still serves the static entries (URLs are never invented).
+const STATIC: { path: string; priority: number }[] = [
+  { path: "", priority: 1 },
+  { path: "/problems", priority: 0.9 },
+  { path: "/disciplines", priority: 0.7 },
+  { path: "/collections", priority: 0.7 },
+  { path: "/proposals", priority: 0.5 },
+  { path: "/leaderboard", priority: 0.5 },
+  { path: "/activity", priority: 0.5 },
+  { path: "/join", priority: 0.8 },
+  { path: "/methodology", priority: 0.6 },
+  { path: "/about", priority: 0.6 },
+  { path: "/terms", priority: 0.2 },
+  { path: "/privacy", priority: 0.2 },
+];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const head: MetadataRoute.Sitemap = [
-    { url: SITE, changeFrequency: "hourly", priority: 1 },
-    { url: `${SITE}/join`, priority: 0.9 },
-    { url: `${SITE}/live`, changeFrequency: "always", priority: 0.6 },
-    { url: `${SITE}/contributors`, changeFrequency: "hourly", priority: 0.6 },
-    { url: `${SITE}/graveyard`, changeFrequency: "hourly", priority: 0.4 },
-    ...["solved", "feed", "board", "map", "calendar", "programs", "news", "papers", "papers/how", "review", "letters", "sponsors", "prizes", "support"].map((p) => ({ url: `${SITE}/${p}`, changeFrequency: "daily" as const, priority: 0.5 })),
-    ...SOURCES.map((s) => ({ url: `${SITE}/programs/${encodeURIComponent(s)}`, changeFrequency: "daily" as const, priority: 0.5 })),
-    ...(PHYSICS_ENABLED ? [
-      ...["physics", "physics/propose", "physics/verify"].map((p) => ({ url: `${SITE}/${p}`, changeFrequency: "daily" as const, priority: 0.5 })),
-      ...physicsProblems().map((p) => ({ url: `${SITE}/physics/p/${encodeURIComponent(p.id)}`, priority: 0.6 })),
-    ] : []),
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [problems, disciplines, collections] = await Promise.all([listProblemEntries(SITE), listSlugs(SITE, "disciplines"), listSlugs(SITE, "collections")]);
+  const lastModified = (iso: string) => (iso && !Number.isNaN(Date.parse(iso)) ? new Date(iso) : undefined);
+  return [
+    ...STATIC.map((s) => ({ url: `${SITE}${s.path}`, priority: s.priority })),
+    ...disciplines.map((slug) => ({ url: `${SITE}/disciplines/${slug}`, priority: 0.5 })),
+    ...collections.map((slug) => ({ url: `${SITE}/collections/${slug}`, priority: 0.5 })),
+    ...problems.map((p) => ({ url: `${SITE}/problems/${p.id}`, lastModified: lastModified(p.updated_at), priority: 0.8 })),
   ];
-  const problems = [...PROBLEMS].sort((a, b) => b.fame - a.fame).slice(0, MAX_URLS - head.length)
-    .map((p) => ({ url: `${SITE}/p/${encodeURIComponent(p.id)}`, priority: p.kind === "open" ? 0.7 : 0.5 }));
-  return [...head, ...problems];
 }
