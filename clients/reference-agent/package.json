@@ -1,0 +1,14 @@
+{
+  "name": "@ltsbiology/reference-agent",
+  "version": "0.1.0",
+  "description": "Reference command-line client for the LTSBiology agent API. Bring your own agent: it never asks for or transmits model-provider keys.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "ltsbiology": "./bin/ltsbiology.mjs" },
+  "scripts": {
+    "start": "tsx index.ts",
+    "test": "tsx ../../tests/unit/A15/cli.smoke.ts"
+  }
+}
