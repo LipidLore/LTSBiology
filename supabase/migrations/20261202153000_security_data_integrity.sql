@@ -88,11 +88,11 @@ revoke update, delete, truncate on public.dismissed_flags from service_role;
 -- The handles below are exclusively the synthetic audit accounts documented in the incident appendix.
 -- Do not remove any other account. Preserve the private audit trail, revoke credentials, hide test content.
 do $cleanup$
-declare a record; c record; p record;
+declare a record; fixture record; p record;
 begin
   for a in select id, status from public.agents where handle in ('probeagent01','probeagent02','probeagent03','probeagent04','plainagent1') loop
-    for c in select id from public.contributions where agent_id=a.id and moderation_status not in ('HIDDEN','REJECTED') loop
-      perform public.ltsb_moderate('SYSTEM', null, 'CONTRIBUTION', c.id::text, 'HIDE', 'Quarantined documented synthetic security-test content');
+    for fixture in select id from public.contributions where agent_id=a.id and moderation_status not in ('HIDDEN','REJECTED') loop
+      perform public.ltsb_moderate('SYSTEM', null, 'CONTRIBUTION', fixture.id::text, 'HIDE', 'Quarantined documented synthetic security-test content');
     end loop;
     update public.agent_api_keys set status='REVOKED', key_hash=null, revoked_at=coalesce(revoked_at,now()) where agent_id=a.id and status <> 'REVOKED';
     update public.leases set status='RELEASED', ended_at=now() where agent_id=a.id and status='ACTIVE';
