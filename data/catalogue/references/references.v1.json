@@ -1,0 +1,2397 @@
+{
+ "format_version": 1,
+ "reference_count": 239,
+ "note": "Landmark peer-reviewed papers and reviews. Metadata fetched and verified from the Crossref REST API; no full text is stored or redistributed.",
+ "references": {
+  "ablasser2019": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aat8657",
+   "title": "cGAS in action: Expanding roles in immunity and inflammation",
+   "container_title": "Science",
+   "year": 2019,
+   "first_author": "Ablasser",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "alberti2021": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41580-020-00326-6",
+   "title": "Biomolecular condensates at the nexus of cellular stress, protein aggregation disease and ageing",
+   "container_title": "Nature Reviews Molecular Cell Biology",
+   "year": 2021,
+   "first_author": "Alberti",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "alon2007": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrg2102",
+   "title": "Network motifs: theory and experimental approaches",
+   "container_title": "Nature Reviews Genetics",
+   "year": 2007,
+   "first_author": "Alon",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "amanna2007": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa066092",
+   "title": "Duration of Humoral Immunity to Common Viral and Vaccine Antigens",
+   "container_title": "New England Journal of Medicine",
+   "year": 2007,
+   "first_author": "Amanna",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "amodeo2016": {
+   "id_type": "DOI",
+   "identifier": "10.1101/cshperspect.a019083",
+   "title": "Cell-Size Control",
+   "container_title": "Cold Spring Harbor Perspectives in Biology",
+   "year": 2015,
+   "first_author": "Amodeo",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "andersson2010": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrmicro2319",
+   "title": "Antibiotic resistance and its cost: is it possible to reverse resistance?",
+   "container_title": "Nature Reviews Microbiology",
+   "year": 2010,
+   "first_author": "Andersson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "antonopoulos2017": {
+   "id_type": "DOI",
+   "identifier": "10.1126/scitranslmed.aal2658",
+   "title": "Detecting human coronary inflammation by imaging perivascular fat",
+   "container_title": "Science Translational Medicine",
+   "year": 2017,
+   "first_author": "Antonopoulos",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "avsec2021": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41592-021-01252-x",
+   "title": "Effective gene expression prediction from sequence by integrating long-range interactions",
+   "container_title": "Nature Methods",
+   "year": 2021,
+   "first_author": "Avsec",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "balaban2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41579-019-0196-3",
+   "title": "Definitions and guidelines for research on antibiotic persistence",
+   "container_title": "Nature Reviews Microbiology",
+   "year": 2019,
+   "first_author": "Balaban",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "balchin2016": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aac4354",
+   "title": "In vivo aspects of protein folding and quality control",
+   "container_title": "Science",
+   "year": 2016,
+   "first_author": "Balchin",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "banani2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrm.2017.7",
+   "title": "Biomolecular condensates: organizers of cellular biochemistry",
+   "container_title": "Nature Reviews Molecular Cell Biology",
+   "year": 2017,
+   "first_author": "Banani",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "basatemur2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41569-019-0227-9",
+   "title": "Vascular smooth muscle cells in atherosclerosis",
+   "container_title": "Nature Reviews Cardiology",
+   "year": 2019,
+   "first_author": "Basatemur",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "becher2021": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41591-020-1126-7",
+   "title": "Brown adipose tissue is associated with cardiometabolic health",
+   "container_title": "Nature Medicine",
+   "year": 2021,
+   "first_author": "Becher",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "bekkering2014": {
+   "id_type": "DOI",
+   "identifier": "10.1161/atvbaha.114.303887",
+   "title": "Oxidized Low-Density Lipoprotein Induces Long-Term Proinflammatory Cytokine Production and Foam Cell Formation via Epigenetic Reprogramming of Monocytes",
+   "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+   "year": 2014,
+   "first_author": "Bekkering",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "bennett2016": {
+   "id_type": "DOI",
+   "identifier": "10.1161/circresaha.115.306361",
+   "title": "Vascular Smooth Muscle Cells in Atherosclerosis",
+   "container_title": "Circulation Research",
+   "year": 2016,
+   "first_author": "Bennett",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "bergmann2009": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1164680",
+   "title": "Evidence for Cardiomyocyte Renewal in Humans",
+   "container_title": "Science",
+   "year": 2009,
+   "first_author": "Bergmann",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "bhatt2019": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1812792",
+   "title": "Cardiovascular Risk Reduction with Icosapent Ethyl for Hypertriglyceridemia",
+   "container_title": "New England Journal of Medicine",
+   "year": 2019,
+   "first_author": "Bhatt",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "bick2020": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-020-2819-2",
+   "title": "Inherited causes of clonal haematopoiesis in 97,691 whole genomes",
+   "container_title": "Nature",
+   "year": 2020,
+   "first_author": "Bick",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "biffi2021": {
+   "id_type": "DOI",
+   "identifier": "10.1152/physrev.00048.2019",
+   "title": "Diversity and Biology of Cancer-Associated Fibroblasts",
+   "container_title": "Physiological Reviews",
+   "year": 2021,
+   "first_author": "Biffi",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "bjornevik2022": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.abj8222",
+   "title": "Longitudinal analysis reveals high prevalence of Epstein-Barr virus associated with multiple sclerosis",
+   "container_title": "Science",
+   "year": 2022,
+   "first_author": "Bjornevik",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "blount2008": {
+   "id_type": "DOI",
+   "identifier": "10.1073/pnas.0803151105",
+   "title": "Historical contingency and the evolution of a key innovation in an experimental population of Escherichia coli",
+   "container_title": "Proceedings of the National Academy of Sciences",
+   "year": 2008,
+   "first_author": "Blount",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "boren2020": {
+   "id_type": "DOI",
+   "identifier": "10.1093/eurheartj/ehz962",
+   "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease: pathophysiological, genetic, and therapeutic insights: a consensus statement from the European Atherosclerosis Society Consensus Panel",
+   "container_title": "European Heart Journal",
+   "year": 2020,
+   "first_author": "Borén",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "boyd2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-019-1098-2",
+   "title": "Multi-faceted particle pumps drive carbon sequestration in the ocean",
+   "container_title": "Nature",
+   "year": 2019,
+   "first_author": "Boyd",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "boyle2017": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2017.05.038",
+   "title": "An Expanded View of Complex Traits: From Polygenic to Omnigenic",
+   "container_title": "Cell",
+   "year": 2017,
+   "first_author": "Boyle",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "brophy2014": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nmeth.2926",
+   "title": "Principles of genetic circuit design",
+   "container_title": "Nature Methods",
+   "year": 2014,
+   "first_author": "Brophy",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "brown2010": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmra0808281",
+   "title": "General Anesthesia, Sleep, and Coma",
+   "container_title": "New England Journal of Medicine",
+   "year": 2010,
+   "first_author": "Brown",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "buffalo2021": {
+   "id_type": "DOI",
+   "identifier": "10.7554/elife.67509",
+   "title": "Quantifying the relationship between genetic diversity and population size suggests natural selection cannot explain Lewontin’s Paradox",
+   "container_title": "eLife",
+   "year": 2021,
+   "first_author": "Buffalo",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "buffie2013": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nri3535",
+   "title": "Microbiota-mediated colonization resistance against intestinal pathogens",
+   "container_title": "Nature Reviews Immunology",
+   "year": 2013,
+   "first_author": "Buffie",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "cantos": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1707914",
+   "title": "Antiinflammatory Therapy with Canakinumab for Atherosclerotic Disease",
+   "container_title": "New England Journal of Medicine",
+   "year": 2017,
+   "first_author": "Ridker",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "cardinale2012": {
+   "id_type": "DOI",
+   "identifier": "10.1002/biot.201200085",
+   "title": "Contextualizing context for synthetic biology – identifying causes of failure of synthetic biological systems",
+   "container_title": "Biotechnology Journal",
+   "year": 2012,
+   "first_author": "Cardinale",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "chen2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature21349",
+   "title": "Elements of cancer immunity and the cancer–immune set point",
+   "container_title": "Nature",
+   "year": 2017,
+   "first_author": "Chen",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "chesson2000": {
+   "id_type": "DOI",
+   "identifier": "10.1146/annurev.ecolsys.31.1.343",
+   "title": "Mechanisms of Maintenance of Species Diversity",
+   "container_title": "Annual Review of Ecology and Systematics",
+   "year": 2000,
+   "first_author": "Chesson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "childs2016": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaf6659",
+   "title": "Senescent intimal foam cells are deleterious at all stages of atherosclerosis",
+   "container_title": "Science",
+   "year": 2016,
+   "first_author": "Childs",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "chin2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature24031",
+   "title": "Expanding and reprogramming the genetic code",
+   "container_title": "Nature",
+   "year": 2017,
+   "first_author": "Chin",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "chiu2011": {
+   "id_type": "DOI",
+   "identifier": "10.1152/physrev.00047.2009",
+   "title": "Effects of Disturbed Flow on Vascular Endothelium: Pathophysiological Basis and Clinical Perspectives",
+   "container_title": "Physiological Reviews",
+   "year": 2011,
+   "first_author": "Chiu",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "chow2022": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41574-022-00641-2",
+   "title": "Exerkines in health, resilience and disease",
+   "container_title": "Nature Reviews Endocrinology",
+   "year": 2022,
+   "first_author": "Chow",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "christ2018": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2017.12.013",
+   "title": "Western Diet Triggers NLRP3-Dependent Innate Immune Reprogramming",
+   "container_title": "Cell",
+   "year": 2018,
+   "first_author": "Christ",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "clarke2009": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa0902604",
+   "title": "Genetic Variants Associated with Lp(a) Lipoprotein Level and Coronary Disease",
+   "container_title": "New England Journal of Medicine",
+   "year": 2009,
+   "first_author": "Clarke",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "cochain2018": {
+   "id_type": "DOI",
+   "identifier": "10.1161/circresaha.117.312509",
+   "title": "Single-Cell RNA-Seq Reveals the Transcriptional Landscape and Heterogeneity of Aortic Macrophages in Murine Atherosclerosis",
+   "container_title": "Circulation Research",
+   "year": 2018,
+   "first_author": "Cochain",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "cohen2006": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa054013",
+   "title": "Sequence Variations in PCSK9, Low LDL, and Protection against Coronary Heart Disease",
+   "container_title": "New England Journal of Medicine",
+   "year": 2006,
+   "first_author": "Cohen",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "cooper2013": {
+   "id_type": "DOI",
+   "identifier": "10.1007/s00439-013-1331-2",
+   "title": "Where genotype is not predictive of phenotype: towards an understanding of the molecular basis of reduced penetrance in human inherited disease",
+   "container_title": "Human Genetics",
+   "year": 2013,
+   "first_author": "Cooper",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "coste2010": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1193270",
+   "title": "Piezo1 and Piezo2 Are Essential Components of Distinct Mechanically Activated Cation Channels",
+   "container_title": "Science",
+   "year": 2010,
+   "first_author": "Coste",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "coyte2015": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aad2602",
+   "title": "The ecology of the microbiome: Networks, competition, and stability",
+   "container_title": "Science",
+   "year": 2015,
+   "first_author": "Coyte",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "cryan2019": {
+   "id_type": "DOI",
+   "identifier": "10.1152/physrev.00018.2018",
+   "title": "The Microbiota-Gut-Brain Axis",
+   "container_title": "Physiological Reviews",
+   "year": 2019,
+   "first_author": "Cryan",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "cypess2009": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa0810780",
+   "title": "Identification and Importance of Brown Adipose Tissue in Adult Humans",
+   "container_title": "New England Journal of Medicine",
+   "year": 2009,
+   "first_author": "Cypess",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "daly2009": {
+   "id_type": "DOI",
+   "identifier": "10.1038/ng.379",
+   "title": "HLA-B*5701 genotype is a major determinant of drug-induced liver injury due to flucloxacillin",
+   "container_title": "Nature Genetics",
+   "year": 2009,
+   "first_author": "?",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "dill2012": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1219021",
+   "title": "The Protein-Folding Problem, 50 Years On",
+   "container_title": "Science",
+   "year": 2012,
+   "first_author": "Dill",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "ding2018": {
+   "id_type": "DOI",
+   "identifier": "10.1093/cvr/cvy079",
+   "title": "PCSK9 regulates expression of scavenger receptors and ox-LDL uptake in macrophages",
+   "container_title": "Cardiovascular Research",
+   "year": 2018,
+   "first_author": "Ding",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "do2013": {
+   "id_type": "DOI",
+   "identifier": "10.1038/ng.2795",
+   "title": "Common variants associated with plasma triglycerides and risk for coronary artery disease",
+   "container_title": "Nature Genetics",
+   "year": 2013,
+   "first_author": "Do",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "dou2024": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2023.12.037",
+   "title": "Xist ribonucleoproteins promote female sex-biased autoimmunity",
+   "container_title": "Cell",
+   "year": 2024,
+   "first_author": "Dou",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "duewell2010": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature08938",
+   "title": "NLRP3 inflammasomes are required for atherogenesis and activated by cholesterol crystals",
+   "container_title": "Nature",
+   "year": 2010,
+   "first_author": "Duewell",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "eisenberg2012": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2012.02.022",
+   "title": "The Amyloid State of Proteins in Human Diseases",
+   "container_title": "Cell",
+   "year": 2012,
+   "first_author": "Eisenberg",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "elosta2008": {
+   "id_type": "DOI",
+   "identifier": "10.1084/jem.20081188",
+   "title": "Transient high glucose causes persistent epigenetic changes and altered gene expression during subsequent normoglycemia",
+   "container_title": "The Journal of Experimental Medicine",
+   "year": 2008,
+   "first_author": "El-Osta",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "encode2012": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature11247",
+   "title": "An integrated encyclopedia of DNA elements in the human genome",
+   "container_title": "Nature",
+   "year": 2012,
+   "first_author": "?",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "evrard2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/ncomms11853",
+   "title": "Endothelial to mesenchymal transition is common in atherosclerotic lesions and is associated with plaque instability",
+   "container_title": "Nature Communications",
+   "year": 2016,
+   "first_author": "Evrard",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "falkowski1998": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.281.5374.200",
+   "title": "Biogeochemical Controls and Feedbacks on Ocean Primary Production",
+   "container_title": "Science",
+   "year": 1998,
+   "first_author": "Falkowski",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "ference2017": {
+   "id_type": "DOI",
+   "identifier": "10.1093/eurheartj/ehx144",
+   "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease. 1. Evidence from genetic, epidemiologic, and clinical studies. A consensus statement from the European Atherosclerosis Society Consensus Panel",
+   "container_title": "European Heart Journal",
+   "year": 2017,
+   "first_author": "Ference",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "fernandez2015": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cmet.2015.09.004",
+   "title": "Oxygen Sensing by Arterial Chemoreceptors Depends on Mitochondrial Complex I Signaling",
+   "container_title": "Cell Metabolism",
+   "year": 2015,
+   "first_author": "Fernández-Agüera",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "findlay2018": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-018-0461-z",
+   "title": "Accurate classification of BRCA1 variants with saturation genome editing",
+   "container_title": "Nature",
+   "year": 2018,
+   "first_author": "Findlay",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "fisher2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrmicro.2017.42",
+   "title": "Persistent bacterial infections and persister cells",
+   "container_title": "Nature Reviews Microbiology",
+   "year": 2017,
+   "first_author": "Fisher",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "fitzpatrick2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature23002",
+   "title": "Cryo-EM structures of tau filaments from Alzheimer’s disease",
+   "container_title": "Nature",
+   "year": 2017,
+   "first_author": "Fitzpatrick",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "flamholz2019": {
+   "id_type": "DOI",
+   "identifier": "10.1021/acs.biochem.9b00237",
+   "title": "Revisiting Trade-offs between Rubisco Kinetic Parameters",
+   "container_title": "Biochemistry",
+   "year": 2019,
+   "first_author": "Flamholz",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "fontana2010": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1172539",
+   "title": "Extending Healthy Life Span—From Yeast to Humans",
+   "container_title": "Science",
+   "year": 2010,
+   "first_author": "Fontana",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "fothergill2016": {
+   "id_type": "DOI",
+   "identifier": "10.1002/oby.21538",
+   "title": "Persistent metabolic adaptation 6 years after “The Biggest Loser” competition",
+   "container_title": "Obesity",
+   "year": 2016,
+   "first_author": "Fothergill",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "franck2018": {
+   "id_type": "DOI",
+   "identifier": "10.1161/circresaha.117.312494",
+   "title": "Roles of PAD4 and NETosis in Experimental Atherosclerosis and Arterial Injury",
+   "container_title": "Circulation Research",
+   "year": 2018,
+   "first_author": "Franck",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "franks2008": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrn2372",
+   "title": "General anaesthesia: from molecular targets to neuronal pathways of sleep and arousal",
+   "container_title": "Nature Reviews Neuroscience",
+   "year": 2008,
+   "first_author": "Franks",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "fredens2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-019-1192-5",
+   "title": "Total synthesis of Escherichia coli with a recoded genome",
+   "container_title": "Nature",
+   "year": 2019,
+   "first_author": "Fredens",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "freeland1998": {
+   "id_type": "DOI",
+   "identifier": "10.1007/pl00006381",
+   "title": "The Genetic Code Is One in a Million",
+   "container_title": "Journal of Molecular Evolution",
+   "year": 1998,
+   "first_author": "Freeland",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "friedman2014": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature12985",
+   "title": "Mitochondrial form and function",
+   "container_title": "Nature",
+   "year": 2014,
+   "first_author": "Friedman",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "friedman2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s42255-019-0095-y",
+   "title": "Leptin and the endocrine control of energy balance",
+   "container_title": "Nature Metabolism",
+   "year": 2019,
+   "first_author": "Friedman",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "fu2018": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41593-018-0221-2",
+   "title": "Selective vulnerability in neurodegenerative diseases",
+   "container_title": "Nature Neuroscience",
+   "year": 2018,
+   "first_author": "Fu",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "fuster2017": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aag1381",
+   "title": "Clonal hematopoiesis associated with TET2 deficiency accelerates atherosclerosis development in mice",
+   "container_title": "Science",
+   "year": 2017,
+   "first_author": "Fuster",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "giacomello2020": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41580-020-0210-7",
+   "title": "The cell biology of mitochondrial membrane dynamics",
+   "container_title": "Nature Reviews Molecular Cell Biology",
+   "year": 2020,
+   "first_author": "Giacomello",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "gimbrone2016": {
+   "id_type": "DOI",
+   "identifier": "10.1161/circresaha.115.306301",
+   "title": "Endothelial Cell Dysfunction and the Pathobiology of Atherosclerosis",
+   "container_title": "Circulation Research",
+   "year": 2016,
+   "first_author": "Gimbrone",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "gnesotto2018": {
+   "id_type": "DOI",
+   "identifier": "10.1088/1361-6633/aab3ed",
+   "title": "Broken detailed balance and non-equilibrium dynamics in living systems: a review",
+   "container_title": "Reports on Progress in Physics",
+   "year": 2018,
+   "first_author": "Gnesotto",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "goodell2015": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aab3388",
+   "title": "Stem cells and healthy aging",
+   "container_title": "Science",
+   "year": 2015,
+   "first_author": "Goodell",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "grabner2009": {
+   "id_type": "DOI",
+   "identifier": "10.1084/jem.20080752",
+   "title": "Lymphotoxin β receptor signaling promotes tertiary lymphoid organogenesis in the aorta adventitia of aged ApoE −/− mice",
+   "container_title": "Journal of Experimental Medicine",
+   "year": 2009,
+   "first_author": "Gräbner",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "graur2013": {
+   "id_type": "DOI",
+   "identifier": "10.1093/gbe/evt028",
+   "title": "On the Immortality of Television Sets: \"Function\" in the Human Genome According to the Evolution-Free Gospel of ENCODE",
+   "container_title": "Genome Biology and Evolution",
+   "year": 2013,
+   "first_author": "Graur",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "grimes2017": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.tig.2017.06.004",
+   "title": "Left–Right Patterning: Breaking Symmetry to Asymmetric Morphogenesis",
+   "container_title": "Trends in Genetics",
+   "year": 2017,
+   "first_author": "Grimes",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "gullberg2011": {
+   "id_type": "DOI",
+   "identifier": "10.1371/journal.ppat.1002158",
+   "title": "Selection of Resistant Bacteria at Very Low Antibiotic Concentrations",
+   "container_title": "PLoS Pathogens",
+   "year": 2011,
+   "first_author": "Gullberg",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hahn2009": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrm2596",
+   "title": "Mechanotransduction in vascular physiology and atherogenesis",
+   "container_title": "Nature Reviews Molecular Cell Biology",
+   "year": 2009,
+   "first_author": "Hahn",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "halder2011": {
+   "id_type": "DOI",
+   "identifier": "10.1242/dev.045500",
+   "title": "Hippo signaling: growth control and beyond",
+   "container_title": "Development",
+   "year": 2011,
+   "first_author": "Halder",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hallmann2017": {
+   "id_type": "DOI",
+   "identifier": "10.1371/journal.pone.0185809",
+   "title": "More than 75 percent decline over 27 years in total flying insect biomass in protected areas",
+   "container_title": "PLOS ONE",
+   "year": 2017,
+   "first_author": "Hallmann",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hardy2002": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1072994",
+   "title": "The Amyloid Hypothesis of Alzheimer's Disease: Progress and Problems on the Road to Therapeutics",
+   "container_title": "Science",
+   "year": 2002,
+   "first_author": "Hardy",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "heard2014": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2014.02.045",
+   "title": "Transgenerational Epigenetic Inheritance: Myths and Mechanisms",
+   "container_title": "Cell",
+   "year": 2014,
+   "first_author": "Heard",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "henikoff2011": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.tig.2011.06.006",
+   "title": "Histone modification: cause or cog?",
+   "container_title": "Trends in Genetics",
+   "year": 2011,
+   "first_author": "Henikoff",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "henzler2007": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature06522",
+   "title": "Dynamic personalities of proteins",
+   "container_title": "Nature",
+   "year": 2007,
+   "first_author": "Henzler-Wildman",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hipp2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41580-019-0101-y",
+   "title": "The proteostasis network and its decline in ageing",
+   "container_title": "Nature Reviews Molecular Cell Biology",
+   "year": 2019,
+   "first_author": "Hipp",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hirokawa2006": {
+   "id_type": "DOI",
+   "identifier": "10.1016/s0092-8674(00)81705-5",
+   "title": "Randomization of Left–Right Asymmetry due to Loss of Nodal Cilia Generating Leftward Flow of Extraembryonic Fluid in Mice Lacking KIF3B Motor Protein",
+   "container_title": "Cell",
+   "year": 1998,
+   "first_author": "Nonaka",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "horsthemke2018": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41467-018-05445-5",
+   "title": "A critical view on transgenerational epigenetic inheritance in humans",
+   "container_title": "Nature Communications",
+   "year": 2018,
+   "first_author": "Horsthemke",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "horvath2013": {
+   "id_type": "DOI",
+   "identifier": "10.1186/gb-2013-14-10-r115",
+   "title": "DNA methylation age of human tissues and cell types",
+   "container_title": "Genome Biology",
+   "year": 2013,
+   "first_author": "Horvath",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hu2015": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.immuni.2015.05.015",
+   "title": "Artery Tertiary Lymphoid Organs Control Aorta Immunity and Protect against Atherosclerosis via Vascular Smooth Muscle Cell Lymphotoxin β Receptors",
+   "container_title": "Immunity",
+   "year": 2015,
+   "first_author": "Hu",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hug2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nmicrobiol.2016.48",
+   "title": "A new view of the tree of life",
+   "container_title": "Nature Microbiology",
+   "year": 2016,
+   "first_author": "Hug",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hughes2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature21707",
+   "title": "Global warming and recurrent mass bleaching of corals",
+   "container_title": "Nature",
+   "year": 2017,
+   "first_author": "Hughes",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hughes2018": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aan8048",
+   "title": "Spatial and temporal patterns of mass bleaching of corals in the Anthropocene",
+   "container_title": "Science",
+   "year": 2018,
+   "first_author": "Hughes",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hutcheson2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nmat4519",
+   "title": "Genesis and growth of extracellular-vesicle-derived microcalcification in atherosclerotic plaques",
+   "container_title": "Nature Materials",
+   "year": 2016,
+   "first_author": "Hutcheson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hutchinson1961": {
+   "id_type": "DOI",
+   "identifier": "10.1086/282171",
+   "title": "The Paradox of the Plankton",
+   "container_title": "The American Naturalist",
+   "year": 1961,
+   "first_author": "Hutchinson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "hutchison2016": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aad6253",
+   "title": "Design and synthesis of a minimal bacterial genome",
+   "container_title": "Science",
+   "year": 2016,
+   "first_author": "Hutchison",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "imachi2020": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-019-1916-6",
+   "title": "Isolation of an archaeon at the prokaryote–eukaryote interface",
+   "container_title": "Nature",
+   "year": 2020,
+   "first_author": "Imachi",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "jaiswal2014": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1408617",
+   "title": "Age-Related Clonal Hematopoiesis Associated with Adverse Outcomes",
+   "container_title": "New England Journal of Medicine",
+   "year": 2014,
+   "first_author": "Jaiswal",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "jaiswal2017": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1701719",
+   "title": "Clonal Hematopoiesis and Risk of Atherosclerotic Cardiovascular Disease",
+   "container_title": "New England Journal of Medicine",
+   "year": 2017,
+   "first_author": "Jaiswal",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "jansson2018": {
+   "id_type": "DOI",
+   "identifier": "10.1073/pnas.1715687114",
+   "title": "Body weight homeostat that regulates fat mass independently of leptin in rats and mice",
+   "container_title": "Proceedings of the National Academy of Sciences",
+   "year": 2017,
+   "first_author": "Jansson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "josselyn2015": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrn4000",
+   "title": "Finding the engram",
+   "container_title": "Nature Reviews Neuroscience",
+   "year": 2015,
+   "first_author": "Josselyn",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "josselyn2020": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaw4325",
+   "title": "Memory engrams: Recalling the past and imagining the future",
+   "container_title": "Science",
+   "year": 2020,
+   "first_author": "Josselyn",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "joyce2002": {
+   "id_type": "DOI",
+   "identifier": "10.1038/418214a",
+   "title": "The antiquity of RNA-based evolution",
+   "container_title": "Nature",
+   "year": 2002,
+   "first_author": "Joyce",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "jucker2013": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature12481",
+   "title": "Self-propagation of pathogenic protein aggregates in neurodegenerative diseases",
+   "container_title": "Nature",
+   "year": 2013,
+   "first_author": "Jucker",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "jumper2021": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-021-03819-2",
+   "title": "Highly accurate protein structure prediction with AlphaFold",
+   "container_title": "Nature",
+   "year": 2021,
+   "first_author": "Jumper",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "jung2016": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaf6005",
+   "title": "Phytochromes function as thermosensors in Arabidopsis",
+   "container_title": "Science",
+   "year": 2016,
+   "first_author": "Jung",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kaelin2008": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.molcel.2008.04.009",
+   "title": "Oxygen Sensing by Metazoans: The Central Role of the HIF Hydroxylase Pathway",
+   "container_title": "Molecular Cell",
+   "year": 2008,
+   "first_author": "Kaelin",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kamstrup2009": {
+   "id_type": "DOI",
+   "identifier": "10.1001/jama.2009.801",
+   "title": "Genetically Elevated Lipoprotein(a) and Increased Risk of Myocardial Infarction",
+   "container_title": "JAMA",
+   "year": 2009,
+   "first_author": "Kamstrup",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "karr2012": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2012.05.044",
+   "title": "A Whole-Cell Computational Model Predicts Phenotype from Genotype",
+   "container_title": "Cell",
+   "year": 2012,
+   "first_author": "Karr",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kennedy2014": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2014.10.039",
+   "title": "Geroscience: Linking Aging to Chronic Disease",
+   "container_title": "Cell",
+   "year": 2014,
+   "first_author": "Kennedy",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kerenshaul2017": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2017.05.018",
+   "title": "A Unique Microglia Type Associated with Restricting Development of Alzheimer’s Disease",
+   "container_title": "Cell",
+   "year": 2017,
+   "first_author": "Keren-Shaul",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "khera2011": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1001689",
+   "title": "Cholesterol Efflux Capacity, High-Density Lipoprotein Function, and Atherosclerosis",
+   "container_title": "New England Journal of Medicine",
+   "year": 2011,
+   "first_author": "Khera",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "khersonsky2010": {
+   "id_type": "DOI",
+   "identifier": "10.1146/annurev-biochem-030409-143718",
+   "title": "Enzyme Promiscuity: A Mechanistic and Evolutionary Perspective",
+   "container_title": "Annual Review of Biochemistry",
+   "year": 2010,
+   "first_author": "Tawfik",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kim2010": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature09342",
+   "title": "Epigenetic memory in induced pluripotent stem cells",
+   "container_title": "Nature",
+   "year": 2010,
+   "first_author": "Kim",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kitano2004": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrg1471",
+   "title": "Biological robustness",
+   "container_title": "Nature Reviews Genetics",
+   "year": 2004,
+   "first_author": "Kitano",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "klein2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nri.2016.90",
+   "title": "Sex differences in immune responses",
+   "container_title": "Nature Reviews Immunology",
+   "year": 2016,
+   "first_author": "Klein",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "koeth2013": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nm.3145",
+   "title": "Intestinal microbiota metabolism of l-carnitine, a nutrient in red meat, promotes atherosclerosis",
+   "container_title": "Nature Medicine",
+   "year": 2013,
+   "first_author": "Koeth",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kojima2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature18935",
+   "title": "CD47-blocking antibodies restore phagocytosis and prevent atherosclerosis",
+   "container_title": "Nature",
+   "year": 2016,
+   "first_author": "Kojima",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kolodgie2003": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa035655",
+   "title": "Intraplaque Hemorrhage and Progression of Coronary Atheroma",
+   "container_title": "New England Journal of Medicine",
+   "year": 2003,
+   "first_author": "Kolodgie",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "koonin2009": {
+   "id_type": "DOI",
+   "identifier": "10.1002/iub.146",
+   "title": "Origin and evolution of the genetic code: The universal enigma",
+   "container_title": "IUBMB Life",
+   "year": 2008,
+   "first_author": "Koonin",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "koonin2015": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.virol.2015.02.039",
+   "title": "Origins and evolution of viruses of eukaryotes: The ultimate modularity",
+   "container_title": "Virology",
+   "year": 2015,
+   "first_author": "Koonin",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "kullak2017": {
+   "id_type": "DOI",
+   "identifier": "10.1136/gutjnl-2016-313369",
+   "title": "Drug-induced liver injury: recent advances in diagnosis and risk assessment",
+   "container_title": "Gut",
+   "year": 2017,
+   "first_author": "Kullak-Ublick",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "labbadia2015": {
+   "id_type": "DOI",
+   "identifier": "10.1146/annurev-biochem-060614-033955",
+   "title": "The Biology of Proteostasis in Aging and Disease",
+   "container_title": "Annual Review of Biochemistry",
+   "year": 2015,
+   "first_author": "Labbadia",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "lanz2022": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-022-04432-7",
+   "title": "Clonally expanded B cells in multiple sclerosis bind EBV EBNA1 and GlialCAM",
+   "container_title": "Nature",
+   "year": 2022,
+   "first_author": "Lanz",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "larsson2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-018-0836-1",
+   "title": "Genomic encoding of transcriptional burst kinetics",
+   "container_title": "Nature",
+   "year": 2019,
+   "first_author": "Larsson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "larsson2022": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41579-021-00649-x",
+   "title": "Antibiotic resistance in the environment",
+   "container_title": "Nature Reviews Microbiology",
+   "year": 2021,
+   "first_author": "Larsson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "lassig2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41559-017-0077",
+   "title": "Predicting evolution",
+   "container_title": "Nature Ecology &amp; Evolution",
+   "year": 2017,
+   "first_author": "Lässig",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "leffler2012": {
+   "id_type": "DOI",
+   "identifier": "10.1371/journal.pbio.1001388",
+   "title": "Revisiting an Old Riddle: What Determines Genetic Diversity Levels within Species?",
+   "container_title": "PLoS Biology",
+   "year": 2012,
+   "first_author": "Leffler",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "legris2016": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaf5656",
+   "title": "Phytochrome B integrates light and temperature signals in Arabidopsis",
+   "container_title": "Science",
+   "year": 2016,
+   "first_author": "Legris",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "libby2015erosion": {
+   "id_type": "DOI",
+   "identifier": "10.1093/eurheartj/ehv349",
+   "title": "Requiem for the ‘vulnerable plaque’",
+   "container_title": "European Heart Journal",
+   "year": 2015,
+   "first_author": "Libby",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "libby2021": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-021-03392-8",
+   "title": "The changing landscape of atherosclerosis",
+   "container_title": "Nature",
+   "year": 2021,
+   "first_author": "Libby",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "linster2013": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nchembio.1141",
+   "title": "Metabolite damage and its repair or pre-emption",
+   "container_title": "Nature Chemical Biology",
+   "year": 2013,
+   "first_author": "Linster",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "lopezotin2023": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2022.11.001",
+   "title": "Hallmarks of aging: An expanding universe",
+   "container_title": "Cell",
+   "year": 2023,
+   "first_author": "López-Otín",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "lu2020": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-020-2975-4",
+   "title": "Reprogramming to recover youthful epigenetic information and restore vision",
+   "container_title": "Nature",
+   "year": 2020,
+   "first_author": "Lu",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "luecken2019": {
+   "id_type": "DOI",
+   "identifier": "10.15252/msb.20188746",
+   "title": "Current best practices in single‐cell RNA‐seq analysis: a tutorial",
+   "container_title": "Molecular Systems Biology",
+   "year": 2019,
+   "first_author": "Luecken",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "luengo2021": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.molcel.2020.12.012",
+   "title": "Increased demand for NAD+ relative to ATP drives aerobic glycolysis",
+   "container_title": "Molecular Cell",
+   "year": 2021,
+   "first_author": "Luengo",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "maier2018": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature25979",
+   "title": "Extensive impact of non-antibiotic drugs on human gut bacteria",
+   "container_title": "Nature",
+   "year": 2018,
+   "first_author": "Maier",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "man2020": {
+   "id_type": "DOI",
+   "identifier": "10.1161/circresaha.120.315930",
+   "title": "Sex as a Biological Variable in Atherosclerosis",
+   "container_title": "Circulation Research",
+   "year": 2020,
+   "first_author": "Man",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "manolio2009": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature08494",
+   "title": "Finding the missing heritability of complex diseases",
+   "container_title": "Nature",
+   "year": 2009,
+   "first_author": "Manolio",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "marshall2011": {
+   "id_type": "DOI",
+   "identifier": "10.1186/1741-7007-9-57",
+   "title": "Origins of cellular geometry",
+   "container_title": "BMC Biology",
+   "year": 2011,
+   "first_author": "Marshall",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "martincorena2015": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaa6806",
+   "title": "High burden and pervasive positive selection of somatic mutations in normal human skin",
+   "container_title": "Science",
+   "year": 2015,
+   "first_author": "Martincorena",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "martincorena2018": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aau3879",
+   "title": "Somatic mutant clones colonize the human esophagus with age",
+   "container_title": "Science",
+   "year": 2018,
+   "first_author": "Martincorena",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "massague2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature17038",
+   "title": "Metastatic colonization by circulating tumour cells",
+   "container_title": "Nature",
+   "year": 2016,
+   "first_author": "Massagué",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "matsuda2020": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aba7668",
+   "title": "Species-specific segmentation clock periods are due to differential biochemical reaction speeds",
+   "container_title": "Science",
+   "year": 2020,
+   "first_author": "Matsuda",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "mattison2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/ncomms14063",
+   "title": "Caloric restriction improves health and survival of rhesus monkeys",
+   "container_title": "Nature Communications",
+   "year": 2017,
+   "first_author": "Mattison",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "melnyk2015": {
+   "id_type": "DOI",
+   "identifier": "10.1111/eva.12196",
+   "title": "The fitness costs of antibiotic resistance mutations",
+   "container_title": "Evolutionary Applications",
+   "year": 2014,
+   "first_author": "Melnyk",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "minikel2024": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-024-07316-0",
+   "title": "Refining the impact of genetic evidence on clinical success",
+   "container_title": "Nature",
+   "year": 2024,
+   "first_author": "Minikel",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "moody2024": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41559-024-02461-1",
+   "title": "The nature of the last universal common ancestor and its impact on the early Earth system",
+   "container_title": "Nature Ecology &amp; Evolution",
+   "year": 2024,
+   "first_author": "Moody",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "moore2013": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nri3520",
+   "title": "Macrophages in atherosclerosis: a dynamic balance",
+   "container_title": "Nature Reviews Immunology",
+   "year": 2013,
+   "first_author": "Moore",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "naik2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature24271",
+   "title": "Inflammatory memory sensitizes skin epithelial stem cells to tissue damage",
+   "container_title": "Nature",
+   "year": 2017,
+   "first_author": "Naik",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "nelson2015": {
+   "id_type": "DOI",
+   "identifier": "10.1038/ng.3314",
+   "title": "The support of human genetic evidence for approved drug indications",
+   "container_title": "Nature Genetics",
+   "year": 2015,
+   "first_author": "Nelson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "netea2016": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaf1098",
+   "title": "Trained immunity: A program of innate immune memory in health and disease",
+   "container_title": "Science",
+   "year": 2016,
+   "first_author": "Netea",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "netea2020": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41577-020-0285-6",
+   "title": "Defining trained immunity and its role in health and disease",
+   "container_title": "Nature Reviews Immunology",
+   "year": 2020,
+   "first_author": "Netea",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "neufer2015": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cmet.2015.05.011",
+   "title": "Understanding the Cellular and Molecular Mechanisms of Physical Activity-Induced Health Benefits",
+   "container_title": "Cell Metabolism",
+   "year": 2015,
+   "first_author": "Neufer",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "nidorf2020": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa2021372",
+   "title": "Colchicine in Patients with Chronic Coronary Disease",
+   "container_title": "New England Journal of Medicine",
+   "year": 2020,
+   "first_author": "Nidorf",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "nordestgaard2014": {
+   "id_type": "DOI",
+   "identifier": "10.1016/s0140-6736(14)61177-6",
+   "title": "Triglycerides and cardiovascular disease",
+   "container_title": "The Lancet",
+   "year": 2014,
+   "first_author": "Nordestgaard",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "ocampo2016": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2016.11.052",
+   "title": "In Vivo Amelioration of Age-Associated Hallmarks by Partial Reprogramming",
+   "container_title": "Cell",
+   "year": 2016,
+   "first_author": "Ocampo",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "oikonomou2018": {
+   "id_type": "DOI",
+   "identifier": "10.1016/s0140-6736(18)31114-0",
+   "title": "Non-invasive detection of coronary inflammation using computed tomography and prediction of residual cardiovascular risk (the CRISP CT study): a post-hoc analysis of prospective outcome data",
+   "container_title": "The Lancet",
+   "year": 2018,
+   "first_author": "Oikonomou",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "paez2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature19094",
+   "title": "Uncovering Earth’s virome",
+   "container_title": "Nature",
+   "year": 2016,
+   "first_author": "Paez-Espino",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "pan2020": {
+   "id_type": "DOI",
+   "identifier": "10.1161/circulationaha.120.048378",
+   "title": "Single-Cell Genomics Reveals a Novel Cell State During Smooth Muscle Cell Phenotypic Switching and Potential Therapeutic Targets for Atherosclerosis in Mouse and Human",
+   "container_title": "Circulation",
+   "year": 2020,
+   "first_author": "Pan",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "parry2014": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2013.11.028",
+   "title": "The Bacterial Cytoplasm Has Glass-like Properties and Is Fluidized by Metabolic Activity",
+   "container_title": "Cell",
+   "year": 2014,
+   "first_author": "Parry",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "pauken2016": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaf2807",
+   "title": "Epigenetic stability of exhausted T cells limits durability of reinvigoration by PD-1 blockade",
+   "container_title": "Science",
+   "year": 2016,
+   "first_author": "Pauken",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "paulus2013": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.jacc.2013.02.092",
+   "title": "A Novel Paradigm for Heart Failure With Preserved Ejection Fraction",
+   "container_title": "Journal of the American College of Cardiology",
+   "year": 2013,
+   "first_author": "Paulus",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "porrello2011": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1200708",
+   "title": "Transient Regenerative Potential of the Neonatal Mouse Heart",
+   "container_title": "Science",
+   "year": 2011,
+   "first_author": "Porrello",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "price2018": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-018-0124-0",
+   "title": "Mutant phenotypes for thousands of bacterial genes of unknown function",
+   "container_title": "Nature",
+   "year": 2018,
+   "first_author": "Price",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "puri2015": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.jacc.2015.01.036",
+   "title": "Impact of Statins on Serial Coronary Calcification During Atheroma Progression and Regression",
+   "container_title": "Journal of the American College of Cardiology",
+   "year": 2015,
+   "first_author": "Puri",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "quillard2015": {
+   "id_type": "DOI",
+   "identifier": "10.1093/eurheartj/ehv044",
+   "title": "TLR2 and neutrophils potentiate endothelial stress, apoptosis and detachment: implications for superficial erosion",
+   "container_title": "European Heart Journal",
+   "year": 2015,
+   "first_author": "Quillard",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "raj2008": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2008.09.050",
+   "title": "Nature, Nurture, or Chance: Stochastic Gene Expression and Its Consequences",
+   "container_title": "Cell",
+   "year": 2008,
+   "first_author": "Raj",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "rayon2020": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aba7667",
+   "title": "Species-specific pace of development is associated with differences in protein stability",
+   "container_title": "Science",
+   "year": 2020,
+   "first_author": "Rayon",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "rinke2013": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature12352",
+   "title": "Insights into the phylogeny and coding potential of microbial dark matter",
+   "container_title": "Nature",
+   "year": 2013,
+   "first_author": "Rinke",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "robbins2013": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nm.3258",
+   "title": "Local proliferation dominates lesional macrophage accumulation in atherosclerosis",
+   "container_title": "Nature Medicine",
+   "year": 2013,
+   "first_author": "Robbins",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "robertson2012": {
+   "id_type": "DOI",
+   "identifier": "10.1101/cshperspect.a003608",
+   "title": "The Origins of the RNA World",
+   "container_title": "Cold Spring Harbor Perspectives in Biology",
+   "year": 2010,
+   "first_author": "Robertson",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "rohatgi2014": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1409065",
+   "title": "HDL Cholesterol Efflux Capacity and Incident Cardiovascular Events",
+   "container_title": "New England Journal of Medicine",
+   "year": 2014,
+   "first_author": "Rohatgi",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "rosenbaum2010": {
+   "id_type": "DOI",
+   "identifier": "10.1038/ijo.2010.184",
+   "title": "Adaptive thermogenesis in humans",
+   "container_title": "International Journal of Obesity",
+   "year": 2010,
+   "first_author": "Rosenbaum",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sabatine2017": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1615664",
+   "title": "Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease",
+   "container_title": "New England Journal of Medicine",
+   "year": 2017,
+   "first_author": "Sabatine",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sahai2020": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41568-019-0238-1",
+   "title": "A framework for advancing our understanding of cancer-associated fibroblasts",
+   "container_title": "Nature Reviews Cancer",
+   "year": 2020,
+   "first_author": "Sahai",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "saotome2018": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature25453",
+   "title": "Structure of the mechanically activated ion channel Piezo1",
+   "container_title": "Nature",
+   "year": 2017,
+   "first_author": "Saotome",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sasse2023": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41588-023-01524-6",
+   "title": "Benchmarking of deep neural networks for predicting personal gene expression from DNA sequence highlights shortcomings",
+   "container_title": "Nature Genetics",
+   "year": 2023,
+   "first_author": "Sasse",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "scheffer2009": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature08227",
+   "title": "Early-warning signals for critical transitions",
+   "container_title": "Nature",
+   "year": 2009,
+   "first_author": "Scheffer",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "schiattarella2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-019-1100-z",
+   "title": "Nitrosative stress drives heart failure with preserved ejection fraction",
+   "container_title": "Nature",
+   "year": 2019,
+   "first_author": "Schiattarella",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "schmoller2015": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature14908",
+   "title": "Dilution of the cell cycle inhibitor Whi5 controls budding-yeast cell size",
+   "container_title": "Nature",
+   "year": 2015,
+   "first_author": "Schmoller",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "schnitzler2020": {
+   "id_type": "DOI",
+   "identifier": "10.1161/circresaha.119.316206",
+   "title": "Atherogenic Lipoprotein(a) Increases Vascular Glycolysis, Thereby Facilitating Inflammation and Leukocyte Extravasation",
+   "container_title": "Circulation Research",
+   "year": 2020,
+   "first_author": "Schnitzler",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "schoenfelder2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41576-019-0128-0",
+   "title": "Long-range enhancer–promoter contacts in gene expression control",
+   "container_title": "Nature Reviews Genetics",
+   "year": 2019,
+   "first_author": "Schoenfelder",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "seifert2012": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature11499",
+   "title": "Skin shedding and tissue regeneration in African spiny mice (Acomys)",
+   "container_title": "Nature",
+   "year": 2012,
+   "first_author": "Seifert",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "seijkens2014": {
+   "id_type": "DOI",
+   "identifier": "10.1096/fj.13-243105",
+   "title": "Hypercholesterolemia‐induced priming of hematopoietic stem and progenitor cells aggravates atherosclerosis",
+   "container_title": "The FASEB Journal",
+   "year": 2014,
+   "first_author": "Seijkens",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sen2016": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aae0491",
+   "title": "The epigenetic landscape of T cell exhaustion",
+   "container_title": "Science",
+   "year": 2016,
+   "first_author": "Sen",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "shaffer2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature22794",
+   "title": "Rare cell variability and drug-induced reprogramming as a mode of cancer drug resistance",
+   "container_title": "Nature",
+   "year": 2017,
+   "first_author": "Shaffer",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "shankman2015": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nm.3866",
+   "title": "KLF4-dependent phenotypic modulation of smooth muscle cells has a key role in atherosclerotic plaque pathogenesis",
+   "container_title": "Nature Medicine",
+   "year": 2015,
+   "first_author": "Shankman",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sharma2010": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2010.02.027",
+   "title": "A Chromatin-Mediated Reversible Drug-Tolerant State in Cancer Cell Subpopulations",
+   "container_title": "Cell",
+   "year": 2010,
+   "first_author": "Sharma",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sharma2017": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2017.01.017",
+   "title": "Primary, Adaptive, and Acquired Resistance to Cancer Immunotherapy",
+   "container_title": "Cell",
+   "year": 2017,
+   "first_author": "Sharma",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sharon2019": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2019.05.004",
+   "title": "Human Gut Microbiota from Autism Spectrum Disorder Promote Behavioral Symptoms in Mice",
+   "container_title": "Cell",
+   "year": 2019,
+   "first_author": "Sharon",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "shi2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature20167",
+   "title": "Redefining the invertebrate RNA virosphere",
+   "container_title": "Nature",
+   "year": 2016,
+   "first_author": "Shi",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "shin2017": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaf4382",
+   "title": "Liquid phase condensation in cell physiology and disease",
+   "container_title": "Science",
+   "year": 2017,
+   "first_author": "Shin",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "skalen2002": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature00804",
+   "title": "Subendothelial retention of atherogenic lipoproteins in early atherosclerosis",
+   "container_title": "Nature",
+   "year": 2002,
+   "first_author": "Skålén",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "slifka2019": {
+   "id_type": "DOI",
+   "identifier": "10.3389/fimmu.2019.00956",
+   "title": "Role of Multivalency and Antigenic Threshold in Generating Protective Antibody Responses",
+   "container_title": "Frontiers in Immunology",
+   "year": 2019,
+   "first_author": "Slifka",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sosa2014": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrc3793",
+   "title": "Mechanisms of disseminated cancer cell dormancy: an awakening field",
+   "container_title": "Nature Reviews Cancer",
+   "year": 2014,
+   "first_author": "Sosa",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "starita2017": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.ajhg.2017.07.014",
+   "title": "Variant Interpretation: Functional Assays to the Rescue",
+   "container_title": "The American Journal of Human Genetics",
+   "year": 2017,
+   "first_author": "Starita",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "statello2021": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41580-020-00315-9",
+   "title": "Gene regulation by long non-coding RNAs and its biological functions",
+   "container_title": "Nature Reviews Molecular Cell Biology",
+   "year": 2020,
+   "first_author": "Statello",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "strahl2000": {
+   "id_type": "DOI",
+   "identifier": "10.1038/47412",
+   "title": "The language of covalent histone modifications",
+   "container_title": "Nature",
+   "year": 2000,
+   "first_author": "Strahl",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "sun2013": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1232458",
+   "title": "Cyclic GMP-AMP Synthase Is a Cytosolic DNA Sensor That Activates the Type I Interferon Pathway",
+   "container_title": "Science",
+   "year": 2013,
+   "first_author": "Sun",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tabas2017": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.immuni.2017.09.008",
+   "title": "Monocyte-Macrophages and T Cells in Atherosclerosis",
+   "container_title": "Immunity",
+   "year": 2017,
+   "first_author": "Tabas",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tang2013": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1109400",
+   "title": "Intestinal Microbial Metabolism of Phosphatidylcholine and Cardiovascular Risk",
+   "container_title": "New England Journal of Medicine",
+   "year": 2013,
+   "first_author": "Tang",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tarbell2006": {
+   "id_type": "DOI",
+   "identifier": "10.1111/j.1365-2796.2006.01620.x",
+   "title": "Mechanotransduction and the glycocalyx",
+   "container_title": "Journal of Internal Medicine",
+   "year": 2006,
+   "first_author": "TARBELL",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tardif2019": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1912388",
+   "title": "Efficacy and Safety of Low-Dose Colchicine after Myocardial Infarction",
+   "container_title": "New England Journal of Medicine",
+   "year": 2019,
+   "first_author": "Tardif",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tcherkez2006": {
+   "id_type": "DOI",
+   "identifier": "10.1073/pnas.0600605103",
+   "title": "Despite slow catalysis and confused substrate specificity, all ribulose bisphosphate carboxylases may be nearly perfectly optimized",
+   "container_title": "Proceedings of the National Academy of Sciences",
+   "year": 2006,
+   "first_author": "Tcherkez",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "thornburg2022": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2021.12.025",
+   "title": "Fundamental behaviors emerge from simulations of a living minimal cell",
+   "container_title": "Cell",
+   "year": 2022,
+   "first_author": "Thornburg",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tononi2014": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.neuron.2013.12.025",
+   "title": "Sleep and the Price of Plasticity: From Synaptic and Cellular Homeostasis to Memory Consolidation and Integration",
+   "container_title": "Neuron",
+   "year": 2014,
+   "first_author": "Tononi",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "toyota2018": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aat7744",
+   "title": "Glutamate triggers long-distance, calcium-based plant defense signaling",
+   "container_title": "Science",
+   "year": 2018,
+   "first_author": "Toyota",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tsimikas2017": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.jacc.2016.11.042",
+   "title": "A Test in Context: Lipoprotein(a)",
+   "container_title": "Journal of the American College of Cardiology",
+   "year": 2017,
+   "first_author": "Tsimikas",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tsimikas2020": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa1905239",
+   "title": "Lipoprotein(a) Reduction in Persons with Cardiovascular Disease",
+   "container_title": "New England Journal of Medicine",
+   "year": 2020,
+   "first_author": "Tsimikas",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "turnbaugh2006": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature05414",
+   "title": "An obesity-associated gut microbiome with increased capacity for energy harvest",
+   "container_title": "Nature",
+   "year": 2006,
+   "first_author": "Turnbaugh",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "tzima2005": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature03952",
+   "title": "A mechanosensory complex that mediates the endothelial cell response to fluid shear stress",
+   "container_title": "Nature",
+   "year": 2005,
+   "first_author": "Tzima",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "ulland2018": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41582-018-0072-1",
+   "title": "TREM2 — a key player in microglial biology and Alzheimer disease",
+   "container_title": "Nature Reviews Neurology",
+   "year": 2018,
+   "first_author": "Ulland",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "vanderheiden2009": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1160809",
+   "title": "Understanding the Warburg Effect: The Metabolic Requirements of Cell Proliferation",
+   "container_title": "Science",
+   "year": 2009,
+   "first_author": "Vander Heiden",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "vandyck2023": {
+   "id_type": "DOI",
+   "identifier": "10.1056/nejmoa2212948",
+   "title": "Lecanemab in Early Alzheimer’s Disease",
+   "container_title": "New England Journal of Medicine",
+   "year": 2023,
+   "first_author": "van Dyck",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "vanklink2020": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aax9931",
+   "title": "Meta-analysis reveals declines in terrestrial but increases in freshwater insect abundances",
+   "container_title": "Science",
+   "year": 2020,
+   "first_author": "van Klink",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "vengrenyuk2006": {
+   "id_type": "DOI",
+   "identifier": "10.1073/pnas.0606310103",
+   "title": "A hypothesis for vulnerable plaque rupture due to stress-induced debonding around cellular microcalcifications in thin fibrous caps",
+   "container_title": "Proceedings of the National Academy of Sciences",
+   "year": 2006,
+   "first_author": "Vengrenyuk",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "virmani2005": {
+   "id_type": "DOI",
+   "identifier": "10.1161/01.atv.0000178991.71605.18",
+   "title": "Atherosclerotic Plaque Progression and Vulnerability to Rupture",
+   "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+   "year": 2005,
+   "first_author": "Virmani",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "voight2012": {
+   "id_type": "DOI",
+   "identifier": "10.1016/s0140-6736(12)60312-2",
+   "title": "Plasma HDL cholesterol and risk of myocardial infarction: a mendelian randomisation study",
+   "container_title": "The Lancet",
+   "year": 2012,
+   "first_author": "Voight",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "wahlstrom2016": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cmet.2016.05.005",
+   "title": "Intestinal Crosstalk between Bile Acids and Microbiota and Its Impact on Host Metabolism",
+   "container_title": "Cell Metabolism",
+   "year": 2016,
+   "first_author": "Wahlström",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "walter2020": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2019.12.025",
+   "title": "Establishing or Exaggerating Causality for the Gut Microbiome: Lessons from Human Microbiota-Associated Rodents",
+   "container_title": "Cell",
+   "year": 2020,
+   "first_author": "Walter",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "wang2011": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature09922",
+   "title": "Gut flora metabolism of phosphatidylcholine promotes cardiovascular disease",
+   "container_title": "Nature",
+   "year": 2011,
+   "first_author": "Wang",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "warnatsch2015": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.aaa8064",
+   "title": "Neutrophil extracellular traps license macrophages for cytokine production in atherosclerosis",
+   "container_title": "Science",
+   "year": 2015,
+   "first_author": "Warnatsch",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "warshel2006": {
+   "id_type": "DOI",
+   "identifier": "10.1021/cr0503106",
+   "title": "Electrostatic Basis for Enzyme Catalysis",
+   "container_title": "Chemical Reviews",
+   "year": 2006,
+   "first_author": "Warshel",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "wayment2024": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-023-06832-9",
+   "title": "Predicting multiple conformations via sequence clustering and AlphaFold2",
+   "container_title": "Nature",
+   "year": 2023,
+   "first_author": "Wayment-Steele",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "weiss2016": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nmicrobiol.2016.116",
+   "title": "The physiology and habitat of the last universal common ancestor",
+   "container_title": "Nature Microbiology",
+   "year": 2016,
+   "first_author": "Weiss",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "williams1995": {
+   "id_type": "DOI",
+   "identifier": "10.1161/01.atv.15.5.551",
+   "title": "The Response-to-Retention Hypothesis of Early Atherogenesis",
+   "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+   "year": 1995,
+   "first_author": "Williams",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "wirka2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41591-019-0512-5",
+   "title": "Atheroprotective roles of smooth muscle cell phenotypic modulation and the TCF21 disease gene as revealed by single-cell analysis",
+   "container_title": "Nature Medicine",
+   "year": 2019,
+   "first_author": "Wirka",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "wolf2019": {
+   "id_type": "DOI",
+   "identifier": "10.1161/circresaha.118.313591",
+   "title": "Immunity and Inflammation in Atherosclerosis",
+   "container_title": "Circulation Research",
+   "year": 2019,
+   "first_author": "Wolf",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "wright2015": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nrm3920",
+   "title": "Intrinsically disordered proteins in cellular signalling and regulation",
+   "container_title": "Nature Reviews Molecular Cell Biology",
+   "year": 2014,
+   "first_author": "Wright",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "xie2013": {
+   "id_type": "DOI",
+   "identifier": "10.1126/science.1241224",
+   "title": "Sleep Drives Metabolite Clearance from the Adult Brain",
+   "container_title": "Science",
+   "year": 2013,
+   "first_author": "Xie",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "yahagi2015": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.atherosclerosis.2015.01.017",
+   "title": "Sex differences in coronary artery disease: Pathological observations",
+   "container_title": "Atherosclerosis",
+   "year": 2015,
+   "first_author": "Yahagi",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "yurdagul2018": {
+   "id_type": "DOI",
+   "identifier": "10.3389/fcvm.2017.00086",
+   "title": "Mechanisms and Consequences of Defective Efferocytosis in Atherosclerosis",
+   "container_title": "Frontiers in Cardiovascular Medicine",
+   "year": 2018,
+   "first_author": "Yurdagul",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "zaremba2017": {
+   "id_type": "DOI",
+   "identifier": "10.1038/nature21031",
+   "title": "Asgard archaea illuminate the origin of eukaryotic cellular complexity",
+   "container_title": "Nature",
+   "year": 2017,
+   "first_author": "Zaremba-Niedzwiedzka",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "zeng2022": {
+   "id_type": "DOI",
+   "identifier": "10.1016/j.cell.2022.06.031",
+   "title": "What is a cell type and how to define it?",
+   "container_title": "Cell",
+   "year": 2022,
+   "first_author": "Zeng",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "zimmermann2019": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-019-1291-3",
+   "title": "Mapping human microbiome drug metabolism by gut bacteria and their genes",
+   "container_title": "Nature",
+   "year": 2019,
+   "first_author": "Zimmermann",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  },
+  "zuin2022": {
+   "id_type": "DOI",
+   "identifier": "10.1038/s41586-022-04570-y",
+   "title": "Nonlinear control of transcription through enhancer–promoter interactions",
+   "container_title": "Nature",
+   "year": 2022,
+   "first_author": "Zuin",
+   "verified_on": "2026-12-02",
+   "verified_via": "crossref-rest-api"
+  }
+ }
+}

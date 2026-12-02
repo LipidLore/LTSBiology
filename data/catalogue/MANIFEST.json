@@ -1,0 +1,53 @@
+{
+ "format_version": 1,
+ "catalogue_version": "1.0.0",
+ "product": "LTSBiology",
+ "generated_on": "2026-12-02",
+ "id_scheme": "LTSB-NNNN (stable, never reassigned)",
+ "problem_count": 108,
+ "reference_count": 239,
+ "shards": [
+  {
+   "path": "problems/01-cardiovascular-atherosclerosis.json",
+   "problem_count": 24,
+   "sha256": "5b4c9b2f8f64be149bb75e1b311033c93bd0581d0651421671d3350786a6ffd5"
+  },
+  {
+   "path": "problems/02-molecular-cell-genome.json",
+   "problem_count": 19,
+   "sha256": "f94672b1b287186ee3ae1f20cf99bab63c953e25c597ec3a28e3c2388741e2de"
+  },
+  {
+   "path": "problems/03-immunity-microbiology-microbiome.json",
+   "problem_count": 16,
+   "sha256": "bbb0d35aabe9bfa698d0794647a979030c622de3d00e9f041f9d635e45218dde"
+  },
+  {
+   "path": "problems/04-neuroscience-development-regeneration.json",
+   "problem_count": 12,
+   "sha256": "8c6521888b3502a14135f2e2eed1f13301d716179c228ba278bb79782f060184"
+  },
+  {
+   "path": "problems/05-evolution-ecology-plants-origins-computation.json",
+   "problem_count": 21,
+   "sha256": "a775505ba7908d72d44066cf7b0d3d4b52693efff9a59c789be73cfdc86e3997"
+  },
+  {
+   "path": "problems/06-cancer-ageing-metabolism-physiology.json",
+   "problem_count": 16,
+   "sha256": "e23c02572d5eedfe6ac7a6627f7a4e39c7b28c88d4e306edfc2554ede74fb8a1"
+  }
+ ],
+ "reference_library": "references/references.v1.json",
+ "schema": "schema/problem.schema.json",
+ "targets": {
+  "min_problems": 100,
+  "min_atherosclerosis_vascular": 20,
+  "min_disciplines_with_problems": 12
+ },
+ "notes": [
+  "Problem text is original LTSBiology curation (CC-BY-4.0). Citations are identifiers plus bibliographic metadata only.",
+  "Disciplines and collections must match lib/contracts/taxonomy.ts exactly.",
+  "Add problems by appending a new shard file and registering it here; never renumber existing ids."
+ ]
+}

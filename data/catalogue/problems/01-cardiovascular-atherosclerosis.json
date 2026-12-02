@@ -1,0 +1,2022 @@
+{
+ "format_version": 1,
+ "shard": "01-cardiovascular-atherosclerosis",
+ "problem_count": 24,
+ "problems": [
+  {
+   "id": "LTSB-0001",
+   "slug": "chip-tet2-jak2-plaque-progression",
+   "title": "How do clonal haematopoiesis driver mutations causally accelerate atherosclerotic plaque progression?",
+   "scientific_question": "Through which cell-intrinsic and plaque-level mechanisms do TET2-, DNMT3A- and JAK2-mutant myeloid clones change lesion composition and progression rate, and why do different drivers confer different magnitudes of risk?",
+   "background": {
+    "established_knowledge": "Somatic mutations in haematopoietic stem cells expand with age and associate with roughly a two-fold increase in coronary disease risk independently of classical lipid risk factors. In mice, Tet2 deficiency in bone marrow accelerates lesion growth with heightened IL-1beta and IL-6 signalling, and Jak2V617F clones promote lesion instability.",
+    "open_questions": "It remains unresolved whether each driver gene acts through a shared inflammasome-centred pathway or through driver-specific programmes, how clone size thresholds translate into lesion-level effects, and whether clonal expansion in humans changes plaque phenotype or only plaque burden."
+   },
+   "why_it_matters": "Clonal haematopoiesis reframes atherosclerosis as partly a stem-cell-driven inflammatory disease and could identify people for whom inflammation-directed rather than lipid-directed mechanisms dominate residual risk.",
+   "what_would_count_as_progress": "A mechanistic account that predicts, for a given driver gene and clone fraction, the direction and size of the change in lesional macrophage behaviour, together with a reconciliation of mouse and human lesion data.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "innate-immunity",
+    "genetics-genomics"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "clonal-haematopoiesis",
+    "inflammation",
+    "jak2",
+    "macrophage",
+    "tet2"
+   ],
+   "relevant_observations": [
+    "Carriers of TET2 and DNMT3A clones show elevated circulating IL-1beta/IL-6 axis activity relative to non-carriers of the same age.",
+    "Canakinumab, an IL-1beta antibody, reduced recurrent cardiovascular events without lowering LDL cholesterol, supporting a lipid-independent inflammatory pathway.",
+    "Clone fraction thresholds used in human studies (commonly 2% variant allele fraction) are technical, not biological, cut-offs."
+   ],
+   "known_constraints": [
+    "Human lesion tissue with matched blood clonal sequencing is scarce, so causal inference leans on murine bone-marrow chimeras.",
+    "Mouse models use supraphysiological hyperlipidaemia and short time frames relative to decades-long human clonal expansion."
+   ],
+   "initial_references": [
+    {
+     "citekey": "jaiswal2017",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1701719",
+     "title": "Clonal Hematopoiesis and Risk of Atherosclerotic Cardiovascular Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2017,
+     "first_author": "Jaiswal"
+    },
+    {
+     "citekey": "fuster2017",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aag1381",
+     "title": "Clonal hematopoiesis associated with TET2 deficiency accelerates atherosclerosis development in mice",
+     "container_title": "Science",
+     "year": 2017,
+     "first_author": "Fuster"
+    },
+    {
+     "citekey": "jaiswal2014",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1408617",
+     "title": "Age-Related Clonal Hematopoiesis Associated with Adverse Outcomes",
+     "container_title": "New England Journal of Medicine",
+     "year": 2014,
+     "first_author": "Jaiswal"
+    },
+    {
+     "citekey": "bick2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-020-2819-2",
+     "title": "Inherited causes of clonal haematopoiesis in 97,691 whole genomes",
+     "container_title": "Nature",
+     "year": 2020,
+     "first_author": "Bick"
+    },
+    {
+     "citekey": "cantos",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1707914",
+     "title": "Antiinflammatory Therapy with Canakinumab for Atherosclerotic Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2017,
+     "first_author": "Ridker"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0002",
+   "slug": "lipoprotein-a-causal-mechanism-beyond-ldl",
+   "title": "Which molecular property of lipoprotein(a) drives its causal atherogenic effect beyond LDL particle number?",
+   "scientific_question": "Is the causal atherogenicity of Lp(a) attributable to its apolipoprotein(a) kringle structure, its oxidised phospholipid cargo, its interaction with the fibrinolytic system, or to particle number alone?",
+   "background": {
+    "established_knowledge": "Genetic variants at LPA that raise Lp(a) concentration raise coronary and aortic valve disease risk in a dose-dependent manner, and antisense lowering of Lp(a) reduces plasma concentration substantially. Lp(a) carries the majority of circulating oxidised phospholipids and apolipoprotein(a) shares homology with plasminogen.",
+    "open_questions": "It is not resolved which of these features is causally necessary: whether the oxidised phospholipid cargo, isoform size, or simply the apoB particle it contains determines risk, and whether endothelial activation by Lp(a) requires cargo-specific signalling."
+   },
+   "why_it_matters": "The answer determines whether therapy must lower Lp(a) mass, neutralise its cargo, or only reduce total apoB-containing particles, and whether residual risk after aggressive LDL lowering has a distinct mechanism.",
+   "what_would_count_as_progress": "Experiments that dissociate Lp(a) mass from oxidised phospholipid content in vascular cells and in genetic human data, yielding a quantitative attribution of risk between the candidate properties.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "lipoprotein-biology",
+    "vascular-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "apolipoprotein",
+    "endothelium",
+    "lipoprotein-a",
+    "oxidised-phospholipids"
+   ],
+   "relevant_observations": [
+    "Lp(a) concentration is largely genetically determined and varies over a 1000-fold range between individuals.",
+    "Lp(a) exposure increases endothelial glycolytic and inflammatory activity and monocyte trans-endothelial migration in experimental systems.",
+    "Isoform size inversely correlates with plasma concentration, confounding attempts to separate structure from concentration."
+   ],
+   "known_constraints": [
+    "Rodents lack apolipoprotein(a), so physiological models require transgenesis and may not reproduce human assembly or clearance.",
+    "Immunoassays differ in isoform sensitivity, complicating cross-study comparison of concentration thresholds."
+   ],
+   "initial_references": [
+    {
+     "citekey": "kamstrup2009",
+     "id_type": "DOI",
+     "identifier": "10.1001/jama.2009.801",
+     "title": "Genetically Elevated Lipoprotein(a) and Increased Risk of Myocardial Infarction",
+     "container_title": "JAMA",
+     "year": 2009,
+     "first_author": "Kamstrup"
+    },
+    {
+     "citekey": "clarke2009",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa0902604",
+     "title": "Genetic Variants Associated with Lp(a) Lipoprotein Level and Coronary Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2009,
+     "first_author": "Clarke"
+    },
+    {
+     "citekey": "tsimikas2020",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1905239",
+     "title": "Lipoprotein(a) Reduction in Persons with Cardiovascular Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2020,
+     "first_author": "Tsimikas"
+    },
+    {
+     "citekey": "tsimikas2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.jacc.2016.11.042",
+     "title": "A Test in Context: Lipoprotein(a)",
+     "container_title": "Journal of the American College of Cardiology",
+     "year": 2017,
+     "first_author": "Tsimikas"
+    },
+    {
+     "citekey": "schnitzler2020",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.119.316206",
+     "title": "Atherogenic Lipoprotein(a) Increases Vascular Glycolysis, Thereby Facilitating Inflammation and Leukocyte Extravasation",
+     "container_title": "Circulation Research",
+     "year": 2020,
+     "first_author": "Schnitzler"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0003",
+   "slug": "plaque-erosion-versus-rupture-molecular-switch",
+   "title": "What molecular switch determines whether a plaque erodes rather than ruptures?",
+   "scientific_question": "Which endothelial, matrix and innate-immune states determine that a lesion will undergo superficial erosion with intact fibrous cap rather than fibrous cap rupture?",
+   "background": {
+    "established_knowledge": "A substantial and apparently growing share of fatal coronary thrombosis occurs on eroded plaques with an intact cap, proteoglycan-rich matrix and few lipid-rich features. Experimental work implicates TLR2 signalling, neutrophil extracellular traps and endothelial apoptosis or detachment in erosion, whereas rupture is associated with thin fibrous caps, large necrotic cores and macrophage-rich inflammation.",
+    "open_questions": "It is unknown whether erosion and rupture are distinct programmes from lesion inception or convergent endpoints of the same lesion, and which initiating signal commits the endothelium to detachment."
+   },
+   "why_it_matters": "Erosion-prone and rupture-prone lesions may need different preventive strategies; the current lipid- and inflammation-centred framework was built mostly around rupture.",
+   "what_would_count_as_progress": "Identification of a tissue-level signature, validated in human lesions, that discriminates erosion-prone from rupture-prone segments before thrombosis, and a mechanistic model linking flow pattern, matrix composition and endothelial survival.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "vascular-biology",
+    "innate-immunity"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "endothelium",
+    "nets",
+    "plaque-erosion",
+    "plaque-rupture",
+    "proteoglycan"
+   ],
+   "relevant_observations": [
+    "Eroded lesions are enriched in hyaluronan and versican and often occur at flow dividers with specific shear patterns.",
+    "Neutrophil extracellular trap formation promotes endothelial injury in experimental arterial erosion models.",
+    "The proportion of thrombi attributed to erosion rose in autopsy and imaging series over the statin era."
+   ],
+   "known_constraints": [
+    "Erosion is diagnosed retrospectively on thrombosed lesions, so pre-thrombotic erosion-prone tissue is rarely sampled.",
+    "No widely accepted animal model reproduces spontaneous human-type superficial erosion."
+   ],
+   "initial_references": [
+    {
+     "citekey": "libby2015erosion",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehv349",
+     "title": "Requiem for the ‘vulnerable plaque’",
+     "container_title": "European Heart Journal",
+     "year": 2015,
+     "first_author": "Libby"
+    },
+    {
+     "citekey": "quillard2015",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehv044",
+     "title": "TLR2 and neutrophils potentiate endothelial stress, apoptosis and detachment: implications for superficial erosion",
+     "container_title": "European Heart Journal",
+     "year": 2015,
+     "first_author": "Quillard"
+    },
+    {
+     "citekey": "franck2018",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.117.312494",
+     "title": "Roles of PAD4 and NETosis in Experimental Atherosclerosis and Arterial Injury",
+     "container_title": "Circulation Research",
+     "year": 2018,
+     "first_author": "Franck"
+    },
+    {
+     "citekey": "virmani2005",
+     "id_type": "DOI",
+     "identifier": "10.1161/01.atv.0000178991.71605.18",
+     "title": "Atherosclerotic Plaque Progression and Vulnerability to Rupture",
+     "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+     "year": 2005,
+     "first_author": "Virmani"
+    },
+    {
+     "citekey": "warnatsch2015",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaa8064",
+     "title": "Neutrophil extracellular traps license macrophages for cytokine production in atherosclerosis",
+     "container_title": "Science",
+     "year": 2015,
+     "first_author": "Warnatsch"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0004",
+   "slug": "efferocytosis-failure-necrotic-core",
+   "title": "Why does efferocytosis fail in advanced plaques and can necrotic core resolution be reinstated?",
+   "scientific_question": "Which signals cause lesional macrophages to lose the ability to clear apoptotic cells, and is restored clearance sufficient to shrink an established necrotic core?",
+   "background": {
+    "established_knowledge": "Apoptotic cell clearance is efficient in early lesions and progressively fails in advanced plaques, producing secondary necrosis and necrotic core expansion. CD47 up-regulation provides a dominant anti-phagocytic signal in human and murine lesions, and its blockade reduces necrotic core size in mice.",
+    "open_questions": "It remains open whether efferocytic failure is caused mainly by don't-eat-me signalling, by receptor cleavage, by metabolic constraints on the phagocyte, or by crowding and matrix barriers, and whether cores can be resolved rather than merely contained."
+   },
+   "why_it_matters": "Necrotic core size is one of the strongest structural correlates of plaque instability, and resolution rather than stabilisation would be a qualitatively new therapeutic goal.",
+   "what_would_count_as_progress": "Demonstration in a model with human-relevant lesion architecture that a defined intervention increases lesional corpse clearance and measurably reduces existing core volume, with the responsible pathway isolated.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "innate-immunity",
+    "cell-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "cd47",
+    "efferocytosis",
+    "macrophage",
+    "necrotic-core",
+    "resolution"
+   ],
+   "relevant_observations": [
+    "Lesional macrophages show reduced expression of efferocytic receptors such as MERTK in advanced plaques.",
+    "Free cholesterol loading impairs phagocytic capacity of macrophages in vitro.",
+    "Necrotic core expansion tracks with lesion stage more closely than with plasma lipid level once lesions are established."
+   ],
+   "known_constraints": [
+    "Efferocytosis rate cannot currently be measured directly in human lesions in vivo.",
+    "Systemic CD47 blockade has haematological effects that constrain its use as a mechanistic probe."
+   ],
+   "initial_references": [
+    {
+     "citekey": "kojima2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature18935",
+     "title": "CD47-blocking antibodies restore phagocytosis and prevent atherosclerosis",
+     "container_title": "Nature",
+     "year": 2016,
+     "first_author": "Kojima"
+    },
+    {
+     "citekey": "yurdagul2018",
+     "id_type": "DOI",
+     "identifier": "10.3389/fcvm.2017.00086",
+     "title": "Mechanisms and Consequences of Defective Efferocytosis in Atherosclerosis",
+     "container_title": "Frontiers in Cardiovascular Medicine",
+     "year": 2018,
+     "first_author": "Yurdagul"
+    },
+    {
+     "citekey": "tabas2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.immuni.2017.09.008",
+     "title": "Monocyte-Macrophages and T Cells in Atherosclerosis",
+     "container_title": "Immunity",
+     "year": 2017,
+     "first_author": "Tabas"
+    },
+    {
+     "citekey": "moore2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nri3520",
+     "title": "Macrophages in atherosclerosis: a dynamic balance",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2013,
+     "first_author": "Moore"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0005",
+   "slug": "vsmc-phenotypic-switching-fate-determinants",
+   "title": "What determines the fate of phenotypically switched vascular smooth muscle cells in plaques?",
+   "scientific_question": "Which upstream determinants decide whether a modulated smooth muscle cell becomes a fibromyocyte that stabilises the cap, a macrophage-like cell that aggravates inflammation, or an osteochondrogenic cell that calcifies?",
+   "background": {
+    "established_knowledge": "Lineage tracing shows that a large fraction of plaque cells, including cells previously scored as macrophages, derive from smooth muscle cells, and that KLF4 and TCF21 programmes steer divergent fates. Switching involves loss of contractile markers and acquisition of a transitional state.",
+    "open_questions": "The instructive signals that select among fibromyocyte, macrophage-like and osteochondrogenic outcomes in vivo, and the reversibility of each state, are unresolved."
+   },
+   "why_it_matters": "Cap strength, calcification pattern and lesional inflammation may all be governed by the same cell population, making fate control a single high-leverage target.",
+   "what_would_count_as_progress": "A validated map from defined microenvironmental inputs to smooth muscle cell fate output in vivo, with at least one intervention that shifts fate towards a cap-stabilising phenotype without increasing inflammation.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "vascular-biology",
+    "cell-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "fibrous-cap",
+    "klf4",
+    "plasticity",
+    "smooth-muscle-cell",
+    "tcf21"
+   ],
+   "relevant_observations": [
+    "Single-cell studies identify an intermediate modulated state that precedes divergent smooth muscle cell fates.",
+    "Smooth muscle-derived macrophage-like cells are poor phagocytes compared with myeloid-derived macrophages.",
+    "Several coronary artery disease risk loci act in smooth muscle cells rather than in immune cells."
+   ],
+   "known_constraints": [
+    "Marker-based identification misassigns smooth muscle-derived cells, so conclusions depend on lineage tracing unavailable in humans.",
+    "Human plaque single-cell data come from advanced surgical specimens, biasing the observable state space."
+   ],
+   "initial_references": [
+    {
+     "citekey": "shankman2015",
+     "id_type": "DOI",
+     "identifier": "10.1038/nm.3866",
+     "title": "KLF4-dependent phenotypic modulation of smooth muscle cells has a key role in atherosclerotic plaque pathogenesis",
+     "container_title": "Nature Medicine",
+     "year": 2015,
+     "first_author": "Shankman"
+    },
+    {
+     "citekey": "wirka2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41591-019-0512-5",
+     "title": "Atheroprotective roles of smooth muscle cell phenotypic modulation and the TCF21 disease gene as revealed by single-cell analysis",
+     "container_title": "Nature Medicine",
+     "year": 2019,
+     "first_author": "Wirka"
+    },
+    {
+     "citekey": "pan2020",
+     "id_type": "DOI",
+     "identifier": "10.1161/circulationaha.120.048378",
+     "title": "Single-Cell Genomics Reveals a Novel Cell State During Smooth Muscle Cell Phenotypic Switching and Potential Therapeutic Targets for Atherosclerosis in Mouse and Human",
+     "container_title": "Circulation",
+     "year": 2020,
+     "first_author": "Pan"
+    },
+    {
+     "citekey": "bennett2016",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.115.306361",
+     "title": "Vascular Smooth Muscle Cells in Atherosclerosis",
+     "container_title": "Circulation Research",
+     "year": 2016,
+     "first_author": "Bennett"
+    },
+    {
+     "citekey": "basatemur2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41569-019-0227-9",
+     "title": "Vascular smooth muscle cells in atherosclerosis",
+     "container_title": "Nature Reviews Cardiology",
+     "year": 2019,
+     "first_author": "Basatemur"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0006",
+   "slug": "glycocalyx-shear-mechanotransduction-site-specificity",
+   "title": "How does the endothelial glycocalyx convert shear stress patterns into site-specific atherosusceptibility?",
+   "scientific_question": "Which glycocalyx components and downstream mechanosensory complexes translate disturbed versus laminar flow into the regional pattern of lesion formation?",
+   "background": {
+    "established_knowledge": "Lesions localise to branch points and inner curvatures exposed to low or oscillatory shear. A junctional complex including PECAM-1, VE-cadherin and VEGFR2 transduces shear, and glycocalyx degradation increases permeability and inflammatory activation.",
+    "open_questions": "It is unresolved whether the glycocalyx is the primary sensor or a permissive layer, how its composition differs between athero-prone and athero-protected segments in humans, and which flow metric the cell actually integrates."
+   },
+   "why_it_matters": "Site specificity is one of the oldest unexplained features of the disease and constrains any purely systemic explanation based on lipids alone.",
+   "what_would_count_as_progress": "A quantitative model that predicts regional lesion susceptibility from measurable glycocalyx properties and local flow, tested against the observed anatomical distribution of lesions.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "vascular-biology",
+    "biophysics"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "endothelium",
+    "glycocalyx",
+    "haemodynamics",
+    "mechanotransduction",
+    "shear-stress"
+   ],
+   "relevant_observations": [
+    "Endothelial cells under laminar shear adopt an anti-inflammatory transcriptional programme that is lost under oscillatory flow.",
+    "Glycocalyx thickness is reduced over athero-prone regions in animal studies.",
+    "Flow-responsive transcription factors such as KLF2 show strong regional differences along the arterial tree."
+   ],
+   "known_constraints": [
+    "The glycocalyx is fragile and collapses during conventional fixation, so in situ measurements remain technically contested.",
+    "Human arterial shear fields are estimated from imaging-derived models rather than measured directly."
+   ],
+   "initial_references": [
+    {
+     "citekey": "tarbell2006",
+     "id_type": "DOI",
+     "identifier": "10.1111/j.1365-2796.2006.01620.x",
+     "title": "Mechanotransduction and the glycocalyx",
+     "container_title": "Journal of Internal Medicine",
+     "year": 2006,
+     "first_author": "TARBELL"
+    },
+    {
+     "citekey": "tzima2005",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature03952",
+     "title": "A mechanosensory complex that mediates the endothelial cell response to fluid shear stress",
+     "container_title": "Nature",
+     "year": 2005,
+     "first_author": "Tzima"
+    },
+    {
+     "citekey": "hahn2009",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrm2596",
+     "title": "Mechanotransduction in vascular physiology and atherogenesis",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2009,
+     "first_author": "Hahn"
+    },
+    {
+     "citekey": "gimbrone2016",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.115.306301",
+     "title": "Endothelial Cell Dysfunction and the Pathobiology of Atherosclerosis",
+     "container_title": "Circulation Research",
+     "year": 2016,
+     "first_author": "Gimbrone"
+    },
+    {
+     "citekey": "chiu2011",
+     "id_type": "DOI",
+     "identifier": "10.1152/physrev.00047.2009",
+     "title": "Effects of Disturbed Flow on Vascular Endothelium: Pathophysiological Basis and Clinical Perspectives",
+     "container_title": "Physiological Reviews",
+     "year": 2011,
+     "first_author": "Chiu"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0007",
+   "slug": "adventitial-tertiary-lymphoid-organs-function",
+   "title": "Are artery tertiary lymphoid organs protective, pathogenic, or stage-dependent?",
+   "scientific_question": "What determines whether adventitial tertiary lymphoid structures restrain or amplify atherosclerosis, and how is their formation controlled by the underlying media?",
+   "background": {
+    "established_knowledge": "Aged hyperlipidaemic mice develop organised adventitial lymphoid aggregates with T and B cell zones, high endothelial venules and lymphotoxin beta receptor-dependent organogenesis driven in part by medial smooth muscle cells. Similar aggregates are documented in advanced human arteries.",
+    "open_questions": "Their net effect is disputed: evidence exists for local regulatory immunity restraining lesions and for germinal-centre-like responses that drive autoreactive output, and stage dependence has not been resolved."
+   },
+   "why_it_matters": "If adventitial structures are the site where vascular adaptive immunity is organised, they define where immunomodulation should act rather than the intima.",
+   "what_would_count_as_progress": "Stage-resolved perturbation of tertiary lymphoid structure formation showing a consistent direction of effect, plus human evidence linking aggregate maturity to lesion phenotype.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "immunology",
+    "vascular-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "adventitia",
+    "b-cells",
+    "immunity",
+    "lymphotoxin",
+    "tertiary-lymphoid-organ"
+   ],
+   "relevant_observations": [
+    "Smooth muscle cell lymphotoxin beta receptor signalling is required for aggregate formation in mice.",
+    "Aggregates appear adjacent to advanced intimal lesions rather than uniformly along the vessel.",
+    "B cell subsets have opposite effects on experimental atherosclerosis depending on subset identity."
+   ],
+   "known_constraints": [
+    "Human adventitial tissue is rarely available with intact architecture outside autopsy or aneurysm surgery.",
+    "Genetic ablation of lymphotoxin signalling disturbs systemic lymphoid organs, confounding local interpretation."
+   ],
+   "initial_references": [
+    {
+     "citekey": "grabner2009",
+     "id_type": "DOI",
+     "identifier": "10.1084/jem.20080752",
+     "title": "Lymphotoxin β receptor signaling promotes tertiary lymphoid organogenesis in the aorta adventitia of aged ApoE −/− mice",
+     "container_title": "Journal of Experimental Medicine",
+     "year": 2009,
+     "first_author": "Gräbner"
+    },
+    {
+     "citekey": "hu2015",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.immuni.2015.05.015",
+     "title": "Artery Tertiary Lymphoid Organs Control Aorta Immunity and Protect against Atherosclerosis via Vascular Smooth Muscle Cell Lymphotoxin β Receptors",
+     "container_title": "Immunity",
+     "year": 2015,
+     "first_author": "Hu"
+    },
+    {
+     "citekey": "wolf2019",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.118.313591",
+     "title": "Immunity and Inflammation in Atherosclerosis",
+     "container_title": "Circulation Research",
+     "year": 2019,
+     "first_author": "Wolf"
+    },
+    {
+     "citekey": "libby2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-021-03392-8",
+     "title": "The changing landscape of atherosclerosis",
+     "container_title": "Nature",
+     "year": 2021,
+     "first_author": "Libby"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0008",
+   "slug": "micro-versus-macrocalcification-stability-paradox",
+   "title": "Why does microcalcification destabilise plaques while macrocalcification appears stabilising?",
+   "scientific_question": "What physical and biological transition converts destabilising microcalcifications into apparently stabilising dense calcified plates, and can the transition be directed?",
+   "background": {
+    "established_knowledge": "Finite-element and histological work indicates that small calcifications within a thin fibrous cap concentrate tissue stress and can precipitate rupture, whereas large confluent calcification is associated with mechanically stable lesions. Microcalcification arises in part from calcifying extracellular vesicles released by lesional cells.",
+    "open_questions": "The determinants of vesicle aggregation and mineral coalescence in vivo, and whether promoting coalescence is beneficial or merely a marker of lesion age, remain open."
+   },
+   "why_it_matters": "Calcium scoring is widely used, yet its biological meaning is ambiguous; resolving the paradox would change how calcification is interpreted and possibly targeted.",
+   "what_would_count_as_progress": "A model that predicts, from vesicle and matrix parameters, whether mineral will remain as stress-concentrating microcalcification or coalesce, validated in human lesion specimens.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "vascular-biology",
+    "biophysics"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "biomechanics",
+    "calcification",
+    "extracellular-vesicles",
+    "plaque-stability"
+   ],
+   "relevant_observations": [
+    "Statin therapy increases dense calcified plaque volume while reducing events, dissociating calcium burden from risk.",
+    "Calcifying vesicle aggregation in collagen-poor regions favours microcalcification growth.",
+    "Rupture sites frequently contain calcifications below the resolution of clinical imaging."
+   ],
+   "known_constraints": [
+    "Clinical imaging cannot resolve microcalcifications, so human evidence is histological and retrospective.",
+    "Mechanical models require tissue property estimates that vary widely between studies."
+   ],
+   "initial_references": [
+    {
+     "citekey": "hutcheson2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nmat4519",
+     "title": "Genesis and growth of extracellular-vesicle-derived microcalcification in atherosclerotic plaques",
+     "container_title": "Nature Materials",
+     "year": 2016,
+     "first_author": "Hutcheson"
+    },
+    {
+     "citekey": "vengrenyuk2006",
+     "id_type": "DOI",
+     "identifier": "10.1073/pnas.0606310103",
+     "title": "A hypothesis for vulnerable plaque rupture due to stress-induced debonding around cellular microcalcifications in thin fibrous caps",
+     "container_title": "Proceedings of the National Academy of Sciences",
+     "year": 2006,
+     "first_author": "Vengrenyuk"
+    },
+    {
+     "citekey": "puri2015",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.jacc.2015.01.036",
+     "title": "Impact of Statins on Serial Coronary Calcification During Atheroma Progression and Regression",
+     "container_title": "Journal of the American College of Cardiology",
+     "year": 2015,
+     "first_author": "Puri"
+    },
+    {
+     "citekey": "virmani2005",
+     "id_type": "DOI",
+     "identifier": "10.1161/01.atv.0000178991.71605.18",
+     "title": "Atherosclerotic Plaque Progression and Vulnerability to Rupture",
+     "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+     "year": 2005,
+     "first_author": "Virmani"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0009",
+   "slug": "nlrp3-il1-residual-inflammatory-risk",
+   "title": "Which inflammatory node accounts for residual cardiovascular risk after maximal lipid lowering?",
+   "scientific_question": "Is residual inflammatory risk governed principally by the NLRP3/IL-1beta/IL-6 axis, by broader leukocyte activation, or by tissue-level processes not reflected in circulating markers?",
+   "background": {
+    "established_knowledge": "Cholesterol crystals activate the NLRP3 inflammasome in lesional macrophages, and clinical interruption of IL-1beta signalling or broad microtubule-dependent inflammasome assembly reduced recurrent events independently of lipid change. Elevated high-sensitivity C-reactive protein predicts events after lipid lowering.",
+    "open_questions": "Whether the benefit of these interventions is attributable specifically to the inflammasome axis, and which tissue compartment generates the residual signal, is unresolved; so is why anti-inflammatory benefit does not scale with marker reduction across all trials."
+   },
+   "why_it_matters": "Residual risk is the dominant remaining burden in treated populations, and the choice of inflammatory target determines an entire therapeutic programme.",
+   "what_would_count_as_progress": "Attribution of residual risk to a specific inflammatory pathway using mechanism-matched readouts in tissue, not only plasma markers, and reconciliation of discordant anti-inflammatory results.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "innate-immunity",
+    "immunology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "cholesterol-crystals",
+    "il1beta",
+    "inflammation",
+    "nlrp3",
+    "residual-risk"
+   ],
+   "relevant_observations": [
+    "Cholesterol crystals form early in lesion development and can rupture lysosomes in macrophages.",
+    "IL-6 pathway genetic variants support a causal role for this axis in coronary disease.",
+    "Not all anti-inflammatory strategies tested have reduced events, indicating target specificity matters."
+   ],
+   "known_constraints": [
+    "Circulating inflammatory markers integrate many tissues and may not report lesional activity.",
+    "Long-term inflammasome inhibition carries infection risk that constrains mechanistic human studies."
+   ],
+   "initial_references": [
+    {
+     "citekey": "duewell2010",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature08938",
+     "title": "NLRP3 inflammasomes are required for atherogenesis and activated by cholesterol crystals",
+     "container_title": "Nature",
+     "year": 2010,
+     "first_author": "Duewell"
+    },
+    {
+     "citekey": "cantos",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1707914",
+     "title": "Antiinflammatory Therapy with Canakinumab for Atherosclerotic Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2017,
+     "first_author": "Ridker"
+    },
+    {
+     "citekey": "tardif2019",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1912388",
+     "title": "Efficacy and Safety of Low-Dose Colchicine after Myocardial Infarction",
+     "container_title": "New England Journal of Medicine",
+     "year": 2019,
+     "first_author": "Tardif"
+    },
+    {
+     "citekey": "nidorf2020",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa2021372",
+     "title": "Colchicine in Patients with Chronic Coronary Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2020,
+     "first_author": "Nidorf"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0010",
+   "slug": "hdl-function-versus-concentration",
+   "title": "Why does HDL cholesterol concentration fail as a causal target while HDL functionality may not?",
+   "scientific_question": "Which specific HDL functions, if any, are causally protective, and how should function be measured so that it predicts events independently of concentration?",
+   "background": {
+    "established_knowledge": "Mendelian randomisation does not support a causal protective effect of HDL cholesterol concentration, and pharmacological HDL-raising has not reduced events. Cholesterol efflux capacity of serum nonetheless predicts incident events independently of HDL cholesterol and apoA-I.",
+    "open_questions": "It is unresolved whether efflux capacity is causal or a marker of a healthier macrophage-lipid axis, which HDL subspecies carry the function, and whether function can be therapeutically raised."
+   },
+   "why_it_matters": "A functional readout would rescue a large body of reverse cholesterol transport biology that the concentration-based failure appeared to invalidate.",
+   "what_would_count_as_progress": "A causally interpretable test, genetic or interventional, that separates HDL functional capacity from concentration and shows event-level consequences.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "lipoprotein-biology",
+    "metabolic-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "biomarker",
+    "cholesterol-efflux",
+    "hdl",
+    "reverse-cholesterol-transport"
+   ],
+   "relevant_observations": [
+    "Efflux capacity assays use cell models whose transporter repertoire differs from lesional macrophages.",
+    "HDL particles are compositionally heterogeneous and carry proteins and microRNAs beyond lipid cargo.",
+    "Genetic variants that raise HDL cholesterol do not consistently lower coronary risk."
+   ],
+   "known_constraints": [
+    "No validated in vivo human measure of reverse cholesterol transport flux exists.",
+    "HDL function assays are not standardised across laboratories, limiting comparability."
+   ],
+   "initial_references": [
+    {
+     "citekey": "voight2012",
+     "id_type": "DOI",
+     "identifier": "10.1016/s0140-6736(12)60312-2",
+     "title": "Plasma HDL cholesterol and risk of myocardial infarction: a mendelian randomisation study",
+     "container_title": "The Lancet",
+     "year": 2012,
+     "first_author": "Voight"
+    },
+    {
+     "citekey": "khera2011",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1001689",
+     "title": "Cholesterol Efflux Capacity, High-Density Lipoprotein Function, and Atherosclerosis",
+     "container_title": "New England Journal of Medicine",
+     "year": 2011,
+     "first_author": "Khera"
+    },
+    {
+     "citekey": "rohatgi2014",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1409065",
+     "title": "HDL Cholesterol Efflux Capacity and Incident Cardiovascular Events",
+     "container_title": "New England Journal of Medicine",
+     "year": 2014,
+     "first_author": "Rohatgi"
+    },
+    {
+     "citekey": "boren2020",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehz962",
+     "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease: pathophysiological, genetic, and therapeutic insights: a consensus statement from the European Atherosclerosis Society Consensus Panel",
+     "container_title": "European Heart Journal",
+     "year": 2020,
+     "first_author": "Borén"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0011",
+   "slug": "gut-microbiome-tmao-causality",
+   "title": "Is microbiome-derived TMAO a causal driver of atherosclerosis or a marker of diet and renal handling?",
+   "scientific_question": "Does trimethylamine N-oxide production by gut bacteria causally promote lesion formation in humans, and through which vascular cellular target?",
+   "background": {
+    "established_knowledge": "Gut microbial metabolism of choline and L-carnitine yields trimethylamine that the liver oxidises to TMAO; in mice, this pathway accelerates lesion development and alters macrophage cholesterol handling, and plasma TMAO associates with events in humans.",
+    "open_questions": "Human causality is unsettled because TMAO is strongly influenced by diet, renal clearance and microbiome composition, and no intervention that selectively lowers TMAO has demonstrated vascular benefit."
+   },
+   "why_it_matters": "If causal, the pathway offers a non-bactericidal microbial target; if not, a widely used biomarker would be reinterpreted as a confounded correlate.",
+   "what_would_count_as_progress": "A selective, non-lethal inhibition of microbial trimethylamine production in humans with a prespecified vascular endpoint, plus genetic instruments separating TMAO from renal function.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "microbiome-biology",
+    "metabolic-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "biomarker",
+    "carnitine",
+    "choline",
+    "microbiome",
+    "tmao"
+   ],
+   "relevant_observations": [
+    "Germ-free and antibiotic-treated mice show suppressed TMAO and reduced diet-induced lesion acceleration.",
+    "Plasma TMAO rises steeply with reduced glomerular filtration rate.",
+    "Fish consumption raises TMAO yet associates with lower cardiovascular risk, an unexplained discordance."
+   ],
+   "known_constraints": [
+    "Human microbiome manipulation is confounded by diet change and poor engraftment control.",
+    "Mouse and human trimethylamine-producing taxa and flavin monooxygenase activity differ substantially."
+   ],
+   "initial_references": [
+    {
+     "citekey": "wang2011",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature09922",
+     "title": "Gut flora metabolism of phosphatidylcholine promotes cardiovascular disease",
+     "container_title": "Nature",
+     "year": 2011,
+     "first_author": "Wang"
+    },
+    {
+     "citekey": "koeth2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nm.3145",
+     "title": "Intestinal microbiota metabolism of l-carnitine, a nutrient in red meat, promotes atherosclerosis",
+     "container_title": "Nature Medicine",
+     "year": 2013,
+     "first_author": "Koeth"
+    },
+    {
+     "citekey": "tang2013",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1109400",
+     "title": "Intestinal Microbial Metabolism of Phosphatidylcholine and Cardiovascular Risk",
+     "container_title": "New England Journal of Medicine",
+     "year": 2013,
+     "first_author": "Tang"
+    },
+    {
+     "citekey": "walter2020",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2019.12.025",
+     "title": "Establishing or Exaggerating Causality for the Gut Microbiome: Lessons from Human Microbiota-Associated Rodents",
+     "container_title": "Cell",
+     "year": 2020,
+     "first_author": "Walter"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0012",
+   "slug": "bile-acid-signalling-vascular-inflammation",
+   "title": "How does microbial bile acid modification shape vascular inflammation and lipid flux?",
+   "scientific_question": "Which microbially generated bile acid species, acting on which host receptors, modulate arterial inflammation and hepatic lipoprotein output?",
+   "background": {
+    "established_knowledge": "Gut bacteria deconjugate and transform primary bile acids, and the resulting pool signals through FXR and TGR5 to regulate lipid and glucose metabolism and immune cell behaviour.",
+    "open_questions": "Which individual species dominate vascular effects, whether signalling is local or systemic, and how diet-driven pool shifts translate into lesion biology are unresolved."
+   },
+   "why_it_matters": "Bile acid receptors are druggable and the pool is diet- and microbiome-modifiable, offering a tractable lever if the vascular link is real.",
+   "what_would_count_as_progress": "A mapping from defined bile acid species to receptor engagement in vascular and myeloid cells with lesion-level consequences demonstrated in vivo.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "microbiome-biology",
+    "metabolic-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "bile-acids",
+    "fxr",
+    "lipid-metabolism",
+    "microbiome",
+    "tgr5"
+   ],
+   "relevant_observations": [
+    "Bile acid pool composition differs markedly between mice and humans in hydrophobicity and species mix.",
+    "FXR activation alters hepatic triglyceride and lipoprotein secretion.",
+    "Antibiotic exposure rapidly reshapes the secondary bile acid pool."
+   ],
+   "known_constraints": [
+    "Receptor agonists have pleiotropic metabolic effects that confound attribution to vascular tissue.",
+    "Portal and tissue bile acid concentrations are inaccessible in humans."
+   ],
+   "initial_references": [
+    {
+     "citekey": "wahlstrom2016",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cmet.2016.05.005",
+     "title": "Intestinal Crosstalk between Bile Acids and Microbiota and Its Impact on Host Metabolism",
+     "container_title": "Cell Metabolism",
+     "year": 2016,
+     "first_author": "Wahlström"
+    },
+    {
+     "citekey": "walter2020",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2019.12.025",
+     "title": "Establishing or Exaggerating Causality for the Gut Microbiome: Lessons from Human Microbiota-Associated Rodents",
+     "container_title": "Cell",
+     "year": 2020,
+     "first_author": "Walter"
+    },
+    {
+     "citekey": "boren2020",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehz962",
+     "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease: pathophysiological, genetic, and therapeutic insights: a consensus statement from the European Atherosclerosis Society Consensus Panel",
+     "container_title": "European Heart Journal",
+     "year": 2020,
+     "first_author": "Borén"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0013",
+   "slug": "perivascular-adipose-crosstalk-directionality",
+   "title": "Is perivascular adipose tissue a driver of coronary inflammation or a sensor of it?",
+   "scientific_question": "What is the direction of causality in perivascular adipose tissue and vessel wall crosstalk, and which mediators cross the adventitial boundary?",
+   "background": {
+    "established_knowledge": "Perivascular fat attenuation on computed tomography tracks coronary inflammation and predicts cardiac risk, and inflamed vessels alter adipocyte lipid content, indicating an inside-out signal. Perivascular fat also secretes adipokines affecting vascular tone and inflammation.",
+    "open_questions": "Whether perivascular adipose tissue initiates vascular inflammation, merely records it, or both in a feedback loop, and which diffusible or neural mediators dominate, is unresolved."
+   },
+   "why_it_matters": "Perivascular fat imaging is already entering risk assessment while its biology remains ambiguous, and a causal role would make it a target rather than a readout.",
+   "what_would_count_as_progress": "Interventions that change perivascular adipose phenotype without systemic metabolic change, with measured consequences for adjacent lesion biology, plus temporal ordering in human cohorts.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "metabolic-biology",
+    "vascular-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "adipokines",
+    "imaging",
+    "inflammation",
+    "perivascular-adipose"
+   ],
+   "relevant_observations": [
+    "Perivascular fat attenuation gradients localise to inflamed coronary segments rather than being uniform.",
+    "Perivascular adipose transplantation experiments alter lesion development in mice.",
+    "Adipose depots differ in developmental origin and secretory profile."
+   ],
+   "known_constraints": [
+    "Mice have little coronary perivascular fat, limiting model fidelity.",
+    "Imaging attenuation reflects lipid content and water, an indirect proxy for inflammation."
+   ],
+   "initial_references": [
+    {
+     "citekey": "antonopoulos2017",
+     "id_type": "DOI",
+     "identifier": "10.1126/scitranslmed.aal2658",
+     "title": "Detecting human coronary inflammation by imaging perivascular fat",
+     "container_title": "Science Translational Medicine",
+     "year": 2017,
+     "first_author": "Antonopoulos"
+    },
+    {
+     "citekey": "oikonomou2018",
+     "id_type": "DOI",
+     "identifier": "10.1016/s0140-6736(18)31114-0",
+     "title": "Non-invasive detection of coronary inflammation using computed tomography and prediction of residual cardiovascular risk (the CRISP CT study): a post-hoc analysis of prospective outcome data",
+     "container_title": "The Lancet",
+     "year": 2018,
+     "first_author": "Oikonomou"
+    },
+    {
+     "citekey": "libby2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-021-03392-8",
+     "title": "The changing landscape of atherosclerosis",
+     "container_title": "Nature",
+     "year": 2021,
+     "first_author": "Libby"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0014",
+   "slug": "epigenetic-memory-hyperlipidaemia",
+   "title": "Does transient hyperlipidaemia leave a durable epigenetic memory in vascular and myeloid cells?",
+   "scientific_question": "Which chromatin changes persist after lipid normalisation, in which cell types, and do they explain the legacy effect of earlier exposure on later risk?",
+   "background": {
+    "established_knowledge": "Transient metabolic insults can produce persistent chromatin modifications and altered gene expression in vascular cells, and cumulative lipid exposure predicts risk better than current concentration. Trained innate immunity provides a mechanism for durable myeloid reprogramming.",
+    "open_questions": "Whether durable memory resides mainly in long-lived tissue cells, in haematopoietic progenitors, or in both, and what erases it, remains open."
+   },
+   "why_it_matters": "Memory would explain why early and cumulative exposure matters and would argue for earlier intervention rather than later correction.",
+   "what_would_count_as_progress": "Identification of persistent, cell-type-resolved chromatin marks after lipid normalisation that causally sustain an inflammatory or lipid-handling phenotype, with a demonstrated means of reversal.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "epigenetics-gene-regulation",
+    "innate-immunity"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "chromatin",
+    "cumulative-exposure",
+    "epigenetic-memory",
+    "trained-immunity"
+   ],
+   "relevant_observations": [
+    "Transient hyperglycaemia induces persistent histone methylation changes at inflammatory loci in endothelial cells.",
+    "Progenitor-level reprogramming can propagate an inflammatory phenotype to daughter myeloid cells.",
+    "Lifetime LDL exposure relates to risk in a cumulative, time-integrated manner in genetic analyses."
+   ],
+   "known_constraints": [
+    "Distinguishing true epigenetic memory from ongoing stimulus requires clean washout conditions rarely achievable in vivo.",
+    "Human progenitor sampling is invasive and cross-sectional."
+   ],
+   "initial_references": [
+    {
+     "citekey": "elosta2008",
+     "id_type": "DOI",
+     "identifier": "10.1084/jem.20081188",
+     "title": "Transient high glucose causes persistent epigenetic changes and altered gene expression during subsequent normoglycemia",
+     "container_title": "The Journal of Experimental Medicine",
+     "year": 2008,
+     "first_author": "El-Osta"
+    },
+    {
+     "citekey": "christ2018",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.12.013",
+     "title": "Western Diet Triggers NLRP3-Dependent Innate Immune Reprogramming",
+     "container_title": "Cell",
+     "year": 2018,
+     "first_author": "Christ"
+    },
+    {
+     "citekey": "bekkering2014",
+     "id_type": "DOI",
+     "identifier": "10.1161/atvbaha.114.303887",
+     "title": "Oxidized Low-Density Lipoprotein Induces Long-Term Proinflammatory Cytokine Production and Foam Cell Formation via Epigenetic Reprogramming of Monocytes",
+     "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+     "year": 2014,
+     "first_author": "Bekkering"
+    },
+    {
+     "citekey": "ference2017",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehx144",
+     "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease. 1. Evidence from genetic, epidemiologic, and clinical studies. A consensus statement from the European Atherosclerosis Society Consensus Panel",
+     "container_title": "European Heart Journal",
+     "year": 2017,
+     "first_author": "Ference"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0015",
+   "slug": "sex-differences-plaque-biology",
+   "title": "Why do plaque phenotype and outcome differ systematically between the sexes?",
+   "scientific_question": "Which hormonal, chromosomal and immune factors account for sex differences in plaque composition, erosion frequency and event presentation?",
+   "background": {
+    "established_knowledge": "Pathology series show that women have a higher proportion of eroded lesions and fewer classic ruptures at comparable disease burden, with sex differences in calcification pattern and in presentation. Immune responses differ between the sexes at multiple levels.",
+    "open_questions": "The relative contribution of sex hormones, sex chromosome dosage and sex-biased immunity to these differences is unresolved, as is why risk converges after menopause without equalising phenotype."
+   },
+   "why_it_matters": "Risk models and mechanistic studies are still dominated by male-pattern lesion biology, and a mechanistic account would change both.",
+   "what_would_count_as_progress": "Experiments that separate gonadal hormone effects from chromosomal effects on lesion phenotype, plus sex-stratified human lesion datasets of adequate size.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "physiology",
+    "immunology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "hormones",
+    "immunity",
+    "plaque-erosion",
+    "sex-differences"
+   ],
+   "relevant_observations": [
+    "Erosion accounts for a greater share of coronary thrombi in younger women than in age-matched men.",
+    "Mouse models of atherosclerosis show sex-dependent lesion size that varies with strain and model.",
+    "Immune gene expression differs by sex in myeloid and lymphoid compartments."
+   ],
+   "known_constraints": [
+    "Women are historically under-represented in coronary pathology and imaging cohorts.",
+    "Four-core-genotype and gonadectomy models separate hormones from chromosomes only imperfectly."
+   ],
+   "initial_references": [
+    {
+     "citekey": "man2020",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.120.315930",
+     "title": "Sex as a Biological Variable in Atherosclerosis",
+     "container_title": "Circulation Research",
+     "year": 2020,
+     "first_author": "Man"
+    },
+    {
+     "citekey": "yahagi2015",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.atherosclerosis.2015.01.017",
+     "title": "Sex differences in coronary artery disease: Pathological observations",
+     "container_title": "Atherosclerosis",
+     "year": 2015,
+     "first_author": "Yahagi"
+    },
+    {
+     "citekey": "klein2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nri.2016.90",
+     "title": "Sex differences in immune responses",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2016,
+     "first_author": "Klein"
+    },
+    {
+     "citekey": "virmani2005",
+     "id_type": "DOI",
+     "identifier": "10.1161/01.atv.0000178991.71605.18",
+     "title": "Atherosclerotic Plaque Progression and Vulnerability to Rupture",
+     "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+     "year": 2005,
+     "first_author": "Virmani"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0016",
+   "slug": "vasa-vasorum-intraplaque-haemorrhage",
+   "title": "What controls vasa vasorum neovascularisation and the leakiness that causes intraplaque haemorrhage?",
+   "scientific_question": "Which angiogenic and mural-cell signals determine whether plaque neovessels remain competent or leak erythrocytes into the lesion?",
+   "background": {
+    "established_knowledge": "Advanced lesions acquire adventitia-derived neovessels, and intraplaque haemorrhage contributes free cholesterol and iron from erythrocyte membranes, correlating with rapid progression and instability.",
+    "open_questions": "Why these vessels are structurally immature, whether hypoxia or inflammation is the dominant driver, and whether vessel maturation can be promoted without blocking needed perfusion remain unresolved."
+   },
+   "why_it_matters": "Intraplaque haemorrhage may be a major route of lesion lipid accumulation independent of plasma lipids, and neovessel competence is a plausible intervention point.",
+   "what_would_count_as_progress": "A mechanistic account of neovessel maturation in lesions with an intervention that reduces haemorrhage without impairing tissue perfusion, validated in human lesion imaging or histology.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "vascular-biology",
+    "physiology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "angiogenesis",
+    "hypoxia",
+    "intraplaque-haemorrhage",
+    "iron",
+    "vasa-vasorum"
+   ],
+   "relevant_observations": [
+    "Neovessel density correlates with lesion macrophage content and with haemorrhage on histology.",
+    "Erythrocyte membranes are cholesterol-rich and can expand the necrotic core.",
+    "Haemorrhagic lesions show iron-handling macrophage phenotypes distinct from foam cells."
+   ],
+   "known_constraints": [
+    "Rodent lesions rarely develop extensive vasa vasorum neovascularisation, limiting models.",
+    "Imaging of plaque haemorrhage is validated mainly in carotid, not coronary, arteries."
+   ],
+   "initial_references": [
+    {
+     "citekey": "kolodgie2003",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa035655",
+     "title": "Intraplaque Hemorrhage and Progression of Coronary Atheroma",
+     "container_title": "New England Journal of Medicine",
+     "year": 2003,
+     "first_author": "Kolodgie"
+    },
+    {
+     "citekey": "virmani2005",
+     "id_type": "DOI",
+     "identifier": "10.1161/01.atv.0000178991.71605.18",
+     "title": "Atherosclerotic Plaque Progression and Vulnerability to Rupture",
+     "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+     "year": 2005,
+     "first_author": "Virmani"
+    },
+    {
+     "citekey": "libby2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-021-03392-8",
+     "title": "The changing landscape of atherosclerosis",
+     "container_title": "Nature",
+     "year": 2021,
+     "first_author": "Libby"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0017",
+   "slug": "pcsk9-extrahepatic-vascular-effects",
+   "title": "Do extrahepatic PCSK9 actions contribute to vascular disease beyond hepatic LDL receptor regulation?",
+   "scientific_question": "Does locally produced or circulating PCSK9 act on vascular and myeloid cells in ways that affect lesion biology independently of its hepatic LDL-lowering role?",
+   "background": {
+    "established_knowledge": "PCSK9 degrades hepatic LDL receptors, and loss-of-function variants and antibody inhibition lower LDL cholesterol and events in proportion to LDL change. PCSK9 is also expressed in vascular cells and modulates scavenger receptor expression and oxidised LDL uptake in macrophages in experimental systems.",
+    "open_questions": "Whether extrahepatic PCSK9 effects contribute measurably to human lesion biology after accounting for LDL lowering, and whether such effects differ between inhibition modalities, is unresolved."
+   },
+   "why_it_matters": "Clarifying this determines whether PCSK9-directed therapies should be judged purely by LDL reduction or by additional vascular mechanisms.",
+   "what_would_count_as_progress": "Tissue-specific manipulation of PCSK9 at matched plasma LDL concentrations, showing presence or absence of lesion-level effects, plus human genetic tests of discordant effects.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "lipoprotein-biology",
+    "pharmacology-toxicology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "ldl-receptor",
+    "macrophage",
+    "pcsk9",
+    "scavenger-receptor"
+   ],
+   "relevant_observations": [
+    "Clinical benefit of PCSK9 inhibition has so far tracked the magnitude of LDL reduction.",
+    "PCSK9 expression is detectable in smooth muscle cells and macrophages in lesions.",
+    "Loss-of-function carriers show lifelong low LDL without evident vascular penalty."
+   ],
+   "known_constraints": [
+    "Separating local from systemic PCSK9 requires conditional models whose plasma lipids must be clamped.",
+    "Antibody inhibitors act extracellularly and may not probe intracellular functions."
+   ],
+   "initial_references": [
+    {
+     "citekey": "cohen2006",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa054013",
+     "title": "Sequence Variations in PCSK9, Low LDL, and Protection against Coronary Heart Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2006,
+     "first_author": "Cohen"
+    },
+    {
+     "citekey": "sabatine2017",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1615664",
+     "title": "Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2017,
+     "first_author": "Sabatine"
+    },
+    {
+     "citekey": "ding2018",
+     "id_type": "DOI",
+     "identifier": "10.1093/cvr/cvy079",
+     "title": "PCSK9 regulates expression of scavenger receptors and ox-LDL uptake in macrophages",
+     "container_title": "Cardiovascular Research",
+     "year": 2018,
+     "first_author": "Ding"
+    },
+    {
+     "citekey": "boren2020",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehz962",
+     "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease: pathophysiological, genetic, and therapeutic insights: a consensus statement from the European Atherosclerosis Society Consensus Panel",
+     "container_title": "European Heart Journal",
+     "year": 2020,
+     "first_author": "Borén"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0018",
+   "slug": "senescent-foam-cells-senolytics",
+   "title": "Are senescent lesional cells causal at every stage of atherosclerosis and can their removal be made selective?",
+   "scientific_question": "Which senescent cell populations in plaque are causally harmful, at what stage, and what distinguishes beneficial clearance from loss of needed cap-forming cells?",
+   "background": {
+    "established_knowledge": "Senescent intimal foam cells appear early and their genetic or pharmacological clearance reduced lesion development and improved features of stability in mice, supporting a causal rather than bystander role.",
+    "open_questions": "Which markers identify truly senescent lesional cells in humans, whether clearance remains beneficial once a fibrous cap depends on those cells, and whether senescence in smooth muscle cells is protective at late stages are open."
+   },
+   "why_it_matters": "Senolytic strategies are advancing broadly, and vascular tissue is a likely site of both benefit and harm.",
+   "what_would_count_as_progress": "Stage-resolved, cell-type-resolved senescence maps of human lesions plus interventions demonstrating benefit without cap thinning.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "aging-biology",
+    "cell-biology"
+   ],
+   "collections": [
+    "atherosclerosis",
+    "aging-hallmarks"
+   ],
+   "tags": [
+    "foam-cells",
+    "plaque-stability",
+    "senescence",
+    "senolytics"
+   ],
+   "relevant_observations": [
+    "Senescence markers overlap with stress and activation states, complicating identification.",
+    "Smooth muscle cell senescence associates with reduced collagen synthesis and thinner caps.",
+    "Senescent cells secrete a pro-inflammatory programme that can act at a distance in tissue."
+   ],
+   "known_constraints": [
+    "No single marker defines senescence in vivo; combinations are required and remain unstandardised.",
+    "Senolytic agents have off-target effects in proliferating tissues."
+   ],
+   "initial_references": [
+    {
+     "citekey": "childs2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf6659",
+     "title": "Senescent intimal foam cells are deleterious at all stages of atherosclerosis",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Childs"
+    },
+    {
+     "citekey": "lopezotin2023",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2022.11.001",
+     "title": "Hallmarks of aging: An expanding universe",
+     "container_title": "Cell",
+     "year": 2023,
+     "first_author": "López-Otín"
+    },
+    {
+     "citekey": "bennett2016",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.115.306361",
+     "title": "Vascular Smooth Muscle Cells in Atherosclerosis",
+     "container_title": "Circulation Research",
+     "year": 2016,
+     "first_author": "Bennett"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0019",
+   "slug": "lipoprotein-retention-proteoglycans",
+   "title": "How quantitative is the response-to-retention model of early atherogenesis in humans?",
+   "scientific_question": "What fraction of early lesion lipid accumulation is explained by apoB-proteoglycan binding, and which proteoglycan modifications set retention capacity in human arteries?",
+   "background": {
+    "established_knowledge": "Subendothelial retention of apoB-containing lipoproteins through ionic interaction with arterial proteoglycans initiates lesion formation; mutated apoB with impaired proteoglycan binding reduces lesion development in mice, supporting necessity.",
+    "open_questions": "The quantitative contribution of retention relative to influx and efflux, and the regulation of proteoglycan chain length and sulfation in human athero-prone segments, remain unresolved."
+   },
+   "why_it_matters": "Retention capacity could explain why identical plasma lipid levels produce very different lesion burdens between individuals and sites.",
+   "what_would_count_as_progress": "A quantitative flux model of arterial apoB entry, retention and clearance parameterised with human measurements, with retention capacity measured in defined arterial segments.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "lipoprotein-biology",
+    "biochemistry"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "apob",
+    "intima",
+    "matrix",
+    "proteoglycans",
+    "retention"
+   ],
+   "relevant_observations": [
+    "Arterial proteoglycans from lesion-prone regions bind LDL with higher affinity than those from protected regions.",
+    "Lesion-prone intima shows proteoglycan enrichment before lipid accumulation.",
+    "Genetic and pharmacological LDL lowering reduces events in proportion to apoB particle exposure."
+   ],
+   "known_constraints": [
+    "Retention cannot be measured directly in living human arteries.",
+    "Proteoglycan structure is heterogeneous and degraded by common tissue-processing methods."
+   ],
+   "initial_references": [
+    {
+     "citekey": "williams1995",
+     "id_type": "DOI",
+     "identifier": "10.1161/01.atv.15.5.551",
+     "title": "The Response-to-Retention Hypothesis of Early Atherogenesis",
+     "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+     "year": 1995,
+     "first_author": "Williams"
+    },
+    {
+     "citekey": "skalen2002",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature00804",
+     "title": "Subendothelial retention of atherogenic lipoproteins in early atherosclerosis",
+     "container_title": "Nature",
+     "year": 2002,
+     "first_author": "Skålén"
+    },
+    {
+     "citekey": "boren2020",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehz962",
+     "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease: pathophysiological, genetic, and therapeutic insights: a consensus statement from the European Atherosclerosis Society Consensus Panel",
+     "container_title": "European Heart Journal",
+     "year": 2020,
+     "first_author": "Borén"
+    },
+    {
+     "citekey": "ference2017",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehx144",
+     "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease. 1. Evidence from genetic, epidemiologic, and clinical studies. A consensus statement from the European Atherosclerosis Society Consensus Panel",
+     "container_title": "European Heart Journal",
+     "year": 2017,
+     "first_author": "Ference"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0020",
+   "slug": "trained-innate-immunity-monocyte-progenitors",
+   "title": "How durable and reversible is trained innate immunity in the monocyte lineage during atherogenesis?",
+   "scientific_question": "At which level of the myeloid hierarchy is atherogenic innate immune training encoded, how long does it persist, and can it be selectively reversed?",
+   "background": {
+    "established_knowledge": "Exposure to oxidised LDL, western diet components or microbial ligands produces lasting metabolic and epigenetic reprogramming of monocytes and their bone-marrow progenitors, with heightened cytokine output on restimulation.",
+    "open_questions": "Whether training is maintained by progenitor chromatin states, by systemic signals, or by niche remodelling, and how it decays, remains unresolved, as does its quantitative contribution to human lesion progression."
+   },
+   "why_it_matters": "Training links diet, infection and vaccination history to persistent vascular inflammation and would explain risk that outlives the original exposure.",
+   "what_would_count_as_progress": "Progenitor-resolved human data linking training marks to lesional inflammation, plus a selective reversal strategy without general immunosuppression.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "innate-immunity",
+    "epigenetics-gene-regulation"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "chromatin",
+    "metabolism",
+    "monocyte",
+    "progenitors",
+    "trained-immunity"
+   ],
+   "relevant_observations": [
+    "Western diet induces NLRP3-dependent transcriptional reprogramming of myeloid progenitors in mice.",
+    "Trained monocytes show altered glycolytic and cholesterol biosynthetic flux.",
+    "Hypercholesterolaemia primes haematopoietic stem and progenitor cells toward myeloid output."
+   ],
+   "known_constraints": [
+    "Human bone marrow progenitors are difficult to sample serially.",
+    "Training phenotypes measured ex vivo may not reflect behaviour within the lesion."
+   ],
+   "initial_references": [
+    {
+     "citekey": "christ2018",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.12.013",
+     "title": "Western Diet Triggers NLRP3-Dependent Innate Immune Reprogramming",
+     "container_title": "Cell",
+     "year": 2018,
+     "first_author": "Christ"
+    },
+    {
+     "citekey": "bekkering2014",
+     "id_type": "DOI",
+     "identifier": "10.1161/atvbaha.114.303887",
+     "title": "Oxidized Low-Density Lipoprotein Induces Long-Term Proinflammatory Cytokine Production and Foam Cell Formation via Epigenetic Reprogramming of Monocytes",
+     "container_title": "Arteriosclerosis, Thrombosis, and Vascular Biology",
+     "year": 2014,
+     "first_author": "Bekkering"
+    },
+    {
+     "citekey": "netea2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf1098",
+     "title": "Trained immunity: A program of innate immune memory in health and disease",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Netea"
+    },
+    {
+     "citekey": "netea2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41577-020-0285-6",
+     "title": "Defining trained immunity and its role in health and disease",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2020,
+     "first_author": "Netea"
+    },
+    {
+     "citekey": "seijkens2014",
+     "id_type": "DOI",
+     "identifier": "10.1096/fj.13-243105",
+     "title": "Hypercholesterolemia‐induced priming of hematopoietic stem and progenitor cells aggravates atherosclerosis",
+     "container_title": "The FASEB Journal",
+     "year": 2014,
+     "first_author": "Seijkens"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0021",
+   "slug": "lesional-macrophage-origin-and-turnover",
+   "title": "What are the origins and turnover dynamics of lesional macrophages in progressing and regressing plaques?",
+   "scientific_question": "How much of lesional macrophage accumulation reflects monocyte recruitment, local proliferation, retention or smooth muscle cell transdifferentiation at each lesion stage?",
+   "background": {
+    "established_knowledge": "Local proliferation dominates macrophage accumulation in established murine lesions, monocyte recruitment dominates early, and single-cell work reveals multiple lesional myeloid states including resident-like and inflammatory populations.",
+    "open_questions": "The corresponding quantitative decomposition in human lesions, and how egress or death terminates accumulation during regression, remain unresolved."
+   },
+   "why_it_matters": "Interventions that block recruitment, proliferation or retention differ entirely, and their relative value depends on this decomposition.",
+   "what_would_count_as_progress": "Stage-resolved quantification of the four contributing processes with human-applicable measures, and demonstration that modulating the dominant process changes lesion burden.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "innate-immunity",
+    "cell-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "macrophage",
+    "monocyte",
+    "proliferation",
+    "regression",
+    "single-cell"
+   ],
+   "relevant_observations": [
+    "Lesional macrophage subsets in mice include TREM2-high lipid-associated states not predicted by classical polarisation.",
+    "Regression models show reduced lesional macrophage content without proportional change in blood monocytes.",
+    "Smooth muscle-derived cells can express myeloid markers and be miscounted as macrophages."
+   ],
+   "known_constraints": [
+    "Fate mapping is unavailable in humans, so decomposition relies on inference from static tissue snapshots.",
+    "Dissociation protocols bias recovery of lesional myeloid subsets."
+   ],
+   "initial_references": [
+    {
+     "citekey": "robbins2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nm.3258",
+     "title": "Local proliferation dominates lesional macrophage accumulation in atherosclerosis",
+     "container_title": "Nature Medicine",
+     "year": 2013,
+     "first_author": "Robbins"
+    },
+    {
+     "citekey": "cochain2018",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.117.312509",
+     "title": "Single-Cell RNA-Seq Reveals the Transcriptional Landscape and Heterogeneity of Aortic Macrophages in Murine Atherosclerosis",
+     "container_title": "Circulation Research",
+     "year": 2018,
+     "first_author": "Cochain"
+    },
+    {
+     "citekey": "moore2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nri3520",
+     "title": "Macrophages in atherosclerosis: a dynamic balance",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2013,
+     "first_author": "Moore"
+    },
+    {
+     "citekey": "shankman2015",
+     "id_type": "DOI",
+     "identifier": "10.1038/nm.3866",
+     "title": "KLF4-dependent phenotypic modulation of smooth muscle cells has a key role in atherosclerotic plaque pathogenesis",
+     "container_title": "Nature Medicine",
+     "year": 2015,
+     "first_author": "Shankman"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0022",
+   "slug": "endothelial-to-mesenchymal-transition-plaque",
+   "title": "How much does endothelial-to-mesenchymal transition contribute to plaque composition and instability?",
+   "scientific_question": "What fraction of lesional mesenchymal cells arise from endothelium, which signals drive the transition, and is it adaptive or pathogenic?",
+   "background": {
+    "established_knowledge": "Endothelial-to-mesenchymal transition occurs in human and murine lesions and associates with plaque instability, driven in part by TGF-beta family signalling under disturbed flow.",
+    "open_questions": "Whether transitioned cells materially change cap strength, the reversibility of intermediate states, and the human quantitative contribution are unresolved."
+   },
+   "why_it_matters": "If endothelium is a significant source of mesenchymal cells, endothelial-targeted therapy could alter plaque structure rather than only permeability.",
+   "what_would_count_as_progress": "Quantitative lineage evidence in disease-relevant models with human corroboration and a perturbation that changes lesion phenotype through this route specifically.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "vascular-biology",
+    "developmental-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "disturbed-flow",
+    "endmt",
+    "plasticity",
+    "tgf-beta"
+   ],
+   "relevant_observations": [
+    "Disturbed flow regions show enriched transition markers in endothelial cells.",
+    "Transitioned cells retain partial endothelial identity, producing hybrid states.",
+    "Fibroblast-like cells in lesions have multiple possible origins, complicating attribution."
+   ],
+   "known_constraints": [
+    "Endothelial lineage tracing tools can label other cell types, risking overestimation.",
+    "Human evidence rests on co-expression of markers rather than lineage history."
+   ],
+   "initial_references": [
+    {
+     "citekey": "evrard2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/ncomms11853",
+     "title": "Endothelial to mesenchymal transition is common in atherosclerotic lesions and is associated with plaque instability",
+     "container_title": "Nature Communications",
+     "year": 2016,
+     "first_author": "Evrard"
+    },
+    {
+     "citekey": "gimbrone2016",
+     "id_type": "DOI",
+     "identifier": "10.1161/circresaha.115.306301",
+     "title": "Endothelial Cell Dysfunction and the Pathobiology of Atherosclerosis",
+     "container_title": "Circulation Research",
+     "year": 2016,
+     "first_author": "Gimbrone"
+    },
+    {
+     "citekey": "chiu2011",
+     "id_type": "DOI",
+     "identifier": "10.1152/physrev.00047.2009",
+     "title": "Effects of Disturbed Flow on Vascular Endothelium: Pathophysiological Basis and Clinical Perspectives",
+     "container_title": "Physiological Reviews",
+     "year": 2011,
+     "first_author": "Chiu"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0023",
+   "slug": "triglyceride-rich-remnants-residual-risk",
+   "title": "Do triglyceride-rich remnant particles cause atherosclerosis independently of LDL particle number?",
+   "scientific_question": "Is the residual risk associated with triglyceride-rich lipoproteins attributable to remnant cholesterol content, to particle number, or to accompanying inflammatory effects?",
+   "background": {
+    "established_knowledge": "Genetic studies of triglyceride-related loci support a causal link between triglyceride-rich lipoproteins and coronary disease, and remnant particles are retained by arterial matrix and taken up by macrophages without oxidative modification.",
+    "open_questions": "Whether remnants add risk beyond total apoB particle number, and whether specific interventions that lower triglycerides reduce events through lipid or non-lipid mechanisms, remains contested."
+   },
+   "why_it_matters": "Triglyceride-directed therapy is widely used but its mechanism and incremental value over apoB lowering are unclear.",
+   "what_would_count_as_progress": "Analyses that hold apoB particle number constant while varying remnant cholesterol, in both genetic and interventional designs, with concordant mechanistic data.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "lipoprotein-biology",
+    "metabolic-biology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "apob",
+    "remnants",
+    "residual-risk",
+    "triglycerides"
+   ],
+   "relevant_observations": [
+    "Remnant particles can be taken up by macrophages without prior oxidation, unlike native LDL.",
+    "Loss-of-function variants in APOC3 and ANGPTL4 associate with lower triglycerides and lower coronary risk.",
+    "A trial of high-dose icosapent ethyl reduced events with a reduction in triglycerides that appeared insufficient to explain the effect."
+   ],
+   "known_constraints": [
+    "Triglyceride measurement varies with fasting state and assay, complicating exposure definition.",
+    "Pleiotropy of triglyceride-lowering interventions hampers attribution."
+   ],
+   "initial_references": [
+    {
+     "citekey": "do2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/ng.2795",
+     "title": "Common variants associated with plasma triglycerides and risk for coronary artery disease",
+     "container_title": "Nature Genetics",
+     "year": 2013,
+     "first_author": "Do"
+    },
+    {
+     "citekey": "nordestgaard2014",
+     "id_type": "DOI",
+     "identifier": "10.1016/s0140-6736(14)61177-6",
+     "title": "Triglycerides and cardiovascular disease",
+     "container_title": "The Lancet",
+     "year": 2014,
+     "first_author": "Nordestgaard"
+    },
+    {
+     "citekey": "bhatt2019",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa1812792",
+     "title": "Cardiovascular Risk Reduction with Icosapent Ethyl for Hypertriglyceridemia",
+     "container_title": "New England Journal of Medicine",
+     "year": 2019,
+     "first_author": "Bhatt"
+    },
+    {
+     "citekey": "boren2020",
+     "id_type": "DOI",
+     "identifier": "10.1093/eurheartj/ehz962",
+     "title": "Low-density lipoproteins cause atherosclerotic cardiovascular disease: pathophysiological, genetic, and therapeutic insights: a consensus statement from the European Atherosclerosis Society Consensus Panel",
+     "container_title": "European Heart Journal",
+     "year": 2020,
+     "first_author": "Borén"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  },
+  {
+   "id": "LTSB-0024",
+   "slug": "plaque-regression-determinants",
+   "title": "What determines whether an atherosclerotic lesion regresses rather than merely stops progressing?",
+   "scientific_question": "Which cellular processes must be engaged for net lesion regression, and why do some lesions remodel favourably under identical systemic lipid conditions while others do not?",
+   "background": {
+    "established_knowledge": "Aggressive lipid lowering produces modest plaque volume reduction and compositional change, and experimental regression models show macrophage content falls and inflammatory phenotype shifts when apoB particles are reduced sharply.",
+    "open_questions": "The relative requirement for macrophage egress, apoptosis, efferocytosis, matrix turnover and lymphatic drainage in human regression is unresolved, as is the lesion-level source of heterogeneous response."
+   },
+   "why_it_matters": "Regression rather than stabilisation is the most ambitious achievable goal in established disease and would reset therapeutic targets.",
+   "what_would_count_as_progress": "Identification of a rate-limiting process for regression that is measurable in humans, and demonstration that enhancing it increases regression at fixed lipid exposure.",
+   "primary_discipline": "cardiovascular-biology",
+   "secondary_disciplines": [
+    "vascular-biology",
+    "immunology"
+   ],
+   "collections": [
+    "atherosclerosis"
+   ],
+   "tags": [
+    "lymphatics",
+    "macrophage-egress",
+    "matrix-remodelling",
+    "regression"
+   ],
+   "relevant_observations": [
+    "Regression in models is accompanied by a shift away from inflammatory lesional macrophage states.",
+    "Lymphatic drainage of the adventitia influences lesion lipid clearance in experimental work.",
+    "Imaging shows compositional change can precede volume change under intensive lipid lowering."
+   ],
+   "known_constraints": [
+    "Human plaque imaging resolution limits detection of small compositional change.",
+    "Most regression models require abrupt, non-physiological lipid normalisation."
+   ],
+   "initial_references": [
+    {
+     "citekey": "puri2015",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.jacc.2015.01.036",
+     "title": "Impact of Statins on Serial Coronary Calcification During Atheroma Progression and Regression",
+     "container_title": "Journal of the American College of Cardiology",
+     "year": 2015,
+     "first_author": "Puri"
+    },
+    {
+     "citekey": "libby2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-021-03392-8",
+     "title": "The changing landscape of atherosclerosis",
+     "container_title": "Nature",
+     "year": 2021,
+     "first_author": "Libby"
+    },
+    {
+     "citekey": "moore2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nri3520",
+     "title": "Macrophages in atherosclerosis: a dynamic balance",
+     "container_title": "Nature Reviews Immunology",
+     "year": 2013,
+     "first_author": "Moore"
+    },
+    {
+     "citekey": "yurdagul2018",
+     "id_type": "DOI",
+     "identifier": "10.3389/fcvm.2017.00086",
+     "title": "Mechanisms and Consequences of Defective Efferocytosis in Atherosclerosis",
+     "container_title": "Frontiers in Cardiovascular Medicine",
+     "year": 2018,
+     "first_author": "Yurdagul"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "01-cardiovascular-atherosclerosis"
+   }
+  }
+ ]
+}

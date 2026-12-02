@@ -1,0 +1,897 @@
+{
+ "format_version": 1,
+ "shard": "04-neuroscience-development-regeneration",
+ "problem_count": 12,
+ "problems": [
+  {
+   "id": "LTSB-0060",
+   "slug": "core-function-of-sleep",
+   "title": "What is the core biological function of sleep?",
+   "scientific_question": "Which function of sleep is primary and non-substitutable: metabolite clearance, synaptic renormalisation, memory consolidation, or another process?",
+   "background": {
+    "established_knowledge": "Sleep is universal among studied animals and sleep deprivation is physiologically damaging. Interstitial space expands during sleep with increased clearance of solutes, and synaptic strength is globally renormalised across the sleep cycle.",
+    "open_questions": "Which function is primary, whether the candidates are facets of one process, and why sleep cannot be replaced by quiet wakefulness remain unresolved."
+   },
+   "why_it_matters": "Sleep occupies roughly a third of life and its disruption is linked to neurodegenerative, metabolic and psychiatric disease.",
+   "what_would_count_as_progress": "An intervention that selectively supplies one candidate function during wakefulness and measurably reduces the need for sleep, isolating the non-substitutable component.",
+   "primary_discipline": "neuroscience",
+   "secondary_disciplines": [
+    "physiology",
+    "metabolic-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "glymphatic",
+    "memory",
+    "sleep",
+    "synaptic-homeostasis"
+   ],
+   "relevant_observations": [
+    "Interstitial volume increases substantially during natural sleep and anaesthesia in rodents.",
+    "Synaptic markers decline across sleep in multiple species and brain regions.",
+    "Sleep rebound follows deprivation with intensity scaling to prior wake duration."
+   ],
+   "known_constraints": [
+    "Deprivation protocols introduce stress that confounds interpretation.",
+    "Clearance measurements in humans are indirect and depend on tracer kinetics assumptions."
+   ],
+   "initial_references": [
+    {
+     "citekey": "xie2013",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1241224",
+     "title": "Sleep Drives Metabolite Clearance from the Adult Brain",
+     "container_title": "Science",
+     "year": 2013,
+     "first_author": "Xie"
+    },
+    {
+     "citekey": "tononi2014",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.neuron.2013.12.025",
+     "title": "Sleep and the Price of Plasticity: From Synaptic and Cellular Homeostasis to Memory Consolidation and Integration",
+     "container_title": "Neuron",
+     "year": 2014,
+     "first_author": "Tononi"
+    },
+    {
+     "citekey": "brown2010",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmra0808281",
+     "title": "General Anesthesia, Sleep, and Coma",
+     "container_title": "New England Journal of Medicine",
+     "year": 2010,
+     "first_author": "Brown"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0061",
+   "slug": "mechanism-of-general-anaesthesia",
+   "title": "How does general anaesthesia produce reversible unconsciousness?",
+   "scientific_question": "Which network-level mechanism converts molecular actions of chemically diverse anaesthetics into a common state of reversible unresponsiveness?",
+   "background": {
+    "established_knowledge": "Anaesthetics act on identified molecular targets including GABA-A and two-pore potassium channels and engage endogenous sleep-arousal circuitry, producing characteristic electroencephalographic signatures that differ by agent.",
+    "open_questions": "The sufficient network state for loss of consciousness, and why diverse molecular actions converge on it, remain unresolved, as does the basis of individual variability and delayed recovery."
+   },
+   "why_it_matters": "Anaesthesia is a controlled, reversible manipulation of consciousness and a major source of perioperative morbidity in vulnerable patients.",
+   "what_would_count_as_progress": "A circuit-level model that predicts loss and return of responsiveness across agents and doses from measurable network dynamics.",
+   "primary_discipline": "neuroscience",
+   "secondary_disciplines": [
+    "pharmacology-toxicology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "anaesthesia",
+    "circuits",
+    "consciousness",
+    "eeg"
+   ],
+   "relevant_observations": [
+    "Different anaesthetic classes produce distinct oscillatory signatures yet similar behavioural endpoints.",
+    "Arousal circuits can be stimulated to reverse anaesthetic state in animals.",
+    "Postoperative cognitive effects are age-dependent and poorly predicted."
+   ],
+   "known_constraints": [
+    "Consciousness is inferred from responsiveness, an imperfect proxy.",
+    "Human mechanistic studies are constrained to non-invasive recording."
+   ],
+   "initial_references": [
+    {
+     "citekey": "brown2010",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmra0808281",
+     "title": "General Anesthesia, Sleep, and Coma",
+     "container_title": "New England Journal of Medicine",
+     "year": 2010,
+     "first_author": "Brown"
+    },
+    {
+     "citekey": "franks2008",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrn2372",
+     "title": "General anaesthesia: from molecular targets to neuronal pathways of sleep and arousal",
+     "container_title": "Nature Reviews Neuroscience",
+     "year": 2008,
+     "first_author": "Franks"
+    },
+    {
+     "citekey": "xie2013",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1241224",
+     "title": "Sleep Drives Metabolite Clearance from the Adult Brain",
+     "container_title": "Science",
+     "year": 2013,
+     "first_author": "Xie"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0062",
+   "slug": "memory-engram-sufficiency",
+   "title": "What is the minimal physical substrate of a memory engram?",
+   "scientific_question": "Which cellular and synaptic changes are jointly necessary and sufficient to store and retrieve a specific memory?",
+   "background": {
+    "established_knowledge": "Tagging and manipulating sparse neuronal populations can induce or suppress specific memory recall, establishing that engram cells are causally involved. Synaptic plasticity accompanies engram formation.",
+    "open_questions": "Whether the stored information resides in synaptic weights, intrinsic excitability, nuclear or extracellular changes, and what the minimal sufficient set is, remain unresolved."
+   },
+   "why_it_matters": "The physical nature of memory determines how memory loss in disease could be reversed rather than compensated.",
+   "what_would_count_as_progress": "Reconstitution of a specific memory by writing a defined physical change, without prior learning, with behaviour matching natural recall.",
+   "primary_discipline": "neuroscience",
+   "secondary_disciplines": [
+    "cell-biology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "engram",
+    "memory",
+    "optogenetics",
+    "plasticity"
+   ],
+   "relevant_observations": [
+    "Artificial reactivation of tagged ensembles elicits behaviour associated with the original experience.",
+    "Engram cells can remain detectable when recall fails, dissociating storage from retrieval.",
+    "Memory can survive interventions that erase specific synaptic potentiation."
+   ],
+   "known_constraints": [
+    "Tagging relies on immediate-early gene promoters that label activity rather than storage.",
+    "Behavioural readouts cannot distinguish content from context."
+   ],
+   "initial_references": [
+    {
+     "citekey": "josselyn2020",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaw4325",
+     "title": "Memory engrams: Recalling the past and imagining the future",
+     "container_title": "Science",
+     "year": 2020,
+     "first_author": "Josselyn"
+    },
+    {
+     "citekey": "josselyn2015",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrn4000",
+     "title": "Finding the engram",
+     "container_title": "Nature Reviews Neuroscience",
+     "year": 2015,
+     "first_author": "Josselyn"
+    },
+    {
+     "citekey": "tononi2014",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.neuron.2013.12.025",
+     "title": "Sleep and the Price of Plasticity: From Synaptic and Cellular Homeostasis to Memory Consolidation and Integration",
+     "container_title": "Neuron",
+     "year": 2014,
+     "first_author": "Tononi"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0063",
+   "slug": "amyloid-hypothesis-reformulation",
+   "title": "What explains the gap between amyloid removal and clinical benefit in Alzheimer's disease?",
+   "scientific_question": "Which downstream processes decouple amyloid-beta burden from neurodegeneration and cognitive trajectory?",
+   "background": {
+    "established_knowledge": "Genetic evidence links amyloid processing to early-onset disease, and anti-amyloid antibodies clear plaque and produce small but measurable slowing of decline. Tau pathology correlates better with neuronal loss and cognition than plaque burden.",
+    "open_questions": "Whether amyloid acts mainly as an upstream trigger with downstream irreversibility, and which step becomes rate-limiting after plaque clearance, remain unresolved."
+   },
+   "why_it_matters": "Trial design, biomarker selection and target choice across the field depend on resolving this discordance.",
+   "what_would_count_as_progress": "A staged causal model that predicts, from baseline amyloid and tau measures, the magnitude of clinical change after amyloid removal, tested prospectively.",
+   "primary_discipline": "neurodegeneration",
+   "secondary_disciplines": [
+    "neuroscience",
+    "immunology"
+   ],
+   "collections": [
+    "neurodegeneration-mechanisms"
+   ],
+   "tags": [
+    "alzheimer",
+    "amyloid",
+    "clinical-discordance",
+    "tau"
+   ],
+   "relevant_observations": [
+    "Plaque clearance can be nearly complete while decline continues at a reduced rate.",
+    "Tau spreading follows anatomically connected networks.",
+    "Some individuals harbour substantial plaque burden without cognitive impairment."
+   ],
+   "known_constraints": [
+    "Human trials measure cognition over limited durations relative to disease span.",
+    "Mouse models reproduce plaque but not the full neurodegenerative cascade."
+   ],
+   "initial_references": [
+    {
+     "citekey": "hardy2002",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1072994",
+     "title": "The Amyloid Hypothesis of Alzheimer's Disease: Progress and Problems on the Road to Therapeutics",
+     "container_title": "Science",
+     "year": 2002,
+     "first_author": "Hardy"
+    },
+    {
+     "citekey": "vandyck2023",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa2212948",
+     "title": "Lecanemab in Early Alzheimer’s Disease",
+     "container_title": "New England Journal of Medicine",
+     "year": 2023,
+     "first_author": "van Dyck"
+    },
+    {
+     "citekey": "jucker2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature12481",
+     "title": "Self-propagation of pathogenic protein aggregates in neurodegenerative diseases",
+     "container_title": "Nature",
+     "year": 2013,
+     "first_author": "Jucker"
+    },
+    {
+     "citekey": "fitzpatrick2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature23002",
+     "title": "Cryo-EM structures of tau filaments from Alzheimer’s disease",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Fitzpatrick"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0064",
+   "slug": "selective-neuronal-vulnerability",
+   "title": "Why are specific neuronal populations selectively vulnerable in each neurodegenerative disease?",
+   "scientific_question": "Which intrinsic properties determine that particular neuron types degenerate first in each disorder despite widespread expression of the implicated proteins?",
+   "background": {
+    "established_knowledge": "Each neurodegenerative disease has a characteristic anatomical onset pattern, and candidate determinants include metabolic load, axonal arbour size, calcium handling and proteostatic capacity. Single-cell atlases reveal strong cell-type-specific expression differences.",
+    "open_questions": "A general principle linking measurable cell-intrinsic properties to vulnerability ranking has not been established."
+   },
+   "why_it_matters": "Selective vulnerability constrains any mechanistic model and identifies the properties that protective interventions should target.",
+   "what_would_count_as_progress": "A quantitative vulnerability index built from measurable neuronal properties that predicts the degeneration order across at least two diseases.",
+   "primary_discipline": "neurodegeneration",
+   "secondary_disciplines": [
+    "neuroscience",
+    "metabolic-biology"
+   ],
+   "collections": [
+    "neurodegeneration-mechanisms"
+   ],
+   "tags": [
+    "metabolism",
+    "neuron-types",
+    "proteostasis",
+    "selective-vulnerability"
+   ],
+   "relevant_observations": [
+    "Long, poorly myelinated projection neurons are frequently affected early in several diseases.",
+    "Resistant and vulnerable neuron types can be adjacent and share the aggregating protein.",
+    "Mitochondrial density and calcium buffering differ markedly between vulnerable and resistant populations."
+   ],
+   "known_constraints": [
+    "Post-mortem tissue reflects end-stage rather than initiating states.",
+    "Human neuron subtypes are incompletely modelled in culture."
+   ],
+   "initial_references": [
+    {
+     "citekey": "fu2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41593-018-0221-2",
+     "title": "Selective vulnerability in neurodegenerative diseases",
+     "container_title": "Nature Neuroscience",
+     "year": 2018,
+     "first_author": "Fu"
+    },
+    {
+     "citekey": "kerenshaul2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.05.018",
+     "title": "A Unique Microglia Type Associated with Restricting Development of Alzheimer’s Disease",
+     "container_title": "Cell",
+     "year": 2017,
+     "first_author": "Keren-Shaul"
+    },
+    {
+     "citekey": "jucker2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature12481",
+     "title": "Self-propagation of pathogenic protein aggregates in neurodegenerative diseases",
+     "container_title": "Nature",
+     "year": 2013,
+     "first_author": "Jucker"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0065",
+   "slug": "microglial-states-causal-direction",
+   "title": "Are disease-associated microglial states protective or harmful, and when?",
+   "scientific_question": "At which disease stages do disease-associated microglial programmes restrict pathology, and when do they contribute to neuronal loss?",
+   "background": {
+    "established_knowledge": "Single-cell studies define conserved disease-associated microglial states dependent on TREM2 signalling; TREM2 variants increase Alzheimer risk, and loss of function worsens plaque compaction in models.",
+    "open_questions": "The stage dependence of microglial benefit versus harm, and whether tau and amyloid phases require opposite interventions, remain unresolved."
+   },
+   "why_it_matters": "Microglial modulation is a leading therapeutic strategy whose correct direction is unclear.",
+   "what_would_count_as_progress": "Stage-resolved, reversible modulation of the microglial programme in models showing opposite effects at defined stages, with human corroboration.",
+   "primary_discipline": "neurodegeneration",
+   "secondary_disciplines": [
+    "innate-immunity",
+    "neuroscience"
+   ],
+   "collections": [
+    "neurodegeneration-mechanisms"
+   ],
+   "tags": [
+    "disease-stage",
+    "microglia",
+    "neuroinflammation",
+    "trem2"
+   ],
+   "relevant_observations": [
+    "TREM2 deficiency reduces plaque compaction and increases dystrophic neurites in models.",
+    "Microglial depletion has stage-dependent effects on tau pathology.",
+    "Human microglia differ substantially from mouse microglia in expression of key risk genes."
+   ],
+   "known_constraints": [
+    "Microglial state definitions are platform- and dissociation-dependent.",
+    "Human microglia change rapidly ex vivo, confounding profiling."
+   ],
+   "initial_references": [
+    {
+     "citekey": "ulland2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41582-018-0072-1",
+     "title": "TREM2 — a key player in microglial biology and Alzheimer disease",
+     "container_title": "Nature Reviews Neurology",
+     "year": 2018,
+     "first_author": "Ulland"
+    },
+    {
+     "citekey": "kerenshaul2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.05.018",
+     "title": "A Unique Microglia Type Associated with Restricting Development of Alzheimer’s Disease",
+     "container_title": "Cell",
+     "year": 2017,
+     "first_author": "Keren-Shaul"
+    },
+    {
+     "citekey": "fu2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41593-018-0221-2",
+     "title": "Selective vulnerability in neurodegenerative diseases",
+     "container_title": "Nature Neuroscience",
+     "year": 2018,
+     "first_author": "Fu"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0066",
+   "slug": "organ-size-control-mechanism",
+   "title": "How is final organ size determined?",
+   "scientific_question": "Which mechanism measures organ size and terminates growth at the correct dimensions, and how is it scaled between species?",
+   "background": {
+    "established_knowledge": "The Hippo pathway transduces mechanical and cell-contact cues into growth control and its disruption produces organ overgrowth; regeneration restores organ mass with apparent set-point accuracy.",
+    "open_questions": "The physical quantity being measured, whether tension, nutrient flux or morphogen gradient integral, and how species-specific set points are encoded, remain unresolved."
+   },
+   "why_it_matters": "Size control underlies regeneration, cancer and transplantation biology and is a classic unsolved problem.",
+   "what_would_count_as_progress": "Identification of the measured variable and demonstration that experimentally clamping it fixes final organ size independently of other cues.",
+   "primary_discipline": "developmental-biology",
+   "secondary_disciplines": [
+    "cell-biology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "growth-control",
+    "hippo",
+    "organ-size",
+    "scaling"
+   ],
+   "relevant_observations": [
+    "Transplanted organs grow toward donor-specific rather than host-specific size in some classic experiments.",
+    "Hippo pathway output responds to cytoskeletal tension and cell density.",
+    "Liver regeneration stops precisely when original mass is restored."
+   ],
+   "known_constraints": [
+    "Mechanical measurements in intact organs remain technically limited.",
+    "Genetic perturbations of growth pathways also change cell survival, confounding size readouts."
+   ],
+   "initial_references": [
+    {
+     "citekey": "halder2011",
+     "id_type": "DOI",
+     "identifier": "10.1242/dev.045500",
+     "title": "Hippo signaling: growth control and beyond",
+     "container_title": "Development",
+     "year": 2011,
+     "first_author": "Halder"
+    },
+    {
+     "citekey": "porrello2011",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1200708",
+     "title": "Transient Regenerative Potential of the Neonatal Mouse Heart",
+     "container_title": "Science",
+     "year": 2011,
+     "first_author": "Porrello"
+    },
+    {
+     "citekey": "bergmann2009",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1164680",
+     "title": "Evidence for Cardiomyocyte Renewal in Humans",
+     "container_title": "Science",
+     "year": 2009,
+     "first_author": "Bergmann"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0067",
+   "slug": "developmental-tempo-species-differences",
+   "title": "What sets species-specific developmental tempo?",
+   "scientific_question": "Which biochemical parameters determine that homologous developmental processes run several times slower in humans than in mice?",
+   "background": {
+    "established_knowledge": "Species-matched in vitro systems show that segmentation clock period and neuronal maturation rate differ intrinsically between species, associated with differences in protein stability and biochemical reaction rates rather than in gene identity.",
+    "open_questions": "Whether a single global parameter such as protein turnover sets tempo across processes, and what sets that parameter, remain unresolved."
+   },
+   "why_it_matters": "Tempo limits the utility of human stem cell models and may underlie species differences in brain size and lifespan.",
+   "what_would_count_as_progress": "Identification of a manipulable parameter whose change rescales developmental tempo coherently across multiple processes in one species.",
+   "primary_discipline": "developmental-biology",
+   "secondary_disciplines": [
+    "cell-biology",
+    "evolutionary-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "allometry",
+    "developmental-tempo",
+    "protein-stability",
+    "segmentation-clock"
+   ],
+   "relevant_observations": [
+    "Human and mouse segmentation clocks differ roughly two-fold in period under identical conditions.",
+    "Protein and mRNA degradation rates scale with developmental tempo across species.",
+    "Mitochondrial metabolic rate correlates with tempo in comparative studies."
+   ],
+   "known_constraints": [
+    "In vitro models may not preserve in vivo tempo exactly.",
+    "Global manipulation of turnover rates is toxic, limiting clean tests."
+   ],
+   "initial_references": [
+    {
+     "citekey": "rayon2020",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aba7667",
+     "title": "Species-specific pace of development is associated with differences in protein stability",
+     "container_title": "Science",
+     "year": 2020,
+     "first_author": "Rayon"
+    },
+    {
+     "citekey": "matsuda2020",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aba7668",
+     "title": "Species-specific segmentation clock periods are due to differential biochemical reaction speeds",
+     "container_title": "Science",
+     "year": 2020,
+     "first_author": "Matsuda"
+    },
+    {
+     "citekey": "grimes2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.tig.2017.06.004",
+     "title": "Left–Right Patterning: Breaking Symmetry to Asymmetric Morphogenesis",
+     "container_title": "Trends in Genetics",
+     "year": 2017,
+     "first_author": "Grimes"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0068",
+   "slug": "left-right-symmetry-breaking-generality",
+   "title": "How is left-right asymmetry broken across animals with and without motile cilia?",
+   "scientific_question": "Which mechanisms break left-right symmetry in species lacking a ciliated organiser, and are they variations of one ancestral mechanism?",
+   "background": {
+    "established_knowledge": "In mouse and zebrafish, motile cilia generate leftward flow at the embryonic organiser and loss of this flow randomises laterality. Several other animals break symmetry without such cilia, using cytoskeletal chirality or ion flux.",
+    "open_questions": "Whether cilia-independent mechanisms are ancestral or derived, and how the initial chirality is converted into asymmetric gene expression, remain unresolved."
+   },
+   "why_it_matters": "Laterality defects are common congenital anomalies, and the problem is a model case of how molecular chirality scales to body axes.",
+   "what_would_count_as_progress": "A mechanistic account of symmetry breaking in a cilia-independent species at the same depth as the flow model, enabling comparative inference about ancestry.",
+   "primary_discipline": "developmental-biology",
+   "secondary_disciplines": [
+    "cell-biology",
+    "evolutionary-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "chirality",
+    "cilia",
+    "left-right-asymmetry",
+    "nodal"
+   ],
+   "relevant_observations": [
+    "Loss of nodal cilia randomises situs in mouse embryos.",
+    "Cytoskeletal chirality can orient asymmetric morphogenesis in invertebrate models.",
+    "Nodal signalling asymmetry is conserved downstream in many species."
+   ],
+   "known_constraints": [
+    "Flow measurement in embryos requires invasive imaging that can disturb the process.",
+    "Model species span large evolutionary distances, complicating inference."
+   ],
+   "initial_references": [
+    {
+     "citekey": "hirokawa2006",
+     "id_type": "DOI",
+     "identifier": "10.1016/s0092-8674(00)81705-5",
+     "title": "Randomization of Left–Right Asymmetry due to Loss of Nodal Cilia Generating Leftward Flow of Extraembryonic Fluid in Mice Lacking KIF3B Motor Protein",
+     "container_title": "Cell",
+     "year": 1998,
+     "first_author": "Nonaka"
+    },
+    {
+     "citekey": "grimes2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.tig.2017.06.004",
+     "title": "Left–Right Patterning: Breaking Symmetry to Asymmetric Morphogenesis",
+     "container_title": "Trends in Genetics",
+     "year": 2017,
+     "first_author": "Grimes"
+    },
+    {
+     "citekey": "halder2011",
+     "id_type": "DOI",
+     "identifier": "10.1242/dev.045500",
+     "title": "Hippo signaling: growth control and beyond",
+     "container_title": "Development",
+     "year": 2011,
+     "first_author": "Halder"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0069",
+   "slug": "mammalian-heart-regeneration-block",
+   "title": "Why do adult mammalian hearts fail to regenerate and can the neonatal programme be reinstated?",
+   "scientific_question": "Which barriers close the neonatal window for cardiomyocyte proliferation, and can they be lifted in adults without arrhythmia or tumour risk?",
+   "background": {
+    "established_knowledge": "Neonatal mice regenerate heart tissue after injury within a short postnatal window; adult human cardiomyocytes renew at very low rates insufficient for repair. Metabolic switch, polyploidisation and immune maturation accompany window closure.",
+    "open_questions": "Which of these changes is causally limiting, and whether reversal can be safely achieved in adult hearts, remain unresolved."
+   },
+   "why_it_matters": "Heart failure after infarction reflects irreversible loss of contractile cells, making regeneration a decisive therapeutic goal.",
+   "what_would_count_as_progress": "Adult-stage reinstatement of productive cardiomyocyte cell cycling with functional improvement and no sustained arrhythmic or proliferative liability.",
+   "primary_discipline": "stem-cells-regeneration",
+   "secondary_disciplines": [
+    "cardiac-biology",
+    "developmental-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "cardiomyocyte",
+    "cell-cycle",
+    "heart-regeneration",
+    "neonatal-window"
+   ],
+   "relevant_observations": [
+    "Carbon dating indicates very low annual cardiomyocyte turnover in adult humans.",
+    "Neonatal regenerative capacity is lost within days in mice, coinciding with metabolic and ploidy changes.",
+    "Experimental cell-cycle reactivation can improve function but risks arrhythmia."
+   ],
+   "known_constraints": [
+    "Human cardiomyocyte turnover estimates rest on indirect isotope methods.",
+    "Large-animal injury models are costly and low throughput."
+   ],
+   "initial_references": [
+    {
+     "citekey": "porrello2011",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1200708",
+     "title": "Transient Regenerative Potential of the Neonatal Mouse Heart",
+     "container_title": "Science",
+     "year": 2011,
+     "first_author": "Porrello"
+    },
+    {
+     "citekey": "bergmann2009",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1164680",
+     "title": "Evidence for Cardiomyocyte Renewal in Humans",
+     "container_title": "Science",
+     "year": 2009,
+     "first_author": "Bergmann"
+    },
+    {
+     "citekey": "halder2011",
+     "id_type": "DOI",
+     "identifier": "10.1242/dev.045500",
+     "title": "Hippo signaling: growth control and beyond",
+     "container_title": "Development",
+     "year": 2011,
+     "first_author": "Halder"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0070",
+   "slug": "scarless-regeneration-permissive-factors",
+   "title": "What makes some vertebrate tissues regenerate scarlessly while homologous tissues scar?",
+   "scientific_question": "Which cellular and matrix conditions permit scarless regeneration in species such as spiny mice and axolotl, and are they inducible in standard mammals?",
+   "background": {
+    "established_knowledge": "Some mammals regenerate skin and other tissues with minimal fibrosis, and regeneration-competent species show distinct fibroblast populations, matrix composition and immune responses relative to scarring species.",
+    "open_questions": "Whether permissiveness resides in fibroblast identity, immune context, matrix mechanics or innervation, and which is rate-limiting, remains unresolved."
+   },
+   "why_it_matters": "Fibrosis is a major cause of organ failure, and natural scarless models provide an existence proof of an alternative outcome.",
+   "what_would_count_as_progress": "Transfer of at least one defined permissive factor into a scarring mammal that converts scarring to regeneration in a reproducible injury model.",
+   "primary_discipline": "stem-cells-regeneration",
+   "secondary_disciplines": [
+    "immunology",
+    "cell-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "fibroblasts",
+    "fibrosis",
+    "matrix",
+    "regeneration"
+   ],
+   "relevant_observations": [
+    "Spiny mice heal full-thickness skin wounds with restored appendages and little scar.",
+    "Fibroblast lineage composition differs between scarring and regenerating wounds.",
+    "Macrophage depletion blocks regeneration in several models."
+   ],
+   "known_constraints": [
+    "Non-standard model species lack genetic tools.",
+    "Scar outcomes depend strongly on wound geometry and tension, complicating comparisons."
+   ],
+   "initial_references": [
+    {
+     "citekey": "seifert2012",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature11499",
+     "title": "Skin shedding and tissue regeneration in African spiny mice (Acomys)",
+     "container_title": "Nature",
+     "year": 2012,
+     "first_author": "Seifert"
+    },
+    {
+     "citekey": "goodell2015",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aab3388",
+     "title": "Stem cells and healthy aging",
+     "container_title": "Science",
+     "year": 2015,
+     "first_author": "Goodell"
+    },
+    {
+     "citekey": "sahai2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41568-019-0238-1",
+     "title": "A framework for advancing our understanding of cancer-associated fibroblasts",
+     "container_title": "Nature Reviews Cancer",
+     "year": 2020,
+     "first_author": "Sahai"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  },
+  {
+   "id": "LTSB-0071",
+   "slug": "partial-reprogramming-safety-window",
+   "title": "Can partial reprogramming restore youthful cell function without loss of identity?",
+   "scientific_question": "What dose, duration and cell-type window of reprogramming factor expression rejuvenates function while preserving differentiated identity and avoiding tumourigenesis?",
+   "background": {
+    "established_knowledge": "Cyclic partial reprogramming improves age-associated phenotypes in mice and can restore some functions such as axon regeneration, while sustained expression causes teratoma and loss of identity. Epigenetic clocks are reset by reprogramming.",
+    "open_questions": "Whether functional rejuvenation can be separated from dedifferentiation, and whether epigenetic clock reversal tracks functional benefit, remain unresolved."
+   },
+   "why_it_matters": "Partial reprogramming is among the most striking claimed rejuvenation effects and is advancing rapidly despite unresolved safety logic.",
+   "what_would_count_as_progress": "Demonstration in a mammal of durable functional rejuvenation in a defined tissue without detectable loss of identity or neoplasia over a substantial fraction of lifespan.",
+   "primary_discipline": "aging-biology",
+   "secondary_disciplines": [
+    "stem-cells-regeneration",
+    "epigenetics-gene-regulation"
+   ],
+   "collections": [
+    "aging-hallmarks"
+   ],
+   "tags": [
+    "epigenetic-clock",
+    "identity",
+    "partial-reprogramming",
+    "rejuvenation"
+   ],
+   "relevant_observations": [
+    "Cyclic induction regimens avoid teratoma formation in reported experiments.",
+    "Reprogramming resets DNA methylation age in vitro before identity is lost.",
+    "Induced pluripotent stem cells retain epigenetic memory of their tissue of origin."
+   ],
+   "known_constraints": [
+    "Transgenic induction systems are not translatable as such to humans.",
+    "Clock reversal is a surrogate, not a demonstrated functional endpoint."
+   ],
+   "initial_references": [
+    {
+     "citekey": "ocampo2016",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2016.11.052",
+     "title": "In Vivo Amelioration of Age-Associated Hallmarks by Partial Reprogramming",
+     "container_title": "Cell",
+     "year": 2016,
+     "first_author": "Ocampo"
+    },
+    {
+     "citekey": "lu2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-020-2975-4",
+     "title": "Reprogramming to recover youthful epigenetic information and restore vision",
+     "container_title": "Nature",
+     "year": 2020,
+     "first_author": "Lu"
+    },
+    {
+     "citekey": "horvath2013",
+     "id_type": "DOI",
+     "identifier": "10.1186/gb-2013-14-10-r115",
+     "title": "DNA methylation age of human tissues and cell types",
+     "container_title": "Genome Biology",
+     "year": 2013,
+     "first_author": "Horvath"
+    },
+    {
+     "citekey": "kim2010",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature09342",
+     "title": "Epigenetic memory in induced pluripotent stem cells",
+     "container_title": "Nature",
+     "year": 2010,
+     "first_author": "Kim"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "04-neuroscience-development-regeneration"
+   }
+  }
+ ]
+}

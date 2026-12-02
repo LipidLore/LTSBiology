@@ -1,0 +1,1419 @@
+{
+ "format_version": 1,
+ "shard": "02-molecular-cell-genome",
+ "problem_count": 19,
+ "problems": [
+  {
+   "id": "LTSB-0025",
+   "slug": "noncoding-genome-function-fraction",
+   "title": "What fraction of the human non-coding genome is functional under an evolutionary definition?",
+   "scientific_question": "How much of the human genome carries sequence-specific function that is maintained by selection, as opposed to showing reproducible biochemical activity without fitness consequence?",
+   "background": {
+    "established_knowledge": "Large consortium efforts assign reproducible biochemical signatures such as transcription, chromatin accessibility or protein binding to most of the genome, while comparative genomics finds strong evolutionary constraint on a much smaller fraction. Both measurements are themselves reproducible.",
+    "open_questions": "The discrepancy is unresolved: it is unclear how much biochemically active sequence is selectively neutral noise, how much carries weak or conditional function, and what operational definition of function should arbitrate."
+   },
+   "why_it_matters": "The answer sets the denominator for interpreting disease-associated variants and determines how much of the genome deserves functional annotation effort.",
+   "what_would_count_as_progress": "A definition-explicit estimate that reconciles constraint-based and activity-based measures, ideally with high-throughput fitness assays on representative non-coding sequence classes.",
+   "primary_discipline": "genetics-genomics",
+   "secondary_disciplines": [
+    "epigenetics-gene-regulation",
+    "evolutionary-biology"
+   ],
+   "collections": [
+    "gene-regulation-puzzles"
+   ],
+   "tags": [
+    "annotation",
+    "function",
+    "noncoding-dna",
+    "selection"
+   ],
+   "relevant_observations": [
+    "Transcription is detectable from most of the genome at low levels in sufficiently deep assays.",
+    "Mammalian constraint estimates typically cover a small percentage of the genome, far below biochemical activity estimates.",
+    "Some functional elements are lineage-specific and invisible to deep comparative constraint."
+   ],
+   "known_constraints": [
+    "Fitness effects below the resolution of selection in small populations are effectively undetectable by comparative methods.",
+    "Assay sensitivity increases apparent activity, so activity-based estimates are not stable across technologies."
+   ],
+   "initial_references": [
+    {
+     "citekey": "encode2012",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature11247",
+     "title": "An integrated encyclopedia of DNA elements in the human genome",
+     "container_title": "Nature",
+     "year": 2012,
+     "first_author": "?"
+    },
+    {
+     "citekey": "graur2013",
+     "id_type": "DOI",
+     "identifier": "10.1093/gbe/evt028",
+     "title": "On the Immortality of Television Sets: \"Function\" in the Human Genome According to the Evolution-Free Gospel of ENCODE",
+     "container_title": "Genome Biology and Evolution",
+     "year": 2013,
+     "first_author": "Graur"
+    },
+    {
+     "citekey": "statello2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41580-020-00315-9",
+     "title": "Gene regulation by long non-coding RNAs and its biological functions",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2020,
+     "first_author": "Statello"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0026",
+   "slug": "lncrna-function-criteria",
+   "title": "Which long non-coding RNAs act through their transcript rather than through the act of transcription?",
+   "scientific_question": "What experimental criteria reliably distinguish long non-coding RNAs with transcript-dependent molecular function from loci whose effects arise from transcription, enhancer activity or DNA elements?",
+   "background": {
+    "established_knowledge": "Thousands of long non-coding RNAs are annotated, and a minority have demonstrated transcript-dependent mechanisms including chromatin scaffolding and decoy functions. Many knock-down phenotypes have been shown to arise from the DNA element or the act of transcription instead.",
+    "open_questions": "A generalisable, prospective criterion for transcript-dependent function is lacking, so the proportion of functional transcripts remains disputed."
+   },
+   "why_it_matters": "Annotation quality for this class determines whether a large regulatory layer is real or largely artefactual, with consequences for variant interpretation.",
+   "what_would_count_as_progress": "A validated decision procedure combining allele-specific rescue, element deletion and transcription-only perturbation, applied at scale to a representative sample of loci.",
+   "primary_discipline": "molecular-biology",
+   "secondary_disciplines": [
+    "epigenetics-gene-regulation",
+    "genetics-genomics"
+   ],
+   "collections": [
+    "gene-regulation-puzzles"
+   ],
+   "tags": [
+    "annotation",
+    "lncrna",
+    "perturbation",
+    "rna-function"
+   ],
+   "relevant_observations": [
+    "CRISPR interference at a locus can silence neighbouring genes irrespective of transcript function.",
+    "Some well-studied long non-coding RNAs act in cis at their site of synthesis and cannot be rescued in trans.",
+    "Expression of most annotated transcripts is low and cell-type restricted."
+   ],
+   "known_constraints": [
+    "Rescue experiments require physiological expression levels rarely achieved by overexpression.",
+    "Phenotypes may be conditional and absent under standard culture conditions."
+   ],
+   "initial_references": [
+    {
+     "citekey": "statello2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41580-020-00315-9",
+     "title": "Gene regulation by long non-coding RNAs and its biological functions",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2020,
+     "first_author": "Statello"
+    },
+    {
+     "citekey": "encode2012",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature11247",
+     "title": "An integrated encyclopedia of DNA elements in the human genome",
+     "container_title": "Nature",
+     "year": 2012,
+     "first_author": "?"
+    },
+    {
+     "citekey": "banani2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrm.2017.7",
+     "title": "Biomolecular condensates: organizers of cellular biochemistry",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2017,
+     "first_author": "Banani"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0027",
+   "slug": "condensates-functional-necessity",
+   "title": "Are biomolecular condensates functionally necessary or incidental to the reactions they contain?",
+   "scientific_question": "For which cellular processes is phase separation causally required, rather than a correlated consequence of multivalent interaction networks?",
+   "background": {
+    "established_knowledge": "Many cellular bodies display liquid-like behaviour and form through multivalent interactions above concentration thresholds. In vitro reconstitutions show that condensation can concentrate reactants and alter reaction rates.",
+    "open_questions": "Whether condensation is required in cells for most attributed functions is unresolved, because perturbations that disrupt condensates also disrupt the interactions that build them."
+   },
+   "why_it_matters": "Condensates are invoked widely across cell biology and disease; distinguishing requirement from correlation determines whether they are a genuine organising principle.",
+   "what_would_count_as_progress": "Separation-of-function perturbations that abolish condensation while preserving the underlying interaction network, with functional consequences measured in cells.",
+   "primary_discipline": "cell-biology",
+   "secondary_disciplines": [
+    "biophysics",
+    "molecular-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "condensates",
+    "multivalency",
+    "organelles",
+    "phase-separation"
+   ],
+   "relevant_observations": [
+    "Optogenetic condensate induction can produce functional effects in the absence of native partners.",
+    "Several condensates show material properties intermediate between liquid and gel that change with age.",
+    "Aliphatic alcohol treatments used to dissolve condensates have broad, non-specific effects."
+   ],
+   "known_constraints": [
+    "In vitro condensation often requires protein concentrations and crowding conditions that exceed cellular values.",
+    "No general method exists to abolish condensation without altering binding affinity."
+   ],
+   "initial_references": [
+    {
+     "citekey": "banani2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrm.2017.7",
+     "title": "Biomolecular condensates: organizers of cellular biochemistry",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2017,
+     "first_author": "Banani"
+    },
+    {
+     "citekey": "shin2017",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf4382",
+     "title": "Liquid phase condensation in cell physiology and disease",
+     "container_title": "Science",
+     "year": 2017,
+     "first_author": "Shin"
+    },
+    {
+     "citekey": "alberti2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41580-020-00326-6",
+     "title": "Biomolecular condensates at the nexus of cellular stress, protein aggregation disease and ageing",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2021,
+     "first_author": "Alberti"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0028",
+   "slug": "transcriptional-bursting-determinants",
+   "title": "What encodes transcriptional burst size and frequency in the genome?",
+   "scientific_question": "Which DNA sequence and chromatin features set burst frequency versus burst size, and how are these parameters tuned independently during regulation?",
+   "background": {
+    "established_knowledge": "Transcription occurs in stochastic bursts; promoters tend to set burst size while enhancers predominantly modulate burst frequency, and allele-resolved single-cell measurements can separate the two parameters.",
+    "open_questions": "A predictive sequence-to-kinetics mapping does not exist, nor is it known how signalling pathways select which kinetic parameter to change."
+   },
+   "why_it_matters": "Expression noise shapes cell fate decisions and drug response, so controlling kinetics rather than mean expression may be the biologically relevant lever.",
+   "what_would_count_as_progress": "A model that predicts burst parameters from regulatory sequence with experimental validation on unseen promoters and enhancers.",
+   "primary_discipline": "epigenetics-gene-regulation",
+   "secondary_disciplines": [
+    "systems-biology",
+    "molecular-biology"
+   ],
+   "collections": [
+    "gene-regulation-puzzles"
+   ],
+   "tags": [
+    "bursting",
+    "enhancers",
+    "kinetics",
+    "noise",
+    "transcription"
+   ],
+   "relevant_observations": [
+    "Core promoter elements correlate with burst size across many genes.",
+    "Enhancer-promoter contact frequency relates non-linearly to transcriptional output.",
+    "Noise magnitude differs systematically between gene functional classes."
+   ],
+   "known_constraints": [
+    "Burst parameters are inferred from distributions under model assumptions rather than measured directly.",
+    "Live imaging of transcription perturbs loci through reporter insertion."
+   ],
+   "initial_references": [
+    {
+     "citekey": "raj2008",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2008.09.050",
+     "title": "Nature, Nurture, or Chance: Stochastic Gene Expression and Its Consequences",
+     "container_title": "Cell",
+     "year": 2008,
+     "first_author": "Raj"
+    },
+    {
+     "citekey": "larsson2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-018-0836-1",
+     "title": "Genomic encoding of transcriptional burst kinetics",
+     "container_title": "Nature",
+     "year": 2019,
+     "first_author": "Larsson"
+    },
+    {
+     "citekey": "zuin2022",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-022-04570-y",
+     "title": "Nonlinear control of transcription through enhancer–promoter interactions",
+     "container_title": "Nature",
+     "year": 2022,
+     "first_author": "Zuin"
+    },
+    {
+     "citekey": "avsec2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41592-021-01252-x",
+     "title": "Effective gene expression prediction from sequence by integrating long-range interactions",
+     "container_title": "Nature Methods",
+     "year": 2021,
+     "first_author": "Avsec"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0029",
+   "slug": "enhancer-promoter-communication-mechanism",
+   "title": "How do enhancers communicate with promoters across genomic distance?",
+   "scientific_question": "What physical mechanism transmits enhancer activity to a promoter, and why is transcriptional output a non-linear function of contact frequency?",
+   "background": {
+    "established_knowledge": "Enhancers regulate distant promoters within topologically associating domains, and acute manipulation of contact distance shows that output depends non-linearly on proximity. Cohesin and CTCF shape contact landscapes.",
+    "open_questions": "Whether communication requires physical contact, transient proximity, condensate-like sharing of factors, or tracking along DNA, and how specificity is enforced, remains unresolved."
+   },
+   "why_it_matters": "Most disease-associated variants are regulatory, so predicting which promoter an element controls is a prerequisite for variant interpretation.",
+   "what_would_count_as_progress": "A mechanistic model that predicts, for an engineered locus, the quantitative output as a function of distance and insulation, validated by acute perturbation.",
+   "primary_discipline": "epigenetics-gene-regulation",
+   "secondary_disciplines": [
+    "molecular-biology",
+    "bioinformatics-computational-biology"
+   ],
+   "collections": [
+    "gene-regulation-puzzles"
+   ],
+   "tags": [
+    "chromatin-architecture",
+    "cohesin",
+    "ctcf",
+    "enhancer",
+    "promoter"
+   ],
+   "relevant_observations": [
+    "Depletion of cohesin eliminates most topological domains while leaving many gene expression patterns largely intact.",
+    "Contact frequency and transcription show a sharp threshold rather than linear relationship in engineered loci.",
+    "Some enhancers skip nearer promoters to act on distant ones."
+   ],
+   "known_constraints": [
+    "Chromosome conformation assays report population-averaged contacts with limited temporal resolution.",
+    "Acute degradation systems perturb many processes simultaneously."
+   ],
+   "initial_references": [
+    {
+     "citekey": "zuin2022",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-022-04570-y",
+     "title": "Nonlinear control of transcription through enhancer–promoter interactions",
+     "container_title": "Nature",
+     "year": 2022,
+     "first_author": "Zuin"
+    },
+    {
+     "citekey": "schoenfelder2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41576-019-0128-0",
+     "title": "Long-range enhancer–promoter contacts in gene expression control",
+     "container_title": "Nature Reviews Genetics",
+     "year": 2019,
+     "first_author": "Schoenfelder"
+    },
+    {
+     "citekey": "avsec2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41592-021-01252-x",
+     "title": "Effective gene expression prediction from sequence by integrating long-range interactions",
+     "container_title": "Nature Methods",
+     "year": 2021,
+     "first_author": "Avsec"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0030",
+   "slug": "histone-modifications-cause-or-consequence",
+   "title": "Are histone modifications instructive for transcription or primarily a consequence of it?",
+   "scientific_question": "For which chromatin marks is deposition causally required for the associated transcriptional state, as opposed to being deposited downstream of transcription?",
+   "background": {
+    "established_knowledge": "Specific modifications correlate strongly with promoters, enhancers and repressed domains, and writer and reader proteins are well characterised. Separation-of-function histone mutants show that some marks are dispensable for the states they label.",
+    "open_questions": "Mark-by-mark causal status, and whether marks principally stabilise rather than initiate states, remain unresolved in most organisms."
+   },
+   "why_it_matters": "Epigenetic therapies and epigenome editing assume instructive marks; if marks are mostly consequential, the strategy changes.",
+   "what_would_count_as_progress": "Systematic residue-level histone mutagenesis and targeted writer recruitment in the same system, resolving causal status for each major mark.",
+   "primary_discipline": "epigenetics-gene-regulation",
+   "secondary_disciplines": [
+    "molecular-biology",
+    "genetics-genomics"
+   ],
+   "collections": [
+    "gene-regulation-puzzles"
+   ],
+   "tags": [
+    "causality",
+    "chromatin",
+    "epigenome-editing",
+    "histone-modifications"
+   ],
+   "relevant_observations": [
+    "Histone residue mutants in model organisms uncouple some marks from their expected transcriptional outcome.",
+    "Targeted recruitment of writers can establish heritable silencing at some loci but not others.",
+    "Many writers have non-histone substrates, confounding genetic tests."
+   ],
+   "known_constraints": [
+    "Histone gene redundancy complicates residue mutagenesis in vertebrates.",
+    "Antibody-based mark mapping is subject to epitope occlusion and cross-reactivity."
+   ],
+   "initial_references": [
+    {
+     "citekey": "henikoff2011",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.tig.2011.06.006",
+     "title": "Histone modification: cause or cog?",
+     "container_title": "Trends in Genetics",
+     "year": 2011,
+     "first_author": "Henikoff"
+    },
+    {
+     "citekey": "strahl2000",
+     "id_type": "DOI",
+     "identifier": "10.1038/47412",
+     "title": "The language of covalent histone modifications",
+     "container_title": "Nature",
+     "year": 2000,
+     "first_author": "Strahl"
+    },
+    {
+     "citekey": "heard2014",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2014.02.045",
+     "title": "Transgenerational Epigenetic Inheritance: Myths and Mechanisms",
+     "container_title": "Cell",
+     "year": 2014,
+     "first_author": "Heard"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0031",
+   "slug": "transgenerational-epigenetic-inheritance-humans",
+   "title": "Does genuine transgenerational epigenetic inheritance occur in humans?",
+   "scientific_question": "Is there evidence for transmission of environmentally induced epigenetic states to human generations not exposed to the original environment, independent of genetic and cultural transmission?",
+   "background": {
+    "established_knowledge": "Germline reprogramming erases most DNA methylation between generations, with a small set of escaping regions. Robust transgenerational effects are documented in nematodes and plants, and intergenerational effects in mammals through in-utero exposure.",
+    "open_questions": "Whether any human example survives the required controls separating exposed generations from genuinely unexposed descendants remains unresolved."
+   },
+   "why_it_matters": "Claims of inherited environmental memory have large social and biomedical implications and are frequently overstated relative to evidence.",
+   "what_would_count_as_progress": "A human or mammalian example with germline-resolved molecular carriers demonstrated through at least the F3 generation with exposure-free lineages.",
+   "primary_discipline": "epigenetics-gene-regulation",
+   "secondary_disciplines": [
+    "genetics-genomics",
+    "developmental-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "germline",
+    "inheritance",
+    "methylation",
+    "transgenerational"
+   ],
+   "relevant_observations": [
+    "Imprinted loci and some repeats escape germline demethylation.",
+    "Small RNA pathways support multigenerational inheritance in Caenorhabditis elegans.",
+    "Human cohort claims typically cannot exclude social and nutritional confounding."
+   ],
+   "known_constraints": [
+    "Human generation times make controlled F3 designs infeasible without historical cohorts.",
+    "Germ cells from relevant developmental stages are inaccessible in humans."
+   ],
+   "initial_references": [
+    {
+     "citekey": "heard2014",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2014.02.045",
+     "title": "Transgenerational Epigenetic Inheritance: Myths and Mechanisms",
+     "container_title": "Cell",
+     "year": 2014,
+     "first_author": "Heard"
+    },
+    {
+     "citekey": "horsthemke2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41467-018-05445-5",
+     "title": "A critical view on transgenerational epigenetic inheritance in humans",
+     "container_title": "Nature Communications",
+     "year": 2018,
+     "first_author": "Horsthemke"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0032",
+   "slug": "missing-heritability-structure",
+   "title": "How is the missing heritability of complex traits distributed across allele frequencies and effect sizes?",
+   "scientific_question": "What combination of rare variants, structural variation, epistasis, gene-environment interaction and estimation bias accounts for the gap between family-based and variant-based heritability?",
+   "background": {
+    "established_knowledge": "Genome-wide association studies explain a growing but incomplete share of family-based heritability, and polygenic architecture is extremely diffuse, with most of the genome contributing weakly through regulatory networks.",
+    "open_questions": "The partitioning of the remaining gap among rare variation, interaction effects and inflated family-based estimates is unresolved and differs between traits."
+   },
+   "why_it_matters": "The answer determines the ceiling of polygenic prediction and whether mechanistic insight should be sought in core genes or network effects.",
+   "what_would_count_as_progress": "Trait-level accounting that quantifies each proposed contribution using whole-genome sequencing in large, diverse cohorts with adequate family structure.",
+   "primary_discipline": "genetics-genomics",
+   "secondary_disciplines": [
+    "bioinformatics-computational-biology",
+    "evolutionary-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "gwas",
+    "heritability",
+    "omnigenic",
+    "polygenicity",
+    "rare-variants"
+   ],
+   "relevant_observations": [
+    "Heritability recovered by common variants increases with sample size but plateaus below pedigree estimates for many traits.",
+    "Association signal is spread nearly uniformly across the genome for highly polygenic traits.",
+    "Assortative mating and shared environment can inflate family-based heritability."
+   ],
+   "known_constraints": [
+    "Non-European ancestries remain under-represented, limiting generalisability of architecture estimates.",
+    "Epistasis is statistically underpowered to detect at genome scale."
+   ],
+   "initial_references": [
+    {
+     "citekey": "manolio2009",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature08494",
+     "title": "Finding the missing heritability of complex diseases",
+     "container_title": "Nature",
+     "year": 2009,
+     "first_author": "Manolio"
+    },
+    {
+     "citekey": "boyle2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.05.038",
+     "title": "An Expanded View of Complex Traits: From Polygenic to Omnigenic",
+     "container_title": "Cell",
+     "year": 2017,
+     "first_author": "Boyle"
+    },
+    {
+     "citekey": "do2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/ng.2795",
+     "title": "Common variants associated with plasma triglycerides and risk for coronary artery disease",
+     "container_title": "Nature Genetics",
+     "year": 2013,
+     "first_author": "Do"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0033",
+   "slug": "variant-to-function-at-scale",
+   "title": "How can the functional consequence of every possible human coding and regulatory variant be determined?",
+   "scientific_question": "What assay design and inference framework would yield calibrated, clinically interpretable functional effects for the full space of human variants?",
+   "background": {
+    "established_knowledge": "Saturation genome editing and deep mutational scanning produce accurate functional classifications for selected genes, and such data already reclassify variants of uncertain significance.",
+    "open_questions": "Generalisation is unresolved: which cellular assay reports the disease-relevant function for each gene, how to calibrate scores across assays, and how to extend to non-coding variants at comparable rigour."
+   },
+   "why_it_matters": "Variants of uncertain significance are the dominant bottleneck in genomic interpretation and grow with sequencing volume.",
+   "what_would_count_as_progress": "A scalable assay-selection framework with cross-assay calibration standards validated against independent clinical evidence for multiple gene classes.",
+   "primary_discipline": "genetics-genomics",
+   "secondary_disciplines": [
+    "molecular-biology",
+    "bioinformatics-computational-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "calibration",
+    "deep-mutational-scanning",
+    "saturation-editing",
+    "variant-interpretation"
+   ],
+   "relevant_observations": [
+    "Functional scores for BRCA1 variants agree closely with independent clinical classifications.",
+    "Assay-dependent discordance appears for genes with multiple cellular functions.",
+    "Non-coding variant assays face cell-type specificity and weak effect sizes."
+   ],
+   "known_constraints": [
+    "Each gene requires a bespoke selectable phenotype, limiting throughput.",
+    "Cell lines may lack the tissue context in which the gene acts."
+   ],
+   "initial_references": [
+    {
+     "citekey": "findlay2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-018-0461-z",
+     "title": "Accurate classification of BRCA1 variants with saturation genome editing",
+     "container_title": "Nature",
+     "year": 2018,
+     "first_author": "Findlay"
+    },
+    {
+     "citekey": "starita2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.ajhg.2017.07.014",
+     "title": "Variant Interpretation: Functional Assays to the Rescue",
+     "container_title": "The American Journal of Human Genetics",
+     "year": 2017,
+     "first_author": "Starita"
+    },
+    {
+     "citekey": "manolio2009",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature08494",
+     "title": "Finding the missing heritability of complex diseases",
+     "container_title": "Nature",
+     "year": 2009,
+     "first_author": "Manolio"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0034",
+   "slug": "genotype-phenotype-resilience",
+   "title": "Why do some individuals carrying highly penetrant disease alleles remain unaffected?",
+   "scientific_question": "Which buffering mechanisms, genetic or environmental, allow apparently resilient individuals to escape disease despite carrying causal variants?",
+   "background": {
+    "established_knowledge": "Population-scale sequencing has identified healthy adults carrying variants expected to cause severe Mendelian disease, and incomplete penetrance is documented for many alleles. Modifier loci explain some cases.",
+    "open_questions": "The general mechanisms of resilience, their reproducibility across diseases, and whether they are tractable therapeutic routes, are unresolved."
+   },
+   "why_it_matters": "Resilience factors indicate naturally validated protective mechanisms, the most promising class of drug targets.",
+   "what_would_count_as_progress": "Identification and replication of specific resilience mechanisms for at least one highly penetrant disorder, with mechanistic validation in cells or models.",
+   "primary_discipline": "genetics-genomics",
+   "secondary_disciplines": [
+    "systems-biology",
+    "pharmacology-toxicology"
+   ],
+   "collections": [],
+   "tags": [
+    "mendelian",
+    "modifiers",
+    "penetrance",
+    "resilience"
+   ],
+   "relevant_observations": [
+    "Reported resilient individuals are often identified without full clinical phenotyping, risking false positives.",
+    "Protective loss-of-function alleles in other genes have been found for specific conditions.",
+    "Penetrance estimates from clinically ascertained families overestimate population penetrance."
+   ],
+   "known_constraints": [
+    "Recontacting and deep phenotyping of resilient individuals is limited by consent frameworks.",
+    "Resilient cases are rare, so statistical power is intrinsically low."
+   ],
+   "initial_references": [
+    {
+     "citekey": "cooper2013",
+     "id_type": "DOI",
+     "identifier": "10.1007/s00439-013-1331-2",
+     "title": "Where genotype is not predictive of phenotype: towards an understanding of the molecular basis of reduced penetrance in human inherited disease",
+     "container_title": "Human Genetics",
+     "year": 2013,
+     "first_author": "Cooper"
+    },
+    {
+     "citekey": "manolio2009",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature08494",
+     "title": "Finding the missing heritability of complex diseases",
+     "container_title": "Nature",
+     "year": 2009,
+     "first_author": "Manolio"
+    },
+    {
+     "citekey": "nelson2015",
+     "id_type": "DOI",
+     "identifier": "10.1038/ng.3314",
+     "title": "The support of human genetic evidence for approved drug indications",
+     "container_title": "Nature Genetics",
+     "year": 2015,
+     "first_author": "Nelson"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0035",
+   "slug": "protein-conformational-ensembles-prediction",
+   "title": "Can functional conformational ensembles be predicted from sequence rather than single structures?",
+   "scientific_question": "What is required to predict the populated conformational states and their relative free energies for a protein from sequence alone?",
+   "background": {
+    "established_knowledge": "Deep learning predicts single static structures with accuracy approaching experiment for many proteins, and sequence-clustering strategies can reveal alternative conformations. Protein function frequently depends on transitions between states.",
+    "open_questions": "Prediction of state populations, transition barriers and allosteric coupling remains unsolved, as does prediction for intrinsically disordered regions."
+   },
+   "why_it_matters": "Drug discovery, enzyme engineering and variant interpretation all depend on states rather than one structure.",
+   "what_would_count_as_progress": "Benchmarked prediction of relative state populations for proteins with independently measured ensembles, including disordered and allosteric systems.",
+   "primary_discipline": "structural-biology",
+   "secondary_disciplines": [
+    "biophysics",
+    "bioinformatics-computational-biology"
+   ],
+   "collections": [
+    "protein-folding-and-misfolding"
+   ],
+   "tags": [
+    "allostery",
+    "alphafold",
+    "conformational-ensemble",
+    "disorder"
+   ],
+   "relevant_observations": [
+    "Sequence-clustered inference can recover known alternative conformations for some fold-switching proteins.",
+    "Intrinsically disordered regions are abundant in eukaryotic proteomes and often functional.",
+    "Predicted structures do not report on the energetic ordering of states."
+   ],
+   "known_constraints": [
+    "Experimental ensemble data are sparse and heterogeneous in observable type.",
+    "Simulation sampling of slow transitions remains computationally prohibitive for large proteins."
+   ],
+   "initial_references": [
+    {
+     "citekey": "jumper2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-021-03819-2",
+     "title": "Highly accurate protein structure prediction with AlphaFold",
+     "container_title": "Nature",
+     "year": 2021,
+     "first_author": "Jumper"
+    },
+    {
+     "citekey": "wayment2024",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-023-06832-9",
+     "title": "Predicting multiple conformations via sequence clustering and AlphaFold2",
+     "container_title": "Nature",
+     "year": 2023,
+     "first_author": "Wayment-Steele"
+    },
+    {
+     "citekey": "henzler2007",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature06522",
+     "title": "Dynamic personalities of proteins",
+     "container_title": "Nature",
+     "year": 2007,
+     "first_author": "Henzler-Wildman"
+    },
+    {
+     "citekey": "wright2015",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrm3920",
+     "title": "Intrinsically disordered proteins in cellular signalling and regulation",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2014,
+     "first_author": "Wright"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0036",
+   "slug": "protein-folding-in-cell-versus-vitro",
+   "title": "How does the cellular environment reshape the folding landscape measured in vitro?",
+   "scientific_question": "Which features of in-cell folding, including co-translational constraints, chaperone engagement and crowding, change folding pathways relative to dilute solution?",
+   "background": {
+    "established_knowledge": "Folding is encoded in sequence and can be reconstituted in vitro, while in cells folding proceeds co-translationally with chaperone assistance and under crowding; chaperones change kinetics for a substantial fraction of the proteome.",
+    "open_questions": "The quantitative difference between in-cell and in-vitro landscapes, and which proteins strictly require assistance, remain unresolved."
+   },
+   "why_it_matters": "Misfolding diseases and protein engineering both depend on the landscape that actually operates in cells.",
+   "what_would_count_as_progress": "Direct comparison of folding kinetics and intermediates for the same proteins in cells and in vitro at matched resolution, yielding a general rule for when the landscapes diverge.",
+   "primary_discipline": "structural-biology",
+   "secondary_disciplines": [
+    "cell-biology",
+    "biochemistry"
+   ],
+   "collections": [
+    "protein-folding-and-misfolding"
+   ],
+   "tags": [
+    "chaperones",
+    "cotranslational",
+    "crowding",
+    "folding",
+    "proteostasis"
+   ],
+   "relevant_observations": [
+    "Translation rate modulation changes the folding outcome of some multidomain proteins.",
+    "Chaperonin substrates are enriched in specific fold classes.",
+    "Crowding agents alter stability in a manner dependent on the agent used."
+   ],
+   "known_constraints": [
+    "In-cell structural measurements have limited resolution and require labelling.",
+    "Dilute-solution refolding often fails for proteins that fold well in cells, limiting comparison."
+   ],
+   "initial_references": [
+    {
+     "citekey": "balchin2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aac4354",
+     "title": "In vivo aspects of protein folding and quality control",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Balchin"
+    },
+    {
+     "citekey": "dill2012",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1219021",
+     "title": "The Protein-Folding Problem, 50 Years On",
+     "container_title": "Science",
+     "year": 2012,
+     "first_author": "Dill"
+    },
+    {
+     "citekey": "hipp2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41580-019-0101-y",
+     "title": "The proteostasis network and its decline in ageing",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2019,
+     "first_author": "Hipp"
+    },
+    {
+     "citekey": "labbadia2015",
+     "id_type": "DOI",
+     "identifier": "10.1146/annurev-biochem-060614-033955",
+     "title": "The Biology of Proteostasis in Aging and Disease",
+     "container_title": "Annual Review of Biochemistry",
+     "year": 2015,
+     "first_author": "Labbadia"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0037",
+   "slug": "amyloid-polymorph-determinants",
+   "title": "What determines which amyloid polymorph forms in a given tissue and disease?",
+   "scientific_question": "Which cellular and sequence factors select among the distinct fibril structures observed for the same protein in different diseases?",
+   "background": {
+    "established_knowledge": "Cryo-electron microscopy shows that proteins such as tau form disease-specific fibril folds reproducible across patients with the same condition, and that amyloid structures can template their own propagation.",
+    "open_questions": "The determinants of polymorph selection in vivo, including cofactors, post-translational modifications and cellular compartment, are unresolved."
+   },
+   "why_it_matters": "Polymorph identity correlates with clinical entity and may dictate both diagnostic specificity and the design of conformation-selective ligands.",
+   "what_would_count_as_progress": "Reproducible in vitro generation of disease-specific polymorphs from defined components, with identification of the selecting factor.",
+   "primary_discipline": "structural-biology",
+   "secondary_disciplines": [
+    "neurodegeneration",
+    "biochemistry"
+   ],
+   "collections": [
+    "protein-folding-and-misfolding",
+    "neurodegeneration-mechanisms"
+   ],
+   "tags": [
+    "amyloid",
+    "cryo-em",
+    "polymorphs",
+    "tau",
+    "templating"
+   ],
+   "relevant_observations": [
+    "Fibrils extracted from patients differ structurally from those assembled in vitro from the same protein.",
+    "Distinct tauopathies show distinct but internally consistent fibril folds.",
+    "Seeded propagation preserves polymorph identity across passages."
+   ],
+   "known_constraints": [
+    "Extraction protocols may select subsets of fibril species present in tissue.",
+    "Low-abundance cofactors in fibril cores are difficult to identify."
+   ],
+   "initial_references": [
+    {
+     "citekey": "fitzpatrick2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature23002",
+     "title": "Cryo-EM structures of tau filaments from Alzheimer’s disease",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Fitzpatrick"
+    },
+    {
+     "citekey": "eisenberg2012",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2012.02.022",
+     "title": "The Amyloid State of Proteins in Human Diseases",
+     "container_title": "Cell",
+     "year": 2012,
+     "first_author": "Eisenberg"
+    },
+    {
+     "citekey": "jucker2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature12481",
+     "title": "Self-propagation of pathogenic protein aggregates in neurodegenerative diseases",
+     "container_title": "Nature",
+     "year": 2013,
+     "first_author": "Jucker"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0038",
+   "slug": "proteostasis-collapse-with-age",
+   "title": "Why does the proteostasis network decline with age and can decline be decoupled from development?",
+   "scientific_question": "What causes the early-adulthood switch that reduces stress-response capacity, and is it an adaptive developmental programme or accumulated damage?",
+   "background": {
+    "established_knowledge": "Stress-response inducibility declines sharply in early adulthood in model organisms, controlled in part by germline and signalling cues rather than by gradual damage, and proteostasis capacity relates to aggregation disease onset.",
+    "open_questions": "Whether the switch is a programmed trade-off and whether it can be reversed in adults without developmental cost is unresolved."
+   },
+   "why_it_matters": "Age is the dominant risk factor for protein aggregation diseases, and a reversible switch would be a high-leverage intervention point.",
+   "what_would_count_as_progress": "Adult-restricted restoration of stress-response inducibility in a mammal with measured consequences for aggregation and healthspan.",
+   "primary_discipline": "aging-biology",
+   "secondary_disciplines": [
+    "protein-folding",
+    "cell-biology"
+   ],
+   "collections": [
+    "aging-hallmarks",
+    "protein-folding-and-misfolding"
+   ],
+   "tags": [
+    "ageing",
+    "aggregation",
+    "heat-shock-response",
+    "proteostasis"
+   ],
+   "relevant_observations": [
+    "Heat-shock response inducibility falls at reproductive onset in nematodes.",
+    "Chaperone expression declines in aged human brain tissue.",
+    "Proteasome and autophagy capacity change in opposite directions in some tissues."
+   ],
+   "known_constraints": [
+    "Model organism lifespans compress developmental and ageing effects, complicating separation.",
+    "Global chaperone induction has growth and tumour-promoting liabilities."
+   ],
+   "initial_references": [
+    {
+     "citekey": "labbadia2015",
+     "id_type": "DOI",
+     "identifier": "10.1146/annurev-biochem-060614-033955",
+     "title": "The Biology of Proteostasis in Aging and Disease",
+     "container_title": "Annual Review of Biochemistry",
+     "year": 2015,
+     "first_author": "Labbadia"
+    },
+    {
+     "citekey": "hipp2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41580-019-0101-y",
+     "title": "The proteostasis network and its decline in ageing",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2019,
+     "first_author": "Hipp"
+    },
+    {
+     "citekey": "lopezotin2023",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2022.11.001",
+     "title": "Hallmarks of aging: An expanding universe",
+     "container_title": "Cell",
+     "year": 2023,
+     "first_author": "López-Otín"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0039",
+   "slug": "enzyme-catalysis-rate-enhancement-origin",
+   "title": "What is the correct physical decomposition of enzymatic rate enhancement?",
+   "scientific_question": "How much of enzymatic catalysis is attributable to electrostatic preorganisation, dynamics, substrate strain and entropic effects, and how should contributions be measured without model circularity?",
+   "background": {
+    "established_knowledge": "Electrostatic preorganisation of the active site explains a large portion of rate enhancement in well-studied enzymes, and transition-state stabilisation is the central principle. Protein dynamics occur on catalytically relevant timescales.",
+    "open_questions": "Whether dynamical coupling contributes to barrier crossing beyond thermally averaged electrostatics remains contested, and quantitative decomposition is model dependent."
+   },
+   "why_it_matters": "Rational enzyme design still underperforms natural catalysts by orders of magnitude, which suggests a missing or misweighted principle.",
+   "what_would_count_as_progress": "A decomposition validated by designed enzymes whose predicted and measured rate enhancements agree across a series of systematic perturbations.",
+   "primary_discipline": "biochemistry",
+   "secondary_disciplines": [
+    "biophysics",
+    "structural-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "dynamics",
+    "electrostatics",
+    "enzyme-catalysis",
+    "transition-state"
+   ],
+   "relevant_observations": [
+    "Designed enzymes typically achieve rate enhancements far below natural ones even with correct active-site geometry.",
+    "Directed evolution of designed catalysts improves rates while altering dynamics.",
+    "Isotope effect experiments have been interpreted in support of and against dynamical contributions."
+   ],
+   "known_constraints": [
+    "Quantum mechanical and molecular mechanical partitioning choices affect computed contributions.",
+    "Measured dynamics do not directly report on barrier crossing probability."
+   ],
+   "initial_references": [
+    {
+     "citekey": "warshel2006",
+     "id_type": "DOI",
+     "identifier": "10.1021/cr0503106",
+     "title": "Electrostatic Basis for Enzyme Catalysis",
+     "container_title": "Chemical Reviews",
+     "year": 2006,
+     "first_author": "Warshel"
+    },
+    {
+     "citekey": "henzler2007",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature06522",
+     "title": "Dynamic personalities of proteins",
+     "container_title": "Nature",
+     "year": 2007,
+     "first_author": "Henzler-Wildman"
+    },
+    {
+     "citekey": "khersonsky2010",
+     "id_type": "DOI",
+     "identifier": "10.1146/annurev-biochem-030409-143718",
+     "title": "Enzyme Promiscuity: A Mechanistic and Evolutionary Perspective",
+     "container_title": "Annual Review of Biochemistry",
+     "year": 2010,
+     "first_author": "Tawfik"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0040",
+   "slug": "metabolite-damage-repair-scope",
+   "title": "How large is the metabolite damage and repair layer of metabolism?",
+   "scientific_question": "What fraction of enzymes function to pre-empt or repair chemical and enzymatic damage to metabolites, and how much flux does this layer carry?",
+   "background": {
+    "established_knowledge": "Metabolites suffer spontaneous and enzymatic side reactions, and a growing set of enzymes is dedicated to repairing or pre-empting such damage; promiscuous activities are widespread across enzyme families.",
+    "open_questions": "The size of this layer, its contribution to the many enzymes of unknown function, and its quantitative importance to cellular fitness remain unresolved."
+   },
+   "why_it_matters": "Unannotated enzymes are a large blind spot in metabolic models and in interpreting metabolic disease.",
+   "what_would_count_as_progress": "Systematic assignment of candidate damage-repair functions across a model organism's unannotated enzymes with flux-level validation.",
+   "primary_discipline": "biochemistry",
+   "secondary_disciplines": [
+    "metabolic-biology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "annotation",
+    "enzyme-function",
+    "metabolite-damage",
+    "promiscuity"
+   ],
+   "relevant_observations": [
+    "A substantial share of bacterial genes lack experimentally supported function despite mutant phenotypes.",
+    "Enzyme promiscuity generates side products at measurable rates in vivo.",
+    "Several inborn errors of metabolism involve repair-type enzymes."
+   ],
+   "known_constraints": [
+    "Damage products are low abundance and chemically unstable, complicating detection.",
+    "Fitness phenotypes appear only under specific stress conditions."
+   ],
+   "initial_references": [
+    {
+     "citekey": "linster2013",
+     "id_type": "DOI",
+     "identifier": "10.1038/nchembio.1141",
+     "title": "Metabolite damage and its repair or pre-emption",
+     "container_title": "Nature Chemical Biology",
+     "year": 2013,
+     "first_author": "Linster"
+    },
+    {
+     "citekey": "khersonsky2010",
+     "id_type": "DOI",
+     "identifier": "10.1146/annurev-biochem-030409-143718",
+     "title": "Enzyme Promiscuity: A Mechanistic and Evolutionary Perspective",
+     "container_title": "Annual Review of Biochemistry",
+     "year": 2010,
+     "first_author": "Tawfik"
+    },
+    {
+     "citekey": "price2018",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-018-0124-0",
+     "title": "Mutant phenotypes for thousands of bacterial genes of unknown function",
+     "container_title": "Nature",
+     "year": 2018,
+     "first_author": "Price"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0041",
+   "slug": "cell-size-control-mechanism",
+   "title": "What molecular mechanism sets cell size in different cell types?",
+   "scientific_question": "How do cells measure size and couple it to division, and is a shared mechanism present across eukaryotic cell types?",
+   "background": {
+    "established_knowledge": "Budding yeast dilute a cell-cycle inhibitor as they grow, providing a concrete size-sensing mechanism, and mammalian cells show size homeostasis through adder-like behaviour. Size influences biosynthetic capacity and metabolic scaling.",
+    "open_questions": "Whether dilution-based sensing generalises, how size setpoints are specified per cell type, and how size control interacts with growth rate remain open."
+   },
+   "why_it_matters": "Size control links growth, metabolism and proliferation and is disrupted in cancer and ageing.",
+   "what_would_count_as_progress": "A mechanism that predicts the size distribution of at least two distinct mammalian cell types under perturbed growth, validated by targeted perturbation of the proposed sensor.",
+   "primary_discipline": "cell-biology",
+   "secondary_disciplines": [
+    "systems-biology",
+    "biophysics"
+   ],
+   "collections": [],
+   "tags": [
+    "cell-cycle",
+    "cell-size",
+    "growth",
+    "homeostasis"
+   ],
+   "relevant_observations": [
+    "Whi5 dilution couples growth to Start in budding yeast.",
+    "Mammalian cells show reduced growth efficiency beyond a size threshold.",
+    "Adder behaviour is observed widely without implying a common molecular mechanism."
+   ],
+   "known_constraints": [
+    "Size measurement in tissues is confounded by shape and crowding.",
+    "Growth-rate perturbations also alter nutrient signalling pathways."
+   ],
+   "initial_references": [
+    {
+     "citekey": "schmoller2015",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature14908",
+     "title": "Dilution of the cell cycle inhibitor Whi5 controls budding-yeast cell size",
+     "container_title": "Nature",
+     "year": 2015,
+     "first_author": "Schmoller"
+    },
+    {
+     "citekey": "amodeo2016",
+     "id_type": "DOI",
+     "identifier": "10.1101/cshperspect.a019083",
+     "title": "Cell-Size Control",
+     "container_title": "Cold Spring Harbor Perspectives in Biology",
+     "year": 2015,
+     "first_author": "Amodeo"
+    },
+    {
+     "citekey": "marshall2011",
+     "id_type": "DOI",
+     "identifier": "10.1186/1741-7007-9-57",
+     "title": "Origins of cellular geometry",
+     "container_title": "BMC Biology",
+     "year": 2011,
+     "first_author": "Marshall"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0042",
+   "slug": "organelle-size-and-number-control",
+   "title": "How do cells set organelle size, number and position?",
+   "scientific_question": "Which quantitative mechanisms scale organelle dimensions and copy number to cell size and functional demand?",
+   "background": {
+    "established_knowledge": "Several organelles scale with cell size and some, such as flagella, use measurable length-control systems. Mitochondrial morphology is set by balanced fission and fusion.",
+    "open_questions": "General principles connecting molecular components to organelle geometry, and how multiple organelles partition limiting precursors, are unresolved."
+   },
+   "why_it_matters": "Organelle geometry determines metabolic and signalling capacity and is altered in neurodegeneration and metabolic disease.",
+   "what_would_count_as_progress": "A predictive model for at least one organelle that quantitatively reproduces size and number across perturbations of cell size and precursor availability.",
+   "primary_discipline": "cell-biology",
+   "secondary_disciplines": [
+    "biophysics",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "geometry",
+    "mitochondria",
+    "organelle-size",
+    "scaling"
+   ],
+   "relevant_observations": [
+    "Flagellar length control involves intraflagellar transport balancing assembly and disassembly.",
+    "Mitochondrial network topology changes with metabolic state.",
+    "Nuclear size scales with cell size across many species."
+   ],
+   "known_constraints": [
+    "Live measurement of precursor pools is largely unavailable.",
+    "Electron microscopy snapshots are static and cannot report dynamics."
+   ],
+   "initial_references": [
+    {
+     "citekey": "marshall2011",
+     "id_type": "DOI",
+     "identifier": "10.1186/1741-7007-9-57",
+     "title": "Origins of cellular geometry",
+     "container_title": "BMC Biology",
+     "year": 2011,
+     "first_author": "Marshall"
+    },
+    {
+     "citekey": "friedman2014",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature12985",
+     "title": "Mitochondrial form and function",
+     "container_title": "Nature",
+     "year": 2014,
+     "first_author": "Friedman"
+    },
+    {
+     "citekey": "giacomello2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41580-020-0210-7",
+     "title": "The cell biology of mitochondrial membrane dynamics",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2020,
+     "first_author": "Giacomello"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  },
+  {
+   "id": "LTSB-0043",
+   "slug": "mitochondrial-dynamics-function-coupling",
+   "title": "How do mitochondrial fission and fusion dynamics map onto cellular function?",
+   "scientific_question": "Which functional outcomes require changes in mitochondrial network topology rather than changes in mitochondrial content or activity?",
+   "background": {
+    "established_knowledge": "Fission and fusion machineries are identified and their loss causes disease; network topology correlates with metabolic state, quality control and calcium handling, and contacts with other organelles are functionally important.",
+    "open_questions": "Whether topology changes are causal for the associated functions, and how contact-site composition encodes specificity, remain unresolved."
+   },
+   "why_it_matters": "Mitochondrial dynamics are therapeutic targets in neurodegeneration and metabolic disease but the mapping from shape to function is unclear.",
+   "what_would_count_as_progress": "Separation-of-function tools that alter topology without altering content or respiratory capacity, with functional consequences measured.",
+   "primary_discipline": "cell-biology",
+   "secondary_disciplines": [
+    "metabolic-biology",
+    "molecular-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "contact-sites",
+    "fission",
+    "fusion",
+    "mitochondria",
+    "quality-control"
+   ],
+   "relevant_observations": [
+    "Fragmentation accompanies but does not always precede mitophagy.",
+    "Endoplasmic reticulum contacts mark fission sites.",
+    "Dynamics-deficient cells can maintain respiration under some conditions."
+   ],
+   "known_constraints": [
+    "Manipulating dynamics proteins affects other membranes and processes.",
+    "Topology quantification depends on imaging resolution and segmentation choices."
+   ],
+   "initial_references": [
+    {
+     "citekey": "friedman2014",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature12985",
+     "title": "Mitochondrial form and function",
+     "container_title": "Nature",
+     "year": 2014,
+     "first_author": "Friedman"
+    },
+    {
+     "citekey": "giacomello2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41580-020-0210-7",
+     "title": "The cell biology of mitochondrial membrane dynamics",
+     "container_title": "Nature Reviews Molecular Cell Biology",
+     "year": 2020,
+     "first_author": "Giacomello"
+    },
+    {
+     "citekey": "lopezotin2023",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2022.11.001",
+     "title": "Hallmarks of aging: An expanding universe",
+     "container_title": "Cell",
+     "year": 2023,
+     "first_author": "López-Otín"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "02-molecular-cell-genome"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1164 @@
+{
+ "format_version": 1,
+ "shard": "06-cancer-ageing-metabolism-physiology",
+ "problem_count": 16,
+ "problems": [
+  {
+   "id": "LTSB-0093",
+   "slug": "somatic-mutation-normal-tissue-cancer-gap",
+   "title": "Why do heavily mutated normal tissues rarely progress to cancer?",
+   "scientific_question": "Which constraints prevent clones carrying canonical driver mutations in normal epithelium from progressing, and what releases those constraints?",
+   "background": {
+    "established_knowledge": "Normal skin and oesophagus accumulate large clones bearing classical driver mutations with age, often at higher driver frequency than in the corresponding tumours, yet cancer incidence remains comparatively low.",
+    "open_questions": "Whether progression requires additional genomic events, microenvironmental change, or loss of competitive constraint among clones is unresolved."
+   },
+   "why_it_matters": "The mutation-centred model of cancer cannot by itself explain incidence, and the answer determines the value of mutation-based early detection.",
+   "what_would_count_as_progress": "Identification of necessary non-mutational steps for progression in a human-relevant model, with markers that distinguish progressing from static clones.",
+   "primary_discipline": "cancer-biology",
+   "secondary_disciplines": [
+    "genetics-genomics",
+    "aging-biology"
+   ],
+   "collections": [
+    "cancer-evolution-and-metastasis"
+   ],
+   "tags": [
+    "clonal-expansion",
+    "early-detection",
+    "progression",
+    "somatic-mutation"
+   ],
+   "relevant_observations": [
+    "NOTCH1 mutant clones can dominate normal oesophageal epithelium while being depleted in tumours.",
+    "Clone size distributions in normal tissue follow neutral-to-weakly-selected dynamics.",
+    "Field changes precede cancers in several epithelia."
+   ],
+   "known_constraints": [
+    "Normal tissue sampling is limited to accessible epithelia.",
+    "Clone progression cannot be observed longitudinally in humans."
+   ],
+   "initial_references": [
+    {
+     "citekey": "martincorena2015",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaa6806",
+     "title": "High burden and pervasive positive selection of somatic mutations in normal human skin",
+     "container_title": "Science",
+     "year": 2015,
+     "first_author": "Martincorena"
+    },
+    {
+     "citekey": "martincorena2018",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aau3879",
+     "title": "Somatic mutant clones colonize the human esophagus with age",
+     "container_title": "Science",
+     "year": 2018,
+     "first_author": "Martincorena"
+    },
+    {
+     "citekey": "sosa2014",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrc3793",
+     "title": "Mechanisms of disseminated cancer cell dormancy: an awakening field",
+     "container_title": "Nature Reviews Cancer",
+     "year": 2014,
+     "first_author": "Sosa"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0094",
+   "slug": "cancer-dormancy-awakening-trigger",
+   "title": "What awakens dormant disseminated cancer cells after years of latency?",
+   "scientific_question": "Which systemic and niche-level signals convert dormant disseminated tumour cells into proliferating metastases after long intervals?",
+   "background": {
+    "established_knowledge": "Disseminated cells can persist in a non-proliferative state for years, with dormancy enforced by niche signalling, immune surveillance and stress-pathway states; relapse can occur decades after primary treatment.",
+    "open_questions": "The sufficient triggers of awakening in humans, and whether dormancy can be deliberately maintained indefinitely, remain unresolved."
+   },
+   "why_it_matters": "Late relapse accounts for a large share of cancer mortality and is not addressed by therapies targeting proliferating cells.",
+   "what_would_count_as_progress": "Identification of an awakening trigger whose blockade durably prevents outgrowth in a spontaneous metastasis model, with human biomarker correlates.",
+   "primary_discipline": "cancer-biology",
+   "secondary_disciplines": [
+    "immunology",
+    "cell-biology"
+   ],
+   "collections": [
+    "cancer-evolution-and-metastasis"
+   ],
+   "tags": [
+    "dormancy",
+    "metastasis",
+    "niche",
+    "relapse"
+   ],
+   "relevant_observations": [
+    "Inflammation and wound healing can trigger outgrowth of dormant cells in models.",
+    "Dormant cells show distinct stress-response and quiescence programmes.",
+    "Immune depletion precipitates outgrowth in some systems."
+   ],
+   "known_constraints": [
+    "Dormant cells are rare and difficult to isolate from human tissue.",
+    "Mouse metastasis models compress latency to weeks."
+   ],
+   "initial_references": [
+    {
+     "citekey": "sosa2014",
+     "id_type": "DOI",
+     "identifier": "10.1038/nrc3793",
+     "title": "Mechanisms of disseminated cancer cell dormancy: an awakening field",
+     "container_title": "Nature Reviews Cancer",
+     "year": 2014,
+     "first_author": "Sosa"
+    },
+    {
+     "citekey": "massague2016",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature17038",
+     "title": "Metastatic colonization by circulating tumour cells",
+     "container_title": "Nature",
+     "year": 2016,
+     "first_author": "Massagué"
+    },
+    {
+     "citekey": "chen2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature21349",
+     "title": "Elements of cancer immunity and the cancer–immune set point",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Chen"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0095",
+   "slug": "non-genetic-drug-tolerance-origin",
+   "title": "How do non-genetic drug-tolerant cancer cell states arise and persist?",
+   "scientific_question": "What generates reversible drug-tolerant persister states in tumours, and can their emergence be prevented rather than treated?",
+   "background": {
+    "established_knowledge": "Subpopulations enter chromatin-mediated, reversible drug-tolerant states that survive targeted therapy and later regain sensitivity, with rare transcriptional states priming resistance before treatment.",
+    "open_questions": "Whether tolerance arises from pre-existing rare states, drug-induced reprogramming, or both in measurable proportions, and what maintains the state, remain unresolved."
+   },
+   "why_it_matters": "Non-genetic tolerance provides the reservoir from which genetic resistance later evolves, so preventing it could change outcomes.",
+   "what_would_count_as_progress": "Quantitative decomposition of pre-existing versus induced contributions in human tumours, plus an intervention that blocks state entry.",
+   "primary_discipline": "cancer-biology",
+   "secondary_disciplines": [
+    "epigenetics-gene-regulation",
+    "systems-biology"
+   ],
+   "collections": [
+    "cancer-evolution-and-metastasis"
+   ],
+   "tags": [
+    "chromatin",
+    "drug-tolerance",
+    "persisters",
+    "plasticity"
+   ],
+   "relevant_observations": [
+    "Drug-tolerant persisters depend on specific chromatin regulators for survival.",
+    "Rare primed transcriptional states exist in untreated populations.",
+    "Tolerance is reversible after drug withdrawal."
+   ],
+   "known_constraints": [
+    "Lineage tracing with state readout at single-cell resolution is technically demanding.",
+    "Cell line models underrepresent microenvironmental contributions."
+   ],
+   "initial_references": [
+    {
+     "citekey": "sharma2010",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2010.02.027",
+     "title": "A Chromatin-Mediated Reversible Drug-Tolerant State in Cancer Cell Subpopulations",
+     "container_title": "Cell",
+     "year": 2010,
+     "first_author": "Sharma"
+    },
+    {
+     "citekey": "shaffer2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature22794",
+     "title": "Rare cell variability and drug-induced reprogramming as a mode of cancer drug resistance",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Shaffer"
+    },
+    {
+     "citekey": "sharma2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.01.017",
+     "title": "Primary, Adaptive, and Acquired Resistance to Cancer Immunotherapy",
+     "container_title": "Cell",
+     "year": 2017,
+     "first_author": "Sharma"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0096",
+   "slug": "cancer-associated-fibroblast-heterogeneity",
+   "title": "Which cancer-associated fibroblast subsets are tumour promoting and which restraining?",
+   "scientific_question": "How should fibroblast subsets in tumours be defined functionally, and which should be targeted or preserved?",
+   "background": {
+    "established_knowledge": "Cancer-associated fibroblasts comprise multiple subsets with distinct markers and functions, and broad depletion of stromal fibroblasts has accelerated tumour progression in pancreatic models, indicating restraining roles.",
+    "open_questions": "A consensus functional classification and subset-specific targeting strategies are lacking."
+   },
+   "why_it_matters": "Stromal targeting failed when applied indiscriminately, and subset resolution is required to make it viable.",
+   "what_would_count_as_progress": "Subset-specific genetic manipulation in autochthonous models demonstrating opposite effects, with conserved human subset markers.",
+   "primary_discipline": "tumor-microenvironment",
+   "secondary_disciplines": [
+    "cancer-biology",
+    "cell-biology"
+   ],
+   "collections": [
+    "cancer-evolution-and-metastasis"
+   ],
+   "tags": [
+    "fibroblasts",
+    "heterogeneity",
+    "stroma",
+    "targeting"
+   ],
+   "relevant_observations": [
+    "Myofibroblastic and inflammatory fibroblast subsets occupy distinct spatial niches.",
+    "Depletion of alpha-smooth-muscle-actin positive fibroblasts worsened outcomes in a pancreatic cancer model.",
+    "Fibroblast nomenclature differs across studies and tumour types."
+   ],
+   "known_constraints": [
+    "Fibroblast markers overlap with pericytes and mesenchymal tumour cells.",
+    "Spatial context is lost in dissociation-based profiling."
+   ],
+   "initial_references": [
+    {
+     "citekey": "sahai2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41568-019-0238-1",
+     "title": "A framework for advancing our understanding of cancer-associated fibroblasts",
+     "container_title": "Nature Reviews Cancer",
+     "year": 2020,
+     "first_author": "Sahai"
+    },
+    {
+     "citekey": "biffi2021",
+     "id_type": "DOI",
+     "identifier": "10.1152/physrev.00048.2019",
+     "title": "Diversity and Biology of Cancer-Associated Fibroblasts",
+     "container_title": "Physiological Reviews",
+     "year": 2021,
+     "first_author": "Biffi"
+    },
+    {
+     "citekey": "sharma2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.01.017",
+     "title": "Primary, Adaptive, and Acquired Resistance to Cancer Immunotherapy",
+     "container_title": "Cell",
+     "year": 2017,
+     "first_author": "Sharma"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0097",
+   "slug": "immune-set-point-determinants",
+   "title": "What determines the cancer-immune set point in an individual tumour?",
+   "scientific_question": "Which tumour-intrinsic and host factors set the threshold for productive anti-tumour immunity and predict checkpoint blockade response?",
+   "background": {
+    "established_knowledge": "Response to checkpoint blockade correlates with mutational burden, pre-existing T cell infiltration and antigen presentation integrity, yet predictive accuracy remains modest across cancer types.",
+    "open_questions": "The integration rule combining tumour, immune and host factors, including microbiome and metabolism, into a predictive set point is unknown."
+   },
+   "why_it_matters": "A large fraction of treated patients derive no benefit while bearing toxicity, so prediction has direct clinical value.",
+   "what_would_count_as_progress": "A prospectively validated, mechanistically grounded predictor that outperforms mutational burden across at least three tumour types.",
+   "primary_discipline": "cancer-biology",
+   "secondary_disciplines": [
+    "immunology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "antigen-presentation",
+    "biomarkers",
+    "immunotherapy",
+    "set-point"
+   ],
+   "relevant_observations": [
+    "Loss of antigen presentation machinery is a recurrent resistance mechanism.",
+    "T cell exhaustion state composition correlates with response.",
+    "Microbiome composition has been associated with response in several cohorts."
+   ],
+   "known_constraints": [
+    "Biopsy sampling captures limited spatial heterogeneity.",
+    "Trial populations differ in prior therapy, confounding biomarker discovery."
+   ],
+   "initial_references": [
+    {
+     "citekey": "chen2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature21349",
+     "title": "Elements of cancer immunity and the cancer–immune set point",
+     "container_title": "Nature",
+     "year": 2017,
+     "first_author": "Chen"
+    },
+    {
+     "citekey": "sharma2017",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2017.01.017",
+     "title": "Primary, Adaptive, and Acquired Resistance to Cancer Immunotherapy",
+     "container_title": "Cell",
+     "year": 2017,
+     "first_author": "Sharma"
+    },
+    {
+     "citekey": "pauken2016",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.aaf2807",
+     "title": "Epigenetic stability of exhausted T cells limits durability of reinvigoration by PD-1 blockade",
+     "container_title": "Science",
+     "year": 2016,
+     "first_author": "Pauken"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0098",
+   "slug": "causal-structure-of-ageing-hallmarks",
+   "title": "What is the causal structure linking the hallmarks of ageing?",
+   "scientific_question": "Which ageing hallmarks are upstream causes, which are consequences, and which interventions act on the causal root?",
+   "background": {
+    "established_knowledge": "A set of interrelated hallmarks is widely used to organise ageing biology, several of which can be manipulated to extend lifespan in models. Geroscience proposes that targeting ageing addresses multiple diseases simultaneously.",
+    "open_questions": "The causal graph connecting hallmarks, and whether a small root set exists, remain unresolved, so intervention choice is largely empirical."
+   },
+   "why_it_matters": "Intervention strategy depends entirely on whether hallmarks are parallel symptoms or a hierarchy.",
+   "what_would_count_as_progress": "Experimentally derived causal ordering for at least three hallmarks in a mammal, using interventions that isolate single hallmarks.",
+   "primary_discipline": "aging-biology",
+   "secondary_disciplines": [
+    "systems-biology",
+    "cell-biology"
+   ],
+   "collections": [
+    "aging-hallmarks"
+   ],
+   "tags": [
+    "causality",
+    "geroscience",
+    "hallmarks",
+    "lifespan"
+   ],
+   "relevant_observations": [
+    "Interventions targeting different hallmarks extend lifespan to similar extents in mice, suggesting convergence.",
+    "Some hallmarks appear late and may be consequences of earlier changes.",
+    "Hallmark manipulations often affect several hallmarks simultaneously."
+   ],
+   "known_constraints": [
+    "Mouse lifespan studies are long and expensive, limiting factorial designs.",
+    "Hallmark measurements are tissue specific and not directly comparable."
+   ],
+   "initial_references": [
+    {
+     "citekey": "lopezotin2023",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2022.11.001",
+     "title": "Hallmarks of aging: An expanding universe",
+     "container_title": "Cell",
+     "year": 2023,
+     "first_author": "López-Otín"
+    },
+    {
+     "citekey": "kennedy2014",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2014.10.039",
+     "title": "Geroscience: Linking Aging to Chronic Disease",
+     "container_title": "Cell",
+     "year": 2014,
+     "first_author": "Kennedy"
+    },
+    {
+     "citekey": "horvath2013",
+     "id_type": "DOI",
+     "identifier": "10.1186/gb-2013-14-10-r115",
+     "title": "DNA methylation age of human tissues and cell types",
+     "container_title": "Genome Biology",
+     "year": 2013,
+     "first_author": "Horvath"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0099",
+   "slug": "epigenetic-clock-causality",
+   "title": "Do epigenetic clocks measure a causal ageing process?",
+   "scientific_question": "Is DNA methylation age a causal driver, a faithful recorder, or a partially confounded correlate of biological ageing?",
+   "background": {
+    "established_knowledge": "Methylation-based predictors estimate chronological and mortality-linked biological age accurately across tissues, and second-generation clocks predict morbidity. Reprogramming reverses clock readings.",
+    "open_questions": "Whether clock sites are mechanistically involved in ageing or report on cell-composition and replication history remains unresolved."
+   },
+   "why_it_matters": "Clocks are increasingly used as surrogate endpoints in longevity trials, which requires causal validity or at least validated surrogacy.",
+   "what_would_count_as_progress": "Interventions that dissociate clock movement from functional ageing, or targeted editing of clock sites with functional consequences.",
+   "primary_discipline": "aging-biology",
+   "secondary_disciplines": [
+    "epigenetics-gene-regulation",
+    "bioinformatics-computational-biology"
+   ],
+   "collections": [
+    "aging-hallmarks"
+   ],
+   "tags": [
+    "causality",
+    "epigenetic-clock",
+    "methylation",
+    "surrogate-endpoints"
+   ],
+   "relevant_observations": [
+    "Clock acceleration associates with mortality independently of chronological age.",
+    "Cell composition changes explain part of the clock signal in blood.",
+    "Reprogramming resets clock values before identity loss in vitro."
+   ],
+   "known_constraints": [
+    "Clock sites are selected by prediction performance rather than mechanism.",
+    "Tissue-specific clocks are not interchangeable."
+   ],
+   "initial_references": [
+    {
+     "citekey": "horvath2013",
+     "id_type": "DOI",
+     "identifier": "10.1186/gb-2013-14-10-r115",
+     "title": "DNA methylation age of human tissues and cell types",
+     "container_title": "Genome Biology",
+     "year": 2013,
+     "first_author": "Horvath"
+    },
+    {
+     "citekey": "lu2020",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-020-2975-4",
+     "title": "Reprogramming to recover youthful epigenetic information and restore vision",
+     "container_title": "Nature",
+     "year": 2020,
+     "first_author": "Lu"
+    },
+    {
+     "citekey": "lopezotin2023",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2022.11.001",
+     "title": "Hallmarks of aging: An expanding universe",
+     "container_title": "Cell",
+     "year": 2023,
+     "first_author": "López-Otín"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0100",
+   "slug": "caloric-restriction-translation",
+   "title": "Does caloric restriction extend healthy lifespan in long-lived primates and through which mechanism?",
+   "scientific_question": "Which components of dietary restriction, including total energy, protein composition and timing, drive benefits, and do they translate beyond short-lived models?",
+   "background": {
+    "established_knowledge": "Caloric restriction extends lifespan robustly in several short-lived species; long-term primate studies show health benefits with inconsistent survival effects depending on diet composition and control feeding, and nutrient-sensing pathways mediate many effects.",
+    "open_questions": "Whether energy restriction per se, macronutrient composition or feeding timing is the active variable in primates remains unresolved."
+   },
+   "why_it_matters": "The answer determines whether dietary or pharmacological mimetics should target energy balance, specific nutrients or circadian timing.",
+   "what_would_count_as_progress": "Primate or large-cohort human studies that separate energy, macronutrient and timing components with health and ageing endpoints.",
+   "primary_discipline": "metabolic-biology",
+   "secondary_disciplines": [
+    "aging-biology",
+    "physiology"
+   ],
+   "collections": [
+    "aging-hallmarks"
+   ],
+   "tags": [
+    "caloric-restriction",
+    "fasting",
+    "nutrient-sensing",
+    "primates"
+   ],
+   "relevant_observations": [
+    "Two major rhesus monkey studies differed in survival outcomes, attributed partly to control diets.",
+    "Protein and specific amino acid restriction reproduce some benefits without energy restriction.",
+    "Time-restricted feeding shows benefits independent of total intake in rodents."
+   ],
+   "known_constraints": [
+    "Adherence in human trials is low and self-reported intake unreliable.",
+    "Primate studies require decades and small sample sizes."
+   ],
+   "initial_references": [
+    {
+     "citekey": "mattison2017",
+     "id_type": "DOI",
+     "identifier": "10.1038/ncomms14063",
+     "title": "Caloric restriction improves health and survival of rhesus monkeys",
+     "container_title": "Nature Communications",
+     "year": 2017,
+     "first_author": "Mattison"
+    },
+    {
+     "citekey": "fontana2010",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1172539",
+     "title": "Extending Healthy Life Span—From Yeast to Humans",
+     "container_title": "Science",
+     "year": 2010,
+     "first_author": "Fontana"
+    },
+    {
+     "citekey": "kennedy2014",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cell.2014.10.039",
+     "title": "Geroscience: Linking Aging to Chronic Disease",
+     "container_title": "Cell",
+     "year": 2014,
+     "first_author": "Kennedy"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0101",
+   "slug": "metabolic-adaptation-after-weight-loss",
+   "title": "Why does metabolic adaptation persist for years after weight loss?",
+   "scientific_question": "Which physiological mechanisms sustain reduced energy expenditure and increased hunger signalling long after weight reduction?",
+   "background": {
+    "established_knowledge": "Substantial weight loss produces persistent reductions in resting energy expenditure beyond that predicted by body composition, along with sustained hormonal changes favouring weight regain, documented for years after the intervention.",
+    "open_questions": "The tissue-level source of the persistent expenditure deficit and whether the defended set point can be reset remain unresolved."
+   },
+   "why_it_matters": "Weight regain is the dominant outcome of lifestyle treatment, and the mechanism determines whether pharmacological maintenance is biologically necessary.",
+   "what_would_count_as_progress": "Localisation of the persistent expenditure deficit to specific tissues and processes, with an intervention that abolishes it without continuous drug exposure.",
+   "primary_discipline": "metabolic-biology",
+   "secondary_disciplines": [
+    "physiology",
+    "neuroscience"
+   ],
+   "collections": [],
+   "tags": [
+    "adaptation",
+    "energy-expenditure",
+    "set-point",
+    "weight-regain"
+   ],
+   "relevant_observations": [
+    "Adaptive thermogenesis persisted six years after major weight loss in a well-characterised cohort.",
+    "Leptin administration partially reverses some adaptations in reduced-weight individuals.",
+    "Muscle work efficiency increases after weight loss."
+   ],
+   "known_constraints": [
+    "Indirect calorimetry has measurement error of the same order as the effect size.",
+    "Body composition correction methods differ between studies."
+   ],
+   "initial_references": [
+    {
+     "citekey": "fothergill2016",
+     "id_type": "DOI",
+     "identifier": "10.1002/oby.21538",
+     "title": "Persistent metabolic adaptation 6 years after “The Biggest Loser” competition",
+     "container_title": "Obesity",
+     "year": 2016,
+     "first_author": "Fothergill"
+    },
+    {
+     "citekey": "rosenbaum2010",
+     "id_type": "DOI",
+     "identifier": "10.1038/ijo.2010.184",
+     "title": "Adaptive thermogenesis in humans",
+     "container_title": "International Journal of Obesity",
+     "year": 2010,
+     "first_author": "Rosenbaum"
+    },
+    {
+     "citekey": "friedman2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s42255-019-0095-y",
+     "title": "Leptin and the endocrine control of energy balance",
+     "container_title": "Nature Metabolism",
+     "year": 2019,
+     "first_author": "Friedman"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0102",
+   "slug": "body-weight-set-point-mechanism",
+   "title": "What constitutes the body weight set point beyond leptin signalling?",
+   "scientific_question": "Which sensors, in addition to adipose leptin output, defend body weight and fat mass in mammals?",
+   "background": {
+    "established_knowledge": "Leptin signals adipose energy stores to the brain and its absence causes severe obesity, yet common obesity features leptin resistance; experimental work suggests additional load-sensing mechanisms defending fat mass.",
+    "open_questions": "The identity and quantitative contribution of non-leptin sensors, including proposed gravitostat-like mechanisms, remain unresolved."
+   },
+   "why_it_matters": "Obesity pharmacology depends on identifying the defended variable rather than only appetite pathways.",
+   "what_would_count_as_progress": "Identification of a second sensing modality with a defined molecular pathway whose manipulation shifts defended fat mass independently of leptin.",
+   "primary_discipline": "metabolic-biology",
+   "secondary_disciplines": [
+    "physiology",
+    "neuroscience"
+   ],
+   "collections": [],
+   "tags": [
+    "adiposity",
+    "leptin",
+    "sensing",
+    "set-point"
+   ],
+   "relevant_observations": [
+    "Increased loading reduces body weight in rodents independently of leptin in reported experiments.",
+    "Leptin replacement is effective only in leptin-deficient states.",
+    "Weight regain after loss is defended through both intake and expenditure."
+   ],
+   "known_constraints": [
+    "Load-sensing experiments require implant models whose confounds are debated.",
+    "Human validation of candidate sensors is limited."
+   ],
+   "initial_references": [
+    {
+     "citekey": "jansson2018",
+     "id_type": "DOI",
+     "identifier": "10.1073/pnas.1715687114",
+     "title": "Body weight homeostat that regulates fat mass independently of leptin in rats and mice",
+     "container_title": "Proceedings of the National Academy of Sciences",
+     "year": 2017,
+     "first_author": "Jansson"
+    },
+    {
+     "citekey": "friedman2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s42255-019-0095-y",
+     "title": "Leptin and the endocrine control of energy balance",
+     "container_title": "Nature Metabolism",
+     "year": 2019,
+     "first_author": "Friedman"
+    },
+    {
+     "citekey": "rosenbaum2010",
+     "id_type": "DOI",
+     "identifier": "10.1038/ijo.2010.184",
+     "title": "Adaptive thermogenesis in humans",
+     "container_title": "International Journal of Obesity",
+     "year": 2010,
+     "first_author": "Rosenbaum"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0103",
+   "slug": "brown-adipose-contribution-in-adults",
+   "title": "How much does brown and beige adipose tissue contribute to human energy balance?",
+   "scientific_question": "What is the quantitative contribution of thermogenic adipose tissue to human energy expenditure and cardiometabolic health?",
+   "background": {
+    "established_knowledge": "Functional brown adipose tissue is present in adults and detectable by imaging, and its presence associates with favourable cardiometabolic profiles in large imaging cohorts.",
+    "open_questions": "Whether the association is causal, and how much energy expenditure thermogenic fat can contribute when maximally recruited in humans, remain unresolved."
+   },
+   "why_it_matters": "Thermogenic tissue is a candidate target for obesity and metabolic disease, with effect size currently unclear.",
+   "what_would_count_as_progress": "Quantified, causally interpretable estimates of thermogenic capacity and its metabolic consequences in humans under controlled recruitment.",
+   "primary_discipline": "metabolic-biology",
+   "secondary_disciplines": [
+    "physiology",
+    "pharmacology-toxicology"
+   ],
+   "collections": [],
+   "tags": [
+    "beige",
+    "brown-adipose",
+    "energy-expenditure",
+    "thermogenesis"
+   ],
+   "relevant_observations": [
+    "Brown adipose detection rates depend strongly on ambient temperature during imaging.",
+    "Cold exposure increases glucose uptake in detected depots.",
+    "Association studies cannot exclude reverse causation from adiposity itself."
+   ],
+   "known_constraints": [
+    "Imaging detects glucose uptake rather than heat production.",
+    "Pharmacological recruitment agents have cardiovascular effects limiting dose."
+   ],
+   "initial_references": [
+    {
+     "citekey": "cypess2009",
+     "id_type": "DOI",
+     "identifier": "10.1056/nejmoa0810780",
+     "title": "Identification and Importance of Brown Adipose Tissue in Adult Humans",
+     "container_title": "New England Journal of Medicine",
+     "year": 2009,
+     "first_author": "Cypess"
+    },
+    {
+     "citekey": "becher2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41591-020-1126-7",
+     "title": "Brown adipose tissue is associated with cardiometabolic health",
+     "container_title": "Nature Medicine",
+     "year": 2021,
+     "first_author": "Becher"
+    },
+    {
+     "citekey": "chow2022",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41574-022-00641-2",
+     "title": "Exerkines in health, resilience and disease",
+     "container_title": "Nature Reviews Endocrinology",
+     "year": 2022,
+     "first_author": "Chow"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0104",
+   "slug": "exercise-mediators-of-systemic-benefit",
+   "title": "Which molecular mediators transmit the systemic benefits of exercise?",
+   "scientific_question": "Which circulating factors and tissue signals reproduce the multi-organ benefits of physical activity, and which are necessary?",
+   "background": {
+    "established_knowledge": "Exercise improves outcomes across many organ systems, and numerous exercise-induced circulating factors have been identified; some reproduce partial benefits when administered.",
+    "open_questions": "Whether any factor or combination is necessary and sufficient, and how mechanical, metabolic and neural signals are integrated, remain unresolved."
+   },
+   "why_it_matters": "A pharmacological mimetic would benefit people unable to exercise and would clarify the biology of adaptation.",
+   "what_would_count_as_progress": "Loss-of-function evidence that specific mediators are required for defined exercise benefits in a mammal, together with sufficiency experiments showing that restoring the mediator alone reproduces those benefits.",
+   "primary_discipline": "physiology",
+   "secondary_disciplines": [
+    "metabolic-biology",
+    "pharmacology-toxicology"
+   ],
+   "collections": [],
+   "tags": [
+    "adaptation",
+    "exerkines",
+    "mimetics",
+    "signalling"
+   ],
+   "relevant_observations": [
+    "Exercise-induced factors derive from muscle, liver, adipose and other tissues.",
+    "Training adaptations include mitochondrial biogenesis and vascular remodelling.",
+    "Benefits persist partially after training cessation."
+   ],
+   "known_constraints": [
+    "Circulating factor concentrations after exercise are often small relative to assay variability.",
+    "Rodent exercise paradigms involve stress components."
+   ],
+   "initial_references": [
+    {
+     "citekey": "neufer2015",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cmet.2015.05.011",
+     "title": "Understanding the Cellular and Molecular Mechanisms of Physical Activity-Induced Health Benefits",
+     "container_title": "Cell Metabolism",
+     "year": 2015,
+     "first_author": "Neufer"
+    },
+    {
+     "citekey": "chow2022",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41574-022-00641-2",
+     "title": "Exerkines in health, resilience and disease",
+     "container_title": "Nature Reviews Endocrinology",
+     "year": 2022,
+     "first_author": "Chow"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0105",
+   "slug": "acute-oxygen-sensing-mechanism",
+   "title": "What is the molecular mechanism of acute oxygen sensing?",
+   "scientific_question": "How do specialised cells detect oxygen within seconds, and how does acute sensing relate to the hydroxylase-based chronic pathway?",
+   "background": {
+    "established_knowledge": "Chronic hypoxia responses are mediated by prolyl hydroxylases acting on hypoxia-inducible factors, which is well established. Acute sensing in carotid body glomus cells depends on mitochondrial complex I signalling with specific subunit requirements.",
+    "open_questions": "The identity of the proximal acute signal, its generality across oxygen-sensing tissues including pulmonary arteries, remains unresolved."
+   },
+   "why_it_matters": "Acute oxygen sensing governs ventilatory control, pulmonary vascular tone and responses to ischaemia.",
+   "what_would_count_as_progress": "Identification of a proximal acute sensor with tissue-specific validation and reconstitution in a non-sensing cell type.",
+   "primary_discipline": "physiology",
+   "secondary_disciplines": [
+    "cell-biology",
+    "cardiovascular-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "carotid-body",
+    "hif",
+    "mitochondria",
+    "oxygen-sensing"
+   ],
+   "relevant_observations": [
+    "Deletion of specific complex I subunits abolishes acute carotid body responses while sparing chronic signalling.",
+    "Pulmonary and systemic arteries respond oppositely to hypoxia.",
+    "Response latency is on the order of seconds, excluding transcriptional mechanisms."
+   ],
+   "known_constraints": [
+    "Glomus cells are few and difficult to isolate in quantity.",
+    "Reactive oxygen species measurements in vivo have limited specificity."
+   ],
+   "initial_references": [
+    {
+     "citekey": "fernandez2015",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cmet.2015.09.004",
+     "title": "Oxygen Sensing by Arterial Chemoreceptors Depends on Mitochondrial Complex I Signaling",
+     "container_title": "Cell Metabolism",
+     "year": 2015,
+     "first_author": "Fernández-Agüera"
+    },
+    {
+     "citekey": "kaelin2008",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.molcel.2008.04.009",
+     "title": "Oxygen Sensing by Metazoans: The Central Role of the HIF Hydroxylase Pathway",
+     "container_title": "Molecular Cell",
+     "year": 2008,
+     "first_author": "Kaelin"
+    },
+    {
+     "citekey": "coste2010",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1193270",
+     "title": "Piezo1 and Piezo2 Are Essential Components of Distinct Mechanically Activated Cation Channels",
+     "container_title": "Science",
+     "year": 2010,
+     "first_author": "Coste"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0106",
+   "slug": "hfpef-mechanistic-definition",
+   "title": "What defines heart failure with preserved ejection fraction mechanistically?",
+   "scientific_question": "Is heart failure with preserved ejection fraction a single disease with a shared mechanism, or a label for several distinct processes?",
+   "background": {
+    "established_knowledge": "A systemic inflammatory and microvascular paradigm has been proposed in which comorbidities drive endothelial dysfunction and myocardial stiffening, and experimental models implicate nitrosative stress pathways.",
+    "open_questions": "Whether a unifying mechanism exists and how to define mechanistically coherent subgroups remain unresolved, which has contributed to repeated trial failures."
+   },
+   "why_it_matters": "This syndrome accounts for roughly half of heart failure cases and lacks mechanism-matched therapy.",
+   "what_would_count_as_progress": "Mechanism-defined subgrouping validated by differential response to mechanism-matched interventions in prospective studies.",
+   "primary_discipline": "cardiac-biology",
+   "secondary_disciplines": [
+    "cardiovascular-biology",
+    "metabolic-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "hfpef",
+    "inflammation",
+    "microvascular",
+    "stiffness"
+   ],
+   "relevant_observations": [
+    "Comorbidity burden rather than afterload dominates patient profiles.",
+    "Animal models combining metabolic and hypertensive stress reproduce several features.",
+    "Trials with mechanistically distinct agents have shown heterogeneous subgroup responses."
+   ],
+   "known_constraints": [
+    "Diagnosis depends on exclusion criteria and varies between guidelines.",
+    "Myocardial tissue is rarely available outside autopsy."
+   ],
+   "initial_references": [
+    {
+     "citekey": "schiattarella2019",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-019-1100-z",
+     "title": "Nitrosative stress drives heart failure with preserved ejection fraction",
+     "container_title": "Nature",
+     "year": 2019,
+     "first_author": "Schiattarella"
+    },
+    {
+     "citekey": "paulus2013",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.jacc.2013.02.092",
+     "title": "A Novel Paradigm for Heart Failure With Preserved Ejection Fraction",
+     "container_title": "Journal of the American College of Cardiology",
+     "year": 2013,
+     "first_author": "Paulus"
+    },
+    {
+     "citekey": "libby2021",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-021-03392-8",
+     "title": "The changing landscape of atherosclerosis",
+     "container_title": "Nature",
+     "year": 2021,
+     "first_author": "Libby"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0107",
+   "slug": "genetic-evidence-target-validation-limits",
+   "title": "How much does human genetic evidence improve the success rate of drug targets?",
+   "scientific_question": "Under which conditions does genetic support for a target predict clinical success, and what explains the failures that retain genetic support?",
+   "background": {
+    "established_knowledge": "Targets with human genetic support succeed in clinical development at roughly twice the rate of those without, and refined analyses show the advantage depends on evidence type and similarity between the genetic and clinical phenotype.",
+    "open_questions": "Why many genetically supported programmes still fail, and how to weight evidence classes prospectively, remain unresolved."
+   },
+   "why_it_matters": "Target selection determines most of the cost and failure burden in drug development.",
+   "what_would_count_as_progress": "A prospectively validated weighting scheme for genetic evidence classes whose predictions are tested against subsequent trial outcomes.",
+   "primary_discipline": "pharmacology-toxicology",
+   "secondary_disciplines": [
+    "genetics-genomics",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "human-genetics",
+    "success-rates",
+    "target-validation",
+    "translation"
+   ],
+   "relevant_observations": [
+    "The genetic advantage varies substantially by therapeutic area.",
+    "Phenotype matching between genetic association and clinical indication improves predictive value.",
+    "Direction of effect from genetics can be misinterpreted for pathway-level targets."
+   ],
+   "known_constraints": [
+    "Trial outcome data are incompletely published, biasing success estimates.",
+    "Genetic evidence databases are updated retrospectively relative to programme start dates."
+   ],
+   "initial_references": [
+    {
+     "citekey": "nelson2015",
+     "id_type": "DOI",
+     "identifier": "10.1038/ng.3314",
+     "title": "The support of human genetic evidence for approved drug indications",
+     "container_title": "Nature Genetics",
+     "year": 2015,
+     "first_author": "Nelson"
+    },
+    {
+     "citekey": "minikel2024",
+     "id_type": "DOI",
+     "identifier": "10.1038/s41586-024-07316-0",
+     "title": "Refining the impact of genetic evidence on clinical success",
+     "container_title": "Nature",
+     "year": 2024,
+     "first_author": "Minikel"
+    },
+    {
+     "citekey": "manolio2009",
+     "id_type": "DOI",
+     "identifier": "10.1038/nature08494",
+     "title": "Finding the missing heritability of complex diseases",
+     "container_title": "Nature",
+     "year": 2009,
+     "first_author": "Manolio"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  },
+  {
+   "id": "LTSB-0108",
+   "slug": "warburg-effect-purpose",
+   "title": "Why do proliferating cells use aerobic glycolysis?",
+   "scientific_question": "What selective advantage does aerobic glycolysis provide to proliferating cells given its low ATP yield per glucose?",
+   "background": {
+    "established_knowledge": "Proliferating cells convert much glucose to lactate despite available oxygen, and biosynthetic demand does not by itself explain the phenomenon; recent work indicates that regenerating oxidised nicotinamide adenine dinucleotide, rather than producing ATP, can be the limiting requirement.",
+    "open_questions": "Whether the NAD-regeneration account generalises across cell types and tumours, and how it interacts with microenvironmental nutrient limits, remains unresolved."
+   },
+   "why_it_matters": "Aerobic glycolysis is a century-old observation central to cancer metabolism and immune cell function.",
+   "what_would_count_as_progress": "A quantitative account predicting when cells adopt aerobic glycolysis from measurable demand parameters, validated across cell types.",
+   "primary_discipline": "metabolic-biology",
+   "secondary_disciplines": [
+    "cancer-biology",
+    "systems-biology"
+   ],
+   "collections": [],
+   "tags": [
+    "aerobic-glycolysis",
+    "nad",
+    "proliferation",
+    "warburg-effect"
+   ],
+   "relevant_observations": [
+    "Lactate production persists when oxidative capacity is intact.",
+    "Electron acceptor availability can limit proliferation independently of ATP.",
+    "Immune cell activation induces similar metabolic rewiring."
+   ],
+   "known_constraints": [
+    "Culture media contain non-physiological nutrient concentrations.",
+    "Flux measurement in tissues is limited by tracer accessibility."
+   ],
+   "initial_references": [
+    {
+     "citekey": "vanderheiden2009",
+     "id_type": "DOI",
+     "identifier": "10.1126/science.1160809",
+     "title": "Understanding the Warburg Effect: The Metabolic Requirements of Cell Proliferation",
+     "container_title": "Science",
+     "year": 2009,
+     "first_author": "Vander Heiden"
+    },
+    {
+     "citekey": "luengo2021",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.molcel.2020.12.012",
+     "title": "Increased demand for NAD+ relative to ATP drives aerobic glycolysis",
+     "container_title": "Molecular Cell",
+     "year": 2021,
+     "first_author": "Luengo"
+    },
+    {
+     "citekey": "neufer2015",
+     "id_type": "DOI",
+     "identifier": "10.1016/j.cmet.2015.05.011",
+     "title": "Understanding the Cellular and Molecular Mechanisms of Physical Activity-Induced Health Benefits",
+     "container_title": "Cell Metabolism",
+     "year": 2015,
+     "first_author": "Neufer"
+    }
+   ],
+   "status": "OPEN",
+   "provenance": {
+    "source": "ltsbiology-seed-catalogue",
+    "curation": "manually curated for LTSBiology task A04 from the open-problem framing of the cited peer-reviewed literature; no article full text imported",
+    "curated_on": "2026-12-02",
+    "reference_metadata": "Crossref REST API (api.crossref.org), every DOI resolved and title/author/year verified on 2026-12-02",
+    "review_status": "UNREVIEWED_SEED",
+    "text_license": "CC-BY-4.0",
+    "shard": "06-cancer-ageing-metabolism-physiology"
+   }
+  }
+ ]
+}
