@@ -35,7 +35,7 @@
     "current_version_id": "91862ab8-bd87-4dc7-99d2-e5f0f491f820",
     "bundle": "Total Upload 1557.69 KiB / gzip 437.92 KiB (Workers Free limit 3 MB gzip)"
   },
-  "admin_email": "lipidlore@gmail.com",
+  "admin_email": "[redacted]",
   "cost_tier": "€0/month",
   "secrets_location": "/workspace/.ltsbiology-secrets.env (outside repo, chmod 600; never in .orchestration)",
   "waves": {

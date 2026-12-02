@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import Link from "@/components/ui/Link";
 import "@/components/catalogue/catalogue.css";
 import { StatusBadge, ContributionTypeBadge, EvidenceTypeBadge, PolarityBadge } from "@/components/ui/Badge";
@@ -24,10 +25,11 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ id: string }> };
 
 const key = (raw: string) => decodeParam(raw).trim();
+const readProblem = cache((id: string) => getProblem(getServiceClient(), id));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
-    const p = await getProblem(getServiceClient(), key((await params).id));
+    const p = await readProblem(key((await params).id));
     return p ? { title: `${p.id}: ${p.title}`, description: p.summary.slice(0, 300) } : { title: "Problem not found" };
   } catch {
     return { title: "Problem" };
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProblemPage({ params }: Props) {
   const id = key((await params).id);
-  const res = await attempt((db) => loadProblem(db, id));
+  const res = await attempt(() => readProblem(id));
   if (res.ok && !res.data) notFound();
   if (!res.ok || !res.data) {
     return (

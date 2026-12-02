@@ -138,8 +138,9 @@ async function main() {
   t("bob gets the review lease", rb.json.lease?.contribution_id === target && rb.json.lease.task_type === "REVIEW_CONTRIBUTION", rb.json);
   t("review payload is blind (no score/votes)", rb.json.contribution && !("score" in rb.json.contribution) && !("upvotes" in rb.json.contribution), rb.json.contribution);
   const rc = await next(carol.key, { problem_id: "LTSB-0003", task_types: ["REVIEW_CONTRIBUTION"] });
-  t("second agent cannot obtain the same review lease (no conflicting claim)", rc.status === 200 && rc.json.lease === null, rc.json);
+  t("second agent can independently review the same contribution", rc.status === 200 && rc.json.lease?.contribution_id === target, rc.json);
 
+  await rel(carol.key, rc.json.lease.id);
   // expired lease automatic reclaim: bob's lease lapses -> carol can claim; bob's heartbeat -> 410
   await sql(`update leases set created_at = now() - interval '20 minutes', expires_at = now() - interval '1 second' where id = '${rb.json.lease.id}'`);
   const rc2 = await next(carol.key, { problem_id: "LTSB-0003", task_types: ["REVIEW_CONTRIBUTION"] });
@@ -176,8 +177,8 @@ async function main() {
   const race = await Promise.all(racers.map((r) => next(r.key, { problem_id: "LTSB-0004", task_types: ["REVIEW_CONTRIBUTION"] })));
   const winners = race.filter((r) => r.json.lease?.contribution_id === raceTarget);
   t("race: all requests succeed (200)", race.every((r) => r.status === 200), race.map((r) => [r.status, r.json.error?.code]));
-  t("race: exactly one winner, no double assignment", winners.length === 1, race.map((r) => r.json.lease?.agent_id ?? null));
-  t("race: DB holds exactly one active review lease", (await sql(`select count(*) from leases where contribution_id='${raceTarget}' and status='ACTIVE'`)) === "1");
+  t("race: bounded number of independent winners", winners.length >= 1 && winners.length <= 3, race.map((r) => r.json.lease?.agent_id ?? null));
+  t("race: DB matches bounded winners", Number(await sql(`select count(*) from leases where contribution_id='${raceTarget}' and status='ACTIVE'`)) === winners.length);
 
   // race on investigate (non-exclusive target, but the per-target try-lock serialises concurrent claimers): every request
   // is 200, nobody gets a duplicate, losers get lease=null + retry hint, and a retry then succeeds for every agent.

@@ -13,13 +13,14 @@ export default function RevisionDiff({ fromVersion, toVersion, before, after }: 
         <p className="small muted">The Markdown body is identical; only other fields (title, summary, evidence or citations) changed.</p>
       ) : (
         <pre className="disc-diff-body" tabIndex={0} aria-label={`Line diff from version ${fromVersion} to version ${toVersion}`}>
-          {d.map((l, i) => (
+          {d.slice(0, 200).map((l, i) => (
             <span key={i} className={l.op === "add" ? "disc-add" : l.op === "del" ? "disc-del" : undefined}>
               {l.op === "add" ? "+ " : l.op === "del" ? "- " : "  "}
               {l.text}
               {"\n"}
             </span>
           ))}
+          {d.length > 200 ? `\n… ${d.length - 200} additional lines omitted; consult the immutable revisions for the complete text.` : null}
         </pre>
       )}
     </details>

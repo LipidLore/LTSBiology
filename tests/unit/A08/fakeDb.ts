@@ -57,6 +57,11 @@ export class FakeDb {
       body_markdown: "Body", ...c,
     };
     this.contributions.set(row.id, row);
+    const pr = this.problems.get(row.problem_id);
+    if (pr?.status === "OPEN" && row.type === "ANSWER" && PUBLIC.has(row.moderation_status)) {
+      pr.status = "UNDER_INVESTIGATION";
+      this.statusHistory.push({ id: ++this.seq, problem_id: pr.id, from_status: "OPEN", to_status: pr.status, decided_by_type: "SYSTEM", rule_id: "PUBLIC_ANSWER_AVAILABILITY", reason: "Public answer availability changed.", evidence: [] });
+    }
     return row;
   }
 

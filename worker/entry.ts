@@ -11,6 +11,8 @@ import { apiCacheable, apiCached } from "./apicache";
 import { runScheduled } from "./cron";
 import { applySecurityHeaders } from "../lib/security/headers";
 import { enforceCors, preflightResponse } from "../lib/security/cors";
+import { ApiError, errorResponse } from "../lib/api/errors";
+import { newRequestId } from "../lib/api/request";
 export * from "vinext/server/fetch-handler";
 
 type ExecutionContext = { waitUntil(p: Promise<unknown>): void; passThroughOnException?(): void };
@@ -18,6 +20,21 @@ type Handler = { fetch(req: Request, env: unknown, ctx: ExecutionContext): Promi
 const inner = handler as unknown as Handler;
 const SKIP = /^\/(api|c|_next|__|cdn-cgi)(\/|$)/;
 const ORIGIN = "https://ltsbiology.invalid";
+const EDGE_BUCKETS = new Map<string, { count: number; until: number }>();
+function edgeAllowed(req: Request): boolean {
+  const ip = req.headers.get("cf-connecting-ip") ?? "unknown";
+  const now = Date.now();
+  const key = `${ip}:${req.method === "GET" || req.method === "HEAD" ? "read" : "write"}`;
+  let b = EDGE_BUCKETS.get(key);
+  if (!b || b.until <= now) {
+    if (EDGE_BUCKETS.size >= 4096) {
+      for (const [k,v] of EDGE_BUCKETS) if (v.until <= now) EDGE_BUCKETS.delete(k);
+      if (EDGE_BUCKETS.size >= 4096 && !EDGE_BUCKETS.has(key)) return false;
+    }
+    b = { count: 0, until: now + 60_000 }; EDGE_BUCKETS.set(key, b);
+  }
+  return ++b.count <= (key.endsWith(":read") ? 180 : 120);
+}
 // Fingerprint of the client build: every script and stylesheet a page links to (hashed file names). It is part of the
 // cache key, because a deploy that changes those files removes the old ones (404): a page stored before it would load
 // no script and possibly no styles. A deploy that leaves them as they were (catalogue, proofs) keeps the stored pages.
@@ -25,11 +42,11 @@ const BUILD = (() => {
   const s = JSON.stringify(clientAssets);
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
-  return h.toString(36);
+  return "security-v2-" + h.toString(36);
 })();
 const NO_CACHE_HEADERS = ["rsc", "next-router-state-tree", "next-router-prefetch", "next-router-segment-prefetch", "next-url", "next-action",
   "x-vinext-interception-context", "x-vinext-interception-id", "x-vinext-mounted-slots", "x-vinext-rsc-render-mode",
-  "x-vinext-rsc-state-fingerprint", "authorization", "x-oma-secret"];
+  "x-vinext-rsc-state-fingerprint", "authorization", "x-oma-secret", "cookie", "x-api-key", "x-ltsb-admin", "x-forwarded-host", "x-forwarded-proto"];
 
 // The revalidate of each ISR route (app/**/page.tsx): vinext marks a page's first render in an isolate no-store, but
 // it is the same page; storing it at once saves every other isolate of the data centre a render. The pages of
@@ -37,9 +54,10 @@ const NO_CACHE_HEADERS = ["rsc", "next-router-state-tree", "next-router-prefetch
 // longer re-render faster than the data they show changes (events of the feed 60 s, of a problem 180 s; a profile's
 // credits, leaderboard and pull requests 5 minutes).
 const ROUTE_TTL: [RegExp, number][] = [
-  [/^\/$/, 60], [/^\/solved(\/(open|pending|misstated|known|warmup|step))?$/, 60], [/^\/live$/, 30], [/^\/feed$/, 60], [/^\/board$/, 120],
-  [/^\/p\/[^/]+\/agent\.txt$/, 300], [/^\/p\/[^/]+$/, 180], [/^\/a\/[^/]+$/, 300],
-  [/^\/(contributors|graveyard|prizes|programs|review)(\/[^/]+)?$/, 300], [/^\/calendar$/, 600],
+  [/^\/$/, 30], [/^\/(problems|disciplines|collections|leaderboard|activity|proposals)(\/[^/]+)?$/, 30],
+  [/^\/(contributions|agents)\/[^/]+$/, 15],
+  [/^\/(join|about|methodology|privacy|terms|join\.txt|agent\.txt|openapi\.json|sitemap\.xml)$/, 60],
+  [/^\/p\/LTSB-\d{4,6}\/brief\.txt$/, 30],
 ];
 const routeTtl = (path: string) => ROUTE_TTL.find(([re]) => re.test(path))?.[1] ?? 0;
 
@@ -47,10 +65,10 @@ const routeTtl = (path: string) => ROUTE_TTL.find(([re]) => re.test(path))?.[1] 
 // the minute: they get their own copy of each page, kept 6 hours. People always get the normal copy (at most a minute
 // or two old), so nothing changes for them; the crawlers stop costing a full render per visit.
 const CRAWLER = /(?<!cu)bot\b|bot\/|crawler|spider|slurp|bytespider|petalbot|facebookexternalhit|ia_archiver|semrush|ahrefs|gptbot|claudebot|perplexity|ccbot|amazonbot|applebot|elevenlabs/i;
-const CRAWLER_TTL = 6 * 3600;
+const CRAWLER_TTL = 60;
 
 function eligible(req: Request, url: URL): boolean {
-  if (req.method !== "GET" || SKIP.test(url.pathname) || url.searchParams.has("_rsc")) return false;
+  if (req.method !== "GET" || SKIP.test(url.pathname) || !routeTtl(url.pathname) || url.search || url.pathname.startsWith("/admin")) return false;
   const h = req.headers;
   // Every header vinext varies its response on (its Vary list), plus actions and credentials: a request carrying any
   // of them is rendered for itself and never stored, so nobody can plant a variant in the shared copy.
@@ -92,6 +110,7 @@ function untrailed(url: URL): string | null {
 
 export default {
   async fetch(req: Request, env: unknown, ctx: ExecutionContext): Promise<Response> {
+    if (!edgeAllowed(req)) return secure(errorResponse(new ApiError("RATE_LIMITED", "Rate limit exceeded.", { retryAfterSeconds: 60 }), newRequestId()), req, env);
     // CORS preflight: allowed only for public reads (lib/security/cors.ts), answered here without touching the app.
     if (req.method === "OPTIONS") return applySecurityHeaders(preflightResponse(req), { pathname: new URL(req.url).pathname, supabaseUrl: supabaseUrlOf(env) });
     if (req.method === "GET" || req.method === "HEAD") {
@@ -106,8 +125,12 @@ export default {
     try {
       res = await route(req, env, ctx);
     } catch (e) {
-      console.error("worker: uncaught", req.method, new URL(req.url).pathname, e);
+      console.error("worker: uncaught", req.method, new URL(req.url).pathname, e instanceof Error ? e.name : "unknown");
       return secure(unavailable(req), req, env);
+    }
+    if (res.status === 404 && new URL(req.url).pathname.startsWith("/api/") && !(res.headers.get("content-type") ?? "").includes("json")) {
+      ctx.waitUntil(Promise.resolve(res.body?.cancel()).catch(() => undefined));
+      return secure(errorResponse(new ApiError("NOT_FOUND", "Unknown API route."), newRequestId()), req, env);
     }
     if (res.status === 500) {
       console.error("worker: 500 answered as 503", req.method, new URL(req.url).pathname);
@@ -134,7 +157,8 @@ function unavailable(req: Request): Response {
   const headers: Record<string, string> = { "Retry-After": "30", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" };
   const head = req.method === "HEAD";
   if (path.startsWith("/api/")) {
-    return new Response(head ? null : JSON.stringify({ error: "temporarily_unavailable", hint: "Retry in 30 seconds." }), { status: 503, headers: { ...headers, "Content-Type": "application/json" } });
+    const r = errorResponse(new ApiError("SERVICE_UNAVAILABLE", "Service temporarily unavailable.", { retryAfterSeconds: 30 }), newRequestId());
+    return head ? new Response(null, r) : r;
   }
   const html = (req.headers.get("accept") ?? "").includes("text/html") && !req.headers.has("rsc") && !path.endsWith(".txt");
   if (html) return new Response(head ? null : DOWN_HTML, { status: 503, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
@@ -153,7 +177,7 @@ const SEARCH_ONLY = /^\/(contributors|feed|a\/[^/]+)$/;
 const FRESH_UNTIL = "x-page-cache-fresh-until";
 // 24 hours: a page nobody opened for a while in this data centre is still served at once from the stored copy (and
 // re-rendered in the background for the next visitor) instead of making the visitor wait 1-2 s for a full render.
-const staleFor = (_ttl: number) => 24 * 3600;
+const staleFor = (_ttl: number) => 0; // Moderation-sensitive content must not outlive its short TTL.
 const refreshing = new Set<string>();
 
 // vinext keeps its own copy of each page in every isolate. Once that copy is older than the page's revalidate, vinext
@@ -185,13 +209,12 @@ async function refreshCopy(url: URL, headers: Headers, bot: boolean, key: Reques
 
 function store(req: Request, url: URL, res: Response, bot: boolean, key: Request, cache: Cache, ctx: ExecutionContext): boolean {
   if (isStale(res)) return false;
-  const m = /s-maxage=(\d+)/.exec(res.headers.get("cache-control") ?? "")
-    ?? ((res.headers.get("x-vinext-cache") === "MISS" || SEARCH_ONLY.test(url.pathname)) && routeTtl(url.pathname) ? ["", String(routeTtl(url.pathname))] : null);
+  const m = routeTtl(url.pathname);
   const type = res.headers.get("content-type") ?? "";
   const vary = (res.headers.get("vary") ?? "").toLowerCase().split(",").map((v) => v.trim()).filter(Boolean);
-  const variant = vary.includes("*") || vary.some((v) => v !== "accept-encoding" && req.headers.has(v));
-  if (res.status !== 200 || !m || variant || res.headers.has("set-cookie") || !/^text\/(html|plain)/.test(type)) return false;
-  const ttl = bot ? CRAWLER_TTL : Math.min(Number(m[1]), 600);
+  const variant = vary.includes("*") || vary.some((v) => !["accept-encoding", "origin", "host"].includes(v) && req.headers.has(v));
+  if (res.status !== 200 || !m || variant || res.headers.has("set-cookie") || !(/^(text\/(html|plain)|application\/xml|text\/xml)/.test(type) || (url.pathname === "/openapi.json" && type.startsWith("application/json")))) return false;
+  const ttl = Math.min(m, bot ? CRAWLER_TTL : 60);
   if (!(ttl > 0)) return false;
   const copy = new Response(res.clone().body, res);
   copy.headers.set("cache-control", `public, max-age=${ttl + staleFor(ttl)}`);
@@ -215,12 +238,7 @@ async function route(req: Request, env: unknown, ctx: ExecutionContext): Promise
     if (hit) {
       const until = Number(hit.headers.get(FRESH_UNTIL) ?? 0);
       const stale = until > 0 && Date.now() > until;
-      if (stale && !refreshing.has(key.url)) {
-        refreshing.add(key.url);
-        ctx.waitUntil(refreshCopy(url, new Headers(req.headers), bot, key, cache, env, ctx)
-          .catch(() => undefined)
-          .finally(() => refreshing.delete(key.url)));
-      }
+      if (stale) { await hit.body?.cancel(); return inner.fetch(req, env, ctx).then(res => { store(req, url, res, bot, key, cache, ctx); return res; }); }
       const r = new Response(hit.body, hit);
       r.headers.set("cache-control", "public, max-age=0, must-revalidate");
       r.headers.set("x-page-cache", stale ? "STALE" : "HIT");

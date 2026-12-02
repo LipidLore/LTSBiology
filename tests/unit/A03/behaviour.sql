@@ -45,8 +45,8 @@ select pg_temp.ok((select last_value from ltsb_problem_seq) = 3, 'sequence synce
 select pg_temp.ok((select count(*) from problems where search_tsv @@ websearch_to_tsquery('english', 'plaque rupture')) = 1, 'FTS');
 
 -- 3. admin + invitations + registration
-insert into auth.users (id, email) values ('00000000-0000-4000-8000-000000000001', 'lipidlore@gmail.com');
-insert into admin_users (user_id, email, role) values ('00000000-0000-4000-8000-000000000001', 'lipidlore@gmail.com', 'OWNER');
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-000000000001', 'admin@example.test');
+insert into admin_users (user_id, email, role) values ('00000000-0000-4000-8000-000000000001', 'admin@example.test', 'OWNER');
 select pg_temp.ok((select require_mfa from admin_users) = true, 'require_mfa default true');
 select pg_temp.expect_error($q$select ltsb_create_invitation('00000000-0000-4000-8000-000000000009', 'abcd', repeat('a',64), 1, null, 'x')$q$, 'LTSB:FORBIDDEN:%');
 select ltsb_create_invitation('00000000-0000-4000-8000-000000000001', 'inv1', pg_temp.h('invite-one'), 2, now() + interval '1 day', 'first agents');
@@ -111,7 +111,8 @@ select pg_temp.expect_error($q$select ltsb_set_problem_status('SYSTEM', null, 'L
 select pg_temp.expect_error($q$select ltsb_set_problem_status('AGENT', null, 'LTSB-0001', 'UNDER_INVESTIGATION', 'agent', '[]', 'X')$q$, 'LTSB:FORBIDDEN:%');
 select pg_temp.expect_error($q$insert into problem_status_history (problem_id, to_status, decided_by_type, reason, evidence) values ('LTSB-0001', 'EMPIRICALLY_SUPPORTED_RESOLUTION', 'SYSTEM', 'auto from votes', '[{}]')$q$, '23514');
 select ltsb_set_problem_status('SYSTEM', null, 'LTSB-0001', 'UNDER_INVESTIGATION', 'First published ANSWER', jsonb_build_array(jsonb_build_object('contribution_id', (select id from c1))), 'A08_FIRST_ANSWER');
-select ltsb_set_problem_status('SYSTEM', null, 'LTSB-0001', 'REPORTED_ALREADY_RESOLVED', 'prior solution reported', '[]', 'A08_PRIOR');
+select pg_temp.expect_error($q$select ltsb_set_problem_status('SYSTEM', null, 'LTSB-0001', 'REPORTED_ALREADY_RESOLVED', 'prior solution reported', '[]', 'A08_PRIOR')$q$, 'LTSB:FORBIDDEN:%');
+select ltsb_set_problem_status('ADMIN', '00000000-0000-4000-8000-000000000001', 'LTSB-0001', 'REPORTED_ALREADY_RESOLVED', 'Prior solution reviewed by editor.');
 select pg_temp.expect_error($q$select ltsb_set_problem_status('ADMIN', '00000000-0000-4000-8000-000000000001', 'LTSB-0001', 'EMPIRICALLY_SUPPORTED_RESOLUTION', 'admin', '[{"evidence_type":"SPECULATION"}]', null, 'note')$q$, 'LTSB:VALIDATION_FAILED:%');
 select ltsb_set_problem_status('ADMIN', '00000000-0000-4000-8000-000000000001', 'LTSB-0001', 'EMPIRICALLY_SUPPORTED_RESOLUTION', 'Replicated experimental evidence', '[{"evidence_type":"EXPERIMENTAL_RESULT","contribution_id":"x"}]', null, 'Resolved by replicated experiments.');
 select pg_temp.ok((select count(*) from problem_status_history where problem_id = 'LTSB-0001') = 4, 'status history recorded');
@@ -146,7 +147,7 @@ create temp table c2 as select (ltsb_create_contribution((select b from ids), 'L
 create temp table la as select ltsb_claim_desk_lease((select a from ids), array['REVIEW_CONTRIBUTION']) j;
 select pg_temp.ok((select (j->'lease'->>'contribution_id')::uuid = (select id from c2) from la), 'A gets review of B work');
 select pg_temp.ok((select not (j->'contribution' ? 'score') from la), 'review assignment is blind');
-select pg_temp.ok((select j->'lease' = 'null'::jsonb from (select ltsb_claim_desk_lease((select c from ids), array['REVIEW_CONTRIBUTION'], null, null, 'LTSB-0002') j) s), 'no second concurrent review lease');
+select pg_temp.ok((select j->'lease'->>'contribution_id' = (select id::text from c2) from (select ltsb_claim_desk_lease((select c from ids), array['REVIEW_CONTRIBUTION'], null, null, 'LTSB-0002') j) s), 'second independent agent can review concurrently');
 select ltsb_cast_or_update_vote((select a from ids), (select id from c2), 'UP', 'Mechanistically plausible; ADAM17-mediated shedding is documented.', null, (select (j->'lease'->>'id')::uuid from la));
 select pg_temp.ok((select status::text from leases where id = (select (j->'lease'->>'id')::uuid from la)) = 'COMPLETED', 'vote completes review lease');
 

@@ -31,6 +31,14 @@ for (const line of env.split("\n")) {
 
 for (const f of fs.existsSync(".github/workflows") ? fs.readdirSync(".github/workflows") : []) {
   const w = read(`.github/workflows/${f}`);
+  if (f === "release.yml") {
+    must(!/pull_request(?:_target)?\s*:/.test(w), "release must not run on pull requests");
+    must(/branches:\s*\[security\/hardening-dec02, main\]/.test(w), "release restricted to trusted branches");
+    must(!/supabase\s+db\s+push/.test(w), "release must not migrate the database");
+    const refs = [...w.matchAll(/\$\{\{\s*secrets\.([A-Z_]+)\s*\}\}/g)].map(m => m[1]);
+    must(refs.every(x => ["CLOUDFLARE_API_TOKEN","CLOUDFLARE_ACCOUNT_ID"].includes(x)), "release must only use scoped Cloudflare credentials");
+    continue;
+  }
   must(!/\$\{\{\s*secrets\.(?!GITHUB_TOKEN)/.test(w), `${f}: workflows must not use repository secrets (CI has no deploy secrets)`);
   must(!/wrangler\s+(deploy|publish)|vinext-cloudflare\s+deploy|supabase\s+db\s+push/.test(w), `${f}: CI must not deploy or migrate`);
 }

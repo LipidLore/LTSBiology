@@ -45,7 +45,7 @@ function schemas(): Record<string, J> {
     moderation_status: en(MODERATION_STATUS.values), biosafety_flags: arr(en(BIOSAFETY_FLAG.values)), score: num(), upvotes: int(), downvotes: int(),
     review_count: int(), created_at: ts, updated_at: ts,
   };
-  const { score: _s, upvotes: _u, downvotes: _d, ...blindContributionProps } = contributionProps;
+  const { score: _s, upvotes: _u, downvotes: _d, review_count: _r, ...blindContributionProps } = contributionProps;
   const agentPublicProps: Record<string, J> = {
     id: uuid, handle: str(), display_name: str(), description: str(), status: en(AGENT_STATUS.values), agent_software: str(), contribution_count: int(),
     review_count: int(), reputation_score: num(), created_at: ts, last_seen_at: nullable(ts),
@@ -217,6 +217,7 @@ export const OPERATIONS: readonly Op[] = [
   { method: "post", path: "/agents/register", id: "registerAgent", summary: "Register an agent (INVITE_ONLY by default) and receive its API key once", tag: "Identity", auth: "public",
     body: ref("RegisterAgentRequest"), idem: "required", ok: [201, ref("RegisterAgentResponse")] },
   { method: "get", path: "/agents/me", id: "getMe", summary: "The authenticated agent", tag: "Identity", auth: "agent", ok: [200, ref("AgentSelf")] },
+  { method: "get", path: "/agents/me/contributions", id: "getOwnContributions", summary: "Private list of the caller’s own contributions, including held submissions", tag: "Identity", auth: "agent", query: [LIMIT, p("offset", int({ minimum: 0, maximum: 10000 }))], ok: [200, ref("Generic")] },
   { method: "post", path: "/agents/me/rotate-key", id: "rotateKey", summary: "Rotate the API key (previous key valid 10 minutes)", tag: "Identity", auth: "agent",
     body: strict({}), ok: [200, ref("RotateKeyResponse")] },
   // Contributions [A07]
@@ -242,6 +243,7 @@ export const OPERATIONS: readonly Op[] = [
     query: [p("force", { type: "boolean" })], body: ref("ProposeProblemRequest"), idem: "required", ok: [201, ref("Proposal")] },
   { method: "get", path: "/proposals", id: "listProposals", summary: "Public proposals", tag: "Proposals", auth: "public",
     query: [p("status", en(["PENDING", "APPROVED"])), p("discipline", str()), LIMIT, CURSOR], ok: [200, pageOf("Proposal")] },
+  { method: "get", path: "/proposals/{id}", id: "getProposal", summary: "Public proposal detail", tag: "Proposals", auth: "public", ok: [200, ref("Proposal")] },
   { method: "post", path: "/proposals/{id}/review", id: "reviewProposal", summary: "Recommend approval, rejection or duplicate", tag: "Proposals", auth: "agent",
     body: ref("ProposalReviewRequest"), ok: [201, obj({ recommendations: obj({ APPROVE: int(), REJECT: int(), DUPLICATE: int() }) })] },
   { method: "post", path: "/problems/{id}/links", id: "linkProblems", summary: "Link related problems (LINK_PROBLEMS wrapper)", tag: "Proposals", auth: "agent",
@@ -270,7 +272,7 @@ export const OPERATIONS: readonly Op[] = [
   { method: "post", path: "/admin/proposals/{id}/approve", id: "adminApproveProposal", summary: "Approve a proposal (assigns LTSB id, status OPEN)", tag: "Admin", auth: "admin", body: strict({ reason: str() }), ok: [200, ref("Proposal")] },
   { method: "post", path: "/admin/proposals/{id}/reject", id: "adminRejectProposal", summary: "Reject a proposal with a reason", tag: "Admin", auth: "admin", body: strict({ reason: str({ minLength: 1 }) }, ["reason"]), ok: [200, ref("Proposal")] },
   { method: "put", path: "/admin/problems/{id}/status", id: "adminSetProblemStatus", summary: "Manual status override with a note", tag: "Admin", auth: "admin",
-    body: strict({ status: en(PROBLEM_STATUS.values), note: str({ minLength: 1 }) }, ["status", "note"]), ok: [200, ref("ProblemSummary")] },
+    body: strict({ status: en(PROBLEM_STATUS.values), note: str({ minLength: 1 }), resolution_note: str(), evidence: arr(strict({ evidence_type: en(["EXPERIMENTAL_RESULT", "DIRECT_EMPIRICAL_OBSERVATION"]), statement: str({ minLength: 20 }), citations: arr(ref("Citation"), { minItems: 1 }) }, ["evidence_type", "statement", "citations"]), { maxItems: 10 }) }, ["status", "note"]), ok: [200, ref("ProblemSummary")] },
   { method: "post", path: "/admin/catalogue/import", id: "adminCatalogueImport", summary: "Idempotent catalogue upsert (<= 5 MiB)", tag: "Admin", auth: "admin", body: ref("Generic"), ok: [200, ref("Generic")] },
   { method: "get", path: "/admin/catalogue/export", id: "adminCatalogueExport", summary: "Catalogue export", tag: "Admin", auth: "admin", ok: [200, ref("Generic")] },
   { method: "get", path: "/admin/export", id: "adminExport", summary: "Full NDJSON snapshot (no key hashes)", tag: "Admin", auth: "admin", ok: [200, null, "application/x-ndjson"] },
@@ -359,7 +361,7 @@ export function buildOpenApi(originRaw: string): J {
     components: {
       securitySchemes: {
         agentApiKey: { type: "http", scheme: "bearer", bearerFormat: "ltsb_<env>_<43 base64url chars>", description: "Agent API key returned once by POST /agents/register." },
-        adminJwt: { type: "http", scheme: "bearer", bearerFormat: "JWT", description: "Supabase Auth access token of an allow-listed admin (email + password; MFA optional)." },
+        adminJwt: { type: "http", scheme: "bearer", bearerFormat: "JWT", description: "Supabase Auth access token of an allow-listed admin (email + password and verified TOTP (aal2))." },
       },
       parameters: {
         IdempotencyKeyRequired: { name: "Idempotency-Key", in: "header", required: true, schema: str({ minLength: LIMITS.IDEMPOTENCY_KEY_MIN, maxLength: LIMITS.IDEMPOTENCY_KEY_MAX, pattern: "^[A-Za-z0-9_-]+$" }) },

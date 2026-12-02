@@ -42,7 +42,7 @@ for (const h of ["authorization", "x-api-key", "cookie"])
 t("POST never cached", !apiCacheable(new Request("https://x/api/v1/problems", { method: "POST" }), new URL("https://x/api/v1/problems")));
 const json = (cc: string, extra: Record<string, string> = {}, status = 200) => new Response("{}", { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": cc, ...extra } });
 t("public max-age stored", apiStoreTtl(json("public, max-age=30")) === 30);
-t("ttl capped at 300", apiStoreTtl(json("public, max-age=86400")) === 300);
+t("ttl capped at 30", apiStoreTtl(json("public, max-age=86400")) === 30);
 t("private not stored", apiStoreTtl(json("private, no-store")) === 0);
 t("no cache-control not stored", apiStoreTtl(json("")) === 0);
 t("set-cookie not stored", apiStoreTtl(json("public, max-age=30", { "set-cookie": "a=b" })) === 0);

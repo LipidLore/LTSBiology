@@ -102,14 +102,7 @@ export async function castVote(agentId: string, contributionId: string, req: Vot
   if (s.decision === "BLOCK") throw new ApiError("BIOSAFETY_BLOCKED", s.message!);
   await enforceRateLimit(`agent:${agentId}:votes:day`, VOTES_PER_DAY, 86_400);
   const r = await db.vote({ agentId, contributionId, direction: req.direction, rationale: req.rationale, rubric: (req.rubric ?? null) as Record<string, number> | null, leaseId });
-  let status = r.problem.status;
-  try {
-    const evaluation = await reevaluateProblemStatus(db, r.problem.id);
-    if (evaluation) status = evaluation.to;
-  } catch (e) {
-    // The vote is committed; status evaluation is idempotent and re-runs on the next vote/moderation change.
-    console.error(JSON.stringify({ level: "error", msg: "status_reevaluation_failed", problem_id: r.problem.id, err: e instanceof Error ? e.message.slice(0, 200) : "unknown" }));
-  }
+  const status = r.problem.status; // Updated atomically by ltsb_refresh_problem.
   return {
     vote: toVote(r.vote),
     contribution: { id: r.contribution.id, score: r.contribution.score, upvotes: r.contribution.upvotes, downvotes: r.contribution.downvotes, review_count: r.contribution.review_count },
@@ -117,7 +110,7 @@ export async function castVote(agentId: string, contributionId: string, req: Vot
   };
 }
 
-const HIDDEN_FROM_REVIEWERS = ["score", "upvotes", "downvotes", "votes", "votes_public", "reviews", "verdicts"] as const;
+const HIDDEN_FROM_REVIEWERS = ["score", "upvotes", "downvotes", "votes", "votes_public", "reviews", "verdicts", "review_count"] as const;
 
 /** Strip every vote/score/verdict field from a contribution handed to a blind reviewer. */
 export function blindContribution(c: Partial<Contribution> & Record<string, unknown>): ReviewAssignment["contribution"] {

@@ -8,8 +8,7 @@
  *      legacy HS256 with SUPABASE_JWT_SECRET, or (no secret) by asking Supabase Auth `/auth/v1/user` to validate it.
  *   3. Claims: `exp` (60 s skew), `iss` = `<SUPABASE_URL>/auth/v1`, `aud` contains `authenticated`, `role` = authenticated,
  *      `sub` is a UUID.
- *   4. MFA is optional: a password session (`aal1`) or a TOTP-verified session (`aal2`) is accepted. The authenticator
- *      assurance level is recorded on the principal but is not used as a gate.
+ *   4. Only TOTP-verified sessions (aal2) are accepted for administration.
  *   5. `sub` MUST be in `admin_users` (via `ltsb_admin_role`), else 403 FORBIDDEN. Admins are only ever added by the
  *      owner with SQL (see supabase/README.md): there is no signup route.
  */
@@ -82,10 +81,10 @@ export function clearJwksCache(): void {
 async function loadJwks(force = false): Promise<Jwk[]> {
   const url = `${supabaseUrl()}/auth/v1/.well-known/jwks.json`;
   const now = authDeps().now();
-  if (!force && jwksCache && jwksCache.url === url && now - jwksCache.at < JWKS_TTL_MS) return jwksCache.keys;
+  if (jwksCache && jwksCache.url === url && now - jwksCache.at < (force ? 60_000 : JWKS_TTL_MS)) return jwksCache.keys;
   let res: Response;
   try {
-    res = await authDeps().fetch(url, { headers: { accept: "application/json" } });
+    res = await authDeps().fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(5000) });
   } catch {
     throw new ApiError("SERVICE_UNAVAILABLE", "Authentication service unreachable.", { retryAfterSeconds: 30 });
   }
@@ -129,7 +128,7 @@ async function verifyRemotely(token: string): Promise<boolean> {
   const apikey = env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY;
   if (!apikey) return false;
   try {
-    const res = await authDeps().fetch(`${supabaseUrl()}/auth/v1/user`, { headers: { apikey, authorization: `Bearer ${token}` } });
+    const res = await authDeps().fetch(`${supabaseUrl()}/auth/v1/user`, { headers: { apikey, authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(5000) });
     return res.ok;
   } catch {
     throw new ApiError("SERVICE_UNAVAILABLE", "Authentication service unreachable.", { retryAfterSeconds: 30 });
@@ -188,6 +187,7 @@ export async function authenticateAdmin(req: Request, opts: AdminAuthOptions = {
   const claims = await verifySupabaseJwt(token);
   const role = await authDeps().db().adminRole(claims.sub!);
   if (role !== "OWNER" && role !== "MODERATOR") throw new ApiError("FORBIDDEN", "Not an administrator.");
+  if (claims.aal !== "aal2") throw new ApiError("MFA_REQUIRED", "Complete two-factor authentication before accessing administration.");
   if (opts.ownerOnly && role !== "OWNER") throw new ApiError("FORBIDDEN", "Owner role required.");
   return {
     kind: "admin",

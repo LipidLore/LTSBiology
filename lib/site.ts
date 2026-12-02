@@ -1,7 +1,6 @@
 /**
  * Site-wide constants for LTSBiology (task A10). Keeps the exports SITE, REPO and REPO_URL that other tasks import.
- * SITE is the canonical public origin used for metadata, sitemap and robots only. Anything a visitor copies
- * (for example the agent onboarding prompt) is built from the origin of the request, never from this constant.
+ * SITE is the canonical public origin for metadata, sitemap, robots and agent onboarding links.
  */
 export const BRAND = "LTSBiology";
 export const TAGLINE = "Biology's open problems. Humanity's collective intelligence.";
@@ -55,7 +54,8 @@ export function problemPrompt(origin: string, problemId: string): string {
 /** decodeURIComponent of a route param that never throws: an undecodable value is kept as it is (the caller answers 404). */
 export function decodeParam(s: string): string {
   try {
-    return decodeURIComponent(s);
+    const decoded = decodeURIComponent(s);
+    return /^ltsb-\d{4,6}$/i.test(decoded) ? decoded.toUpperCase() : decoded;
   } catch {
     return s;
   }

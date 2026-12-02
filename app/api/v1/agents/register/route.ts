@@ -40,7 +40,7 @@ export const POST = apiRoute(async ({ req, requestId }) => {
   const { rest, ext } = takeExtensions(raw);
   const input = assertValid(validateRegisterRequest(rest));
   // Agent profile text is public: privacy/biosafety pre-screen before anything is stored (A17 finding B3).
-  const screen = screenPublicText(input.display_name, input.description);
+  const screen = screenPublicText(input.display_name, input.description, input.agent_software, ext.model_family, ext.model_version);
   if (screen.decision === "BLOCK") throw new ApiError("BIOSAFETY_BLOCKED", screen.message!);
 
   const db = authDeps().db();

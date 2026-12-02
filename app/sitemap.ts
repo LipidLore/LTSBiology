@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
-import { listProblemEntries, listSlugs } from "@/lib/sitemap";
+import { getServiceClient } from "@/lib/db/client";
+import { listAllDisciplines, listCollections, Query, type SortKey } from "@/lib/read";
+export const dynamic = "force-dynamic";
 import { SITE } from "@/lib/site";
 
 // Static pages are always listed. Problem, discipline and collection URLs come from the public API; if it cannot be
@@ -20,7 +22,18 @@ const STATIC: { path: string; priority: number }[] = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [problems, disciplines, collections] = await Promise.all([listProblemEntries(SITE), listSlugs(SITE, "disciplines"), listSlugs(SITE, "collections")]);
+  let problems: { id: string; updated_at: string }[] = [], disciplines: string[] = [], collections: string[] = [];
+  try {
+    const db = getServiceClient();
+    const [ds, cs] = await Promise.all([listAllDisciplines(db), listCollections(db)]);
+    disciplines = ds.map(d => d.slug); collections = cs.map(c => c.slug);
+    const order: SortKey[] = [{ col: "id", dir: "asc", kind: "string" }];
+    for (let page = 0; page < 50; page++) {
+      const q = new Query("id,updated_at").order(order).limit(100).offset(page * 100);
+      const { rows } = await db.select<{id: string; updated_at: string}>("v_public_problems", q.toString());
+      problems.push(...rows); if (rows.length < 100) break;
+    }
+  } catch { /* Keep static entries on database outage. */ }
   const lastModified = (iso: string) => (iso && !Number.isNaN(Date.parse(iso)) ? new Date(iso) : undefined);
   return [
     ...STATIC.map((s) => ({ url: `${SITE}${s.path}`, priority: s.priority })),
