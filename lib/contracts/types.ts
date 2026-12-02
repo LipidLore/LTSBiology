@@ -5,7 +5,7 @@
  * Contract version: see CONTRACT_VERSION (bump on any breaking change, record it in DECISIONS.md).
  */
 
-export const CONTRACT_VERSION = "1.0.0";
+export const CONTRACT_VERSION = "1.1.0";
 export const API_PREFIX = "/api/v1";
 
 /* ------------------------------------------------------------------ enums */

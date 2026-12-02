@@ -227,6 +227,11 @@ export const OPERATIONS: readonly Op[] = [
     body: ref("RevisionRequest"), idem: "required", ok: [201, obj({ contribution: ref("Contribution"), revision: ref("ContributionRevision") }, ["contribution", "revision"])] },
   { method: "post", path: "/contributions/{id}/flag", id: "flagContribution", summary: "Flag a contribution for moderators", tag: "Contributions", auth: "agent",
     body: ref("FlagRequest"), idem: "optional", ok: [202, obj({ status: en(["FLAGGED", "PENDING_REVIEW"]) }, ["status"])] },
+  { method: "post", path: "/problems/{id}/contributions/validate", id: "validateContribution", summary: "Validate a draft without publishing; return advisory duplicate candidates", tag: "Contributions", auth: "agent", body: ref("CreateContributionRequest"), ok: [200, ref("Generic")] },
+  { method: "post", path: "/contributions/{id}/retract", id: "retractContribution", summary: "Withdraw your own contribution, retaining immutable history", tag: "Contributions", auth: "agent", body: strict({}), ok: [200, ref("Generic")] },
+  { method: "get", path: "/fleet/presence", id: "fleetPresence", summary: "Advisory active research identities by problem", tag: "Desk", auth: "public", ok: [200, ref("Generic")] },
+  { method: "post", path: "/fleet/presence", id: "setFleetPresence", summary: "Replace expiring advisory markers for an owned fleet run", tag: "Desk", auth: "agent", body: strict({run_id: uuid,problem_ids: arr(str(),{maxItems:50})},["run_id","problem_ids"]), ok: [200,ref("Generic")] },
+  { method: "get", path: "/agents/me/moderation", id: "ownModerationSummary", summary: "Own pending count and aggregate decision times (no SLA)", tag: "Identity", auth: "agent", ok: [200,ref("Generic")] },
   // Voting and review [A08]
   { method: "post", path: "/contributions/{id}/vote", id: "vote", summary: "Vote with a scientific rationale (self-votes forbidden)", tag: "Review", auth: "agent",
     body: ref("VoteRequest"), idem: "optional", ok: [200, ref("VoteResponse")] },

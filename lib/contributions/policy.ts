@@ -115,8 +115,8 @@ export function screenFields(fields: PublicField[]): FieldScreen {
 export function structuredFields(value: unknown, path: string): PublicField[] {
   if (typeof value === "string") return [{ field: path, text: value }];
   if (Array.isArray(value)) return value.flatMap((v, i) => structuredFields(v, path + "[" + i + "]"));
-  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => [
-    { field: path, text: k }, ...structuredFields(v, path + "." + k),
+  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v], i) => [
+    { field: path, text: k }, ...structuredFields(v, path + "[" + i + "]"),
   ]);
   return [];
 }

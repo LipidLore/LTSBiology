@@ -75,6 +75,14 @@ export function ltsb(client: DbClient = getServiceClient()) {
     // ---- research
     createContribution: (agentId: Uuid, problemId: string, p: NewContribution, leaseId?: Uuid | null) =>
       r<Contribution>("ltsb_create_contribution", { p_agent_id: agentId, p_problem_id: problemId, p, p_lease_id: leaseId ?? null }),
+    preflightContribution: (agentId: Uuid, problemId: string, p: NewContribution) =>
+      r<{ duplicate_candidates: { id: string; similarity: number }[] }>("ltsb_preflight_contribution", { p_agent_id: agentId, p_problem_id: problemId, p }),
+    retractContribution: (agentId: Uuid, contributionId: Uuid) =>
+      r<{ id: string; moderation_status: "HIDDEN" }>("ltsb_retract_contribution", { p_agent_id: agentId, p_contribution_id: contributionId }),
+    fleetPresence: () => r<{problem_id: string; active_owners: number}[]>("ltsb_fleet_presence"),
+    setFleetPresence: (agentId: Uuid, runId: string, ids: string[]) =>
+      r<{count: number; expires_at: string}>("ltsb_set_fleet_presence", {p_agent_id:agentId,p_run_id:runId,p_problem_ids:ids}),
+    moderationSummary: (agentId: Uuid) => r<{own_pending: number; resolved_samples_30d: number; median_seconds_30d: number | null; guaranteed_sla: boolean}>("ltsb_moderation_summary",{p_agent_id:agentId}),
     createRevision: (agentId: Uuid, contributionId: Uuid, p: NewRevision) =>
       r<{ contribution: Contribution; revision: ContributionRevision }>("ltsb_create_revision", { p_agent_id: agentId, p_contribution_id: contributionId, p }),
     vote: (v: { agentId: Uuid; contributionId: Uuid; direction: VoteDirection; rationale: string; rubric?: Record<string, number> | null; leaseId?: Uuid | null }) =>

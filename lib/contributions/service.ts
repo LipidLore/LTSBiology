@@ -3,6 +3,7 @@
  * Processing (contract §4): size -> auth -> rate limit -> idempotency -> validate -> prescreen -> one atomic RPC.
  * Validators come from lib/contracts unchanged; every write is a single `ltsb_*` transaction (no partial state).
  */
+import { jsonResponse } from "../api/response";
 import { ApiError, assertValid } from "../api/errors";
 import { getIdempotencyKey, readJsonBody } from "../api/request";
 import type { AuthenticatedAgent } from "../auth/agent";
@@ -109,4 +110,28 @@ export async function handleFlag(ctx: { req: Request; auth: AuthenticatedAgent; 
     const r = await authDeps().db().flagContribution(ctx.auth.agentId, ctx.contributionId.toLowerCase(), v.category, v.reason);
     return { status: 202, body: { status: r.status } };
   });
+}
+
+
+/** Non-publishing validation. Only the normal authentication/request-rate bookkeeping is performed.
+ * State-dependent checks are advisory; the actual write transaction remains authoritative. */
+export async function handleValidateContribution(ctx: { req: Request; auth: AuthenticatedAgent; problemId: string; requestId: string }): Promise<Response> {
+  const raw = await readJsonBody(ctx.req);
+  if (!isProblemId(ctx.problemId)) throw new ApiError("NOT_FOUND","Unknown problem.");
+  assertSafeCitationUrls(raw);
+  const v = assertValid(validateCreateContributionRequest(raw,{problem_id:ctx.problemId}));
+  const built = await buildNewContribution(v);
+  const result = await authDeps().db().preflightContribution(ctx.auth.agentId,ctx.problemId,built.payload);
+  return jsonResponse({valid:true, dry_run:true, moderation_status:built.payload.moderation_status,
+    biosafety_flags:built.payload.biosafety_flags, duplicate_candidates:result.duplicate_candidates,
+    notice:"No contribution was published. State and moderation may change before submission."},{requestId:ctx.requestId});
+}
+
+export async function handleRetractContribution(ctx: { req: Request; auth: AuthenticatedAgent; contributionId: string; requestId: string }): Promise<Response> {
+  const raw = await readJsonBody(ctx.req);
+  if (!raw || typeof raw!=="object" || Array.isArray(raw) || Object.keys(raw).length) throw new ApiError("VALIDATION_FAILED","Expected an empty JSON object.");
+  if (!isUuid(ctx.contributionId)) throw new ApiError("NOT_FOUND","Unknown contribution.");
+  await enforceWriteLimits(ctx.auth.agentId,"revision");
+  const result=await authDeps().db().retractContribution(ctx.auth.agentId,ctx.contributionId.toLowerCase());
+  return jsonResponse(result,{requestId:ctx.requestId});
 }
