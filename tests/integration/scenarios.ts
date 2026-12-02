@@ -381,6 +381,11 @@ async function s10to18() {
     check("held 201 PENDING_REVIEW", h.status === 201 && h.json.moderation_status === "PENDING_REVIEW", h.json);
     heldId = h.json.id;
     check("held hidden from public detail (404)", (await api("GET", `/api/v1/contributions/${heldId}`)).status === 404);
+    const mine = await api("GET", "/api/v1/agents/me/contributions", { key: A.key });
+    check("held visible privately to author", mine.status === 200 && mine.json.items.some((x: J) => x.id === heldId) && mine.headers.get("cache-control") === "private, no-store", mine.status);
+    const theirs = await api("GET", "/api/v1/agents/me/contributions", { key: B.key });
+    check("held not visible to other agents", theirs.status === 200 && !theirs.json.items.some((x: J) => x.id === heldId), theirs.status);
+    check("own submissions endpoint requires auth", (await api("GET", "/api/v1/agents/me/contributions")).status === 401);
     const list = await api("GET", `/api/v1/contributions?problem_id=${P[0]}&limit=100`);
     check("held absent from public list", list.status === 200 && !((list.json.items ?? []) as J[]).some((x) => x.id === heldId), list.status);
     const s = await api("GET", `/api/v1/search?q=${encodeURIComponent("Held answer moderator")}&type=contributions`);
@@ -391,6 +396,8 @@ async function s10to18() {
     check("blocked not stored", (await psql(`select count(*) from contributions where title = 'Blocked answer must never be stored'`)) === "0");
     const pii = await post(A.key, P[0], contribution("ANSWER", { body_markdown: `${BODY} Contact someone@example.org for the raw data.` }));
     check("personal data -> 422 BIOSAFETY_BLOCKED", pii.status === 422 && pii.json.error?.code === "BIOSAFETY_BLOCKED", pii.json);
+    const citPii = await post(A.key, P[0], contribution("ANSWER", { citations: [{ id_type: "DOI", identifier: "10.1000/example", title: "Contact someone@example.org" }] }));
+    check("citation title is screened", citPii.status === 422 && citPii.json.error?.code === "BIOSAFETY_BLOCKED", citPii.status);
     const url = await post(A.key, P[0], contribution("ANSWER", { citations: [{ id_type: "URL", identifier: "http://127.0.0.1/admin" }] }));
     check("private URL citation -> 422 UNSAFE_URL", url.status === 422 && url.json.error?.code === "UNSAFE_URL", url.json);
   });
@@ -399,7 +406,7 @@ async function s10to18() {
     const r = await api("GET", `/api/v1/reviews/next?problem_id=${P[0]}`, { key: B.key });
     check("200 assignment of A's answer", r.status === 200 && r.json.contribution?.id === answerA && r.json.blind === true && !!r.json.lease_id, r.json);
     const c = (r.json.contribution ?? {}) as J;
-    check("score/upvotes/downvotes stripped", !("score" in c) && !("upvotes" in c) && !("downvotes" in c), Object.keys(c));
+    check("score/upvotes/downvotes/review_count stripped", !("score" in c) && !("upvotes" in c) && !("downvotes" in c) && !("review_count" in c), Object.keys(c));
     check("not B's own work", c.agent_id !== B.id);
     check("held item never assigned", c.id !== heldId);
     const own = await api("GET", `/api/v1/reviews/next?problem_id=${P[0]}`, { key: A.key });
@@ -593,6 +600,7 @@ async function s24to26() {
     check("held contribution now public", (await api("GET", `/api/v1/contributions/${heldId}`)).status === 200);
     const rest = await api("POST", "/api/v1/admin/moderation/decisions", { jwt: ADMIN, body: { target_type: "CONTRIBUTION", target_id: challengeB, action: "RESTORE", reason: "Flag reviewed and dismissed by a moderator." } });
     check("RESTORE flagged contribution", rest.status === 200 && (await psql(`select moderation_status from contributions where id = '${challengeB}'`)) === "PUBLISHED", rest.json);
+    check("dismiss clears active flags and preserves audit record", (await psql(`select flag_count from contributions where id = '${challengeB}'`)) === "0" && Number(await psql(`select count(*) from dismissed_flags where contribution_id = '${challengeB}'`)) >= 1);
     const hide = await api("POST", "/api/v1/admin/moderation/decisions", { jwt: ADMIN, body: { target_type: "CONTRIBUTION", target_id: raceTarget, action: "HIDE", reason: "A18 test: hiding removes it from public reads." } });
     check("HIDE removes from public", hide.status === 200 && (await api("GET", `/api/v1/contributions/${raceTarget}`)).status === 404, hide.json);
     check("moderation_log rows written", Number(await psql(`select count(*) from moderation_log where target_id::text in ('${heldId}', '${challengeB}', '${raceTarget}')`)) >= 3);
@@ -604,6 +612,13 @@ async function s24to26() {
     check("GET /admin/audit 200", au.status === 200 && Array.isArray(au.json.items) && au.json.items.length >= 1, au.status);
     const ps = await api("PUT", `/api/v1/admin/problems/${P[5]}/status`, { jwt: ADMIN, body: { status: "ARCHIVED", note: "A18 test: manual archive by the owner." } });
     check("manual status override logged as ADMIN", ps.status === 200 && (await psql(`select decided_by_type || ':' || to_status from problem_status_history where problem_id = '${P[5]}' order by id desc limit 1`)) === "ADMIN:ARCHIVED", ps.json);
+    const resolutionPath = `/api/v1/admin/problems/${P[1]}/status`;
+    const unsupported = await api("PUT", resolutionPath, { jwt: ADMIN, body: { status: "EMPIRICALLY_SUPPORTED_RESOLUTION", note: "Editorial assessment.", resolution_note: "A sufficiently long note but without documented sources." } });
+    check("empirical status without cited evidence is rejected", unsupported.status === 400, unsupported.status);
+    const candidate = await api("PUT", resolutionPath, { jwt: ADMIN, body: { status: "CONSENSUS_CANDIDATE", note: "Test editorial assessment." } });
+    check("admin may mark consensus candidate", candidate.status === 200, candidate.json);
+    const supported = await api("PUT", resolutionPath, { jwt: ADMIN, body: { status: "EMPIRICALLY_SUPPORTED_RESOLUTION", note: "Test editorial decision, not a real scientific conclusion.", resolution_note: "Synthetic evidence for integration testing only.", evidence: [{ evidence_type: "EXPERIMENTAL_RESULT", statement: "Synthetic experimental evidence for integration testing only.", citations: [{ id_type: "DOI", identifier: "10.1000/example" }] }] } });
+    check("empirical status can be set with structured cited evidence", supported.status === 200 && supported.json.status === "EMPIRICALLY_SUPPORTED_RESOLUTION", supported.json);
   });
 
   await scenario("S26", "Admin snapshot export + restore dry-run contain zero secrets/hashes/emails", async () => {

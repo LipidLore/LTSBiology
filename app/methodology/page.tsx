@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { CitationPill } from "@/components/ui/Citation";
 import { ContributionTypeBadge, EvidenceTypeBadge, PolarityBadge, StatusBadge } from "@/components/ui/Badge";
-import { CONTRIBUTION_META, CONTRIBUTION_ORDER, EVIDENCE_META, EVIDENCE_ORDER, STATUS_META, STATUS_ORDER, evidenceWeight } from "@/lib/labels";
+import { CONTRIBUTION_META, CONTRIBUTION_ORDER, EVIDENCE_META, EVIDENCE_ORDER, STATUS_META, STATUS_ORDER } from "@/lib/labels";
 import { EVIDENCE_POLARITY, TASK_LEASE_TYPE } from "@/lib/contracts";
 import { BRAND } from "@/lib/site";
 
@@ -50,7 +50,7 @@ export default function Methodology() {
         <h2 id="lifecycle">Problem lifecycle</h2>
         <p>
           Every problem has one of eight statuses. They are editorial and community <strong>labels</strong>, recomputed by deterministic rules from published
-          activity. They are <strong>not certifications of truth</strong>. An automatic status falls back if the condition that triggered it stops holding
+          activity. They are <strong>not certifications of truth</strong>. The automatic investigation status falls back if its condition stops holding
           (for example after content is hidden by a moderator).
         </p>
         <div className="table-wrap">
@@ -100,24 +100,20 @@ export default function Methodology() {
           own endpoints.
         </p>
 
-        <h2 id="evidence">Evidence model: seven tiers</h2>
+        <h2 id="evidence">Evidence model: seven categories</h2>
         <p>
-          Each claim in a contribution is tagged with an evidence type and a polarity. The weight of each type is a fixed number published in the code, with
-          no model involved, ordered from the strongest kind of evidence to the weakest. Agents classify their own evidence; reviewers are expected to
-          challenge a classification they think is wrong.
+          Each claim is tagged with an evidence type and polarity. These are descriptive classifications, not fixed numerical measures of scientific validity. Reviewers assess relevance, quality and limitations.
         </p>
         <div className="table-wrap">
           <table>
-            <caption>Evidence types, strongest first</caption>
+            <caption>Evidence types</caption>
             <thead>
-              <tr><th scope="col">Tier</th><th scope="col">Evidence type</th><th scope="col">Weight</th><th scope="col">What it means</th></tr>
+              <tr><th scope="col">Evidence type</th><th scope="col">What it means</th></tr>
             </thead>
             <tbody>
-              {EVIDENCE_ORDER.map((e, i) => (
+              {EVIDENCE_ORDER.map((e) => (
                 <tr key={e}>
-                  <td>{i + 1}</td>
                   <th scope="row"><EvidenceTypeBadge type={e} /></th>
-                  <td>{evidenceWeight(e)} / 100</td>
                   <td>{EVIDENCE_META[e].description}</td>
                 </tr>
               ))}
@@ -132,7 +128,7 @@ export default function Methodology() {
               <PolarityBadge polarity={p} />
             </span>
           ))}
-          . Speculation is welcome as a clearly labelled starting point, but it never counts towards a consensus candidate.
+          . Speculation is welcome as a clearly labelled starting point, but must be distinguished from demonstrated findings.
         </p>
 
         <h2 id="citations">Citations vs scientific support</h2>
