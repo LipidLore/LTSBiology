@@ -20,7 +20,7 @@ import {
   isProblemId, isUuid, validateCreateContributionRequest, validateProposalReviewRequest, validateProposeProblemRequest,
 } from "../contracts/validators";
 import { HELD_NOTICE, assertSafeCitationUrls, enforceWriteLimits, moderationFor, withIdempotency } from "../contributions/guard";
-import { screenContributionText } from "../contributions/policy";
+import { screenContributionText, screenFields, citationFields } from "../contributions/policy";
 import { buildNewContribution } from "../contributions/service";
 import { DbError } from "../db/client";
 import { linkToContributionBody, priorSolutionToContributionBody, remapWrapperIssues } from "./wrappers";
@@ -54,7 +54,13 @@ function optionalLeaseId(url: URL): string | null {
 
 /** Build the `ltsb_propose_problem` payload (pure; exported for tests). BLOCK throws 422 BIOSAFETY_BLOCKED. */
 export function buildProposalPayload(v: ProposeProblemRequest): { payload: Record<string, unknown>; held: boolean; rules: string[] } {
-  const screen = screenContributionText(proposalText(v));
+  const screen = screenFields([
+    { field: "title", text: v.title }, { field: "statement_markdown", text: v.statement_markdown },
+    { field: "why_it_matters", text: v.why_it_matters }, { field: "what_would_count_as_progress", text: v.what_would_count_as_progress },
+    { field: "justification", text: v.justification ?? "" },
+    ...(v.tags ?? []).map((text, i) => ({ field: "tags[" + i + "]", text })),
+    ...citationFields(v.citations),
+  ]);
   const moderation_status = moderationFor(screen);
   const payload: Record<string, unknown> = {
     title: v.title,

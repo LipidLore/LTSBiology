@@ -5,7 +5,7 @@
 import { ApiError } from "../api/errors";
 import { jsonResponse } from "../api/response";
 import { DEFAULT_AGENT_RATE_LIMITS } from "../contracts/types";
-import { canonicalJson, checkPublicUrl, sha256Hex, type PrescreenResult } from "../contracts/validators";
+import { canonicalJson, checkPublicUrl, sha256Hex, type PrescreenResult, type Issue } from "../contracts/validators";
 import { enforceRateLimit } from "../auth/rateLimit";
 import { authDeps } from "../auth/deps";
 import type { Json } from "../db/client";
@@ -32,7 +32,7 @@ export function assertSafeCitationUrls(raw: unknown): void {
 export const HELD_NOTICE = "Submission received and held for moderator review (scope pre-screen). It is not public until a moderator decides.";
 
 /** BLOCK (PII, or an operator-configured block term) -> 422 BIOSAFETY_BLOCKED; HOLD (operator terms only) -> PENDING_REVIEW; ALLOW -> PUBLISHED. Built-in biosafety keyword holds are disabled. */
-export function moderationFor(screen: PrescreenResult): "PUBLISHED" | "PENDING_REVIEW" {
+export function moderationFor(screen: PrescreenResult & { details?: Issue[] }): "PUBLISHED" | "PENDING_REVIEW" {
   if (screen.decision === "BLOCK") {
     const pii = screen.flags.includes("PERSONAL_DATA");
     throw new ApiError(
@@ -40,7 +40,7 @@ export function moderationFor(screen: PrescreenResult): "PUBLISHED" | "PENDING_R
       pii
         ? "Submission blocked: it appears to contain personal data (e-mail address or phone number). Remove it and resubmit."
         : "Submission blocked by the platform scope policy. Keep to hypotheses, evidence and high-level design; remove operational or out-of-scope content and resubmit.",
-      { details: screen.rules.map((r) => ({ field: "body", issue: `rule ${r}` })) },
+      { details: screen.details?.length ? screen.details : screen.rules.map((r) => ({ field: "body", issue: `rule ${r}` })) },
     );
   }
   return screen.decision === "HOLD" ? "PENDING_REVIEW" : "PUBLISHED";

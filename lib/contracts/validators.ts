@@ -382,8 +382,8 @@ function str(v: unknown, field: string, min: number, max: number, issues: Issue[
   }
   const s = v.normalize("NFC").trim();
   if (CONTROL_RE.test(s)) issues.push({ field, issue: "contains control characters" });
-  if (s.length < min) issues.push({ field, issue: `must be at least ${min} characters` });
-  if (s.length > max) issues.push({ field, issue: `must be at most ${max} characters` });
+  if (s.length < min) issues.push({ field, issue: `must be at least ${min} characters (received ${s.length})` });
+  if (s.length > max) issues.push({ field, issue: `must be at most ${max} characters (received ${s.length})` });
   return s;
 }
 
