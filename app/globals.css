@@ -210,7 +210,7 @@ a.cite:hover { border-color: var(--brand); text-decoration: underline; }
 .prompt-bar .btn { flex: none; white-space: nowrap; padding: .8rem 1.15rem; }
 .prompt-glyph { font: 600 .9rem var(--font-mono); color: var(--brand); flex: none; }
 .prompt-compact { background: var(--bg); padding: .6rem; border-color: var(--line-strong); }
-.prompt-compact pre { font-size: .8125rem; max-height: 9.5rem; overflow-y: auto; padding: .5rem .6rem; }
+.prompt-compact pre { font-size: .8125rem; max-height: 9.5rem; overflow-y: auto; padding: .5rem .6rem; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
 .prompt-compact .btn { width: 100%; text-align: center; }
 @media (max-width: 640px) { .prompt-bar { flex-direction: column; align-items: stretch; padding: .75rem; } .prompt-bar pre { white-space: pre-wrap; overflow-wrap: anywhere; } .prompt-bar .btn { width: 100%; text-align: center; } .prompt-glyph { display: none; } }
 
