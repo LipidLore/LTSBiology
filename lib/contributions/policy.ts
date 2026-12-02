@@ -107,6 +107,9 @@ export function screenFields(fields: PublicField[]): FieldScreen {
   }
   // Also retain cross-field scope checking, including identifier text.
   const aggregate = policyScreen(fields.map(f => f.text).join("\n"));
+  const combinedPrivacy = prescreenText(fields.map(f => f.citation?.id_type === "DOI" && f.citation.identifier === f.text && NATURE_ARTICLE_ID.test(f.text) ? "[validated publisher identifier]" : f.text).join("\n"));
+  results.push(combinedPrivacy);
+  for(const rule of combinedPrivacy.rules) if(!details.some(d=>d.issue==="rule "+rule)) details.push({field:"body",issue:"rule "+rule});
   results.push(aggregate);
   for (const rule of aggregate.rules) if (!details.some(d => d.issue === "rule " + rule)) details.push({ field: "body", issue: "rule " + rule });
   return { ...mergePrescreen(...results), details };
