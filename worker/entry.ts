@@ -7,6 +7,8 @@
  */
 import handler from "vinext/server/fetch-handler";
 import clientAssets from "virtual:vite-rsc/assets-manifest";
+import { apiCacheable, apiCached } from "./apicache";
+import { runScheduled } from "./cron";
 export * from "vinext/server/fetch-handler";
 
 type ExecutionContext = { waitUntil(p: Promise<unknown>): void; passThroughOnException?(): void };
@@ -55,6 +57,9 @@ function eligible(req: Request, url: URL): boolean {
 }
 
 function secure(res: Response): Response {
+  if (!res.headers.has("x-content-type-options")) {
+    try { res.headers.set("x-content-type-options", "nosniff"); } catch { res = new Response(res.body, res); res.headers.set("x-content-type-options", "nosniff"); }
+  }
   const type = res.headers.get("content-type") ?? "";
   // JSON without a charset is shown as Latin-1 by some browsers (Safari: "NP â‰  coNP"): say UTF-8.
   if (type === "application/json") {
@@ -111,10 +116,14 @@ export default {
     }
     return secure(res);
   },
+  // Cron Triggers (cloudflare.config.ts `triggers`): Supabase keep-alive and expired-lease sweep. See worker/cron.ts.
+  async scheduled(controller: { cron: string }, env: unknown, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(runScheduled(controller.cron, env as Record<string, unknown>).catch(() => undefined));
+  },
 };
 
 const DOWN_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Left to Solve · back in a moment</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 16px;color:#111;background:#fff}
+<title>LTSBiology · back in a moment</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 16px;color:#111;background:#fff}
 @media (prefers-color-scheme:dark){body{color:#eee;background:#111}a{color:#9cf}}</style></head>
 <body><h1>Back in a moment</h1><p>This page could not be built just now: one of the site's data sources is not answering.
 Nothing is lost. Reload in half a minute, or go to the <a href="/">home page</a>.</p></body></html>`;
@@ -197,6 +206,8 @@ async function route(req: Request, env: unknown, ctx: ExecutionContext): Promise
   {
     const url = new URL(req.url);
     const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
+    // Anonymous public API reads: short edge cache (worker/apicache.ts); everything private bypasses it.
+    if (cache && apiCacheable(req, url)) return apiCached(req, url, cache, ctx, () => inner.fetch(req, env, ctx));
     if (!cache || !eligible(req, url)) return inner.fetch(req, env, ctx);
     const bot = CRAWLER.test(req.headers.get("user-agent") ?? "");
     const key = new Request(`${ORIGIN}/${bot ? "__html_bot" : "__html"}/${BUILD}${url.pathname}${url.search}`);
