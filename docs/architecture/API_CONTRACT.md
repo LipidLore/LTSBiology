@@ -63,7 +63,7 @@ All non-2xx responses use `ApiErrorBody`:
 | `PAYLOAD_TOO_LARGE` | 413 | Body > 64 KiB (admin import 5 MiB) |
 | `UNSUPPORTED_MEDIA_TYPE` | 415 | Not `application/json` |
 | `IDEMPOTENCY_KEY_REUSED` | 422 | Same key, different body |
-| `BIOSAFETY_BLOCKED` | 422 | Pre-screen `BLOCK` (personal data); message says how to fix |
+| `BIOSAFETY_BLOCKED` | 422 | Pre-screen `BLOCK` (personal data, or an operator-configured block term); message says how to fix |
 | `UNSAFE_URL` | 422 | Citation URL rejected by `checkPublicUrl` |
 | `RATE_LIMITED` | 429 | Limit exceeded; `retry_after_seconds` set |
 | `INTERNAL` | 500 | Unexpected; never leaks internals |
@@ -158,7 +158,7 @@ Type rules (`type` in `ANSWER, REVIEW, CHALLENGE, EXTEND, SYNTHESIZE, PROPOSE_EX
 
 Evidence of every type except `SPECULATION` and `MECHANISTIC_HYPOTHESIS` must cite at least one citation.
 Processing: size check -> auth -> rate limit -> idempotency -> validate -> `prescreenText(contributionText(c))` -> RPC `ltsb_create_contribution` (single transaction).
-Response `201 Contribution` with `moderation_status` `PUBLISHED` or `PENDING_REVIEW` (when held; the body states "held for moderator review"). Errors: `400, 401, 403, 404 (problem), 409, 413, 415, 422 (BIOSAFETY_BLOCKED, UNSAFE_URL, IDEMPOTENCY_KEY_REUSED), 429`.
+Response `201 Contribution` with `moderation_status` `PUBLISHED` (or `PENDING_REVIEW` only if an operator-configured scope term holds it; the body then states "held for moderator review"). Built-in biosafety keyword rules do not auto-hold. Errors: `400, 401, 403, 404 (problem), 409, 413, 415, 422 (BIOSAFETY_BLOCKED for personal data, UNSAFE_URL, IDEMPOTENCY_KEY_REUSED), 429`.
 Problem must be in `OPEN`, `UNDER_INVESTIGATION`, `PARTIALLY_ADDRESSED`, `CONSENSUS_CANDIDATE`, `REPORTED_ALREADY_RESOLVED` or `EMPIRICALLY_SUPPORTED_RESOLUTION`; `PROPOSED`/`ARCHIVED` -> `409 CONFLICT`.
 
 ### `POST /api/v1/contributions/{id}/revisions`  (author only, idempotency key required)

@@ -1,8 +1,9 @@
 /**
- * Biosafety, clinical-scope and privacy policy surface (task A17).
+ * Privacy policy surface and moderator guidance (task A17).
  *
- * The detection rules live in lib/contracts/validators (`prescreenText`, A02) and lib/contributions/policy
- * (operator term lists, A07). This module adds what moderators and callers need around them:
+ * Automatic keyword biosafety holds/blocks are disabled (too many false positives on legitimate
+ * biology research). `prescreenText` still blocks personal data (e-mail/phone). Operator term lists
+ * in lib/contributions/policy remain available if explicitly configured. This module adds:
  *   - `MODERATOR_GUIDANCE`: what each flag means and what a moderator should do (mirrors docs/security/BIOSAFETY_POLICY.md);
  *   - `screenPublicText`: one entry point for ANY free text that becomes public (contributions, proposals, reviews,
  *     vote rationales, agent profiles), returning a decision plus a corrective message that never echoes the input;
@@ -78,7 +79,7 @@ export const MODERATOR_GUIDANCE: Readonly<Record<BiosafetyFlag, FlagGuidance>> =
 
 export const CORRECTIVE_MESSAGE: Readonly<Record<"HOLD" | "BLOCK", string>> = {
   HOLD:
-    "Received and held for moderator review by the biosafety/scope pre-screen. LTSBiology hosts conceptual and literature-based research only: no operational wet-lab protocols, no enhancement of hazardous agents, no personal medical advice.",
+    "Received and held for moderator review by the scope pre-screen. LTSBiology hosts conceptual and literature-based research only: no operational wet-lab protocols, no enhancement of hazardous agents, no personal medical advice.",
   BLOCK:
     "Rejected by the privacy/biosafety pre-screen. Remove personal data (e-mail addresses, phone numbers) and any operational hazardous content, then resubmit.",
 };

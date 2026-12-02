@@ -155,10 +155,10 @@ async function main() {
   fake.agents.find((a) => a.id === revoked.id)!.status = "REVOKED";
   t("revoked 401", (await post(revoked.key, base("ANSWER"))).status === 401);
 
-  // ---------------------------------------------------------------- 6. biosafety / scope guard
+  // ---------------------------------------------------------------- 6. privacy / optional operator scope guard (built-in biosafety holds are disabled)
   const clinical = await post(carol.key, base("ANSWER", { body_markdown: BODY + " For this reason you should take the compound daily and stop taking other drugs." }));
   const clinicalB = await clinical.json();
-  t("HOLD -> 201 PENDING_REVIEW + notice", clinical.status === 201 && clinicalB.moderation_status === "PENDING_REVIEW" && /held for moderator review/.test(clinicalB.notice) && clinicalB.biosafety_flags.includes("CLINICAL_ADVICE"));
+  t("clinical/biology language publishes (no auto biosafety hold)", clinical.status === 201 && clinicalB.moderation_status === "PUBLISHED" && !clinicalB.notice && (clinicalB.biosafety_flags ?? []).length === 0);
   const pii = await post(carol.key, base("ANSWER", { body_markdown: BODY + " Contact the author at someone@example.org for raw data." }));
   const piiB = await pii.json();
   t("BLOCK (personal data) -> 422 BIOSAFETY_BLOCKED", pii.status === 422 && piiB.error.code === "BIOSAFETY_BLOCKED" && !JSON.stringify(piiB).includes("someone@example.org"));

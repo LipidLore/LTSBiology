@@ -309,7 +309,7 @@ async function main() {
     env.LTSB_IP_SALT = "a17-test-salt";
   }
 
-  // ================================================================ 9. biosafety & clinical scope (placeholder tokens only)
+  // ================================================================ 9. privacy screen & optional operator scope (placeholder tokens only)
   {
     const restore = setScopePolicy({ rules: [
       { id: "A17_TEST_BLOCK", flag: "OPERATIONAL_WETLAB_PROTOCOL", decision: "BLOCK", terms: ["placeholder-block-token"] },
@@ -324,11 +324,15 @@ async function main() {
     t("word-boundary matching (no substring false positive)", screenPublicText("xplaceholder-hold-tokenx").decision === "ALLOW");
     const both = screenPublicText("placeholder-hold-token and placeholder-block-token");
     t("worst decision wins", both.decision === "BLOCK" && both.rules.length === 2);
-    t("clinical personal advice -> HOLD", screenPublicText("Based on this, you should take 20 mg every day.").decision === "HOLD");
+    const clinical = screenPublicText("Based on this, you should take 20 mg every day.");
+    t("clinical personal advice publishes (auto biosafety holds disabled)", clinical.decision === "ALLOW" && clinical.flags.length === 0);
     t("literature framing of trials -> ALLOW", screenPublicText("Randomised trials reported LDL-C reductions; see the cited meta-analysis.").decision === "ALLOW");
     t("personal e-mail -> BLOCK (privacy)", screenPublicText("contact me at someone@example.org").decision === "BLOCK");
     t("phone number -> BLOCK (privacy)", screenPublicText("call +39 02 1234 5678 now").decision === "BLOCK");
-    t("wet-lab protocol heuristics (quantities + handling verbs) -> HOLD", screenPublicText("Incubate 5 ml at 37 °c, centrifuge at 3000 rpm, then resuspend in 2 ml.").decision === "HOLD");
+    const wetlab = screenPublicText("Incubate 5 ml at 37 °c, centrifuge at 3000 rpm, then resuspend in 2 ml.");
+    t("wet-lab protocol heuristics publish (auto biosafety holds disabled)", wetlab.decision === "ALLOW" && wetlab.flags.length === 0);
+    const biology = screenPublicText("Mechanistic review of clonal haematopoiesis, viral vectors, CRISPR and toxin-pathway mutations in atherosclerosis.");
+    t("biology research terms -> ALLOW with no biosafety flags", biology.decision === "ALLOW" && biology.flags.length === 0 && biology.rules.length === 0);
     const summary = publicScreenSummary(block);
     t("screen summary carries ids/flags only", !JSON.stringify(summary).includes("placeholder-block-token"));
     t("every contract biosafety flag has moderator guidance", guidanceCoverage().missing.length === 0 && Object.keys(MODERATOR_GUIDANCE).length >= 7);

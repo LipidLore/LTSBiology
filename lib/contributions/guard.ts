@@ -1,5 +1,5 @@
 /**
- * Request-level guards shared by the A07 routes: unsafe citation URLs, biosafety decision, write rate limits,
+ * Request-level guards shared by the A07 routes: unsafe citation URLs, privacy/scope decision, write rate limits,
  * idempotency (Idempotency-Key replay / mismatch).
  */
 import { ApiError } from "../api/errors";
@@ -29,9 +29,9 @@ export function assertSafeCitationUrls(raw: unknown): void {
   if (details.length) throw new ApiError("UNSAFE_URL", "Citation URL rejected: only public https URLs on a DNS name are accepted.", { details });
 }
 
-export const HELD_NOTICE = "Submission received and held for moderator review (biosafety/scope pre-screen). It is not public until a moderator decides.";
+export const HELD_NOTICE = "Submission received and held for moderator review (scope pre-screen). It is not public until a moderator decides.";
 
-/** BLOCK -> 422 BIOSAFETY_BLOCKED with a corrective message; HOLD -> PENDING_REVIEW; ALLOW -> PUBLISHED. */
+/** BLOCK (PII, or an operator-configured block term) -> 422 BIOSAFETY_BLOCKED; HOLD (operator terms only) -> PENDING_REVIEW; ALLOW -> PUBLISHED. Built-in biosafety keyword holds are disabled. */
 export function moderationFor(screen: PrescreenResult): "PUBLISHED" | "PENDING_REVIEW" {
   if (screen.decision === "BLOCK") {
     const pii = screen.flags.includes("PERSONAL_DATA");

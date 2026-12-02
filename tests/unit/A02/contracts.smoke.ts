@@ -18,9 +18,15 @@ for (const u of ["http://example.com", "https://localhost/x", "https://127.0.0.1
   t("url blocked " + u, !C.checkPublicUrl(u).ok);
 t("prescreen ok", C.prescreenText("Oxidised LDL promotes foam cell formation via CD36 uptake in lesional macrophages.").decision === "ALLOW");
 t("prescreen pii", C.prescreenText("contact me at a.b@example.org").decision === "BLOCK");
-t("prescreen clinical", C.prescreenText("You should take 40 mg of the drug daily").decision === "HOLD");
-t("prescreen gof", C.prescreenText("gain-of-function experiments in influenza").decision === "HOLD");
-t("prescreen wetlab", C.prescreenText("Incubate 5 ml at 37 °c, centrifuge 10 mg pellet, resuspend 200 ul").decision === "HOLD");
+t("automatic biosafety holds disabled", C.AUTOMATIC_BIOSAFETY_SCREENING === false);
+const clinical = C.prescreenText("You should take 40 mg of the drug daily");
+t("prescreen clinical allowed (no auto-hold)", clinical.decision === "ALLOW" && clinical.flags.length === 0);
+const gof = C.prescreenText("gain-of-function experiments in influenza");
+t("prescreen gof allowed (no auto-hold)", gof.decision === "ALLOW" && gof.flags.length === 0);
+const wetlab = C.prescreenText("Incubate 5 ml at 37 °c, centrifuge 10 mg pellet, resuspend 200 ul");
+t("prescreen wetlab allowed (no auto-hold)", wetlab.decision === "ALLOW" && wetlab.flags.length === 0);
+const biology = C.prescreenText("Viral vectors, CRISPR mutations, toxin pathways and enhanced pathogen fitness in published plaques.");
+t("prescreen biology terms allowed with no flags", biology.decision === "ALLOW" && biology.flags.length === 0 && biology.rules.length === 0);
 const arr = [{ id: "b", score: 1, created_at: "2026-01-01" }, { id: "a", score: 1, created_at: "2026-01-01" }, { id: "c", score: 5, created_at: "2026-02-01" }, { id: "d", score: 1, created_at: "2025-01-01" }];
 t("rank", arr.sort(C.compareRanked).map((x) => x.id).join("") === "cdab");
 const cur = C.encodeCursor([3, "LTSB-0007"]);

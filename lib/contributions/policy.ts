@@ -1,12 +1,15 @@
 /**
- * Scope / biosafety guard for contributions (task A07).
+ * Scope / privacy guard for contributions (task A07).
  *
  * Two layers, merged with `mergePrescreen` (worst decision wins):
- *  1. The contract pre-screen `prescreenText` from lib/contracts/validators (used unchanged).
+ *  1. The contract pre-screen `prescreenText` from lib/contracts/validators. Built-in biosafety/clinical
+ *     keyword rules are disabled there (too many false positives on legitimate biology research); only
+ *     privacy (e-mail/phone) rules run automatically.
  *  2. A small operator-configurable term policy (default: empty). Terms are matched case-insensitively on word
  *     boundaries. They come from `setScopePolicy()` (tests / admin tooling) or from the environment:
  *       LTSB_SCOPE_HOLD_TERMS   comma-separated terms -> HOLD (stored as PENDING_REVIEW for a human moderator)
  *       LTSB_SCOPE_BLOCK_TERMS  comma-separated terms -> BLOCK (422 BIOSAFETY_BLOCKED)
+ *     These lists stay off unless an operator sets them explicitly.
  * Decisions are flags only, never a scientific verdict. Logs/responses carry rule ids, never the matched text.
  */
 import type { BiosafetyFlag } from "../contracts/types";

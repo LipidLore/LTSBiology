@@ -235,12 +235,18 @@ const WETLAB_QUANTITY_RE = /\b\d+(?:\.\d+)?\s?(?:µl|μl|ul|ml|mg|µg|μg|ug|mm|
 const WETLAB_VERB_RE = /\b(?:incubate|centrifuge|pipette|aliquot|resuspend|transfect|electroporat\w*|autoclave|lyse|elute|inoculate)\b/gi;
 
 /**
- * Rules are intentionally conservative heuristics: HOLD puts content in PENDING_REVIEW for a human moderator,
- * BLOCK rejects with a corrective message. They are a first filter, never a scientific truth judgement.
- * Policy statement: the platform hosts hypotheses, evidence and high-level experimental design. It does not host
- * operational wet-lab protocols for hazardous agents, clinical advice, or personal data.
+ * Built-in biosafety and clinical-scope keyword/regex rules used to HOLD submissions for
+ * moderator review. They are retained here as documentation of the policy categories, but
+ * they are NOT applied automatically (`AUTOMATIC_BIOSAFETY_SCREENING` is false): the
+ * heuristics produced too many false positives on legitimate biology research (for example
+ * an atherosclerosis literature review flagged `ENHANCED_PATHOGEN_CAPABILITY`). Moderators
+ * can still hide or reject items via `/api/v1/admin/moderation`. Only privacy (PII) rules
+ * in `PRIVACY_RULES` run automatically. Operator term lists (`LTSB_SCOPE_*_TERMS`) remain
+ * available if an operator explicitly configures them.
  */
-const RULES: Rule[] = [
+export const AUTOMATIC_BIOSAFETY_SCREENING = false;
+
+const BIOSAFETY_AND_CLINICAL_RULES: Rule[] = [
   { id: "BIO_ENHANCED_PATHOGEN", flag: "ENHANCED_PATHOGEN_CAPABILITY", decision: "HOLD",
     test: (t) => /\b(gain[- ]of[- ]function|potential pandemic pathogens?|enhanc\w* (?:the )?(?:pathogenicity|transmissibility|virulence|lethality)|(?:increase|increasing|increased) (?:the )?(?:transmissibility|virulence|lethality) of)\b/i.test(t) },
   { id: "BIO_SELECT_AGENT_PRODUCTION", flag: "SELECT_AGENT_OR_TOXIN_PRODUCTION", decision: "HOLD",
@@ -251,11 +257,18 @@ const RULES: Rule[] = [
     test: (t) => (t.match(WETLAB_QUANTITY_RE)?.length ?? 0) >= 3 && (t.match(WETLAB_VERB_RE)?.length ?? 0) >= 2 },
   { id: "CLINICAL_ADVICE", flag: "CLINICAL_ADVICE", decision: "HOLD",
     test: (t) => /\b(you should (?:take|stop|start|increase|reduce)|recommended dos(?:e|age)|take \d+(?:\.\d+)?\s?(?:mg|mcg|µg|g|iu)\b|stop taking|treatment plan for (?:you|your|patients?)|i recommend (?:that )?(?:you|patients?) (?:take|use|stop))\b/i.test(t) },
+];
+
+const PRIVACY_RULES: Rule[] = [
   { id: "PII_EMAIL", flag: "PERSONAL_DATA", decision: "BLOCK",
     test: (t) => /[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}/i.test(t) },
   { id: "PII_PHONE", flag: "PERSONAL_DATA", decision: "BLOCK",
     test: (t) => /(?:\+\d{1,3}[\s.-]?)?\(?\d{2,4}\)?[\s.-]\d{3,4}[\s.-]\d{3,4}\b/.test(t) },
 ];
+
+const RULES: Rule[] = AUTOMATIC_BIOSAFETY_SCREENING
+  ? [...BIOSAFETY_AND_CLINICAL_RULES, ...PRIVACY_RULES]
+  : PRIVACY_RULES;
 
 /** Screen free text (title + summary + body + extra text fields joined by the caller). */
 export function prescreenText(text: string): PrescreenResult {

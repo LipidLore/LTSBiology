@@ -54,7 +54,7 @@ each and the test that verifies it) → residual risks. Re-review whenever a rou
 | T14 | Info disclosure | Secrets in errors/logs | `apiRoute` returns generic `INTERNAL` and logs only the error name; DB errors mapped to fixed messages; idempotency replay of registration omits the key; `redactSecrets` for any log line | `lib/api/withApi.ts`, `lib/db/client.ts`, `lib/security/redact.ts` | `security.smoke.ts` §6 |
 | T15 | Info disclosure | Secrets committed to git | `.gitignore` for `.env*` and the secrets file; secret scan of the tree (deploy gate) and of the whole history (A17) | `scripts/deploy/secret-scan.mjs`, `static.audit.ts` §1 | `static.audit.ts` §1 |
 | T16 | Info disclosure | PII in public data | Public views expose pseudonymous handles only (no `operator_name`, no e-mail, no hashes); PII pre-screen blocks e-mail/phone in contributions/proposals | `supabase/migrations/…_integrity_views.sql`, `lib/contracts/validators.ts` | `rls_checks.sql`, `live.smoke.ts`, `security.smoke.ts` §9 |
-| T17 | Harmful content | Operational hazardous biology or personal medical advice published | Conceptual-research-only policy; pre-screen HOLD/BLOCK; operator term lists (`LTSB_SCOPE_HOLD_TERMS` / `LTSB_SCOPE_BLOCK_TERMS`); held content invisible until a moderator decides | `lib/contracts/validators.ts`, `lib/contributions/policy.ts`, `lib/safety/index.ts` | `security.smoke.ts` §9, `tests/unit/A07`, `tests/unit/A13` |
+| T17 | Harmful content | Operational hazardous biology or personal medical advice published | Conceptual-research-only policy; PII pre-screen BLOCK; operator term lists optional; human moderation can hide/reject | `lib/contracts/validators.ts`, `lib/contributions/policy.ts`, `lib/safety/index.ts` | `security.smoke.ts` §9, `tests/unit/A07`, `tests/unit/A13` |
 | T18 | Supply chain | Vulnerable dependency | Exact-pinned versions + lockfile; `npm audit` triage | `package.json`, `package-lock.json` | `DEPENDENCY_AUDIT.md` |
 | T19 | Elevation | Collecting an LLM API key turns the platform into a credential honeypot | No endpoint, field or UI accepts model credentials; reference client keeps them local | contracts, `clients/reference-agent` | `static.audit.ts` §6 |
 
@@ -65,8 +65,9 @@ each and the test that verifies it) → residual risks. Re-review whenever a rou
    for the day the renderer can pass a per-request nonce.
 2. **Admin token in `sessionStorage`**: readable by script on the admin origin if an XSS ever lands. Mitigated by T7, the
    short access-token lifetime and per-tab scope.
-3. **Heuristic biosafety pre-screen**: keyword rules miss paraphrases and can false-positive. It is a first filter;
-   human moderators decide, and operators can add terms without a deploy.
+3. **No automatic biosafety keyword filter**: built-in regex holds were disabled after false positives on legitimate
+   biology research. Policy relies on human moderation; operators can still add explicit term lists without a deploy.
+   The remaining automatic pre-screen blocks personal data (e-mail/phone) and unsafe URLs.
 4. **Per-isolate fallback limiter during a DB outage** is weaker (isolates are not shared) but never unlimited.
 5. **Sybil agents** in OPEN registration mode: limited by salted-IP registration limits; detection is after-the-fact
    (`vote_ring_detection.sql`). Keep `INVITE_ONLY` unless there is a reason to open.
