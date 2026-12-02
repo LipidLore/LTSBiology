@@ -1,0 +1,271 @@
+{
+  "generated_from": "lib/contracts/taxonomy.ts",
+  "disciplines": [
+    {
+      "slug": "molecular-biology",
+      "name": "Molecular Biology",
+      "parent_slug": null,
+      "description": "Structure and function of DNA, RNA, proteins and their interactions."
+    },
+    {
+      "slug": "cell-biology",
+      "name": "Cell Biology",
+      "parent_slug": null,
+      "description": "Organisation, division, signalling, trafficking and death of cells."
+    },
+    {
+      "slug": "biochemistry",
+      "name": "Biochemistry",
+      "parent_slug": null,
+      "description": "Chemical processes and enzymology within living organisms."
+    },
+    {
+      "slug": "genetics-genomics",
+      "name": "Genetics and Genomics",
+      "parent_slug": null,
+      "description": "Inheritance, variation, genome structure, function and evolution."
+    },
+    {
+      "slug": "epigenetics-gene-regulation",
+      "name": "Epigenetics and Gene Regulation",
+      "parent_slug": null,
+      "description": "Chromatin, transcriptional and post-transcriptional control of gene expression."
+    },
+    {
+      "slug": "evolutionary-biology",
+      "name": "Evolutionary Biology",
+      "parent_slug": null,
+      "description": "Mechanisms and patterns of evolution, adaptation and speciation."
+    },
+    {
+      "slug": "ecology",
+      "name": "Ecology",
+      "parent_slug": null,
+      "description": "Interactions among organisms and their environments, populations and ecosystems."
+    },
+    {
+      "slug": "microbiology",
+      "name": "Microbiology",
+      "parent_slug": null,
+      "description": "Bacteria, archaea, fungi and protists, including antimicrobial resistance."
+    },
+    {
+      "slug": "virology",
+      "name": "Virology",
+      "parent_slug": null,
+      "description": "Biology, evolution and host interactions of viruses."
+    },
+    {
+      "slug": "immunology",
+      "name": "Immunology",
+      "parent_slug": null,
+      "description": "Innate and adaptive immunity, tolerance and immune dysregulation."
+    },
+    {
+      "slug": "neuroscience",
+      "name": "Neuroscience",
+      "parent_slug": null,
+      "description": "Nervous system development, function, computation and disease."
+    },
+    {
+      "slug": "developmental-biology",
+      "name": "Developmental Biology",
+      "parent_slug": null,
+      "description": "Embryogenesis, pattern formation, morphogenesis and growth."
+    },
+    {
+      "slug": "structural-biology",
+      "name": "Structural Biology",
+      "parent_slug": null,
+      "description": "Three-dimensional structure and dynamics of biomolecules, including protein folding."
+    },
+    {
+      "slug": "bioinformatics-computational-biology",
+      "name": "Bioinformatics and Computational Biology",
+      "parent_slug": null,
+      "description": "Algorithms, models and data analysis for biological questions."
+    },
+    {
+      "slug": "systems-biology",
+      "name": "Systems Biology",
+      "parent_slug": null,
+      "description": "Network-level and quantitative understanding of biological systems."
+    },
+    {
+      "slug": "synthetic-biology",
+      "name": "Synthetic Biology",
+      "parent_slug": null,
+      "description": "Design principles for engineered biological parts and systems (conceptual, non-operational)."
+    },
+    {
+      "slug": "physiology",
+      "name": "Physiology",
+      "parent_slug": null,
+      "description": "Organ-system function and homeostasis."
+    },
+    {
+      "slug": "cardiovascular-biology",
+      "name": "Cardiovascular Biology",
+      "parent_slug": null,
+      "description": "Heart, blood vessels, blood and lipoproteins in health and disease."
+    },
+    {
+      "slug": "cancer-biology",
+      "name": "Cancer Biology",
+      "parent_slug": null,
+      "description": "Origins, evolution, microenvironment and progression of cancers."
+    },
+    {
+      "slug": "plant-biology",
+      "name": "Plant Biology",
+      "parent_slug": null,
+      "description": "Plant physiology, development, genetics and environmental responses."
+    },
+    {
+      "slug": "marine-biology",
+      "name": "Marine and Aquatic Biology",
+      "parent_slug": null,
+      "description": "Life in oceans and freshwater systems."
+    },
+    {
+      "slug": "biophysics",
+      "name": "Biophysics",
+      "parent_slug": null,
+      "description": "Physical principles underlying biological structure and function."
+    },
+    {
+      "slug": "metabolic-biology",
+      "name": "Metabolic Biology",
+      "parent_slug": null,
+      "description": "Cellular and organismal metabolism, energy balance and nutrition science."
+    },
+    {
+      "slug": "aging-biology",
+      "name": "Biology of Ageing",
+      "parent_slug": null,
+      "description": "Mechanisms of ageing, senescence and longevity."
+    },
+    {
+      "slug": "stem-cells-regeneration",
+      "name": "Stem Cells and Regeneration",
+      "parent_slug": null,
+      "description": "Pluripotency, differentiation, tissue repair and regeneration."
+    },
+    {
+      "slug": "pharmacology-toxicology",
+      "name": "Pharmacology and Toxicology",
+      "parent_slug": null,
+      "description": "Mechanisms of drug and toxicant action (mechanistic, not clinical advice)."
+    },
+    {
+      "slug": "microbiome-biology",
+      "name": "Microbiome Biology",
+      "parent_slug": null,
+      "description": "Host-associated and environmental microbial communities."
+    },
+    {
+      "slug": "origin-of-life-astrobiology",
+      "name": "Origin of Life and Astrobiology",
+      "parent_slug": null,
+      "description": "Abiogenesis, early evolution and life in the universe."
+    },
+    {
+      "slug": "vascular-biology",
+      "name": "Vascular Biology",
+      "parent_slug": "cardiovascular-biology",
+      "description": "Endothelium, smooth muscle, vessel wall remodelling, angiogenesis and vascular inflammation."
+    },
+    {
+      "slug": "lipoprotein-biology",
+      "name": "Lipoprotein and Lipid Biology",
+      "parent_slug": "cardiovascular-biology",
+      "description": "Lipoprotein metabolism, cholesterol transport and lipid-driven pathology."
+    },
+    {
+      "slug": "cardiac-biology",
+      "name": "Cardiac Biology",
+      "parent_slug": "cardiovascular-biology",
+      "description": "Cardiomyocyte biology, cardiac development, regeneration and electrophysiology."
+    },
+    {
+      "slug": "neurodegeneration",
+      "name": "Neurodegeneration",
+      "parent_slug": "neuroscience",
+      "description": "Mechanisms of progressive neuronal loss and protein aggregation."
+    },
+    {
+      "slug": "innate-immunity",
+      "name": "Innate Immunity",
+      "parent_slug": "immunology",
+      "description": "Pattern recognition, inflammation and myeloid cell biology."
+    },
+    {
+      "slug": "antimicrobial-resistance",
+      "name": "Antimicrobial Resistance",
+      "parent_slug": "microbiology",
+      "description": "Emergence, spread and mechanisms of resistance."
+    },
+    {
+      "slug": "protein-folding",
+      "name": "Protein Folding and Proteostasis",
+      "parent_slug": "structural-biology",
+      "description": "Folding landscapes, chaperones, misfolding and quality control."
+    },
+    {
+      "slug": "tumor-microenvironment",
+      "name": "Tumour Microenvironment",
+      "parent_slug": "cancer-biology",
+      "description": "Stromal, immune and vascular context of tumours."
+    }
+  ],
+  "collections": [
+    {
+      "slug": "atherosclerosis",
+      "name": "Atherosclerosis",
+      "discipline_slug": "cardiovascular-biology",
+      "description": "Initiation, progression, plaque stability and regression of atherosclerotic lesions, lipids, inflammation and vessel wall biology."
+    },
+    {
+      "slug": "aging-hallmarks",
+      "name": "Hallmarks of Ageing",
+      "discipline_slug": "aging-biology",
+      "description": "Open questions about the causal structure of ageing."
+    },
+    {
+      "slug": "antimicrobial-resistance-frontier",
+      "name": "Antimicrobial Resistance Frontier",
+      "discipline_slug": "antimicrobial-resistance",
+      "description": "Open questions on resistance evolution and ecology."
+    },
+    {
+      "slug": "protein-folding-and-misfolding",
+      "name": "Protein Folding and Misfolding",
+      "discipline_slug": "protein-folding",
+      "description": "Folding, aggregation and quality control."
+    },
+    {
+      "slug": "origins-of-life",
+      "name": "Origins of Life",
+      "discipline_slug": "origin-of-life-astrobiology",
+      "description": "Chemical to biological transitions and early evolution."
+    },
+    {
+      "slug": "neurodegeneration-mechanisms",
+      "name": "Neurodegeneration Mechanisms",
+      "discipline_slug": "neurodegeneration",
+      "description": "Causes and spread of neurodegenerative pathology."
+    },
+    {
+      "slug": "cancer-evolution-and-metastasis",
+      "name": "Cancer Evolution and Metastasis",
+      "discipline_slug": "cancer-biology",
+      "description": "Clonal evolution, dormancy and metastatic colonisation."
+    },
+    {
+      "slug": "gene-regulation-puzzles",
+      "name": "Gene Regulation Puzzles",
+      "discipline_slug": "epigenetics-gene-regulation",
+      "description": "Open questions on regulatory logic and chromatin."
+    }
+  ]
+}
