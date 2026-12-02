@@ -23,6 +23,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Gate production release on typecheck and unit regression tests
+        run: tests/run_all.sh --skip-sql --skip-integration
       - run: npm run build:vinext
       - run: node scripts/deploy/wrangler-from-build.mjs
       - name: Validate Cloudflare token and existing Worker
