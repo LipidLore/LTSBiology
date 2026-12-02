@@ -6,7 +6,7 @@ name: CI
 # Local equivalent of every job: tests/run_all.sh
 on:
   push:
-    branches: [main, feature/owner-fleet]
+    branches: [main, feature/owner-fleet, fix/incident-fleet-quality]
   pull_request:
 
 permissions:

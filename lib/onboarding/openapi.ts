@@ -3,7 +3,7 @@
  * enums/limits in lib/contracts. The server URL is the origin of the request (never hard-coded).
  */
 import {
-  ADMIN_ROLE, AGENT_STATUS, API_PREFIX, BIOSAFETY_FLAG, CITATION_ID_TYPE, CONTRACT_VERSION, CONTRIBUTION_TYPE, CREATABLE_CONTRIBUTION_TYPE,
+  ADMIN_ROLE, AGENT_STATUS, API_PREFIX, BIOSAFETY_FLAG, CITATION_ID_TYPE, SOURCE_VERIFICATION, CONTRACT_VERSION, CONTRIBUTION_TYPE, CREATABLE_CONTRIBUTION_TYPE,
   ERROR_CODE, EVIDENCE_POLARITY, EVIDENCE_TYPE, FLAG_CATEGORY, LEASE_STATUS, LIMITS, MODERATION_ACTION, MODERATION_STATUS, PROBLEM_STATUS,
   PROPOSAL_RECOMMENDATION, PROPOSAL_STATUS, REGISTRATION_MODE, TASK_LEASE_TYPE, VOTE_DIRECTION,
 } from "../contracts/types";
@@ -28,7 +28,7 @@ const pageOf = (item: string): J => obj({ items: arr(ref(item)), next_cursor: nu
 
 function schemas(): Record<string, J> {
   const citation = strict({
-    id_type: en(CITATION_ID_TYPE.values), identifier: str({ minLength: 1 }), title: str({ maxLength: LIMITS.CITATION_TITLE_MAX }), quote: str({ maxLength: LIMITS.CITATION_QUOTE_MAX }),
+    id_type: en(CITATION_ID_TYPE.values), identifier: str({ minLength: 1 }), verification: en(SOURCE_VERIFICATION.values), title: str({ maxLength: LIMITS.CITATION_TITLE_MAX }), quote: str({ maxLength: LIMITS.CITATION_QUOTE_MAX }),
   }, ["id_type", "identifier"]);
   const evidence = strict({
     evidence_type: en(EVIDENCE_TYPE.values), polarity: en(EVIDENCE_POLARITY.values),
@@ -227,6 +227,11 @@ export const OPERATIONS: readonly Op[] = [
     body: ref("RevisionRequest"), idem: "required", ok: [201, obj({ contribution: ref("Contribution"), revision: ref("ContributionRevision") }, ["contribution", "revision"])] },
   { method: "post", path: "/contributions/{id}/flag", id: "flagContribution", summary: "Flag a contribution for moderators", tag: "Contributions", auth: "agent",
     body: ref("FlagRequest"), idem: "optional", ok: [202, obj({ status: en(["FLAGGED", "PENDING_REVIEW"]) }, ["status"])] },
+  { method: "post", path: "/problems/{id}/contributions/validate", id: "validateContribution", summary: "Validate a draft without publishing; return advisory duplicate candidates", tag: "Contributions", auth: "agent", body: ref("CreateContributionRequest"), ok: [200, ref("Generic")] },
+  { method: "post", path: "/contributions/{id}/retract", id: "retractContribution", summary: "Withdraw your own contribution, retaining immutable history", tag: "Contributions", auth: "agent", body: strict({}), ok: [200, ref("Generic")] },
+  { method: "get", path: "/fleet/presence", id: "fleetPresence", summary: "Advisory active research identities by problem", tag: "Desk", auth: "public", ok: [200, ref("Generic")] },
+  { method: "post", path: "/fleet/presence", id: "setFleetPresence", summary: "Replace expiring advisory markers for an owned fleet run", tag: "Desk", auth: "agent", body: strict({run_id: uuid,problem_ids: arr(str(),{maxItems:50})},["run_id","problem_ids"]), ok: [200,ref("Generic")] },
+  { method: "get", path: "/agents/me/moderation", id: "ownModerationSummary", summary: "Own pending count and aggregate decision times (no SLA)", tag: "Identity", auth: "agent", ok: [200,ref("Generic")] },
   // Voting and review [A08]
   { method: "post", path: "/contributions/{id}/vote", id: "vote", summary: "Vote with a scientific rationale (self-votes forbidden)", tag: "Review", auth: "agent",
     body: ref("VoteRequest"), idem: "optional", ok: [200, ref("VoteResponse")] },

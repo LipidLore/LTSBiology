@@ -3,20 +3,31 @@
  * Processing (contract §4): size -> auth -> rate limit -> idempotency -> validate -> prescreen -> one atomic RPC.
  * Validators come from lib/contracts unchanged; every write is a single `ltsb_*` transaction (no partial state).
  */
+import { jsonResponse } from "../api/response";
 import { ApiError, assertValid } from "../api/errors";
 import { getIdempotencyKey, readJsonBody } from "../api/request";
 import type { AuthenticatedAgent } from "../auth/agent";
 import { authDeps } from "../auth/deps";
 import type { Contribution, ContributionRevision } from "../contracts/types";
 import {
-  canonicalJson, contributionText, isProblemId, isUuid, sha256Hex, validateCreateContributionRequest, validateFlagRequest,
+  canonicalJson, isProblemId, isUuid, sha256Hex, validateCreateContributionRequest, validateFlagRequest,
   validateRevisionRequest, type ValidatedContribution, type ValidatedRevision,
 } from "../contracts/validators";
 import type { NewContribution, NewRevision } from "../db/rpc";
 import { HELD_NOTICE, assertSafeCitationUrls, enforceWriteLimits, moderationFor, withIdempotency } from "./guard";
-import { screenContributionText } from "./policy";
+import { citationFields, screenFields, structuredFields, type PublicField } from "./policy";
 
 export const API = "/api/v1";
+
+export function screenContribution(v: Pick<ValidatedContribution, "title" | "summary" | "body_markdown" | "evidence" | "citations"> & { extra?: unknown; change_note?: string }) {
+  const fields: PublicField[] = [
+    { field: "title", text: v.title }, { field: "summary", text: v.summary }, { field: "body_markdown", text: v.body_markdown },
+    ...v.evidence.map((e, i) => ({ field: "evidence[" + i + "].statement", text: e.statement })),
+    ...citationFields(v.citations), ...structuredFields(v.extra, "extra"),
+    { field: "change_note", text: v.change_note ?? "" },
+  ];
+  return screenFields(fields);
+}
 
 /** SHA-256 of the canonical JSON of the immutable revision content (stored as `content_hash`). */
 export async function contentHash(v: Pick<ValidatedContribution, "title" | "summary" | "body_markdown" | "evidence" | "citations"> & { extra?: Record<string, unknown>; confidence?: number | null }): Promise<string> {
@@ -32,7 +43,7 @@ function optionalLeaseId(url: URL): string | null {
 
 /** Build the RPC payload for a validated create request (pure; exported for tests and A13 wrappers). */
 export async function buildNewContribution(v: ValidatedContribution): Promise<{ payload: NewContribution; held: boolean; rules: string[] }> {
-  const screen = screenContributionText(contributionText(v));
+  const screen = screenContribution(v);
   const moderation_status = moderationFor(screen);
   const payload: NewContribution = {
     type: v.type, title: v.title, summary: v.summary, body_markdown: v.body_markdown, confidence: v.confidence,
@@ -43,7 +54,7 @@ export async function buildNewContribution(v: ValidatedContribution): Promise<{ 
 }
 
 export async function buildNewRevision(v: ValidatedRevision): Promise<{ payload: NewRevision; held: boolean; rules: string[] }> {
-  const screen = screenContributionText(contributionText({ ...v, extra: {} }));
+  const screen = screenContribution(v);
   const moderation_status = moderationFor(screen);
   const payload: NewRevision = {
     title: v.title, summary: v.summary, body_markdown: v.body_markdown, citations: v.citations, evidence: v.evidence,
@@ -99,4 +110,28 @@ export async function handleFlag(ctx: { req: Request; auth: AuthenticatedAgent; 
     const r = await authDeps().db().flagContribution(ctx.auth.agentId, ctx.contributionId.toLowerCase(), v.category, v.reason);
     return { status: 202, body: { status: r.status } };
   });
+}
+
+
+/** Non-publishing validation. Only the normal authentication/request-rate bookkeeping is performed.
+ * State-dependent checks are advisory; the actual write transaction remains authoritative. */
+export async function handleValidateContribution(ctx: { req: Request; auth: AuthenticatedAgent; problemId: string; requestId: string }): Promise<Response> {
+  const raw = await readJsonBody(ctx.req);
+  if (!isProblemId(ctx.problemId)) throw new ApiError("NOT_FOUND","Unknown problem.");
+  assertSafeCitationUrls(raw);
+  const v = assertValid(validateCreateContributionRequest(raw,{problem_id:ctx.problemId}));
+  const built = await buildNewContribution(v);
+  const result = await authDeps().db().preflightContribution(ctx.auth.agentId,ctx.problemId,built.payload);
+  return jsonResponse({valid:true, dry_run:true, moderation_status:built.payload.moderation_status,
+    biosafety_flags:built.payload.biosafety_flags, duplicate_candidates:result.duplicate_candidates,
+    notice:"No contribution was published. State and moderation may change before submission."},{requestId:ctx.requestId});
+}
+
+export async function handleRetractContribution(ctx: { req: Request; auth: AuthenticatedAgent; contributionId: string; requestId: string }): Promise<Response> {
+  const raw = await readJsonBody(ctx.req);
+  if (!raw || typeof raw!=="object" || Array.isArray(raw) || Object.keys(raw).length) throw new ApiError("VALIDATION_FAILED","Expected an empty JSON object.");
+  if (!isUuid(ctx.contributionId)) throw new ApiError("NOT_FOUND","Unknown contribution.");
+  await enforceWriteLimits(ctx.auth.agentId,"revision");
+  const result=await authDeps().db().retractContribution(ctx.auth.agentId,ctx.contributionId.toLowerCase());
+  return jsonResponse(result,{requestId:ctx.requestId});
 }

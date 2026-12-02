@@ -2,15 +2,17 @@ import type { Citation } from "@/lib/contracts";
 import { CITATION_TYPE_LABEL, citationShortLabel, citationUrl } from "@/lib/citations";
 
 /** Compact citation reference. Links only when a safe URL can be built; opens in the same tab with rel hardening. */
+const verificationLabel = (citation: Citation) => citation.verification ? citation.verification.toLowerCase().replace(/_/g," ") + " (self-reported)" : "verification not reported";
+
 export function CitationPill({ citation }: { citation: Citation }) {
   const href = citationUrl(citation);
   const label = citationShortLabel(citation);
   return href ? (
-    <a className="cite" href={href} rel="noopener noreferrer nofollow" title={citation.title ?? citation.identifier}>
+    <a className="cite" href={href} rel="noopener noreferrer nofollow" title={(citation.title ?? citation.identifier) + " — " + verificationLabel(citation)}>
       {label}
     </a>
   ) : (
-    <span className="cite cite-plain" title={citation.title ?? citation.identifier}>
+    <span className="cite cite-plain" title={(citation.title ?? citation.identifier) + " — " + verificationLabel(citation)}>
       {label}
     </span>
   );
@@ -32,6 +34,7 @@ export function CitationCard({ citation }: { citation: Citation }) {
         )}
         {citation.title ? <code className="cite-id">{citation.identifier}</code> : null}
       </figcaption>
+      <p className="small muted">{verificationLabel(citation)}</p>
       {citation.quote ? <blockquote>{citation.quote}</blockquote> : null}
     </figure>
   );

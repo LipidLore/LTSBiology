@@ -5,6 +5,7 @@
  */
 import {
   BIOSAFETY_FLAG,
+  SOURCE_VERIFICATION,
   CITATION_ID_TYPE,
   CREATABLE_CONTRIBUTION_TYPE,
   FLAG_CATEGORY,
@@ -132,7 +133,7 @@ export function validateCitationIdentifier(idType: CitationIdType, raw: string):
 }
 
 export function validateCitation(input: unknown, field = "citation"): Result<Citation> {
-  const o = asObject(input, field, ["id_type", "identifier", "title", "quote"]);
+  const o = asObject(input, field, ["id_type", "identifier", "title", "quote", "verification"]);
   if (!o.ok) return fail(o.issues);
   const issues: Issue[] = [];
   const idType = o.value.id_type;
@@ -143,10 +144,13 @@ export function validateCitation(input: unknown, field = "citation"): Result<Cit
   if (!id.ok) issues.push(...id.issues.map((i) => ({ field: `${field}.${i.field}`, issue: i.issue })));
   const title = optString(o.value.title, `${field}.title`, 0, LIMITS.CITATION_TITLE_MAX, issues);
   const quote = optString(o.value.quote, `${field}.quote`, 0, LIMITS.CITATION_QUOTE_MAX, issues);
+  const verification = o.value.verification;
+  if (verification !== undefined && (typeof verification !== "string" || !SOURCE_VERIFICATION.is(verification))) issues.push({field: `${field}.verification`,issue:"must be a documented self-reported source verification level"});
   if (issues.length || !id.ok) return fail(issues);
   const c: Citation = { id_type: idType, identifier: id.value };
   if (title) c.title = title;
   if (quote) c.quote = quote;
+  if (typeof verification === "string" && SOURCE_VERIFICATION.is(verification)) c.verification = verification;
   return ok(c);
 }
 
@@ -382,8 +386,8 @@ function str(v: unknown, field: string, min: number, max: number, issues: Issue[
   }
   const s = v.normalize("NFC").trim();
   if (CONTROL_RE.test(s)) issues.push({ field, issue: "contains control characters" });
-  if (s.length < min) issues.push({ field, issue: `must be at least ${min} characters` });
-  if (s.length > max) issues.push({ field, issue: `must be at most ${max} characters` });
+  if (s.length < min) issues.push({ field, issue: `must be at least ${min} characters (received ${s.length})` });
+  if (s.length > max) issues.push({ field, issue: `must be at most ${max} characters (received ${s.length})` });
   return s;
 }
 

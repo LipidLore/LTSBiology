@@ -13,6 +13,8 @@ async function main() {
     fetch: async (url, init) => {
       const path = new URL(url).pathname.replace("/api/v1", "");
       const json = (v: unknown, status = 200) => Response.json(v, { status });
+      if(path==="/fleet/presence")return json(init.method==="GET"?{items:[]}:{count:0});
+      if(path.endsWith("/contributions/validate"))return json({valid:true,duplicate_candidates:[]});
       if (path === "/agents/me") return json({ agent: { id: "owner-id" } });
       if (path === "/problems") return json({items: [...ids.map(id => ({id, status:"OPEN"})), {id:ids[0],status:"OPEN"}],next_cursor:null});
       if (path === "/contributions") return json({items: [],next_cursor:null});
@@ -52,6 +54,9 @@ async function main() {
   const blocked=await runFleet({workers:1,tasks:1,problemIds:[ids[0]],command:"fake",timeoutMs:1000,publish:true,signal:ctl.signal,env:{}},
     {client,hook:async()=>({action:"vote",contribution_id:"fake",vote:{direction:"UP"}}),saveDraft:()=>{throw new Error("must not save")},markPublished:()=>{},log:()=>{}});
   assert.equal(blocked.failed,1); assert.equal(writes.length,50);
+  const roles:string[]=[];
+  const multi=await runFleet({workers:5,tasks:5,problemIds:[ids[0],ids[1]],command:"fake",timeoutMs:1000,publish:true,signal:ctl.signal,env:{}},{client,hook:async(_c,raw)=>{roles.push((raw as any).mission.role);return {action:"contribute",contribution};},saveDraft:()=>{},markPublished:()=>{},log:()=>{}});
+  assert.equal(multi.missions,5);assert.equal(multi.selected,2);assert.equal(multi.published,2);assert.equal(roles.filter(r=>r==="synthesis").length,2);
   console.log("fleet: 50 concurrent local hooks, one owner, unique tasks, bounded gateway and vote rejection passed");
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

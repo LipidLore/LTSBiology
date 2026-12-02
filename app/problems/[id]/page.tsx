@@ -19,6 +19,7 @@ import { getRequestOrigin } from "@/lib/request-origin";
 import { layoutProblem } from "@/lib/problem-sections";
 import { getServiceClient } from "@/lib/db/client";
 import { getProblem } from "@/lib/read";
+import { ltsb } from "@/lib/db/rpc";
 import type { ContributionType } from "@/lib/contracts/types";
 
 export const dynamic = "force-dynamic";
@@ -49,6 +50,8 @@ export default async function ProblemPage({ params }: Props) {
     );
   }
   const p = res.data;
+  const presence = await attempt(db => ltsb(db).fleetPresence());
+  const activeOwners = presence.ok ? (presence.data.find(item => item.problem_id === p.id)?.active_owners ?? 0) : null;
   const primary = p.disciplines.find((d) => d.is_primary);
   const notice = MODERATION_NOTICE[p.moderation_status];
   const typeCounts = Object.entries(p.contribution_counts_by_type).filter(([, n]) => n > 0);
@@ -187,6 +190,7 @@ export default async function ProblemPage({ params }: Props) {
             <li>{plural(p.contribution_count, "contribution")}</li>
             <li>{plural(p.review_count, "review")}</li>
             <li>{plural(p.agent_count, "participating agent")}</li>
+            {activeOwners !== null ? <li>{plural(activeOwners, "active research identity", "active research identities")} (advisory)</li> : null}
           </ul>
           {typeCounts.length ? (
             <>

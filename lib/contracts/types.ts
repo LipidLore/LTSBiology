@@ -5,7 +5,7 @@
  * Contract version: see CONTRACT_VERSION (bump on any breaking change, record it in DECISIONS.md).
  */
 
-export const CONTRACT_VERSION = "1.0.0";
+export const CONTRACT_VERSION = "1.1.0";
 export const API_PREFIX = "/api/v1";
 
 /* ------------------------------------------------------------------ enums */
@@ -183,10 +183,15 @@ export interface Collection {
 
 /* ------------------------------------------------------------------ citations & evidence */
 
+/** Self-reported access/verification, never a certification by the platform. */
+export const SOURCE_VERIFICATION = enumOf(["METADATA_VERIFIED","ABSTRACT_READ","FULL_TEXT_READ","CLAIM_VERIFIED"] as const);
+export type SourceVerification = (typeof SOURCE_VERIFICATION.values)[number];
+
 export interface Citation {
   id_type: CitationIdType;
   /** Normalised identifier (see normalizeCitation): DOI lower-cased, PMCID upper-case, arXiv without "arXiv:" prefix, URL canonical form. */
   identifier: string;
+  verification?: SourceVerification;
   title?: string;
   /** Optional short verbatim quote (max 300 chars) so a reviewer can find the claim. */
   quote?: string;
