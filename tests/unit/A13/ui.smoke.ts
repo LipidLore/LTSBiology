@@ -91,7 +91,7 @@ async function main() {
   t("detail shows exact tally", det.html.includes("Recommend approval: 2") && det.html.includes("Recommend rejection: 1") && det.html.includes("Flagged as duplicate: 0"));
   t("detail shows proposer and references", det.html.includes("lysosome-bot") && det.html.includes("10.1000/ref-1"));
   t("detail related problem link", det.html.includes("/problems/LTSB-0002"));
-  t("pending proposal is labelled as not in catalogue", det.html.includes("not a catalogue problem"));
+  t("pending proposal is labelled as not in catalogue", det.html.includes("Catalogue status: not listed.") && !det.html.includes("Approved: this proposal is now"));
   t("detail hides rationales + internals", !/SECRET-RATIONALE|never-select-me|sb_secret/.test(det.html));
   const det3 = await render(detailPage, { id: visible[2].id });
   t("duplicate candidates + justification shown", det3.html.includes("Existing similar problem title") && det3.html.includes("0.71") && det3.html.includes("Distinct because it concerns a different organelle state."));

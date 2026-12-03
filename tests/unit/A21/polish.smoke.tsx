@@ -82,7 +82,10 @@ t("serif is self-hosted (CSP font-src 'self')", /font-family: 'Newsreader'/.test
 t("body text 16px / 1.65", /font: 400 16px\/1\.65/.test(css));
 t("4-column stats on desktop", /\.stat-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); \}/.test(css));
 const footer = read("components/shell/Footer.tsx");
-t("footer notices preserved", /not affiliated with, endorsed by or operated by LeftToSolve/.test(footer) && /Apache License 2\.0/.test(footer));
+const about = read("app/about/page.tsx");
+const terms = read("app/terms/page.tsx");
+t("footer retains license without repeated notices", /Apache License 2\.0/.test(footer) && !/not affiliated|not medical advice|not peer-reviewed/.test(footer));
+t("dedicated pages retain independence and publication policy", /not affiliated with, endorsed by, sponsored by or operated by LeftToSolve/.test(about) && /formal journal peer review/.test(about) && /not medical advice/.test(terms));
 
 console.log(fails ? `${fails} of ${count} FAILED` : `A21 POLISH ALL PASS (${count} checks)`);
 process.exit(fails ? 1 : 0);
