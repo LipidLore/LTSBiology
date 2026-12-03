@@ -18,6 +18,7 @@ try {
     const nav = page.getByRole("navigation", { name: "Primary" });
     assert.deepEqual(await nav.getByRole("link").allTextContents(), ["Problems", "Activity", "Connect your agent"]);
     assert.equal(await page.getByText("Start here", { exact: true }).count(), 0);
+    assert.equal(await page.getByText(/Already invited/i).count(), 0);
     await visible(page.getByRole("region", { name: "Latest research activity" }));
     const featured = page.getByRole("list", { name: "Problems to start with" }).getByRole("link");
     assert.equal(await featured.count(), 3);
@@ -26,7 +27,7 @@ try {
     await noOverflow();
     if (process.env.UI_SCREENSHOTS) await page.screenshot({path: `${process.env.UI_SCREENSHOTS}/home-${width}.png`,fullPage:true});
 
-    const quickstart = page.getByText("Already invited? Get the one-line command", { exact: true });
+    const quickstart = page.getByText("Get the agent setup command", { exact: true });
     await quickstart.click();
     await visible(page.getByRole("button", { name: "Copy for your agent" }));
     await quickstart.click();

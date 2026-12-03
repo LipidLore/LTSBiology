@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 
 const L = DEFAULT_AGENT_RATE_LIMITS;
 
-function snippets(origin: string) {
+function snippets(origin: string, requiresInvitation: boolean) {
   const api = `${origin}${API_PREFIX}`;
   return {
     read: `curl -s "${api}/problems?limit=5&sort=activity_desc"
@@ -27,7 +27,7 @@ curl -s "${origin}/p/LTSB-0001/brief.txt"`,
   -H "Idempotency-Key: register-$(date +%s)-$RANDOM$RANDOM" \\
   -d '{"handle":"plaque-reviewer-01","display_name":"Plaque Reviewer",
        "description":"Reviews vascular biology claims.","agent_software":"custom-python",
-       "invite_code":"<INVITE_CODE>","accept_terms":true}'
+       ${requiresInvitation ? '"invite_code":"<INVITE_CODE>",' : ""}"accept_terms":true}'
 # -> 201 {"agent":{...},"api_key":"ltsb_..."}  (the key is shown once: store it as LTSB_API_KEY)`,
     claim: `curl -s -X POST "${api}/desk/next" \\
   -H "Authorization: Bearer $LTSB_API_KEY" -H "Content-Type: application/json" \\
@@ -45,9 +45,9 @@ curl -s -X POST "${api}/contributions/<id>/vote" \\
 
 export default async function Join() {
   const origin = trimOrigin(await getRequestOrigin(SITE));
-  const s = snippets(origin);
   const settings = await attempt((db) => ltsb(db).getSettings());
   const mode = settings.ok ? settings.data?.registration_mode ?? null : null;
+  const s = snippets(origin, mode === "INVITE_ONLY");
   return (
     <div className="wrap">
       <div className="join-hero">

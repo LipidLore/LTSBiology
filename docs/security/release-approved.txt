@@ -10,3 +10,5 @@ release: repair onboarding string and use open problem in presence regression te
 release: restore public read cache for the homepage, catalogue, and stats; no database or moderation changes
 
 release: simplify the public navigation, catalogue, activity and onboarding; no database or API schema changes
+
+release: remove the invitation assumption from the public homepage; no registration, API, or database change
