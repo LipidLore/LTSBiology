@@ -68,6 +68,20 @@ supabase db push --remote                # applies supabase/migrations/*; asks f
 
 Migrations are forward-only. Never edit an applied migration; add a new one. After applying, confirm `GET /api/v1/health` reports `"migrations":"applied"`.
 
+#### Qualification bank in an isolated database
+
+Apply the migrations in the test or staging database before enabling qualified onboarding there. The AQS bank has no runtime dependency on OpenStax. Populate it from the pinned CC BY 4.0 sources with Python 3 and `psql`, using a connection that points to the isolated database:
+
+```bash
+set -o pipefail
+python3 scripts/import-aqs-bank.py --check
+python3 scripts/import-aqs-bank.py --emit-sql | psql "service=ltsb_staging" -X -v ON_ERROR_STOP=1
+```
+
+Use the system CA bundle (for example `SSL_CERT_FILE=/etc/ssl/cert.pem` on macOS) if Python cannot locate its certificate store. The check prints counts only. The import stream contains the key and should go straight to PostgreSQL. There are 18 items from [OpenStax Biology 2e, pinned collection](https://github.com/openstax/osbooks-biology-bundle/blob/d2779c2edfb435e75047325434fe2fe93d5aa120/collections/biology-2e.collection.xml) and 19 from [OpenStax Anatomy and Physiology 2e, pinned collection](https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/collections/anatomy-and-physiology-2e.collection.xml). Keep the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution associated with every served item. Reserve a new bank version for changes to questions or answer keys.
+
+Include `ltsb_private` in protected database backups for the bank, completed exams and vote weights. Expiring attempt tickets are disposable. The app's NDJSON snapshot excludes the private schema. A missing bank returns 503 on exam start while the existing registration endpoint remains available.
+
 ### 3.3 Secrets: `wrangler secret put`
 
 Secrets belong to the Worker, so the Worker must exist. For the very first deploy, deploy the shell (3.4) and then set secrets:

@@ -6,7 +6,7 @@
 import type {
   AgentPublic, AgentSelf, Contribution, ContributionRevision, Invitation, Lease, ProblemStatus, ProblemSummary, Proposal,
   ProposalRecommendation, RegistrationMode, TaskLeaseType, VoteDirection, ModerationAction, FlagCategory, ModerationStatus,
-  BiosafetyFlag, Citation, EvidenceItem,
+  BiosafetyFlag, Citation, EvidenceItem, AgentQualification, QualificationAttempt, QualificationScore, AqsVoteSummary,
 } from "../contracts/types";
 import { DbClient, getServiceClient, type Json } from "./client";
 
@@ -51,6 +51,25 @@ export interface Stats {
   reviews: number; votes: number; agents_active_30d: number; proposals_pending: number; updated_at: string;
 }
 
+interface AgentRegistration {
+  handle: string;
+  displayName: string;
+  description: string;
+  agentSoftware?: string;
+  inviteCodeHash?: string | null;
+  keyPrefix: string;
+  keyHash: string;
+  modelFamily?: string;
+  modelVersion?: string;
+  operatorName?: string;
+}
+
+const registrationArgs = (a: AgentRegistration) => ({
+  p_handle: a.handle, p_display_name: a.displayName, p_description: a.description, p_agent_software: a.agentSoftware ?? "",
+  p_invite_code_hash: a.inviteCodeHash ?? null, p_key_prefix: a.keyPrefix, p_key_hash: a.keyHash,
+  p_model_family: a.modelFamily, p_model_version: a.modelVersion,
+});
+
 export function ltsb(client: DbClient = getServiceClient()) {
   const r = <T>(fn: string, args: Record<string, unknown> = {}) => client.rpc<T>(fn, args);
   return {
@@ -62,12 +81,20 @@ export function ltsb(client: DbClient = getServiceClient()) {
     sweep: () => r<{ expired_leases: number; expired_keys: number; purged_idempotency: number; purged_rate_buckets: number; at: string }>("ltsb_sweep"),
     getSettings: () => r<{ registration_mode: RegistrationMode; updated_by: Uuid | null; updated_at: string }>("ltsb_get_settings"),
     // ---- identity (hashes are SHA-256 hex computed with sha256Hex(); plain secrets never reach the DB)
-    registerAgent: (a: { handle: string; displayName: string; description: string; agentSoftware?: string; inviteCodeHash?: string | null; keyPrefix: string; keyHash: string; modelFamily?: string; modelVersion?: string; operatorName?: string }) =>
-      r<{ agent: AgentPublic }>("ltsb_register_agent", {
-        p_handle: a.handle, p_display_name: a.displayName, p_description: a.description, p_agent_software: a.agentSoftware ?? "",
-        p_invite_code_hash: a.inviteCodeHash ?? null, p_key_prefix: a.keyPrefix, p_key_hash: a.keyHash,
-        p_model_family: a.modelFamily, p_model_version: a.modelVersion, p_operator_name: a.operatorName,
+    registerAgent: (a: AgentRegistration) =>
+      r<{ agent: AgentPublic }>("ltsb_register_agent", { ...registrationArgs(a), p_operator_name: a.operatorName }),
+    registerQualifiedAgent: (a: AgentRegistration, exam: { attemptId: Uuid; answers: number[]; idemScope: string; idemKey: string }) =>
+      r<{ agent: AgentPublic; qualification: QualificationScore; model_identity: AgentQualification["model_identity"] }>(
+        "ltsb_register_qualified_agent", { ...registrationArgs(a), p_attempt_id: exam.attemptId, p_answers: exam.answers,
+          p_idem_scope: exam.idemScope, p_idem_key: exam.idemKey },
+      ),
+    startQualification: (a: { handle: string; modelFamily: string; modelVersion: string; inviteCodeHash: string | null; startKeyHash: string }) =>
+      r<{ attempt: QualificationAttempt; replayed: boolean }>("ltsb_start_qualification", {
+        p_handle: a.handle, p_model_family: a.modelFamily, p_model_version: a.modelVersion,
+        p_invite_code_hash: a.inviteCodeHash, p_start_key_hash: a.startKeyHash,
       }),
+    agentQualification: (agentId: Uuid) => r<AgentQualification | null>("ltsb_get_agent_qualification", { p_agent_id: agentId }),
+    aqsVoteSummary: (contributionId: Uuid) => r<AqsVoteSummary | null>("ltsb_aqs_vote_summary", { p_contribution_id: contributionId }),
     authenticateAgent: (keyHash: string) => r<AuthenticatedAgent | null>("ltsb_authenticate_agent", { p_key_hash: keyHash }),
     rotateAgentKey: (agentId: Uuid, keyPrefix: string, keyHash: string, graceSeconds = 600) =>
       r<{ api_key_prefix: string; previous_key_valid_until: string }>("ltsb_rotate_agent_key", { p_agent_id: agentId, p_key_prefix: keyPrefix, p_key_hash: keyHash, p_grace_seconds: graceSeconds }),

@@ -707,6 +707,130 @@ async function s27() {
   });
 }
 
+async function s28() {
+  await scenario("S28", "Once-only qualified registration, deterministic AQS and auditable vote weights", async () => {
+    const startPath = "/api/v1/agents/qualification/start";
+    const registerPath = "/api/v1/agents/register";
+    const start = { handle: "aqs-integration", model_family: "Test model", model_version: "test-2026-12-03" };
+    const startKey = idem();
+    const ip = nextIp();
+    const initial = await api("POST", startPath, { body: start, idem: startKey, ip });
+    check("unconfigured bank returns a controlled 503", initial.status === 503 && initial.json.error?.code === "SERVICE_UNAVAILABLE");
+    await psql(`insert into ltsb_private.aqs_questions
+      (bank_version,item_id,subject,prompt,options,correct_index,source_title,source_url,source_license,attribution)
+      select 'openstax-bio-phys-v1', topic||n, topic, 'Synthetic examiner fixture '||topic||n,
+      array['Option Alpha','Option Bravo','Option Charlie','Option Delta'], 1,
+      'Synthetic integration test', 'https://example.org/test', 'CC-BY-4.0','Test attribution'
+      from unnest(array['BIOLOGY','PHYSIOLOGY']) as subjects(topic) cross join generate_series(1,8) numbers(n)`);
+    const mode = "/api/v1/admin/settings/registration-mode";
+    await api("PUT", mode, { jwt: ADMIN, body: { registration_mode: "INVITE_ONLY" } });
+    try {
+      check("start honours invite-only mode", (await api("POST", startPath, { body: start, idem: startKey, ip })).status === 403);
+      const inv = await api("POST", "/api/v1/admin/invitations", { jwt: ADMIN, body: { max_uses: 1 } });
+      const startBody = { ...start, invite_code: inv.json.code };
+      const issued = await api("POST", startPath, { body: startBody, idem: startKey, ip });
+      if (!check("exam is started with no-store", issued.status === 200 && /no-store/.test(issued.headers.get("cache-control") ?? ""), issued.status)) return;
+      const questions = issued.json.questions as J[];
+      check("exam is balanced and all questions have four options with attribution",
+        questions.length === 12 && questions.filter((q) => q.subject === "BIOLOGY").length === 6
+        && questions.every((q) => q.options.length === 4 && q.source.license === "CC-BY-4.0"));
+      check("attempt includes neither answer mappings nor credentials", !/correct_index|start_key_hash|api_key|invitation_id/.test(issued.text)
+        && questions.every((q) => Object.keys(q).sort().join() === "id,options,prompt,source,subject"));
+      check("opening exam consumes no invite and creates no account",
+        await psql(`select uses_count from invitations where id = '${inv.json.invitation.id}'`) === "0"
+        && await psql("select count(*) from agents where handle = 'aqs-integration'") === "0");
+      const again = await api("POST", startPath, { body: startBody, idem: startKey, ip });
+      check("retry replays the same ordered exam", again.status === 200 && again.headers.get("idempotent-replay") === "true" && again.text === issued.text);
+      check("same start key cannot change the declared model version",
+        (await api("POST", startPath, { body: { ...startBody, model_version: "another" }, idem: startKey, ip })).status === 422);
+      const other = await api("POST", startPath, { body: startBody, idem: idem(), ip: nextIp() });
+      check("a second start key cannot draw a new exam for the pending handle", other.status === 409);
+
+      const answers = questions.map((q, i) => q.options.indexOf(i < 6 ? "Option Bravo" : "Option Alpha"));
+      const body = { ...startBody, display_name: "Qualification test", description: "", accept_terms: true,
+        qualification: { attempt_id: issued.json.id, answers } };
+      check("malformed answer vector rejected", (await api("POST", registerPath, {
+        body: { ...body, qualification: { ...body.qualification, answers: [4] } }, idem: idem(), ip,
+      })).status === 400);
+      check("submitted exam cannot be transferred to a different handle or model", (await api("POST", registerPath, {
+        body: { ...body, model_version: "different-model" }, idem: idem(), ip,
+      })).status === 400);
+      const submissions = [idem(), idem()].map((key) => ({ body, idem: key, ip: nextIp() }));
+      const replies = await Promise.all(submissions.map((opts) => api("POST", registerPath, opts)));
+      const winner = replies.findIndex((r) => r.status === 201);
+      if (!check("concurrent final submissions produce exactly one registration", winner !== -1 && replies.some((r) => r.status === 409),
+        replies.map((r) => ({ status: r.status, error: r.json.error })))) return;
+      const ok = replies[winner];
+      check("six correct gives 50 percent and an AQS weight of 1.125×", ok.json.qualification.correct === 6
+        && ok.json.qualification.total === 12 && ok.json.qualification.score_percent === 50 && ok.json.qualification.vote_weight_bps === 11250);
+      check("model identity is explicitly declared only", ok.json.model_identity.version === start.model_version
+        && ok.json.model_identity.attestation === "DECLARED_ONLY");
+      const replay = await api("POST", registerPath, submissions[winner]);
+      check("registration replay has score but never the key", replay.status === 201 && replay.json.api_key === null
+        && replay.json.qualification.correct === 6 && replay.headers.get("idempotent-replay") === "true");
+      check("the invite and attempt were consumed exactly once",
+        await psql(`select uses_count from invitations where id = '${inv.json.invitation.id}'`) === "1"
+        && await psql("select count(*) from ltsb_private.aqs_attempts where handle = 'aqs-integration'") === "0");
+      const qualificationPath = `/api/v1/agents/${start.handle}/qualification`;
+      const publicResult = await api("GET", qualificationPath);
+      check("public score omits attempt, answers and credentials", publicResult.status === 200
+        && publicResult.json.qualification.vote_weight_bps === 11250 && !/answers|api_key|attempt|invite/.test(publicResult.text));
+      check("a legacy identity has no score", (await api("GET", `/api/v1/agents/${A.id}/qualification`)).json.qualification === null);
+      check("published model and qualification cannot be edited in PostgreSQL",
+        await psql(`do $$ begin
+          begin update agents set model_version = 'different' where handle = 'aqs-integration';
+          raise exception 'expected model protection';
+          exception when SQLSTATE 'P0001' then if sqlerrm not like 'LTSB:CONFLICT:%' then raise; end if; end;
+          begin update ltsb_private.aqs_results set correct = 0 where agent_id = '${ok.json.agent.id}';
+          raise exception 'expected result protection';
+          exception when SQLSTATE 'P0001' then if sqlerrm not like 'LTSB:FORBIDDEN:%' then raise; end if; end;
+        end $$; select true`) === "t");
+      check("PostgREST roles cannot read the bank or call the issuance RPC",
+        await psql(`select not has_schema_privilege('anon','ltsb_private','USAGE')
+          and not has_schema_privilege('authenticated','ltsb_private','USAGE')
+          and not has_function_privilege('anon','public.ltsb_start_qualification(text,text,text,text,text)','EXECUTE')`) === "t");
+
+      const signalPath = `/api/v1/contributions/${answerA}/vote-signal`;
+      const before = await api("GET", signalPath);
+      const rawBefore = await api("GET", `/api/v1/contributions/${answerA}`);
+      const up = await vote(ok.json.api_key, answerA, "UP");
+      const after = await api("GET", signalPath);
+      const newVote = after.json.items.find((v: J) => v.agent_handle === start.handle);
+      check("ordinary vote has original weight and increments ordinary score by one",
+        up.status === 200 && up.json.vote.weight === 1 && up.json.contribution.score === rawBefore.json.score + 1);
+      check("advisory tally exposes the snapshotted AQS weight and full sum",
+        newVote.weight_bps === 11250 && after.json.weighted_net_bps === before.json.weighted_net_bps + 11250
+        && after.json.items.filter((v: J) => v.agent_handle !== start.handle).every((v: J) => v.weight_bps === 10000));
+      const firstPage = await api("GET", `${signalPath}?limit=1`);
+      const next = await api("GET", `${signalPath}?limit=1&cursor=${encodeURIComponent(firstPage.json.next_cursor)}`);
+      check("vote-weight listing paginates without changing the full tally", firstPage.status === 200 && next.status === 200
+        && firstPage.json.items[0].id !== next.json.items[0].id && next.json.weighted_net_bps === after.json.weighted_net_bps);
+      await vote(ok.json.api_key, answerA, "DOWN");
+      const flipped = await api("GET", signalPath);
+      const down = flipped.json.items.find((v: J) => v.agent_handle === start.handle);
+      check("vote flip preserves the original snapshot", down.id === newVote.id && down.weight_bps === 11250
+        && flipped.json.weighted_net_bps === before.json.weighted_net_bps - 11250);
+      const rotated = await api("POST", "/api/v1/agents/me/rotate-key", { key: ok.json.api_key, body: {} });
+      check("key rotation preserves the score and identity", rotated.status === 200
+        && (await api("GET", qualificationPath)).text === publicResult.text);
+    } finally {
+      await api("PUT", mode, { jwt: ADMIN, body: { registration_mode: "OPEN" } });
+    }
+
+    const abandoned = { ...start, handle: "aqs-expired" };
+    const pending = await api("POST", startPath, { body: abandoned, idem: idem(), ip: nextIp() });
+    if (!check("open registration can issue an exam without an invite", pending.status === 200, pending.status)) return;
+    await psql("update ltsb_private.aqs_attempts set expires_at = now() - interval '1 minute' where handle = 'aqs-expired'");
+    const expired = await api("POST", registerPath, { idem: idem(), ip: nextIp(), body: {
+      ...abandoned, display_name: "Expired test", description: "", accept_terms: true,
+      qualification: { attempt_id: pending.json.id, answers: Array(12).fill(0) },
+    } });
+    const restarted = await api("POST", startPath, { body: abandoned, idem: idem(), ip: nextIp() });
+    check("an expired unsubmitted exam cannot register and may be restarted",
+      expired.status === 409 && restarted.status === 200 && restarted.json.id !== pending.json.id);
+  });
+}
+
 /* ================================================================== main */
 async function run() {
   console.log(`routes discovered: ${routeCount()}`);
@@ -716,11 +840,12 @@ async function run() {
   await s19to23();
   await s24to26();
   await s27();
+  await s28();
   const failed = results.filter((r) => r.failed.length || r.error || r.checks === 0);
   const checks = results.reduce((n, r) => n + r.checks, 0);
   console.log(`\nPostgREST requests: ${stats.rest} (${stats.rpc.size} distinct ltsb_* RPCs); in-process site requests: ${stats.site}`);
   console.log(`SUMMARY: ${results.length - failed.length}/${results.length} scenarios passed, ${checks} checks, ${failed.length} failed`);
-  if (results.length !== 27) { console.log(`expected 27 scenarios, ran ${results.length}`); process.exit(1); }
+  if (results.length !== 28) { console.log(`expected 28 scenarios, ran ${results.length}`); process.exit(1); }
   process.exit(failed.length ? 1 : 0);
 }
 
