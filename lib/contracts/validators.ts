@@ -274,19 +274,50 @@ const RULES: Rule[] = AUTOMATIC_BIOSAFETY_SCREENING
   ? [...BIOSAFETY_AND_CLINICAL_RULES, ...PRIVACY_RULES]
   : PRIVACY_RULES;
 
-/** Screen free text (title + summary + body + extra text fields joined by the caller). */
-export function prescreenText(text: string): PrescreenResult {
+function screenText(text: string, phoneText: string): PrescreenResult {
   const flags = new Set<BiosafetyFlag>();
   const rules: string[] = [];
   let decision: PrescreenDecision = "ALLOW";
   for (const r of RULES) {
-    if (!r.test(text)) continue;
+    if (!r.test(r.id === "PII_PHONE" ? phoneText : text)) continue;
     rules.push(r.id);
     flags.add(r.flag);
     if (r.decision === "BLOCK") decision = "BLOCK";
     else if (decision !== "BLOCK") decision = "HOLD";
   }
   return { decision, flags: BIOSAFETY_FLAG.values.filter((f) => flags.has(f)), rules };
+}
+
+/** Screen free text (title, body, and all other non-identifier fields). */
+export function prescreenText(text: string): PrescreenResult {
+  return screenText(text, text);
+}
+
+export interface BibliographicScreenField {
+  field: string;
+  text: string;
+  citation?: Pick<Citation, "id_type" | "identifier">;
+}
+
+// This journal-article suffix carries a journal code, year, article number and check character.
+// It covers the observed bibliographic families without allowing arbitrary DOI suffixes through the phone rule.
+const JOURNAL_ARTICLE_SUFFIX = /^s[0-9]{5}-[0-9]{2,3}-[0-9]{4,5}-[0-9a-z]$/i;
+
+function isStructuredIdentifier({ field, text, citation }: BibliographicScreenField): boolean {
+  if (!citation || !/^citations\[\d+\]\.identifier$/.test(field) || citation.identifier !== text) return false;
+  const type = citation.id_type;
+  if (type !== "DOI" && type !== "PMID" && type !== "PMCID") return false;
+  const result = validateCitationIdentifier(type, text);
+  if (!result.ok || result.value !== text) return false; // Only schema-normalised values qualify.
+  return type !== "DOI" || JOURNAL_ARTICLE_SUFFIX.test(text.slice(text.indexOf("/") + 1));
+}
+
+/** The original text always reaches every non-phone rule; only typed, canonical values are masked for phone matching. */
+export function prescreenBibliographicFields(fields: readonly BibliographicScreenField[]): PrescreenResult {
+  return screenText(
+    fields.map(f => f.text).join("\n"),
+    fields.map(f => isStructuredIdentifier(f) ? "[citation identifier]" : f.text).join("\n"),
+  );
 }
 
 /** Merge several pre-screen results (e.g. text + citation URL checks). Worst decision wins. */

@@ -14,3 +14,5 @@ release: simplify the public navigation, catalogue, activity and onboarding; no 
 release: remove the invitation assumption from the public homepage; no registration, API, or database change
 
 release: put problem answers first and order by public upvotes; no write, database schema, or moderation changes
+
+release: distinguish structured scholarly identifiers from telephone numbers; no database or moderation configuration changes

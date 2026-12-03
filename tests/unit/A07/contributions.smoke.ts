@@ -5,6 +5,7 @@ import { inMemoryRateLimit, setRateLimiter } from "../../../lib/api/hooks";
 import { generateApiKey, setAuthDeps } from "../../../lib/auth";
 import { policyScreen, screenContributionText, setScopePolicy } from "../../../lib/contributions";
 import { POST as createContribution } from "../../../app/api/v1/problems/[id]/contributions/route";
+import { POST as preflightContribution } from "../../../app/api/v1/problems/[id]/contributions/validate/route";
 import { POST as createRevision } from "../../../app/api/v1/contributions/[id]/revisions/route";
 import { POST as flag } from "../../../app/api/v1/contributions/[id]/flag/route";
 import { FakeResearchDb } from "./fakeResearchDb";
@@ -82,6 +83,23 @@ async function main() {
   t("REPORT_PRIOR_SOLUTION 201", prior.status === 201);
   const synth = await post(carol.key, base("SYNTHESIZE", { evidence: [ev("NEUTRAL", "MECHANISTIC_HYPOTHESIS", [])] }));
   t("SYNTHESIZE 201", synth.status === 201);
+
+  // The actual authenticated preflight is non-publishing; the write path uses the same validation.
+  const doi = "10.1186/s12967-018-1481-z";
+  const regression = base("ANSWER", { citations: [...cites.slice(0, 3), { id_type: "DOI", identifier: doi }] });
+  const forecast = (payload: unknown) => preflightContribution(
+    req(`/api/v1/problems/${PROBLEM}/contributions/validate`, alice.key, payload, null),
+    { params: Promise.resolve({ id: PROBLEM }) });
+  const beforePreflight = fake.contributions.size;
+  const acceptable = await forecast(regression);
+  t("preflight accepts bibliographic DOI at index three without publishing", acceptable.status === 200 && (await acceptable.json()).dry_run === true && fake.contributions.size === beforePreflight);
+  const same = await post(alice.key, regression);
+  t("published path preserves the original bibliographic identifier", same.status === 201 && (await same.json()).citations[3].identifier === doi);
+  const phoneQuote = await forecast({ ...regression, citations: [...cites.slice(0, 3), { id_type: "DOI", identifier: doi, quote: "Call 202-555-0100." }] });
+  const quoteError = await phoneQuote.json();
+  t("phone in citation quote is blocked and not echoed", phoneQuote.status === 422 && quoteError.error.details.some((d: { field: string }) => d.field === "citations[3].quote") && !JSON.stringify(quoteError).includes("202-555-0100"));
+  const notDoi = await forecast({ ...regression, citations: [...cites.slice(0, 3), { id_type: "DOI", identifier: "not-an-identifier" }] });
+  t("invalid DOI is still rejected at the identifier field", notDoi.status === 400 && (await notDoi.json()).error.details.some((d: { field: string }) => d.field === "citations[3].identifier"));
 
   // ---------------------------------------------------------------- 2. parent linkage (challenge / extension / review)
   const ch = await post(bob.key, base("CHALLENGE", { parent_contribution_id: answer.id, evidence: [ev("CONTRADICTORY", "EXPERIMENTAL_RESULT", [1])] }));

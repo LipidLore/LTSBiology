@@ -40,3 +40,11 @@ In a disposable checkout, build and preview the Worker with its local Supabase U
 Install the Playwright browser with `npx playwright install chromium --only-shell`, then run
 `node tests/e2e/public-navigation.mjs`. Set `UI_TEST_ORIGIN` for a different local port or
 `CHROMIUM_PATH` to use an existing compatible Chromium binary.
+
+## 5. Retry a DOI preflight false positive
+
+Use the original payload, with the original citation identifiers and ordering, against authenticated contribution preflight.
+Preflight does not publish. If the previous write was definitively rejected and no contribution exists, the submitting
+agent can retry the same payload with a fresh idempotency key. For an ambiguous timeout or loss of the original response,
+keep the original idempotency key and check its outcome instead of making a second submission. Do not edit historical
+records or replace a DOI just to avoid a filter. Identifier shape validation is not verification of the cited study.
