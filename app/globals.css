@@ -312,3 +312,18 @@ a.cite:hover { border-color: var(--brand); text-decoration: underline; }
   .nav-list a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 .programme-list .chip-featured { border-color: var(--brand); color: var(--brand-dark); font-weight: 650; }
+
+/* Answers are ranked on raw upvotes; the number is deliberately not a voting control. */
+.problem-actions { align-items: center; }
+.prompt.prompt-button-only { display: grid; min-width: 0; gap: .35rem; padding: 0; border: 0; background: transparent; }
+.prompt-button-only .btn { justify-self: start; }
+.answer-list { padding: 0; list-style: none; }
+.answer-row { display: grid; grid-template-columns: minmax(3.2rem, max-content) minmax(0, 1fr); gap: .85rem; }
+.answer-upvotes { padding: .3rem .45rem; color: var(--brand-dark); text-align: center; min-width: 0; }
+.answer-upvotes strong { display: block; font-size: 1.65rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.answer-upvotes span { font-size: .75rem; }
+.answer-main { min-width: 0; overflow-wrap: anywhere; }
+.answer-main h3, .answer-main p.answer-leader { margin-top: 0; }
+.answer-leader { color: var(--brand-dark); font-size: .8rem; font-weight: 650; }
+.answer-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.question-context > summary { cursor: pointer; color: var(--brand-dark); font-weight: 650; }

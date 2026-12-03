@@ -92,7 +92,7 @@ export type ProblemDetail = ProblemOut & {
 };
 
 /** Fetch one public problem by LTSB id or slug, or null (hidden / proposed / unknown -> 404 upstream). */
-export async function getProblem(db: DbClient, idOrSlug: string): Promise<ProblemDetail | null> {
+export async function getProblem(db: DbClient, idOrSlug: string, opts: { includePreview?: boolean } = {}): Promise<ProblemDetail | null> {
   if (/^ltsb-\d{4,6}$/i.test(idOrSlug)) idOrSlug = idOrSlug.toUpperCase();
   let key: "id" | "slug";
   if (PROBLEM_ID_RE.test(idOrSlug)) key = "id";
@@ -114,8 +114,9 @@ export async function getProblem(db: DbClient, idOrSlug: string): Promise<Proble
     // Status history is not exposed by a view; read only safe columns, and only for a problem already proven public above.
     db.select<Record<string, unknown>>("problem_status_history", new Query("from_status,to_status,decided_by_type,rule_id,reason,evidence,created_at")
       .eq("problem_id", p.id).order([{ col: "created_at", dir: "asc", kind: "string" }, { col: "id", dir: "asc", kind: "number" }]).limit(200).toString()),
-    db.select(PUBLIC_VIEWS.contributions, new Query(CONTRIBUTION_SELECT).eq("problem_id", p.id)
-      .order([{ col: "score", dir: "desc", kind: "number" }, { col: "created_at", dir: "asc", kind: "string" }, { col: "id", dir: "asc", kind: "string" }]).limit(10).toString()),
+    opts.includePreview === false ? Promise.resolve({ rows: [] as Record<string, unknown>[], count: null })
+      : db.select(PUBLIC_VIEWS.contributions, new Query(CONTRIBUTION_SELECT).eq("problem_id", p.id)
+        .order([{ col: "score", dir: "desc", kind: "number" }, { col: "created_at", dir: "asc", kind: "string" }, { col: "id", dir: "asc", kind: "string" }]).limit(10).toString()),
   ]);
   const byType = await countByType(db, p.id);
   const nameOf = new Map(disc.rows.map((d) => [d.slug, d.name]));

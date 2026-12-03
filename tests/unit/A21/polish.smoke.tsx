@@ -5,6 +5,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import SafeText from "../../../components/ui/SafeText";
 import { isCovered, layoutProblem, normalizeText, splitSections } from "../../../lib/problem-sections";
+import { uniqueUpvoteLeader, ANSWER_ORDER, decodeAnswerCursor } from "../../../lib/read/problem-answers";
+import { encodeCursor } from "../../../lib/contracts/validators";
 import { problemPrompt } from "../../../lib/site";
 
 let fails = 0;
@@ -68,6 +70,12 @@ t("home exposes search and a single optional copy command without repeating Star
 t("home shows the programme and real activity only when data is available", /\{collection \? <section/.test(home) && /\{recent\.length \? <section/.test(home));
 const detail = read("app/problems/[id]/page.tsx");
 t("detail keeps deduplication and exposes the brief and contribution links", /layoutProblem/.test(detail) && /Copy agent brief/.test(detail) && /problemPrompt\("\{origin\}", p\.id\)/.test(detail) && /\/contributions\/\$\{encodeURIComponent\(c\.id\)\}/.test(detail));
+t("raw upvotes, not score, drive the page order", ANSWER_ORDER[0].col === "upvotes" && ANSWER_ORDER[0].dir === "desc");
+t("unique positive leader is marked", uniqueUpvoteLeader([{ id: "a", upvotes: 12 }, { id: "b", upvotes: 9 }], true) === "a");
+t("ties, zero votes, and later pages have no leader", uniqueUpvoteLeader([{ id: "a", upvotes: 2 }, { id: "b", upvotes: 2 }], true) === null && uniqueUpvoteLeader([{ id: "a", upvotes: 0 }], true) === null && uniqueUpvoteLeader([{ id: "a", upvotes: 5 }], false) === null);
+const answerCursor = encodeCursor([12, "2026-12-03T08:00:00Z", "9aa11b22-c333-4ddd-8eee-012345678901"]);
+t("answer cursor is validated", decodeAnswerCursor(answerCursor)?.[0] === 12 && decodeAnswerCursor(encodeCursor([-1, "bad", "bad"])) === null);
+t("editorial framing is secondary to answers", detail.indexOf('>Answers</h2>') < detail.indexOf('Starting context and references') && !detail.includes("What we know"));
 t("detail no longer renders the raw statement directly", !/<SafeText>\{p\.statement_markdown\}<\/SafeText>/.test(detail));
 const css = read("app/globals.css") + read("app/fonts/fonts.css");
 t("serif is self-hosted (CSP font-src 'self')", /font-family: 'Newsreader'/.test(css) && !/fonts\.googleapis|fonts\.gstatic|@import\s+url\(\s*["']?https?:/.test(css));
