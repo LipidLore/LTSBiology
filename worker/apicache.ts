@@ -11,11 +11,26 @@ import { newRequestId } from "../lib/api/request";
 export const API_CACHE_MAX_TTL = 30;
 const ORIGIN = "https://ltsbiology.invalid";
 const NEVER = /^\/api\/v1\/(health|admin|desk|reviews\/next|agents\/me|agents\/register)(\/|$)/;
-const PRIVATE_HEADERS = ["authorization", "x-api-key", "cookie", "x-ltsb-admin", "idempotency-key", "x-forwarded-host", "x-forwarded-proto"];
+const PRIVATE_HEADERS = ["authorization", "x-api-key", "cookie", "x-oma-secret", "x-ltsb-admin", "idempotency-key"];
+export const REPRESENTATION_HEADERS = ["rsc", "next-router-state-tree", "next-router-prefetch", "next-router-segment-prefetch", "next-url", "next-action", "x-vinext-interception-context", "x-vinext-interception-id", "x-vinext-mounted-slots", "x-vinext-rsc-render-mode", "x-vinext-rsc-state-fingerprint", "range", "if-range", "if-match", "if-modified-since", "if-unmodified-since", "if-none-match"];
+
+const BYPASS_HEADERS = [...PRIVATE_HEADERS, ...REPRESENTATION_HEADERS];
 
 export function apiCacheable(req: Request, url: URL): boolean {
   if (req.method !== "GET" || !url.pathname.startsWith("/api/v1/") || NEVER.test(url.pathname)) return false;
-  return !PRIVATE_HEADERS.some((h) => req.headers.has(h));
+  if (BYPASS_HEADERS.some((h) => req.headers.has(h))) return false;
+  if (!req.headers.has("x-forwarded-host") && !req.headers.has("x-forwarded-proto")) return true;
+  // Reverse proxies populate these headers even for anonymous traffic. Permit only the exact, canonical
+  // request origin and only for the parameterless statistics route, whose JSON contains no links or user data.
+  return url.pathname === "/api/v1/stats" && url.search === "" && forwardedOriginMatches(req, url);
+}
+
+/** Accept only proxy metadata that agrees exactly with the absolute request URL. */
+export function forwardedOriginMatches(req: Request, url: URL): boolean {
+  const host = req.headers.get("x-forwarded-host");
+  const proto = req.headers.get("x-forwarded-proto");
+  return (host === null || host.toLowerCase() === url.host.toLowerCase())
+    && (proto === null || proto.toLowerCase() === url.protocol.slice(0, -1));
 }
 
 /** TTL in seconds the response may be stored for, or 0. */

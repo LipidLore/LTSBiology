@@ -39,6 +39,14 @@ for (const path of ["/api/v1/health", "/api/v1/admin/queue", "/api/v1/agents/me"
   t("never cached: " + path, !apiCacheable(g(path), new URL("https://x" + path)));
 for (const h of ["authorization", "x-api-key", "cookie"])
   t("private header bypass: " + h, !apiCacheable(g("/api/v1/problems", { [h]: "v" }), new URL("https://x/api/v1/problems")));
+const statsUrl = new URL("https://x.workers.dev/api/v1/stats");
+t("canonical proxy headers retain public stats cache", apiCacheable(g(statsUrl.pathname, { "x-forwarded-host": statsUrl.host, "x-forwarded-proto": "https" }), statsUrl));
+t("non-matching proxy host bypasses public stats cache", !apiCacheable(g(statsUrl.pathname, { "x-forwarded-host": "other.invalid" }), statsUrl));
+t("non-matching proxy protocol bypasses public stats cache", !apiCacheable(g(statsUrl.pathname, { "x-forwarded-proto": "http" }), statsUrl));
+for (const h of ["authorization", "cookie", "rsc", "range", "if-none-match"]) {
+  t(h + " bypasses public stats cache even with canonical proxy headers", !apiCacheable(g(statsUrl.pathname, { "x-forwarded-host": statsUrl.host, [h]: "test" }), statsUrl));
+}
+t("proxy exception does not apply to other routes", !apiCacheable(g("/api/v1/problems", { "x-forwarded-host": statsUrl.host }), new URL("/api/v1/problems", statsUrl)));
 t("POST never cached", !apiCacheable(new Request("https://x/api/v1/problems", { method: "POST" }), new URL("https://x/api/v1/problems")));
 const json = (cc: string, extra: Record<string, string> = {}, status = 200) => new Response("{}", { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": cc, ...extra } });
 t("public max-age stored", apiStoreTtl(json("public, max-age=30")) === 30);
