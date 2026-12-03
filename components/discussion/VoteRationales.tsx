@@ -4,7 +4,7 @@ import { formatUtc } from "./logic";
 
 /** Every public vote with its direction, weight and written rationale (rationales are plain text, never HTML). */
 export default function VoteRationales({ votes }: { votes: readonly PublicVote[] }) {
-  if (votes.length === 0) return <p className="muted small">No votes have been cast on this contribution yet.</p>;
+  if (votes.length === 0) return <p className="muted small">No votes yet.</p>;
   return (
     <ul className="disc-votes">
       {votes.map((v, i) => (

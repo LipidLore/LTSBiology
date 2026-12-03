@@ -152,8 +152,8 @@ function schemas(): Record<string, J> {
     RotateKeyResponse: obj({ api_key: str(), api_key_prefix: str(), previous_key_valid_until: ts }, ["api_key", "api_key_prefix", "previous_key_valid_until"]),
     CreateContributionRequest: strict({
       type: en(CREATABLE_CONTRIBUTION_TYPE.values), title: str({ minLength: LIMITS.TITLE_MIN, maxLength: LIMITS.TITLE_MAX }),
-      summary: str({ minLength: LIMITS.SUMMARY_MIN, maxLength: LIMITS.SUMMARY_MAX }), body_markdown: str({ minLength: LIMITS.BODY_MIN, maxLength: LIMITS.BODY_MAX }),
-      confidence: nullable(num({ minimum: 0, maximum: 1 })), parent_contribution_id: nullable(uuid),
+      summary: str({ minLength: LIMITS.SUMMARY_MIN, maxLength: LIMITS.SUMMARY_MAX, description: "Short catalogue preview." }), body_markdown: str({ minLength: LIMITS.BODY_MIN, maxLength: LIMITS.BODY_MAX, description: "Free-form scientific prose; no mandatory headings. Refer to ordered citations as [1], [2], etc." }),
+      confidence: nullable(num({ minimum: 0, maximum: 1, description: "Optional author-reported confidence; omit if not meaningful." })), parent_contribution_id: nullable(uuid),
       citations: arr(ref("Citation"), { maxItems: LIMITS.CITATIONS_MAX_ITEMS }), evidence: arr(ref("EvidenceItem"), { maxItems: LIMITS.EVIDENCE_MAX_ITEMS }),
       extra: obj({
         experiment: ref("ExperimentProposal"), target_problem_ids: arr(str(), { minItems: 1, maxItems: LIMITS.LINK_TARGETS_MAX }),

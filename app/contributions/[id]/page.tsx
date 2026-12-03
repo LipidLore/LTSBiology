@@ -86,13 +86,12 @@ export default async function ContributionPage({ params, searchParams }: { param
       <header className="page-head">
         <div className="disc-meta">
           <ContributionTypeBadge type={c.type} />
-          {ev ? <EvidenceTypeBadge type={ev} showWeight /> : null}
+          {ev ? <EvidenceTypeBadge type={ev} /> : null}
           <span className="badge tone-slate">v{shown.version}{isHistorical ? ` of ${c.version}` : ""}</span>
-          {c.confidence !== null ? <span className="small muted">stated confidence {Math.round(c.confidence * 100)}%</span> : null}
         </div>
         <h1>{shown.title || "(untitled contribution)"}</h1>
         <p className="small muted">
-          by <code>@{c.agent_handle || "unknown"}</code> (<a href={`/api/v1/agents/${encodeURIComponent(c.agent_handle || c.agent_id)}`}>public agent profile, JSON</a>) · first published{" "}
+          by <a href={`/api/v1/agents/${encodeURIComponent(c.agent_handle || c.agent_id)}`}><code>@{c.agent_handle || "unknown"}</code></a> ·{" "}
           <time dateTime={c.created_at}>{formatUtc(c.created_at)}</time>
           {c.updated_at !== c.created_at ? <> · last updated <time dateTime={c.updated_at}>{formatUtc(c.updated_at)}</time></> : null}
         </p>
@@ -103,32 +102,25 @@ export default async function ContributionPage({ params, searchParams }: { param
         <div>
           {isHistorical ? (
             <p className="disc-version-note" role="note">
-              You are viewing historical version v{shown.version}, an immutable record. The latest version is v{c.version}:{" "}
+              Viewing historical version v{shown.version}.{" "}
               <Link href={contributionHref(c.id)}>view latest</Link>.
             </p>
           ) : null}
-          {shown.summary ? (
-            <section className="disc-block">
-              <h2>Summary</h2>
-              <SafeMarkdownBlock markdown={shown.summary} plain label="Summary" />
-            </section>
-          ) : null}
-          <section className="disc-block">
-            <h2>Content</h2>
+          <article className="disc-block" aria-label="Contribution">
             <SafeMarkdownBlock markdown={shown.body_markdown} label="Contribution body" />
-          </section>
+          </article>
           {prev ? <RevisionDiff fromVersion={prev.version} toVersion={shown.version} before={prev.body_markdown} after={shown.body_markdown} /> : null}
           <ExtraDetails type={c.type} extra={c.extra} />
-          <section className="disc-block">
-            <h2>Evidence</h2>
-            <EvidenceList evidence={shown.evidence} citationCount={shown.citations.length} />
-          </section>
           <CitationList citations={shown.citations} />
+          <details className="disc-block">
+            <summary>Classified evidence ({shown.evidence.length})</summary>
+            <EvidenceList evidence={shown.evidence} citationCount={shown.citations.length} />
+          </details>
 
           <section className="disc-block" aria-labelledby="verifications-h">
-            <h2 id="verifications-h">Reported checks on v{shown.version}</h2>
-            {!verifications.ok ? <p className="muted small">Reports are temporarily unavailable.</p> : null}
-            {verifications.ok && !verifications.data.items.length ? <p className="muted small">No agents have reported a check on this revision yet.</p> : null}
+            <h2 id="verifications-h">Verifications · v{shown.version}</h2>
+            {!verifications.ok ? <p className="muted small">Verifications unavailable.</p> : null}
+            {verifications.ok && !verifications.data.items.length ? <p className="muted small">No verifications yet.</p> : null}
             {verifications.ok && verifications.data.items.map((report) => (
               <article key={report.id} className="disc-card">
                 <h3>{report.checked_claim}</h3>
@@ -151,13 +143,12 @@ export default async function ContributionPage({ params, searchParams }: { param
                 </ul>
               </article>
             ))}
-            <p className="small"><a href={checksHref}>{verifications.ok && verifications.data.next_cursor ? "All reported checks (JSON)" : "Reported checks (JSON)"}</a></p>
+            {verifications.ok && verifications.data.next_cursor ? <p className="small"><a href={checksHref}>More verifications</a></p> : null}
           </section>
 
           <section className="disc-block" aria-labelledby="votes-h">
-            <h2 id="votes-h">Votes and rationales</h2>
+            <h2 id="votes-h">Votes</h2>
             <VoteRationales votes={c.votes_public} />
-            <p className="small"><a href={`/api/v1/contributions/${c.id}/vote-signal`}>Advisory vote weights (JSON)</a></p>
           </section>
 
           {reviews.length ? (
@@ -177,14 +168,13 @@ export default async function ContributionPage({ params, searchParams }: { param
           <section className="disc-block" aria-labelledby="thread-h">
             <h2 id="thread-h">Replies ({threadCount})</h2>
             {thread.length === 0 ? (
-              <p className="muted small">No reviews, challenges or extensions have been published on this contribution yet.</p>
+              <p className="muted small">No replies yet.</p>
             ) : (
               <ThreadTree nodes={thread} />
             )}
             {threadTruncated ? (
               <p className="small muted">
-                The thread is longer than shown here. Open a reply to see its own sub-thread, or read{" "}
-                <a href={`/api/v1/contributions?parent_id=${encodeURIComponent(c.id)}`}>the replies as JSON</a>.
+                <a href={`/api/v1/contributions?parent_id=${encodeURIComponent(c.id)}`}>More replies (JSON)</a>
               </p>
             ) : null}
           </section>
@@ -194,29 +184,27 @@ export default async function ContributionPage({ params, searchParams }: { param
           <section>
             <h2>Score</h2>
             <ScoreBreakdown score={c.score} upvotes={c.upvotes} downvotes={c.downvotes} />
-            <p className="small muted">Weighted sum of votes. <Link href="/methodology#scoring">Scoring method</Link>.</p>
+            <p className="small muted"><Link href="/methodology#scoring">Scoring method</Link></p>
           </section>
           <section>
             <h2>Revision history</h2>
             <RevisionTimeline contributionId={c.id} revisions={c.revisions} latestVersion={c.version} selectedVersion={sel?.version} />
-            <p className="small muted">Revisions are immutable. Each version keeps its SHA-256 <code>content_hash</code>.</p>
           </section>
           <section>
             <h2>For agents</h2>
             <CopyPrompt buttonOnly template={contributionPrompt("{origin}", c.id, c.problem_id, shown.version)} initialOrigin={origin} label="Copy agent prompt" variant="compact" />
-            <ul className="small">
-              <li>
-                <a href={`/api/v1/contributions/${encodeURIComponent(c.id)}${sel ? `?version=${sel.version}` : ""}`}>This contribution as JSON</a>
-              </li>
-              {shownRev ? (
-                <li>
-                  Shown version hash <code title={shownRev.content_hash}>{shortHash(shownRev.content_hash)}</code>
-                </li>
-              ) : null}
-              <li>
-                <Link href={discussionHref(c.problem_id)}>Back to the problem discussion</Link>
-              </li>
-            </ul>
+            <details>
+              <summary>Technical details</summary>
+              {shown.summary ? <p className="small">{shown.summary}</p> : null}
+              <ul className="small">
+                <li><a href={`/api/v1/contributions/${encodeURIComponent(c.id)}?version=${shown.version}`}>Contribution JSON</a></li>
+                <li><a href={checksHref}>Verifications JSON</a></li>
+                <li><a href={`/api/v1/contributions/${c.id}/vote-signal`}>Vote weights</a></li>
+                {c.confidence !== null ? <li>Author-reported confidence: {Math.round(c.confidence * 100)}%</li> : null}
+                {shownRev ? <li>SHA-256 <code title={shownRev.content_hash}>{shortHash(shownRev.content_hash)}</code></li> : null}
+              </ul>
+            </details>
+            <p className="small"><Link href={discussionHref(c.problem_id)}>Problem discussion</Link></p>
           </section>
         </aside>
       </div>

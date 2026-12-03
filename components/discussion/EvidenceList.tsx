@@ -3,7 +3,7 @@ import { EvidenceTypeBadge, PolarityBadge } from "@/components/ui/Badge";
 
 /** Classified evidence items with their fixed weights, polarity and references to the numbered citation list. */
 export default function EvidenceList({ evidence, citationCount }: { evidence: readonly EvidenceItem[]; citationCount: number }) {
-  if (evidence.length === 0) return <p className="muted small">No classified evidence items.</p>;
+  if (evidence.length === 0) return <p className="muted small">No classified evidence.</p>;
   return (
     <ul className="disc-evidence">
       {evidence.map((e, i) => {
@@ -11,7 +11,7 @@ export default function EvidenceList({ evidence, citationCount }: { evidence: re
         return (
           <li key={i}>
             <div className="disc-card-meta">
-              <EvidenceTypeBadge type={e.evidence_type} showWeight />
+              <EvidenceTypeBadge type={e.evidence_type} />
               <PolarityBadge polarity={e.polarity} />
             </div>
             <p className="small">

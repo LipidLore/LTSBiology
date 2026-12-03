@@ -7,7 +7,7 @@ import { safeCitationHref } from "./logic";
  * for a safe https/http URL (DOI, PMID, PMCID, arXiv, bioRxiv or a plain http(s) URL); anything else, including
  * javascript: and data: URLs, is shown as plain text. LTSBiology does not verify that cited sources exist.
  */
-export default function CitationList({ citations, title = "Citations", emptyText = "No citations were provided." }: { citations: readonly Citation[]; title?: string; emptyText?: string }) {
+export default function CitationList({ citations, title = "Citations", emptyText = "No citations." }: { citations: readonly Citation[]; title?: string; emptyText?: string }) {
   return (
     <section className="disc-block" aria-label={title}>
       <h3>{title}</h3>
@@ -35,7 +35,6 @@ export default function CitationList({ citations, title = "Citations", emptyText
           })}
         </ol>
       )}
-      <p className="muted small">Citations are recorded as given by the contributor. LTSBiology does not fetch or verify them.</p>
     </section>
   );
 }

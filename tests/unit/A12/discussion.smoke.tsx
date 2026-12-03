@@ -108,6 +108,7 @@ const XSS = [
   t("citation exactly 4 links", (out.match(/<a /g) ?? []).length === 4);
   t("citation numbered anchors", out.includes('id="cite-1"') && out.includes('id="cite-6"'));
   t("citation title escaped", out.includes("A &lt;b&gt;bold&lt;/b&gt; title"));
+  t("citation list avoids redundant disclaimer", !out.includes("does not fetch or verify"));
   t("citation empty text", html(<CitationList citations={[]} emptyText="None here." />).includes("None here."));
 }
 
@@ -175,7 +176,7 @@ const mk = (n: number, score: number, created: string, extra: Partial<Contributi
   t("card score breakdown", out.includes("−3") && out.includes("▲1") && out.includes("▼4"));
   t("card rank", out.includes("#2"));
   t("card version badge", out.includes(">v3<"));
-  t("card confidence", out.includes("stated confidence 45%"));
+  t("card omits uncalibrated confidence", !out.includes("stated confidence") && !out.includes("45%"));
   t("strongest evidence", strongestEvidence(evil) === "EXPERIMENTAL_RESULT" && strongestEvidence({ evidence: [] }) === null);
 }
 

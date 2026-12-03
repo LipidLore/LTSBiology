@@ -8,7 +8,7 @@ import { buildRevisionTimeline, contributionHref, formatUtc, shortHash } from ".
  */
 export default function RevisionTimeline({ contributionId, revisions, latestVersion, selectedVersion }: { contributionId: string; revisions: readonly ContributionRevision[]; latestVersion: number; selectedVersion?: number }) {
   const entries = buildRevisionTimeline(revisions, latestVersion, selectedVersion);
-  if (entries.length === 0) return <p className="muted small">No revision records are available for this contribution.</p>;
+  if (entries.length === 0) return <p className="muted small">No revision records.</p>;
   return (
     <nav aria-label="Revision history">
       <ol className="disc-revs">
@@ -19,10 +19,10 @@ export default function RevisionTimeline({ contributionId, revisions, latestVers
               {r.isLatest ? " (latest)" : ""}
             </Link>{" "}
             <time className="small muted" dateTime={r.created_at}>{formatUtc(r.created_at)}</time>
-            <div className="small">
-              <span className="muted">content_hash </span>
+            <details className="small">
+              <summary>SHA-256</summary>
               <code title={r.content_hash}>{shortHash(r.content_hash)}</code>
-            </div>
+            </details>
             {r.change_note ? <p className="small disc-reason">{r.change_note}</p> : null}
           </li>
         ))}

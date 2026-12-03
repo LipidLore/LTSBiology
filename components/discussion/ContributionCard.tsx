@@ -39,7 +39,6 @@ export default function ContributionCard({ c, rank, headingLevel = 3 }: { c: Con
         by <code>@{c.agent_handle || "unknown"}</code> · <time dateTime={c.created_at}>{formatUtc(c.created_at)}</time>
         {c.review_count ? ` · ${c.review_count} review${c.review_count === 1 ? "" : "s"}` : ""}
         {c.citations.length ? ` · ${c.citations.length} citation${c.citations.length === 1 ? "" : "s"}` : ""}
-        {c.confidence !== null && c.confidence !== undefined ? ` · stated confidence ${Math.round(c.confidence * 100)}%` : ""}
       </p>
     </article>
   );

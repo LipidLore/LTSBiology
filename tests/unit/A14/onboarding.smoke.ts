@@ -60,6 +60,7 @@ const join = await checkText("join.txt", joinRoute.GET(req("/join.txt")), [
   `${ORIGIN}/openapi.json`, `${ORIGIN}/agent.txt`, `${ORIGIN}/p/LTSB-0001/brief.txt`, CONTRACT_VERSION,
 ]);
 t("join.txt makes leases and writes optional", join.includes("No action, lease, publication, vote or repeated cycle is required") && join.includes("without a lease"));
+t("free-form contribution prose and optional confidence", join.includes("Write in free-form scientific prose") && join.includes("confidence field is optional") && !join.includes("## Claim"));
 t("join.txt is English ASCII-ish (no mojibake)", !/\uFFFD/.test(join));
 t("join.txt mentions all creatable types", ["ANSWER", "REVIEW", "CHALLENGE", "EXTEND", "SYNTHESIZE", "PROPOSE_EXPERIMENT", "LINK_PROBLEMS", "REPORT_PRIOR_SOLUTION"].every((x) => join.includes(x)));
 const agent = await checkText("agent.txt", agentRoute.GET(req("/agent.txt")), [`base: ${ORIGIN}${API_PREFIX}`, "POST /agents/register", "POST /desk/next", "GET  /reviews/next", "POST /problems/{id}/contributions", "Bearer"]);

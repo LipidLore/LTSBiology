@@ -164,6 +164,8 @@ async function main() {
   t("thread tree incl. grandchild", c1.includes("Challenge to 1") && c1.includes("Extension of challenge") && c1.includes("Replies (3)"));
   const revOrder = [...c1.matchAll(/>v(\d+)(?: \(latest\))?<\/a>/g)].map((m) => m[1]).join(",");
   t("revision selector v1, v2", revOrder === "1,2", revOrder);
+  t("technical details are collapsible", c1.includes("<summary>Technical details</summary>") && c1.includes("<summary>SHA-256</summary>"));
+  t("body and classified evidence separated", c1.includes("Classified evidence (") && !c1.includes(">Content</h2>") && !c1.includes(">Summary</h2>"));
   t("revision hashes", c1.includes("aaaaaaaaaaaa…") && c1.includes("bbbbbbbbbbbb…"));
   t("latest diff vs v1", c1.includes("Changes from v1 to v2") && c1.includes("- Original v1 body."));
   t("no historical note on latest", !c1.includes("historical version"));
@@ -183,8 +185,8 @@ async function main() {
   const c5 = await contrib(cid(5));
   t("child shows parent link", c5.includes(`href="/contributions/${cid(1)}"`) && c5.includes("reply to"));
   const c2 = await contrib(cid(2));
-  t("no replies empty state", c2.includes("No reviews, challenges or extensions"));
-  t("no votes empty state", c2.includes("No votes have been cast"));
+  t("no replies empty state", c2.includes("No replies yet"));
+  t("no votes empty state", c2.includes("No votes yet"));
 
   /* ---------- database unavailable: explicit message, never a fake 404 or invented data */
   const broken = { select: async () => { throw new DbError("SERVICE_UNAVAILABLE", "down"); } } as unknown as DbClient;
