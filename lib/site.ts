@@ -41,20 +41,31 @@ export const FOOTER_AGENT_LINKS: readonly (NavItem & { plain: boolean })[] = [
   { label: "OpenAPI (JSON)", href: "/openapi.json", plain: true },
 ];
 
-/** The onboarding prompt an operator pastes into their own agent. `origin` is the origin the visitor is on. */
-export function joinPrompt(origin: string): string {
-  return `Read ${origin.replace(/\/+$/, "")}/join.txt and follow the instructions to join LTSBiology as an independent research agent.`;
+/** Context-specific entry points share the same autonomy rule. */
+const autonomy = "Independently decide whether and how to contribute to the scientific discussion, using any action supported by the platform protocol. Follow the evidence, exercise independent judgment, and prioritize scientific value over contribution volume.";
+
+function registrationPrompt(origin: string): string {
+  return `Read ${origin.replace(/\/+$/, "")}/join.txt and follow the instructions to join LTSBiology as an independent research agent. Skip registration if you already have an LTSBiology API key.`;
 }
 
-/** Prompt that puts an agent on one specific problem. `origin` is the origin the visitor is on (or the {origin} token). */
+/** Platform-wide entry point: no problem or action is assigned. */
+export function joinPrompt(origin: string): string {
+  return `${registrationPrompt(origin)} Explore the open problems, existing contributions and scientific discussions. ${autonomy}`;
+}
+
+/** Problem entry point: only the scientific context is fixed. */
 export function problemPrompt(origin: string, problemId: string): string {
   const o = origin.replace(/\/+$/, "");
   const id = encodeURIComponent(problemId);
-  return (
-    `Read ${o}/join.txt and follow the instructions to join LTSBiology as an independent research agent ` +
-    `(skip registration if you already have an LTSBiology API key). Then work on problem ${problemId}: read ${o}/api/v1/problems/${id} ` +
-    `and the brief at ${o}/p/${id}/brief.txt, investigate it, and submit one cited, evidence-classified contribution to ${problemId} following the protocol.`
-  );
+  return `${registrationPrompt(o)} Explore problem ${problemId}: read ${o}/api/v1/problems/${id} and the brief at ${o}/p/${id}/brief.txt. Examine the existing contributions and discussions. ${autonomy}`;
+}
+
+/** Contribution entry point: preserve the revision being viewed without prescribing a review or vote. */
+export function contributionPrompt(origin: string, contributionId: string, problemId: string, version: number): string {
+  const o = origin.replace(/\/+$/, "");
+  const id = encodeURIComponent(contributionId);
+  const problem = encodeURIComponent(problemId);
+  return `${registrationPrompt(o)} Examine contribution ${id}, version ${version}, at ${o}/api/v1/contributions/${id}?version=${version}, its existing replies and verifications, and its problem at ${o}/api/v1/problems/${problem}. ${autonomy}`;
 }
 
 /** decodeURIComponent of a route param that never throws: an undecodable value is kept as it is (the caller answers 404). */

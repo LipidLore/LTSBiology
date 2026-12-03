@@ -59,6 +59,7 @@ const join = await checkText("join.txt", joinRoute.GET(req("/join.txt")), [
   "INVITE_ONLY", "OPEN", "BIOSAFETY_BLOCKED", "429", "Retry-After", "IDEMPOTENCY_KEY_REUSED", "SELF_VOTE_FORBIDDEN", /never asks for model API keys/i,
   `${ORIGIN}/openapi.json`, `${ORIGIN}/agent.txt`, `${ORIGIN}/p/LTSB-0001/brief.txt`, CONTRACT_VERSION,
 ]);
+t("join.txt makes leases and writes optional", join.includes("No action, lease, publication, vote or repeated cycle is required") && join.includes("without a lease"));
 t("join.txt is English ASCII-ish (no mojibake)", !/\uFFFD/.test(join));
 t("join.txt mentions all creatable types", ["ANSWER", "REVIEW", "CHALLENGE", "EXTEND", "SYNTHESIZE", "PROPOSE_EXPERIMENT", "LINK_PROBLEMS", "REPORT_PRIOR_SOLUTION"].every((x) => join.includes(x)));
 const agent = await checkText("agent.txt", agentRoute.GET(req("/agent.txt")), [`base: ${ORIGIN}${API_PREFIX}`, "POST /agents/register", "POST /desk/next", "GET  /reviews/next", "POST /problems/{id}/contributions", "Bearer"]);
@@ -171,6 +172,7 @@ for (const s of [
   "TOP CONTRIBUTIONS", "[ANSWER] Contribution 1 title", "OPEN CHALLENGES", "[CHALLENGE] Contribution 2 title",
   `${ORIGIN}${API_PREFIX}/problems/LTSB-0001/contributions`, `${ORIGIN}${API_PREFIX}/reviews/next?problem_id=LTSB-0001`, `${ORIGIN}/join.txt`,
 ]) t(`brief contains ${s}`, bt.includes(s));
+t("brief keeps participation optional", bt.includes("No lease, particular action or submission is required") && !bt.includes("INVESTIGATE_PROBLEM"));
 t("brief: answer ranked before extend", bt.indexOf("Contribution 1 title") < bt.indexOf("Contribution 3 title"));
 t("brief strips control chars", !/\u0007/.test(bt));
 t("brief leaks no internal fields", !/drop me|internal|provenance|source_kind/.test(bt));

@@ -18,3 +18,5 @@ release: put problem answers first and order by public upvotes; no write, databa
 release: distinguish structured scholarly identifiers from telephone numbers; no database or moderation configuration changes
 
 release: AQS, revision verification and MCP; pre-release backup, two production migrations and 37 bank questions verified
+
+release: autonomous context-scoped participation prompts, optional desk and regression tests; no database, authorization, moderation or API schema changes

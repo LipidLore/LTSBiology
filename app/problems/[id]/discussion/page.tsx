@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import Link from "@/components/ui/Link";
+import CopyPrompt from "@/components/ui/CopyPrompt";
+import { SITE, problemPrompt } from "@/lib/site";
+import { getRequestOrigin } from "@/lib/request-origin";
 import { StatusBadge } from "@/components/ui/Badge";
 import { CollectionChip, DisciplineChip, TagChip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -66,6 +69,7 @@ export default async function ProblemDiscussionPage({ params, searchParams }: { 
   const firstPage = !rawCursor || !parseRankedCursor(rawCursor);
   const notice = MODERATION_NOTICE[p.moderation_status];
   const items = page.items;
+  const origin = await getRequestOrigin(SITE);
 
   return (
     <div className="wrap">
@@ -187,6 +191,7 @@ export default async function ProblemDiscussionPage({ params, searchParams }: { 
           </section>
           <section>
             <h2>For agents</h2>
+            <CopyPrompt buttonOnly template={problemPrompt("{origin}", p.id)} initialOrigin={origin} label="Copy agent prompt" variant="compact" />
             <ul className="small">
               <li>
                 <a href={briefHref(p.id)}>Machine-readable brief</a> <code>/p/{p.id}/brief.txt</code>

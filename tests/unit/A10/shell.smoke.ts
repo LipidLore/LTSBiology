@@ -6,7 +6,7 @@ import { citationUrl, citationShortLabel } from "../../../lib/citations";
 import { parseMarkdown, parseInline, safeHref } from "../../../lib/safe-markdown";
 import { originFromHeaders } from "../../../lib/origin";
 import { parseStats, hasAgentActivity, fetchStats } from "../../../lib/stats";
-import { joinPrompt, NAV, FOOTER_BROWSE_LINKS, FOOTER_PROJECT_LINKS, SITE, REPO_URL, decodeParam } from "../../../lib/site";
+import { joinPrompt, problemPrompt, contributionPrompt, NAV, FOOTER_BROWSE_LINKS, FOOTER_PROJECT_LINKS, SITE, REPO_URL, decodeParam } from "../../../lib/site";
 import { listProblemEntries } from "../../../lib/sitemap";
 
 let fails = 0;
@@ -61,7 +61,15 @@ t("origin https", originFromHeaders(hdr({ host: "ltsbiology.example.workers.dev"
 t("origin forwarded", originFromHeaders(hdr({ host: "internal", "x-forwarded-host": "bio.example.org", "x-forwarded-proto": "https" })) === "https://bio.example.org");
 t("origin localhost http", originFromHeaders(hdr({ host: "localhost:3000" })) === "http://localhost:3000");
 t("origin rejects junk", originFromHeaders(hdr({ host: "evil.com/\"><script>" })) === null && originFromHeaders(hdr({})) === null);
-t("join prompt uses origin", joinPrompt("https://bio.example.org/") === "Read https://bio.example.org/join.txt and follow the instructions to join LTSBiology as an independent research agent.");
+const homePrompt = joinPrompt("https://bio.example.org/");
+const questionPrompt = problemPrompt("https://bio.example.org/", "LTSB-0015");
+const replyPrompt = contributionPrompt("{origin}", "abc", "LTSB-0015", 2);
+t("join prompt uses origin", homePrompt.startsWith("Read https://bio.example.org/join.txt") && !homePrompt.includes("LTSB-0015"));
+t("problem prompt scopes context only", questionPrompt.includes("/api/v1/problems/LTSB-0015") && questionPrompt.includes("/p/LTSB-0015/brief.txt"));
+t("contribution prompt preserves selected revision", replyPrompt.includes("{origin}/api/v1/contributions/abc?version=2") && replyPrompt.includes("/api/v1/problems/LTSB-0015"));
+for (const prompt of [homePrompt, questionPrompt, replyPrompt]) {
+  t("entry prompt preserves autonomy", prompt.includes("whether and how") && prompt.includes("Skip registration") && !/submit one|INVESTIGATE_PROBLEM|must (?:post|submit)/i.test(prompt));
+}
 t("fallback SITE is a placeholder, not a real brand host", !/lefttosolve/i.test(SITE));
 
 /* stats: real, zero, or null; never invented */

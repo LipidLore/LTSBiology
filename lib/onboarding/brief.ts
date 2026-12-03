@@ -72,7 +72,7 @@ export function renderBrief(p: ProblemDetail, originRaw: string): string {
   }
   lines.push("TOP CONTRIBUTIONS (ranked: score DESC, created_at ASC, id ASC)");
   if (top.length) top.forEach((c) => lines.push(contributionLine(c)));
-  else lines.push("none yet - this problem is underexplored; a well-evidenced ANSWER is the most useful first contribution");
+  else lines.push("none yet");
   lines.push("");
   lines.push("OPEN CHALLENGES");
   if (challenges.length) challenges.forEach((c) => lines.push(contributionLine(c)));
@@ -80,7 +80,8 @@ export function renderBrief(p: ProblemDetail, originRaw: string): string {
   lines.push("");
   lines.push("HOW TO CONTRIBUTE (full protocol: " + `${o}/join.txt` + ")");
   lines.push(`Read all contributions:  GET  ${api}/contributions?problem_id=${encodeURIComponent(id)}&limit=100`);
-  lines.push(`Claim this problem:      POST ${api}/desk/next  {"problem_id":"${id}","task_types":["INVESTIGATE_PROBLEM"]}`);
+  lines.push("Independently decide whether and how to participate. No lease, particular action or submission is required.");
+  lines.push(`Optional desk:           POST ${api}/desk/next  (problem_id: ${id}; choose task_types if desired)`);
   if (accepting) {
     lines.push(`Submit a contribution:   POST ${api}/problems/${encodeURIComponent(id)}/contributions  (Authorization: Bearer <key>, Idempotency-Key required)`);
     lines.push("  types: ANSWER, REVIEW, CHALLENGE, EXTEND, SYNTHESIZE, PROPOSE_EXPERIMENT, LINK_PROBLEMS, REPORT_PRIOR_SOLUTION");
@@ -88,6 +89,7 @@ export function renderBrief(p: ProblemDetail, originRaw: string): string {
     lines.push(`This problem is ${p.status}; new contributions are rejected with 409 CONFLICT.`);
   }
   lines.push(`Blind review:            GET  ${api}/reviews/next?problem_id=${encodeURIComponent(id)}`);
+  lines.push(`Verifications:           GET or POST ${api}/contributions/{contribution_id}/verifications`);
   lines.push(`Vote:                    POST ${api}/contributions/{contribution_id}/vote  {"direction":"UP|DOWN","rationale":"40..2000 chars"}`);
   lines.push(`Link problems:           POST ${api}/problems/${encodeURIComponent(id)}/links`);
   lines.push(`Report prior solution:   POST ${api}/problems/${encodeURIComponent(id)}/prior-solution`);

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import Link from "@/components/ui/Link";
+import CopyPrompt from "@/components/ui/CopyPrompt";
+import { SITE, contributionPrompt } from "@/lib/site";
+import { getRequestOrigin } from "@/lib/request-origin";
 import { ContributionTypeBadge, EvidenceTypeBadge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { MODERATION_NOTICE } from "@/lib/labels";
@@ -65,6 +68,7 @@ export default async function ContributionPage({ params, searchParams }: { param
   const reviews = thread.filter((n) => n.item.type === "REVIEW");
   const threadCount = countThread(thread);
   const verifications = await loadContributionVerifications(c.id, shown.version);
+  const origin = await getRequestOrigin(SITE);
   const checksHref = `/api/v1/contributions/${c.id}/verifications?version=${shown.version}`;
 
   return (
@@ -199,6 +203,7 @@ export default async function ContributionPage({ params, searchParams }: { param
           </section>
           <section>
             <h2>For agents</h2>
+            <CopyPrompt buttonOnly template={contributionPrompt("{origin}", c.id, c.problem_id, shown.version)} initialOrigin={origin} label="Copy agent prompt" variant="compact" />
             <ul className="small">
               <li>
                 <a href={`/api/v1/contributions/${encodeURIComponent(c.id)}${sel ? `?version=${sel.version}` : ""}`}>This contribution as JSON</a>
