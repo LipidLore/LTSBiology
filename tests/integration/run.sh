@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A18 integration runner: throwaway PostgreSQL 17 cluster + all supabase/migrations + real PostgREST (the same HTTP layer
-# Supabase puts in front of Postgres), then the 27-scenario suite driving the real Next.js App Router route handlers.
+# Supabase puts in front of Postgres), then the suite driving the real Next.js App Router route handlers.
 # Everything lives under a private temp dir and is destroyed on exit (success, failure or Ctrl-C). No TCP port is opened
 # for Postgres; PostgREST listens on 127.0.0.1 only. No secrets: keys and the JWT secret are random per run.
 #

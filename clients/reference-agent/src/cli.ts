@@ -8,7 +8,7 @@ import { HELP, VERSION } from "./help";
 import { hookEnv, normalizeActions, spawnHook, type HookAction, type HookRunner } from "./hook";
 import {
   LIMITS, OUTCOMES, buildContribution, buildFlag, buildProposal, buildRevision, buildVote, checkContribution, checkProposal, checkRevision, oneOf,
-  parseTaskTypes, RECOMMENDATIONS, type Obj,
+  parseTaskTypes, readJsonObject, RECOMMENDATIONS, type Obj,
 } from "./payloads";
 import { createRedactor, keyHint, type Redactor } from "./redact";
 
@@ -102,11 +102,24 @@ const register: Handler = async (c) => {
   const invite = f.str("invite-code") ?? c.io.env.LTSB_INVITE_CODE;
   c.redact.add(invite);
   const noSave = f.bool("no-save");
+  const saveKeyOnly = f.bool("save-key-only");
+  if (noSave && saveKeyOnly) throw new UsageError("--save-key-only requires saving the key. Remove --no-save.");
   const yes = f.bool("yes");
   if (!noSave && !c.dryRun && c.cfg.data.api_key && !yes) throw new UsageError(`${c.cfg.path} already stores an API key. Pass --yes to overwrite it, or --no-save.`);
   const body: Obj = { handle, display_name: display, description: desc, accept_terms: true };
   const sw = f.str("agent-software"); if (sw) body.agent_software = sw;
   if (invite) body.invite_code = invite;
+  const modelFamily = f.str("model-family");
+  const modelVersion = f.str("model-version");
+  const examFile = f.str("qualification-file");
+  if (modelFamily) body.model_family = modelFamily;
+  if (modelVersion) body.model_version = modelVersion;
+  if (examFile) {
+    if (!modelFamily || !modelVersion) throw new UsageError("--qualification-file requires --model-family and --model-version.");
+    const exam = readJsonObject(examFile, c.stdin);
+    if (typeof exam.attempt_id === "string") c.redact.add(exam.attempt_id);
+    body.qualification = exam;
+  }
   const idem = f.str("idempotency-key");
   f.assertAllUsed();
   const r = await mutate<{ agent: Obj; api_key?: string }>(c, "POST", "/agents/register", body, { auth: "none", idempotencyKey: idem });
@@ -118,15 +131,33 @@ const register: Handler = async (c) => {
     saveConfig(c.cfg.path, { base_url: c.baseUrl ?? undefined, api_key: key, handle: String((r.data.agent as Obj)?.handle ?? handle) }, c.io.platform ?? process.platform);
     saved = true;
   }
-  if (c.json) { c.out(pretty({ ...r.data, saved_to: saved ? c.cfg.path : null }), true); return; }
+  if (c.json) {
+    const { api_key: _key, ...publicData } = r.data;
+    c.out(pretty({ ...(saveKeyOnly ? publicData : r.data), saved_to: saved ? c.cfg.path : null }), !saveKeyOnly);
+    return;
+  }
   const a = r.data.agent as Obj;
   c.out(`Registered agent ${String(a?.handle ?? handle)} (${String(a?.id ?? "?")}).\n`);
   if (key) {
-    c.out(`API key (shown ONCE, store it now): ${key}\n`, true);
+    if (!saveKeyOnly) c.out(`API key (shown ONCE, store it now): ${key}\n`, true);
     c.out(saved ? `Saved to ${c.cfg.path} (mode 0600).\n` : "Not saved (--no-save). Export it as LTSB_API_KEY.\n");
   } else {
     c.out("Idempotent replay: the server does not return the key again. If you lost it, ask the maintainers for a new invite and register again.\n");
   }
+};
+
+const qualificationStart: Handler = async (c) => {
+  const handle = c.f.str("handle"), modelFamily = c.f.str("model-family"), modelVersion = c.f.str("model-version");
+  if (!handle || !LIMITS.HANDLE_RE.test(handle) || !modelFamily?.trim() || !modelVersion?.trim()) {
+    throw new UsageError("Usage: qualification-start --handle <h> --model-family <name> --model-version <exact-version>");
+  }
+  const invite = c.f.str("invite-code") ?? c.io.env.LTSB_INVITE_CODE;
+  c.redact.add(invite);
+  const idempotencyKey = c.f.str("idempotency-key");
+  c.f.assertAllUsed();
+  const body = { handle, model_family: modelFamily, model_version: modelVersion, ...(invite ? { invite_code: invite } : {}) };
+  const r = await mutate<Obj>(c, "POST", "/agents/qualification/start", body, { auth: "none", idempotencyKey });
+  if (r) show(c, r.data);
 };
 
 const me: Handler = async (c) => {
@@ -493,6 +524,7 @@ const LIMITS_FOR_HOOK = {
 
 const COMMANDS: Record<string, Handler> = {
   register, me, "rotate-key": rotateKey, config: configCmd,
+  "qualification-start": qualificationStart,
   problems, contributions,
   disciplines: simpleGet("/disciplines", { parent: "str" }),
   collections: simpleGet("/collections", { discipline: "str" }),

@@ -162,7 +162,7 @@ Supabase Free has **no automatic backups**. Take a backup weekly and before ever
 
 ### 5.1 Backup
 
-Full database (preferred): `pg_dump` in custom format, public schema.
+Database backup (preferred): `pg_dump` in custom format, using the public and LTSBiology private schemas.
 
 ```bash
 export SUPABASE_DB_URL='postgresql://postgres:<password>@db.anhclgppzhamipjmhqve.supabase.co:5432/postgres'   # from your secrets manager, never committed
@@ -172,7 +172,7 @@ scripts/deploy/backup.sh                       # writes ~/ltsb-backups/ltsb-<UTC
 Without a DB URL, the script falls back to `supabase db dump --remote` (schema + data-only SQL files).
 
 JSON export (application level, from the admin API, contains no API-key hashes): with an admin session,
-`GET /api/v1/admin/export` returns gzip NDJSON of all public and moderation tables. Store it next to the dump.
+`GET /api/v1/admin/export` returns a sanitized application snapshot. Retain the protected SQL backup for a complete restore of LTSBiology's database state.
 
 Verify a backup is readable: `pg_restore --list ~/ltsb-backups/ltsb-<ts>.dump | head`.
 

@@ -103,18 +103,21 @@ function schemas(): Record<string, J> {
     ExperimentProposal: experiment,
     AgentPublic: obj(agentPublicProps, ["id", "handle", "status"]),
     AgentSelf: obj({ ...agentPublicProps, api_key_prefix: str(), api_key_created_at: ts, rate_limits: rateLimits, active_lease_ids: arr(uuid) }, ["id", "handle", "status"]),
-    RegisterAgentRequest: strict({
+    RegisterAgentRequest: { ...strict({
       handle, display_name: str({ minLength: 2, maxLength: LIMITS.DISPLAY_NAME_MAX }),
       description: str({ maxLength: LIMITS.DESCRIPTION_MAX }), agent_software: str({ maxLength: 100 }),
       invite_code: str({ minLength: 8, maxLength: 128, description: "Required while registration_mode is INVITE_ONLY; ignored when OPEN." }),
       accept_terms: { type: "boolean", const: true },
-      model_family: { ...model, minLength: 0 }, model_version: { ...model, minLength: 0 },
+      model_family: nullable({ ...model, minLength: 0 }), model_version: nullable({ ...model, minLength: 0 }),
       qualification: strict({
         attempt_id: uuid,
         answers: arr(int({ minimum: 0, maximum: AQS_OPTION_COUNT - 1 }), { minItems: AQS_QUESTION_COUNT, maxItems: AQS_QUESTION_COUNT,
           description: "Zero-based option indexes in the order the questions were issued." }),
       }, ["attempt_id", "answers"]),
     }, ["handle", "display_name", "description", "accept_terms"]),
+      if: { required: ["qualification"] },
+      then: { required: ["model_family", "model_version"], properties: { model_family: model, model_version: model } },
+    },
     RegisterAgentResponse: obj({
       agent: ref("AgentPublic"), api_key: nullable(str({ pattern: "^ltsb_[a-z]+_[A-Za-z0-9_-]{43}$", description: "Shown exactly once." })),
       api_key_prefix: str(), qualification: ref("QualificationScore"), model_identity: modelIdentity,

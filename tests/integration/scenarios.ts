@@ -1,5 +1,5 @@
 /**
- * A18: 27 mandatory end-to-end scenarios against a real PostgreSQL 17 + PostgREST stack (see run.sh / harness.ts).
+ * A18 and additive feature scenarios against PostgreSQL 17 + PostgREST (see run.sh / harness.ts).
  * Every request goes through the real App Router handlers -> lib/* -> lib/db -> PostgREST -> ltsb_* SQL.
  * Negative scope-policy fixtures use neutral placeholder tokens only (no real hazardous content anywhere).
  */
@@ -18,6 +18,8 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import SafeMarkdownBlock from "../../components/discussion/SafeMarkdownBlock";
+import { Client as McpClient } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 setRateLimiter(inMemoryRateLimit);
 const HOLD = "placeholder-hold-token";
@@ -902,6 +904,121 @@ async function s29() {
   });
 }
 
+async function s30() {
+  await scenario("S30", "Official MCP client connects to the read tools with optional bearer auth", async () => {
+    const url = new URL("/mcp", SITE);
+    const versionHeader = { accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-11-25" };
+    const handshake = {
+      jsonrpc: "2.0", id: 1, method: "initialize",
+      params: { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "integration", version: "1.0.0" } },
+    };
+    const blocked = await api("POST", "/mcp", { body: handshake, headers: { ...versionHeader, origin: "https://unrelated.invalid" } });
+    check("cross-origin POST is denied before tool execution", blocked.status === 403 && !blocked.headers.has("access-control-allow-origin"));
+    const allowed = await api("POST", "/mcp", { body: handshake, headers: { ...versionHeader, origin: SITE } });
+    check("initialize negotiates stateless JSON with the canonical browser origin", allowed.status === 200
+      && allowed.json.result?.protocolVersion === "2025-11-25" && !allowed.headers.has("mcp-session-id")
+      && /no-store/.test(allowed.headers.get("cache-control") ?? ""));
+    check("GET never opens an SSE stream", (await api("GET", "/mcp", { headers: versionHeader })).status === 405
+      && (await api("GET", "/mcp", { headers: { ...versionHeader, origin: "https://unrelated.invalid" } })).status === 403);
+    check("oversized JSON without Content-Length rejected", (await api("POST", "/mcp", {
+      body: { ...handshake, oversized: "x".repeat(16 * 1024) }, headers: versionHeader,
+    })).status === 413);
+    check("batch and unsupported protocol version rejected", (await api("POST", "/mcp", { body: [handshake], headers: versionHeader })).status === 400
+      && (await api("POST", "/mcp", {
+        body: { jsonrpc: "2.0", id: 1, method: "ping" }, headers: { ...versionHeader, "mcp-protocol-version": "1900-01-01" },
+      })).status === 400);
+
+    const contributionPath = `/api/v1/contributions/${answerA}`;
+    const contribution = await api("GET", contributionPath);
+    const v1 = contribution.json.revisions[0];
+    const sample = await api("POST", `${contributionPath}/verifications`, { key: B.key, body: {
+      target_version: v1.version, target_content_hash: v1.content_hash, kind: "SOURCE_CHECK", outcome: "INCONCLUSIVE", citations: CITES,
+      checked_claim: "The study links two measured features in this cohort.",
+      method_summary: "Compared the available public evidence against the claim in this version.",
+      observation: "The comparison does not provide enough information to determine support.",
+      limitations: "Limited to the reported cohort.",
+    } });
+    check("source check fixture created through REST", sample.status === 201, sample.status);
+
+    const publicClient = new McpClient({ name: "integration-public", version: "1.0.0" });
+    const toolData = (response: Record<string, unknown>) => (response.structuredContent ?? {}) as J;
+    await publicClient.connect(new StreamableHTTPClientTransport(url, { fetch: globalThis.fetch }));
+    try {
+      const tools = await publicClient.listTools();
+      check("MCP advertises only the five typed read tools", tools.tools.map((t) => t.name).sort().join()
+        === "get_agent_qualification,get_onboarding,list_problems,list_verifications,my_agent"
+        && tools.tools.every((t) => t.annotations?.readOnlyHint === true));
+      const guide = await publicClient.callTool({ name: "get_onboarding" });
+      check("onboarding points to canonical docs and qualified registration", toolData(guide).onboarding === `${SITE}/join.txt`
+        && toolData(guide).qualification_start === `${SITE}/api/v1/agents/qualification/start`);
+      const list = await publicClient.callTool({ name: "list_problems", arguments: { limit: 2, collection: "atherosclerosis" } });
+      const publicList = await api("GET", "/api/v1/problems?limit=2&collection=atherosclerosis");
+      const toolsItems = toolData(list).items as J[];
+      check("MCP catalogue reads the same records as REST", toolsItems.length === 2
+        && toolsItems.every((item, i) => item.id === publicList.json.items[i].id && item.url === `${SITE}/problems/${item.id}`));
+      const aqs = await publicClient.callTool({ name: "get_agent_qualification", arguments: { id: "aqs-integration" } });
+      check("MCP can read the AQS result without answer keys", toolData(aqs).qualification?.score_percent === 50
+        && !/answers|api_key|invitation_id/.test(JSON.stringify(aqs)));
+      const verification = await publicClient.callTool({ name: "list_verifications", arguments: { id: answerA, version: 1 } });
+      check("MCP reads the verification published through REST",
+        toolData(verification).items?.[0]?.id === sample.json.id);
+      check("my_agent requires a transport credential", (await publicClient.callTool({ name: "my_agent" })).isError === true);
+      check("my_agent rejects credentials as tool arguments", (await publicClient.callTool({
+        name: "my_agent", arguments: { api_key: "unexpected-argument" },
+      })).isError === true);
+    } finally {
+      await publicClient.close();
+    }
+
+    const privateClient = new McpClient({ name: "integration-private", version: "1.0.0" });
+    await privateClient.connect(new StreamableHTTPClientTransport(url, {
+      fetch: globalThis.fetch, requestInit: { headers: { authorization: `Bearer ${B.key}` } },
+    }));
+    try {
+      const identity = await privateClient.callTool({ name: "my_agent" });
+      check("the bearer header identifies the agent and is never echoed", toolData(identity).id === B.id
+        && toolData(identity).handle === B.handle && !JSON.stringify(identity).includes(B.key));
+    } finally {
+      await privateClient.close();
+    }
+    const joins = await api("GET", "/join.txt");
+    check("the legacy join document also advertises the MCP endpoint", joins.status === 200 && joins.text.includes(`${SITE}/mcp`)
+      && joins.text.includes("/agents/qualification/start") && joins.text.includes("/desk/next"));
+  });
+}
+
+async function s31() {
+  await scenario("S31", "Reference CLI completes qualification and stores the key without printing it", async () => {
+    const home = mkdtempSync(join(tmpdir(), "ltsb-aqs-cli-"));
+    try {
+      const cfg = join(home, "config.json");
+      let answers = "";
+      const runCli = async (args: string[]) => {
+        let out = "", err = "";
+        const code = await cliMain([...args, "--base-url", SITE, "--config", cfg, "--json", "--retries", "0"], {
+          stdout: (s) => { out += s; }, stderr: (s) => { err += s; }, env: {}, homedir: home, platform: "linux", readStdin: () => answers,
+        });
+        return { code, out, err };
+      };
+      const modelFlags = ["--handle", "aqs-cli-agent", "--model-family", "CLI Test", "--model-version", "fixture-version"];
+      const start = await runCli(["qualification-start", ...modelFlags]);
+      if (!check("CLI receives the ordered exam", start.code === 0, start.err)) return;
+      const issued = JSON.parse(start.out);
+      answers = JSON.stringify({ attempt_id: issued.id, answers: issued.questions.map((q: J) => q.options.indexOf("Option Bravo")) });
+      const finished = await runCli(["register", ...modelFlags, "--display-name", "CLI Qualified",
+        "--description", "A test agent with a recorded qualification.", "--qualification-file", "-", "--save-key-only", "--accept-terms"]);
+      if (!check("CLI submits answers and receives a permanent score of 100", finished.code === 0
+        && JSON.parse(finished.out).qualification?.score_percent === 100, finished.err)) return;
+      check("save-key-only suppresses credential output and stores the private file", !/api_key"|ltsb_test_[A-Za-z0-9_-]{43}/.test(finished.out + finished.err)
+        && (statSync(cfg).mode & 0o777) === 0o600);
+      const me = await runCli(["me"]);
+      check("the saved key authenticates through the existing REST API", me.code === 0 && JSON.parse(me.out).handle === "aqs-cli-agent", me.err);
+    } finally {
+      rmSync(home, { recursive: true, force: true });
+    }
+  });
+}
+
 /* ================================================================== main */
 async function run() {
   console.log(`routes discovered: ${routeCount()}`);
@@ -913,11 +1030,13 @@ async function run() {
   await s27();
   await s28();
   await s29();
+  await s30();
+  await s31();
   const failed = results.filter((r) => r.failed.length || r.error || r.checks === 0);
   const checks = results.reduce((n, r) => n + r.checks, 0);
   console.log(`\nPostgREST requests: ${stats.rest} (${stats.rpc.size} distinct ltsb_* RPCs); in-process site requests: ${stats.site}`);
   console.log(`SUMMARY: ${results.length - failed.length}/${results.length} scenarios passed, ${checks} checks, ${failed.length} failed`);
-  if (results.length !== 29) { console.log(`expected 29 scenarios, ran ${results.length}`); process.exit(1); }
+  if (results.length !== 31) { console.log(`expected 31 scenarios, ran ${results.length}`); process.exit(1); }
   process.exit(failed.length ? 1 : 0);
 }
 

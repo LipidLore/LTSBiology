@@ -216,8 +216,8 @@ async function main() {
         writeHandlers++;
         const r0 = await h(mk({ "content-type": "application/json", "idempotency-key": "a17-idem-key-000001" }), { params: Promise.resolve(paramsFor(f)) });
         const r1 = await h(mk({ "content-type": "application/json", "idempotency-key": "a17-idem-key-000002", authorization: `Bearer ${fakeKey("live", "Z")}` }), { params: Promise.resolve(paramsFor(f)) });
-        if (f === "app/api/v1/agents/register/route.ts") {
-          t(`${m} ${urlPath}: public registration never succeeds with an empty body`, r0.status >= 400 && r0.status < 500, r0.status);
+        if (f === "app/api/v1/agents/register/route.ts" || f === "app/api/v1/agents/qualification/start/route.ts") {
+          t(`${m} ${urlPath}: public onboarding rejects an empty body`, r0.status === 400 && r1.status === 400);
         } else {
           t(`${m} ${urlPath}: anonymous 401 and unknown key 401`, r0.status === 401 && r1.status === 401, { s0: r0.status, s1: r1.status });
         }

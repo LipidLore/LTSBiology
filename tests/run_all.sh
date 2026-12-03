@@ -5,7 +5,7 @@
 #   3. Every offline unit suite under tests/unit/A*/ (*.smoke.ts[x], *.unit.ts; live.* suites need production secrets
 #      and are excluded; run them by hand per their headers)
 #   4. Real-Postgres SQL suites from A03/A08/A09/A13 on a throwaway PostgreSQL 17 cluster
-#   5. The 27-scenario integration suite (PostgreSQL 17 + PostgREST + real route handlers): tests/integration/run.sh
+#   5. The integration suite (PostgreSQL 17 + PostgREST + real route handlers): tests/integration/run.sh
 # Usage: tests/run_all.sh [--skip-typecheck] [--skip-static] [--skip-unit] [--skip-sql] [--skip-integration]
 # Needs: Node 22+, npm ci done, PostgreSQL 17 binaries (PG_BIN or /usr/lib/postgresql/17/bin), curl (PostgREST download once).
 set -uo pipefail
@@ -67,7 +67,7 @@ if [[ "$SKIP" != *" --skip-sql "* ]]; then
 fi
 
 if [[ "$SKIP" != *" --skip-integration "* ]]; then
-  step "integration S01-S27 (PostgreSQL 17 + PostgREST + routes)" tests/integration/run.sh
+  step "integration (PostgreSQL 17 + PostgREST + REST and MCP)" tests/integration/run.sh
 fi
 
 echo
