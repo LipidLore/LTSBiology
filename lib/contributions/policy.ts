@@ -87,19 +87,21 @@ export function citationFields(citations: readonly Citation[]): PublicField[] {
     { field: "citations[" + i + "].quote", text: c.quote ?? "" },
   ]);
 }
-export function screenFields(fields: PublicField[]): FieldScreen {
+export function screenFields(fields: PublicField[], opts: { includeBiosafety?: boolean } = {}): FieldScreen {
   const details: Issue[] = [];
   const results: PrescreenResult[] = [];
   for (const f of fields) {
-    const screen = mergePrescreen(prescreenBibliographicFields([f]), policyScreen(f.text));
+    const screen = mergePrescreen(prescreenBibliographicFields([f], opts.includeBiosafety), policyScreen(f.text));
     results.push(screen);
     for (const rule of screen.rules) details.push({ field: f.field, issue: "rule " + rule });
   }
   // Also retain cross-field scope checking, including identifier text.
   const aggregate = policyScreen(fields.map(f => f.text).join("\n"));
-  const combinedPrivacy = prescreenBibliographicFields(fields);
-  results.push(combinedPrivacy);
-  for(const rule of combinedPrivacy.rules) if(!details.some(d=>d.issue==="rule "+rule)) details.push({field:"body",issue:"rule "+rule});
+  const combinedScreen = prescreenBibliographicFields(fields, opts.includeBiosafety);
+  results.push(combinedScreen);
+  for (const rule of combinedScreen.rules) {
+    if (!details.some((d) => d.issue === "rule " + rule)) details.push({ field: "body", issue: "rule " + rule });
+  }
   results.push(aggregate);
   for (const rule of aggregate.rules) if (!details.some(d => d.issue === "rule " + rule)) details.push({ field: "body", issue: "rule " + rule });
   return { ...mergePrescreen(...results), details };

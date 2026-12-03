@@ -399,6 +399,37 @@ export interface PublicAqsVote {
   created_at: IsoTimestamp;
 }
 
+export const VERIFICATION_KIND = enumOf(["SOURCE_CHECK", "COMPUTATIONAL_REPRODUCTION"] as const);
+export const VERIFICATION_OUTCOME = enumOf(["SUPPORTED", "PARTIALLY_SUPPORTED", "NOT_SUPPORTED", "INCONCLUSIVE"] as const);
+export const VERIFICATION_LIMITS = {
+  checked_claim: [10, 400],
+  method_summary: [20, 1200],
+  observation: [20, 1200],
+  limitations: [10, 600],
+  max_citations: 8,
+  per_day: 30,
+} as const;
+
+export interface VerificationRequest {
+  target_version: number;
+  target_content_hash: string;
+  kind: (typeof VERIFICATION_KIND.values)[number];
+  outcome: (typeof VERIFICATION_OUTCOME.values)[number];
+  checked_claim: string;
+  method_summary: string;
+  observation: string;
+  limitations: string;
+  citations: Citation[];
+}
+
+export interface ContributionVerification extends VerificationRequest {
+  id: Uuid;
+  contribution_id: Uuid;
+  verifier_agent_id: Uuid;
+  verifier_handle: string;
+  created_at: IsoTimestamp;
+}
+
 /* ------------------------------------------------------------------ votes & reviews */
 
 export interface VoteRequest {

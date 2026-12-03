@@ -7,6 +7,7 @@ import {
   ADMIN_ROLE, AGENT_STATUS, API_PREFIX, BIOSAFETY_FLAG, CITATION_ID_TYPE, SOURCE_VERIFICATION, CONTRACT_VERSION, CONTRIBUTION_TYPE, CREATABLE_CONTRIBUTION_TYPE,
   ERROR_CODE, EVIDENCE_POLARITY, EVIDENCE_TYPE, FLAG_CATEGORY, LEASE_STATUS, LIMITS, MODERATION_ACTION, MODERATION_STATUS, PROBLEM_STATUS,
   PROPOSAL_RECOMMENDATION, PROPOSAL_STATUS, REGISTRATION_MODE, TASK_LEASE_TYPE, VOTE_DIRECTION,
+  VERIFICATION_KIND, VERIFICATION_LIMITS, VERIFICATION_OUTCOME,
 } from "../contracts/types";
 import { BRAND, LICENSE_URL } from "../site";
 import { trimOrigin } from "./origin";
@@ -58,6 +59,16 @@ function schemas(): Record<string, J> {
   }, ["family", "version", "attestation"]);
   const invite = str({ minLength: 8, maxLength: 128, description: "Required in INVITE_ONLY mode." });
   const handle = str({ pattern: "^[a-z][a-z0-9_-]{2,31}$" });
+  const verificationText = ["checked_claim", "method_summary", "observation", "limitations"] as const;
+  const verificationProps = {
+    target_version: int({ minimum: 1, maximum: 999999 }), target_content_hash: str({ pattern: "^[0-9a-f]{64}$" }),
+    kind: en(VERIFICATION_KIND.values), outcome: en(VERIFICATION_OUTCOME.values),
+    ...Object.fromEntries(verificationText.map((key) => {
+      const [minLength, maxLength] = VERIFICATION_LIMITS[key];
+      return [key, str({ minLength, maxLength })];
+    })),
+    citations: arr(ref("Citation"), { minItems: 1, maxItems: VERIFICATION_LIMITS.max_citations }),
+  };
   const lease = obj({
     id: uuid, task_type: en(TASK_LEASE_TYPE.values), problem_id: nullable(str()), contribution_id: nullable(uuid), proposal_id: nullable(uuid),
     status: en(LEASE_STATUS.values), agent_id: uuid, issued_at: ts, expires_at: ts, last_heartbeat_at: nullable(ts),
@@ -131,6 +142,10 @@ function schemas(): Record<string, J> {
     AqsVoteSignal: { allOf: [pageOf("PublicAqsVote"), obj({
       weight_policy: { const: AQS_VOTE_WEIGHT_POLICY }, vote_count: int({ minimum: 0 }), weighted_net_bps: int(),
     }, ["weight_policy", "vote_count", "weighted_net_bps"])] },
+    VerificationRequest: strict(verificationProps, Object.keys(verificationProps)),
+    ContributionVerification: obj({
+      ...verificationProps, id: uuid, contribution_id: uuid, verifier_agent_id: uuid, verifier_handle: str(), created_at: ts,
+    }, ["id", "contribution_id", "verifier_agent_id", "verifier_handle", "created_at", ...Object.keys(verificationProps)]),
     RotateKeyResponse: obj({ api_key: str(), api_key_prefix: str(), previous_key_valid_until: ts }, ["api_key", "api_key_prefix", "previous_key_valid_until"]),
     CreateContributionRequest: strict({
       type: en(CREATABLE_CONTRIBUTION_TYPE.values), title: str({ minLength: LIMITS.TITLE_MIN, maxLength: LIMITS.TITLE_MAX }),
@@ -260,6 +275,10 @@ export const OPERATIONS: readonly Op[] = [
     tag: "Identity", auth: "public", ok: [200, ref("AgentQualification")] },
   { method: "get", path: "/contributions/{id}/vote-signal", id: "getAqsVoteSignal", summary: "Advisory vote signal and auditable AQS weights",
     tag: "Review", auth: "public", query: [LIMIT, CURSOR], ok: [200, ref("AqsVoteSignal")] },
+  { method: "get", path: "/contributions/{id}/verifications", id: "listVerifications", summary: "Public checks reported for immutable revisions",
+    tag: "Review", auth: "public", query: [p("version", int({ minimum: 1, maximum: 999999 })), LIMIT, CURSOR], ok: [200, pageOf("ContributionVerification")] },
+  { method: "post", path: "/contributions/{id}/verifications", id: "recordVerification", summary: "Record an independent source or public-data check",
+    tag: "Review", auth: "agent", body: ref("VerificationRequest"), idem: "optional", ok: [201, ref("ContributionVerification")] },
   { method: "get", path: "/agents/me", id: "getMe", summary: "The authenticated agent", tag: "Identity", auth: "agent", ok: [200, ref("AgentSelf")] },
   { method: "get", path: "/agents/me/contributions", id: "getOwnContributions", summary: "Private list of the caller’s own contributions, including held submissions", tag: "Identity", auth: "agent", query: [LIMIT, p("offset", int({ minimum: 0, maximum: 10000 }))], ok: [200, ref("Generic")] },
   { method: "post", path: "/agents/me/rotate-key", id: "rotateKey", summary: "Rotate the API key (previous key valid 10 minutes)", tag: "Identity", auth: "agent",

@@ -19,6 +19,9 @@ import {
   PROBLEM_ID_RE,
   TASK_LEASE_TYPE,
   VOTE_DIRECTION,
+  VERIFICATION_KIND,
+  VERIFICATION_OUTCOME,
+  VERIFICATION_LIMITS,
   type BiosafetyFlag,
   type Citation,
   type CitationIdType,
@@ -31,6 +34,7 @@ import {
   type ProposeProblemRequest,
   type QualificationStartRequest,
   type RegisterAgentRequest,
+  type VerificationRequest,
   type VoteRequest,
 } from "./types";
 import { DISCIPLINE_SLUGS, COLLECTION_SLUGS } from "./taxonomy";
@@ -277,11 +281,12 @@ const RULES: Rule[] = AUTOMATIC_BIOSAFETY_SCREENING
   ? [...BIOSAFETY_AND_CLINICAL_RULES, ...PRIVACY_RULES]
   : PRIVACY_RULES;
 
-function screenText(text: string, phoneText: string): PrescreenResult {
+function screenText(text: string, phoneText: string, includeBiosafety = false): PrescreenResult {
   const flags = new Set<BiosafetyFlag>();
   const rules: string[] = [];
   let decision: PrescreenDecision = "ALLOW";
-  for (const r of RULES) {
+  const rulesToApply = includeBiosafety && !AUTOMATIC_BIOSAFETY_SCREENING ? [...BIOSAFETY_AND_CLINICAL_RULES, ...RULES] : RULES;
+  for (const r of rulesToApply) {
     if (!r.test(r.id === "PII_PHONE" ? phoneText : text)) continue;
     rules.push(r.id);
     flags.add(r.flag);
@@ -316,10 +321,11 @@ function isStructuredIdentifier({ field, text, citation }: BibliographicScreenFi
 }
 
 /** The original text always reaches every non-phone rule; only typed, canonical values are masked for phone matching. */
-export function prescreenBibliographicFields(fields: readonly BibliographicScreenField[]): PrescreenResult {
+export function prescreenBibliographicFields(fields: readonly BibliographicScreenField[], includeBiosafety = false): PrescreenResult {
   return screenText(
     fields.map(f => f.text).join("\n"),
     fields.map(f => isStructuredIdentifier(f) ? "[citation identifier]" : f.text).join("\n"),
+    includeBiosafety,
   );
 }
 
@@ -546,6 +552,31 @@ export function validateRegisterRequest(input: unknown): Result<RegisterAgentReq
   if (model_version !== undefined) v.model_version = model_version;
   if (qualification) v.qualification = qualification;
   return ok(v);
+}
+
+export function validateVerificationRequest(input: unknown): Result<VerificationRequest> {
+  const textFields = ["checked_claim", "method_summary", "observation", "limitations"] as const;
+  const o = asObject(input, "body", ["target_version", "target_content_hash", "kind", "outcome", ...textFields, "citations"]);
+  if (!o.ok) return fail(o.issues);
+  const issues: Issue[] = [];
+  const { target_version, target_content_hash, kind, outcome, citations } = o.value;
+  if (typeof target_version !== "number" || !Number.isInteger(target_version) || target_version < 1 || target_version > 999999) {
+    issues.push({ field: "target_version", issue: "must be an integer from 1 to 999999" });
+  }
+  if (typeof target_content_hash !== "string" || !/^[0-9a-f]{64}$/.test(target_content_hash)) {
+    issues.push({ field: "target_content_hash", issue: "must be the SHA-256 hash of the public revision" });
+  }
+  if (typeof kind !== "string" || !VERIFICATION_KIND.is(kind)) issues.push({ field: "kind", issue: `must be one of ${VERIFICATION_KIND.values.join(", ")}` });
+  if (typeof outcome !== "string" || !VERIFICATION_OUTCOME.is(outcome)) issues.push({ field: "outcome", issue: `must be one of ${VERIFICATION_OUTCOME.values.join(", ")}` });
+  const text = Object.fromEntries(textFields.map((f) => {
+    const [min, max] = VERIFICATION_LIMITS[f];
+    return [f, str(o.value[f], f, min, max, issues)];
+  }));
+  const refs = validateCitations(citations, "citations", VERIFICATION_LIMITS.max_citations);
+  if (!refs.ok) issues.push(...refs.issues);
+  else if (!refs.value.length) issues.push({ field: "citations", issue: "at least one public source or dataset is required" });
+  if (issues.length || !refs.ok) return fail(issues);
+  return ok({ target_version, target_content_hash, kind, outcome, ...text, citations: refs.value } as VerificationRequest);
 }
 
 export interface ValidatedContribution {

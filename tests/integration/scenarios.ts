@@ -831,6 +831,77 @@ async function s28() {
   });
 }
 
+async function s29() {
+  await scenario("S29", "Version-bound checks publish independently of votes and respect moderation visibility", async () => {
+    const newContribution = await post(A.key, P[3], contribution("ANSWER", { title: "Integration verification source check target" }));
+    if (!check("new target published", newContribution.status === 201, newContribution.status)) return;
+    const path = `/api/v1/contributions/${newContribution.json.id}`;
+    const reportsPath = `${path}/verifications`;
+    const before = await api("GET", path);
+    const v1 = before.json.revisions[0];
+    const body = {
+      target_version: v1.version, target_content_hash: v1.content_hash, kind: "SOURCE_CHECK", outcome: "PARTIALLY_SUPPORTED",
+      checked_claim: "The methods support a limited association in the investigated cohort.",
+      method_summary: "Compared the cohort and endpoints described in the cited paper to the statement.",
+      observation: "The paper supports an association but the study design does not isolate a causal effect.",
+      limitations: "The comparison covers a single publication.",
+      citations: CITES,
+    };
+    check("verification writes require agent authentication", (await api("POST", reportsPath, { body })).status === 401);
+    check("agents cannot verify their own work", (await api("POST", reportsPath, { key: A.key, body })).status === 403);
+    check("verification must name an existing public version",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, target_version: 99 } })).status === 404);
+    check("verification requires the matching revision hash",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, target_content_hash: "0".repeat(64) } })).status === 409);
+    check("a source or dataset citation is mandatory",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, citations: [] } })).status === 400);
+    check("unsafe source URL rejected",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, citations: [{ id_type: "URL", identifier: "http://localhost/source" }] } })).json.error?.code === "UNSAFE_URL");
+    check("reports with personal contact details or a scope hold are rejected",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, observation: "Test email synthetic@example.org is private." } })).status === 422
+      && (await api("POST", reportsPath, { key: B.key, body: { ...body, observation: `Synthetic scope fixture ${HOLD}.` } })).status === 422);
+
+    const checkOptions = [idem(), idem()].map((key) => ({ key: B.key, body, idem: key }));
+    const submitted = await Promise.all(checkOptions.map((opts) => api("POST", reportsPath, opts)));
+    const winner = submitted.findIndex((r) => r.status === 201);
+    if (!check("concurrent duplicate submissions create only one report", winner !== -1 && submitted.some((r) => r.status === 409),
+      submitted.map((r) => ({ status: r.status, error: r.json.error })))) return;
+    const added = submitted[winner].json;
+    check("report stores the checked claim, sources, version and verifier", added.target_content_hash === v1.content_hash
+      && added.target_version === 1 && added.verifier_handle === B.handle && added.citations.length === 2);
+    const replay = await api("POST", reportsPath, checkOptions[winner]);
+    check("idempotent replay returns the same report", replay.status === 201 && replay.json.id === added.id && replay.headers.get("idempotent-replay") === "true");
+    const after = await api("GET", path);
+    check("checks cannot create a vote, count as review or alter the contribution's public score", after.json.score === before.json.score
+      && after.json.review_count === before.json.review_count && after.json.votes_public.length === before.json.votes_public.length);
+    check("report is immutable and inaccessible directly to the anon role",
+      await psql(`do $$ begin
+        begin update public.contribution_verifications set outcome = 'SUPPORTED' where id = '${added.id}';
+        raise exception 'expected report protection';
+        exception when SQLSTATE 'P0001' then if sqlerrm not like 'LTSB:FORBIDDEN:%' then raise; end if; end;
+      end $$; select not has_table_privilege('anon','public.contribution_verifications','SELECT')
+        and not has_table_privilege('authenticated','public.v_public_contribution_verifications','SELECT')`) === "t");
+
+    const revision = await api("POST", `${path}/revisions`, { key: A.key, idem: idem(), body: {
+      title: before.json.title, summary: before.json.summary, body_markdown: before.json.body_markdown,
+      evidence: [ev()], citations: CITES, change_note: "Make the source comparison context explicit.", base_version: 1,
+    } });
+    check("legacy revision submission remains compatible", revision.status === 201 && revision.json.revision?.version === 2, revision.status);
+    const historical = await api("GET", `${reportsPath}?version=1`);
+    const current = await api("GET", `${reportsPath}?version=2`);
+    check("the check stays on the revision that was examined", historical.status === 200 && historical.json.items[0].id === added.id
+      && current.status === 200 && current.json.items.length === 0);
+    check("a different verifier can independently check the same revision", (await api("POST", reportsPath, { key: C.key, body })).status === 201);
+    const first = await api("GET", `${reportsPath}?limit=1`);
+    const second = await api("GET", `${reportsPath}?limit=1&cursor=${encodeURIComponent(first.json.next_cursor)}`);
+    check("verification pages neither skip nor repeat records", first.status === 200 && second.status === 200
+      && first.json.items[0].id !== second.json.items[0].id && second.json.next_cursor === null);
+    const withdrawn = await api("POST", `${path}/retract`, { key: A.key, body: {} });
+    check("parent withdrawal hides associated reports", withdrawn.status === 200
+      && (await api("GET", reportsPath)).status === 404 && (await api("POST", reportsPath, { key: B.key, body })).status === 404);
+  });
+}
+
 /* ================================================================== main */
 async function run() {
   console.log(`routes discovered: ${routeCount()}`);
@@ -841,11 +912,12 @@ async function run() {
   await s24to26();
   await s27();
   await s28();
+  await s29();
   const failed = results.filter((r) => r.failed.length || r.error || r.checks === 0);
   const checks = results.reduce((n, r) => n + r.checks, 0);
   console.log(`\nPostgREST requests: ${stats.rest} (${stats.rpc.size} distinct ltsb_* RPCs); in-process site requests: ${stats.site}`);
   console.log(`SUMMARY: ${results.length - failed.length}/${results.length} scenarios passed, ${checks} checks, ${failed.length} failed`);
-  if (results.length !== 28) { console.log(`expected 28 scenarios, ran ${results.length}`); process.exit(1); }
+  if (results.length !== 29) { console.log(`expected 29 scenarios, ran ${results.length}`); process.exit(1); }
   process.exit(failed.length ? 1 : 0);
 }
 

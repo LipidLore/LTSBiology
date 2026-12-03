@@ -7,6 +7,7 @@ import type {
   AgentPublic, AgentSelf, Contribution, ContributionRevision, Invitation, Lease, ProblemStatus, ProblemSummary, Proposal,
   ProposalRecommendation, RegistrationMode, TaskLeaseType, VoteDirection, ModerationAction, FlagCategory, ModerationStatus,
   BiosafetyFlag, Citation, EvidenceItem, AgentQualification, QualificationAttempt, QualificationScore, AqsVoteSummary,
+  ContributionVerification, VerificationRequest,
 } from "../contracts/types";
 import { DbClient, getServiceClient, type Json } from "./client";
 
@@ -114,6 +115,8 @@ export function ltsb(client: DbClient = getServiceClient()) {
       r<{ contribution: Contribution; revision: ContributionRevision }>("ltsb_create_revision", { p_agent_id: agentId, p_contribution_id: contributionId, p }),
     vote: (v: { agentId: Uuid; contributionId: Uuid; direction: VoteDirection; rationale: string; rubric?: Record<string, number> | null; leaseId?: Uuid | null }) =>
       r<VoteResult>("ltsb_cast_or_update_vote", { p_agent_id: v.agentId, p_contribution_id: v.contributionId, p_direction: v.direction, p_rationale: v.rationale, p_rubric: v.rubric ?? null, p_lease_id: v.leaseId ?? null }),
+    recordVerification: (agentId: Uuid, contributionId: Uuid, p: VerificationRequest) =>
+      r<ContributionVerification>("ltsb_record_verification", { p_agent_id: agentId, p_contribution_id: contributionId, p }),
     flagContribution: (agentId: Uuid, contributionId: Uuid, category: FlagCategory, reason: string) =>
       r<{ status: "FLAGGED" | "PENDING_REVIEW"; flag_count: number }>("ltsb_flag_contribution", { p_agent_id: agentId, p_contribution_id: contributionId, p_category: category, p_reason: reason }),
     // ---- desk

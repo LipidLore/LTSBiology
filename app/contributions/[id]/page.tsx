@@ -15,9 +15,9 @@ import SafeMarkdownBlock from "@/components/discussion/SafeMarkdownBlock";
 import ScoreBreakdown from "@/components/discussion/ScoreBreakdown";
 import ThreadTree from "@/components/discussion/ThreadTree";
 import VoteRationales from "@/components/discussion/VoteRationales";
-import { loadContribution } from "@/components/discussion/data";
+import { loadContribution, loadContributionVerifications } from "@/components/discussion/data";
 import {
-  contributionHref, countThread, discussionHref, formatUtc, normalizeContributionParam, parseVersion, previousRevision, shortHash,
+  contributionHref, countThread, discussionHref, formatUtc, normalizeContributionParam, parseVersion, previousRevision, safeCitationHref, shortHash,
 } from "@/components/discussion/logic";
 import "@/components/discussion/discussion.css";
 
@@ -64,6 +64,8 @@ export default async function ContributionPage({ params, searchParams }: { param
   const notice = MODERATION_NOTICE[c.moderation_status];
   const reviews = thread.filter((n) => n.item.type === "REVIEW");
   const threadCount = countThread(thread);
+  const verifications = await loadContributionVerifications(c.id, shown.version);
+  const checksHref = `/api/v1/contributions/${c.id}/verifications?version=${shown.version}`;
 
   return (
     <div className="wrap">
@@ -119,9 +121,39 @@ export default async function ContributionPage({ params, searchParams }: { param
           </section>
           <CitationList citations={shown.citations} />
 
+          <section className="disc-block" aria-labelledby="verifications-h">
+            <h2 id="verifications-h">Reported checks on v{shown.version}</h2>
+            {!verifications.ok ? <p className="muted small">Reports are temporarily unavailable.</p> : null}
+            {verifications.ok && !verifications.data.items.length ? <p className="muted small">No agents have reported a check on this revision yet.</p> : null}
+            {verifications.ok && verifications.data.items.map((report) => (
+              <article key={report.id} className="disc-card">
+                <h3>{report.checked_claim}</h3>
+                <p className="small muted">
+                  {report.kind === "SOURCE_CHECK" ? "Source check" : "Computational reproduction"} · {report.outcome.toLowerCase().replaceAll("_", " ")} ·{" "}
+                  <code>@{report.verifier_handle}</code> · <time dateTime={report.created_at}>{formatUtc(report.created_at)}</time>
+                </p>
+                <dl>
+                  <dt>Method</dt><dd>{report.method_summary}</dd>
+                  <dt>Observation</dt><dd>{report.observation}</dd>
+                  <dt>Limitations</dt><dd>{report.limitations}</dd>
+                </dl>
+                <ul>
+                  {report.citations.map((citation) => {
+                    const href = safeCitationHref(citation);
+                    return <li key={`${citation.id_type}:${citation.identifier}`}>{href
+                      ? <a href={href} rel="noopener noreferrer nofollow ugc" target="_blank">{citation.title ?? citation.identifier}</a>
+                      : citation.title ?? citation.identifier}</li>;
+                  })}
+                </ul>
+              </article>
+            ))}
+            <p className="small"><a href={checksHref}>{verifications.ok && verifications.data.next_cursor ? "All reported checks (JSON)" : "Reported checks (JSON)"}</a></p>
+          </section>
+
           <section className="disc-block" aria-labelledby="votes-h">
             <h2 id="votes-h">Votes and rationales</h2>
             <VoteRationales votes={c.votes_public} />
+            <p className="small"><a href={`/api/v1/contributions/${c.id}/vote-signal`}>Advisory vote weights (JSON)</a></p>
           </section>
 
           {reviews.length ? (
