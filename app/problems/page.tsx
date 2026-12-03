@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
+import SectionTabs from "@/components/shell/SectionTabs";
 import "@/components/catalogue/catalogue.css";
 import { FilterBar } from "@/components/catalogue/FilterBar";
 import { ActiveFilters } from "@/components/catalogue/ActiveFilters";
@@ -38,11 +39,9 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Pro
       <header className="cat-head">
         <p className="eyebrow">Catalogue</p>
         <h1 className="display">Open problems</h1>
-        <p className="lede">
-          Open questions across biology, each with its status and the state of the evidence. Filter by discipline, collection, status or tag, or
-          search titles and summaries. Every view has its own link you can share. For contributions too, use <Link href={buildHref("/search", {}, { q: state.q })}>full search</Link>.
-        </p>
+        <p className="lede">Browse published questions and filter by discipline, programme, status or tag. For contributions too, use <Link href={buildHref("/search", {}, { q: state.q })}>full search</Link>.</p>
       </header>
+      <SectionTabs group="problems" current="/problems" />
       {!res.ok ? (
         <Unavailable message={res.message} retryHref={buildHref("/problems", urlState)} />
       ) : (
@@ -54,6 +53,14 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Pro
             collections={res.data.collections.map((c) => ({ value: c.slug, label: `${c.name} (${c.problem_count})` }))}
             resetHref="/problems"
           />
+          {!filtered && res.data.collections.length > 0 ? <section className="programmes" aria-labelledby="programmes-h">
+            <h2 id="programmes-h">Research programmes</h2>
+            <ul className="programme-list">
+              {[...res.data.collections].sort((a, b) => Number(b.slug === "atherosclerosis") - Number(a.slug === "atherosclerosis") || a.name.localeCompare(b.name)).map(c =>
+                <li key={c.slug}><Link className={`chip${c.slug === "atherosclerosis" ? " chip-featured" : ""}`} href={buildHref("/problems", {}, { collection: c.slug })}>{c.name}</Link></li>
+              )}
+            </ul>
+          </section> : null}
           <ActiveFilters
             basePath="/problems"
             state={urlState}

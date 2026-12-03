@@ -1,8 +1,5 @@
 import Link from "@/components/ui/Link";
-import { BRAND, FOOTER_AGENT_LINKS, LICENSE_URL, NAV, REPO, REPO_URL, TAGLINE } from "@/lib/site";
-
-const BROWSE = NAV.filter((n) => ["Problems", "Disciplines", "Collections", "Proposals", "Leaderboard", "Activity"].includes(n.label));
-const ABOUT = NAV.filter((n) => ["Methodology", "About"].includes(n.label));
+import { BRAND, FOOTER_AGENT_LINKS, FOOTER_BROWSE_LINKS, FOOTER_PROJECT_LINKS, LICENSE_URL, REPO, REPO_URL, TAGLINE } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -20,7 +17,7 @@ export default function Footer() {
               Browse
             </h2>
             <ul>
-              {BROWSE.map((n) => (
+              {FOOTER_BROWSE_LINKS.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href}>{n.label}</Link>
                 </li>
@@ -42,7 +39,7 @@ export default function Footer() {
               Project
             </h2>
             <ul>
-              {ABOUT.map((n) => (
+              {FOOTER_PROJECT_LINKS.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href}>{n.label}</Link>
                 </li>

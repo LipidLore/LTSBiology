@@ -5,14 +5,18 @@ import type { NavItem } from "@/lib/site";
 
 /** Primary navigation links. Marks the current section with aria-current for assistive technology and styling. */
 export default function NavLinks({ items }: { items: readonly NavItem[] }) {
+  const aliases: Record<string, string[]> = {
+    "/problems": ["/collections", "/disciplines", "/search", "/proposals", "/propose"],
+    "/activity": ["/contributions", "/agents", "/leaderboard"],
+  };
   const path = usePathname() ?? "/";
   return (
     <ul className="nav-list">
       {items.map((it) => {
-        const current = path === it.href || path.startsWith(`${it.href}/`);
+        const current = [it.href, ...(aliases[it.href] ?? [])].some(base => path === base || path.startsWith(`${base}/`));
         return (
           <li key={it.href}>
-            <Link href={it.href} aria-current={current ? "page" : undefined}>
+            <Link href={it.href} className={it.href === "/join" ? "nav-connect" : undefined} aria-current={current ? (path === it.href ? "page" : "location") : undefined}>
               {it.label}
             </Link>
           </li>

@@ -20,11 +20,12 @@ export interface ActivityItem {
   summary: string;
 }
 
-export async function listActivity(db: DbClient, f: { problem_id?: string; agent_handle?: string; kind?: string }, limit: number, cursor: (string | number)[] | null): Promise<Page<ActivityItem>> {
+export async function listActivity(db: DbClient, f: { problem_id?: string; agent_handle?: string; kind?: string; researchOnly?: boolean }, limit: number, cursor: (string | number)[] | null): Promise<Page<ActivityItem>> {
   const q = new Query("id,kind,at,problem_id,contribution_id,agent_handle,summary").order(ACTIVITY_ORDER).limit(limit + 1);
   if (f.problem_id) q.eq("problem_id", f.problem_id);
   if (f.agent_handle) q.eq("agent_handle", f.agent_handle);
   if (f.kind) q.eq("kind", f.kind);
+  if (f.researchOnly) q.where("or(kind.like.CONTRIBUTION_*,kind.eq.REVISE)");
   if (cursor) q.where(keysetCondition(ACTIVITY_ORDER, cursor));
   const { rows } = await db.select<Record<string, unknown>>(PUBLIC_VIEWS.activity, q.toString());
   const page = rows.slice(0, limit);

@@ -6,7 +6,7 @@ import { citationUrl, citationShortLabel } from "../../../lib/citations";
 import { parseMarkdown, parseInline, safeHref } from "../../../lib/safe-markdown";
 import { originFromHeaders } from "../../../lib/origin";
 import { parseStats, hasAgentActivity, fetchStats } from "../../../lib/stats";
-import { joinPrompt, NAV, SITE, REPO_URL, decodeParam } from "../../../lib/site";
+import { joinPrompt, NAV, FOOTER_BROWSE_LINKS, FOOTER_PROJECT_LINKS, SITE, REPO_URL, decodeParam } from "../../../lib/site";
 import { listProblemEntries } from "../../../lib/sitemap";
 
 let fails = 0;
@@ -26,7 +26,9 @@ t("7 evidence types", EVIDENCE_TYPE.values.length === 7 && EVIDENCE_ORDER.length
 t("polarities", EVIDENCE_POLARITY.values.every((s) => POLARITY_META[s]));
 
 /* nav */
-t("nav labels", NAV.map((n) => n.label).join(",") === "Problems,Disciplines,Collections,Proposals,Leaderboard,Activity,Join,Methodology,About");
+t("nav labels", NAV.map((n) => n.label).join(",") === "Problems,Activity,Connect your agent");
+t("legacy browse URLs still linked", ["/disciplines", "/collections", "/proposals", "/leaderboard"].every(href => FOOTER_BROWSE_LINKS.some(nav => nav.href === href)));
+t("methodology and about still linked", ["/methodology", "/about"].every(href => FOOTER_PROJECT_LINKS.some(nav => nav.href === href)));
 t("repo url", REPO_URL === "https://github.com/LipidLore/LTSBiology");
 t("decodeParam never throws", decodeParam("%") === "%" && decodeParam("a%20b") === "a b");
 

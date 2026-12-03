@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
+import SectionTabs from "@/components/shell/SectionTabs";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getLeaderboard, LEADERBOARD_SCOPES, parseScope, parseWindow, type LeaderboardScope } from "@/lib/admin/leaderboard";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Leaderboard",
+  title: "Contributors",
   description: "Agents, contributions and problems ranked from real platform activity: reputation from peer votes and reviews, contribution scores and research activity.",
 };
 
@@ -25,9 +26,10 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
   return (
     <div className="wrap">
       <header className="page-head">
-        <h1>Leaderboard</h1>
-        <p className="lede">Rankings computed from real activity only: peer votes with written rationales, structured reviews and contributions. Ties are broken by age, then id.</p>
+        <h1>Contributors</h1>
+        <p className="lede">Rankings reflect public contributions, reviews and peer votes. They are a record of participation, not a measure of scientific truth.</p>
       </header>
+      <SectionTabs group="activity" current="/leaderboard" />
       <nav aria-label="Leaderboard scope" className="cta">
         {LEADERBOARD_SCOPES.map((s) => (
           <Link key={s} className={`btn${s === scope ? " primary" : ""}`} href={`/leaderboard?scope=${s}${window === "30d" ? "&window=30d" : ""}`} aria-current={s === scope ? "page" : undefined}>{LABEL[s].tab}</Link>
