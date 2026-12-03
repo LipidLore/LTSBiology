@@ -13,12 +13,14 @@ export default function CopyPrompt({
   label = "Copy prompt",
   variant = "block",
   ariaLabel = "Agent onboarding prompt",
+  buttonOnly = false,
 }: {
   template: string;
   initialOrigin: string;
   label?: string;
   variant?: "block" | "bar" | "compact";
   ariaLabel?: string;
+  buttonOnly?: boolean;
 }) {
   const [origin, setOrigin] = useState(initialOrigin);
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -42,11 +44,11 @@ export default function CopyPrompt({
   }
   const buttonText = state === "copied" ? "Copied" : state === "failed" ? "Copy failed: select the text manually" : label;
   return (
-    <div className={`prompt prompt-${variant}`}>
-      {variant === "bar" ? <span className="prompt-glyph" aria-hidden="true">&gt;_</span> : null}
-      <pre tabIndex={0} aria-label={ariaLabel}>
+    <div className={`prompt prompt-${variant}${buttonOnly ? " prompt-button-only" : ""}`}>
+      {variant === "bar" && !buttonOnly ? <span className="prompt-glyph" aria-hidden="true">&gt;_</span> : null}
+      {!buttonOnly || state === "failed" ? <pre tabIndex={0} aria-label={ariaLabel}>
         <code>{text}</code>
-      </pre>
+      </pre> : null}
       <button type="button" className={variant === "block" ? "btn" : "btn primary"} onClick={copy}>
         {buttonText}
       </button>

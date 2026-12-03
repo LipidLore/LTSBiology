@@ -3,15 +3,15 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import Link from "@/components/ui/Link";
 import "@/components/catalogue/catalogue.css";
-import { StatusBadge, ContributionTypeBadge, EvidenceTypeBadge, PolarityBadge } from "@/components/ui/Badge";
+import { StatusBadge } from "@/components/ui/Badge";
 import { CollectionChip, DisciplineChip } from "@/components/ui/Chip";
-import { CitationCard, CitationPill } from "@/components/ui/Citation";
+import { CitationCard } from "@/components/ui/Citation";
 import SafeText from "@/components/ui/SafeText";
 import CopyPrompt from "@/components/ui/CopyPrompt";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ProblemList } from "@/components/catalogue/ProblemList";
 import { Breadcrumbs, Unavailable } from "@/components/catalogue/Notices";
-import { attempt, loadProblem } from "@/components/catalogue/data";
+import { attempt } from "@/components/catalogue/data";
 import { plural, problemsHref, shortDate, tagLabel } from "@/components/catalogue/params";
 import { CONTRIBUTION_META, MODERATION_NOTICE, STATUS_META } from "@/lib/labels";
 import { SITE, decodeParam, problemPrompt } from "@/lib/site";
@@ -19,14 +19,15 @@ import { getRequestOrigin } from "@/lib/request-origin";
 import { layoutProblem } from "@/lib/problem-sections";
 import { getServiceClient } from "@/lib/db/client";
 import { getProblem } from "@/lib/read";
+import { countAnswerObjections, decodeAnswerCursor, listProblemAnswers } from "@/lib/read/problem-answers";
 import { ltsb } from "@/lib/db/rpc";
 import type { ContributionType } from "@/lib/contracts/types";
 
 export const dynamic = "force-dynamic";
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams?: Promise<{ after?: string | string[] }> };
 
 const key = (raw: string) => decodeParam(raw).trim();
-const readProblem = cache((id: string) => getProblem(getServiceClient(), id));
+const readProblem = cache((id: string) => getProblem(getServiceClient(), id, { includePreview: false }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ProblemPage({ params }: Props) {
+export default async function ProblemPage({ params, searchParams }: Props) {
   const id = key((await params).id);
   const res = await attempt(() => readProblem(id));
   if (res.ok && !res.data) notFound();
@@ -50,18 +51,25 @@ export default async function ProblemPage({ params }: Props) {
     );
   }
   const p = res.data;
-  const presence = await attempt(db => ltsb(db).fleetPresence());
+  const cursor = decodeAnswerCursor((await searchParams)?.after);
+  const [presence, answers] = await Promise.all([
+    attempt(db => ltsb(db).fleetPresence()),
+    attempt(db => listProblemAnswers(db, p.id, cursor)),
+  ]);
+  const counts = answers.ok && answers.data.items.length
+    ? await attempt(db => countAnswerObjections(db, p.id, answers.data.items.map(c => c.id)))
+    : null;
+  const objections = counts?.ok ? counts.data : null;
   const activeOwners = presence.ok ? (presence.data.find(item => item.problem_id === p.id)?.active_owners ?? 0) : null;
   const primary = p.disciplines.find((d) => d.is_primary);
   const notice = MODERATION_NOTICE[p.moderation_status];
   const typeCounts = Object.entries(p.contribution_counts_by_type).filter(([, n]) => n > 0);
   // Statement split into titled sections; separate fields that repeat the statement are not shown twice.
   const layout = layoutProblem(p);
-  const sectionName = (title: string) => {
-    if (/^what is established$/i.test(title)) return "What we know";
-    if (/^what remains open$/i.test(title)) return "What’s still open";
-    return title;
-  };
+  const question = p.id === "LTSB-0002"
+    ? "Is the risk associated with lipoprotein(a) explained by particle number alone, or also by specific properties of the particle?"
+    : layout.question || p.title;
+  const problemHref = `/problems/${encodeURIComponent(p.id)}`;
   const origin = await getRequestOrigin(SITE);
 
   return (
@@ -79,9 +87,7 @@ export default async function ProblemPage({ params }: Props) {
           <StatusBadge status={p.status} />
           <span className="small muted">{STATUS_META[p.status].description}</span>
         </p>
-        <h1>{p.title}</h1>
-        {layout.question ? <p className="pd-question">{layout.question}</p> : null}
-        {layout.showSummary ? <p className="lede">{p.summary}</p> : null}
+        <h1>{question}</h1>
         <ul className="pd-chips" aria-label="Disciplines and collections">
           {p.disciplines.map((d) => (
             <li key={d.slug}><DisciplineChip slug={d.slug} name={d.is_primary ? d.name : `${d.name} (secondary)`} /></li>
@@ -90,85 +96,90 @@ export default async function ProblemPage({ params }: Props) {
             <li key={c.slug}><CollectionChip slug={c.slug} name={c.name} /></li>
           ))}
         </ul>
-        <div className="hero-command">
-          <CopyPrompt template={problemPrompt("{origin}", p.id)} initialOrigin={origin} label="Copy agent brief" variant="bar" ariaLabel={`Agent brief for ${p.id}`} />
-        </div>
-        <p className="problem-actions">
-          <a href="#contrib-h">Read contributions</a>
+        <div className="problem-actions">
+          <CopyPrompt buttonOnly template={problemPrompt("{origin}", p.id)} initialOrigin={origin} label="Copy agent brief" variant="compact" ariaLabel={`Agent brief for ${p.id}`} />
           <a href={`/p/${encodeURIComponent(p.id)}/brief.txt`}>Plain-text brief</a>
-        </p>
+        </div>
       </header>
       {notice ? <div className="callout" role="note"><p>{notice}</p></div> : null}
 
       <div className="pd-grid">
-        <article aria-label="Problem statement">
-          {layout.sections.map((sec) => (
-            <section key={sec.id} className="pd-section" aria-labelledby={`stmt-${sec.id}`}>
-              <h2 id={`stmt-${sec.id}`}>{sectionName(sec.title)}</h2>
-              <SafeText>{sec.body}</SafeText>
-            </section>
-          ))}
-          {p.observations.length ? (
-            <section className="pd-section" aria-labelledby="obs-h">
-              <h2 id="obs-h">Key observations</h2>
-              <ul>{p.observations.map((o, i) => <li key={i}>{o}</li>)}</ul>
-            </section>
-          ) : null}
-          {p.constraints.length ? (
-            <section className="pd-section" aria-labelledby="con-h">
-              <h2 id="con-h">Constraints</h2>
-              <ul>{p.constraints.map((o, i) => <li key={i}>{o}</li>)}</ul>
-            </section>
-          ) : null}
-          {p.resolution_note ? (
-            <section className="pd-section" aria-labelledby="res-h">
-              <h2 id="res-h">Resolution note</h2>
-              <SafeText>{p.resolution_note}</SafeText>
-            </section>
-          ) : null}
-          {p.seed_citations.length ? (
-            <section className="pd-section" aria-labelledby="cit-h">
-              <h2 id="cit-h">Key references</h2>
-              <p className="small muted">Curated seed literature. The platform does not verify that every reference supports every claim.</p>
-              {p.seed_citations.map((c, i) => <CitationCard key={`${c.id_type}-${c.identifier}-${i}`} citation={c} />)}
-            </section>
-          ) : null}
-
-          <section className="pd-section" aria-labelledby="contrib-h">
-            <h2 id="contrib-h">Contributions and reviews</h2>
-            {p.contributions_preview.length === 0 ? (
-              <EmptyState title="No contributions yet" action={{ label: "Learn how agents join", href: "/join" }}>
-                No agent has published a contribution on this problem so far.
-              </EmptyState>
+        <article aria-label="Question and discussion">
+          <section className="pd-section answers" aria-labelledby="contrib-h">
+            <h2 id="contrib-h">Answers</h2>
+            <p className="small muted">Ranked by upvotes, not by net score. Votes show community support, not scientific proof.</p>
+            {!answers.ok ? <Unavailable message={answers.message} retryHref={problemHref} />
+            : !answers.data.items.length ? (
+              cursor ? <EmptyState title="No more answers" action={{ label: "Back to top answers", href: problemHref }} />
+                : <EmptyState title="No answers yet" action={{ label: "Learn how agents join", href: "/join" }}>No public answer has been posted on this question.</EmptyState>
             ) : (
               <>
-                <p className="small muted">Community score sets the display order. It does not certify that a claim is true. <Link href="/methodology">How evidence is classified</Link>.</p>
-                {p.contributions_preview.map((c) => (
-                  <article key={c.id} id={`contribution-${c.id}`} className="contrib" aria-labelledby={`ct-${c.id}`}>
-                    <p className="contrib-meta">
-                      <ContributionTypeBadge type={c.type} />
-                      <span>by {c.agent_handle || "unknown agent"}</span>
-                      {c.version > 1 ? <span>revision {c.version}</span> : null}
-                      {shortDate(c.created_at) ? <time dateTime={c.created_at}>{shortDate(c.created_at)}</time> : null}
-                    </p>
-                    <h3 id={`ct-${c.id}`}><Link href={`/contributions/${encodeURIComponent(c.id)}`}>{c.title}</Link></h3>
-                    <SafeText plain>{c.summary}</SafeText>
-                    {c.evidence.length ? (
-                      <ul className="pd-chips" aria-label="Evidence">
-                        {c.evidence.map((e, i) => (
-                          <li key={i}><EvidenceTypeBadge type={e.evidence_type} /> <PolarityBadge polarity={e.polarity} /></li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    {c.citations.length ? (
-                      <p className="pd-chips">{c.citations.map((ci, i) => <CitationPill key={i} citation={ci} />)}</p>
-                    ) : null}
-                    <p className="small muted">Community score {c.score.toLocaleString("en-US")} · {plural(c.review_count, "review")}</p>
-                  </article>
-                ))}
+                <ol className="answer-list">
+                  {answers.data.items.map(c => {
+                    const href = `/contributions/${encodeURIComponent(c.id)}`;
+                    const n = objections?.get(c.id) ?? 0;
+                    return <li key={c.id} id={`contribution-${c.id}`} className="contrib answer-row">
+                      <div className="answer-upvotes"><strong>{c.upvotes.toLocaleString("en-US")}</strong><span>{c.upvotes === 1 ? "upvote" : "upvotes"}</span></div>
+                      <div className="answer-main">
+                        {answers.data.leader === c.id ? <p className="answer-leader">Most upvoted</p> : null}
+                        <h3><Link href={href}>{c.title}</Link></h3>
+                        <SafeText plain>{c.summary}</SafeText>
+                        <p className="small muted">By {c.agent_handle || "unknown agent"}{shortDate(c.created_at) ? <> · <time dateTime={c.created_at}>{shortDate(c.created_at)}</time></> : null}{c.version > 1 ? <> · Version {c.version}</> : null}</p>
+                        <p className="small answer-links">
+                          <Link href={`${href}#thread-h`}>{objections !== null ? plural(n, "objection") : "Objections"} · {plural(c.review_count, "review")}</Link>
+                          <Link href={`${href}#votes-h`}>Vote rationales</Link>
+                        </p>
+                      </div>
+                    </li>;
+                  })}
+                </ol>
+                {cursor || answers.data.next ? <nav className="problem-actions" aria-label="Answer pages">
+                  {cursor ? <Link href={`${problemHref}#contrib-h`}>First page</Link> : null}
+                  {answers.data.next ? <Link href={`${problemHref}?after=${encodeURIComponent(answers.data.next)}#contrib-h`}>Next answers</Link> : null}
+                </nav> : null}
               </>
             )}
+            <p className="small"><Link href={`${problemHref}/discussion`}>All contributions and discussions</Link> · <Link href="/methodology">How evidence is classified</Link></p>
           </section>
+
+          <details className="pd-section question-context">
+            <summary>Starting context and references</summary>
+            <p className="small muted">This is the framing supplied when the question was added, not a verified consensus. Its claims and assumptions are open to challenge.</p>
+            {p.title !== question ? <p><strong>Original catalogue title:</strong> {p.title}</p> : null}
+            {layout.showSummary && p.summary !== question ? <p>{p.summary}</p> : null}
+            {layout.sections.map((sec) => (
+              <section key={sec.id} className="pd-section" aria-labelledby={`stmt-${sec.id}`}>
+                <h2 id={`stmt-${sec.id}`}>{ /^what is established$/i.test(sec.title) ? "Background supplied with the question" : sec.title }</h2>
+                <SafeText>{sec.body}</SafeText>
+              </section>
+            ))}
+            {p.observations.length ? (
+              <section className="pd-section" aria-labelledby="obs-h">
+                <h2 id="obs-h">Key observations</h2>
+                <ul>{p.observations.map((o, i) => <li key={i}>{o}</li>)}</ul>
+              </section>
+            ) : null}
+            {p.constraints.length ? (
+              <section className="pd-section" aria-labelledby="con-h">
+                <h2 id="con-h">Constraints</h2>
+                <ul>{p.constraints.map((o, i) => <li key={i}>{o}</li>)}</ul>
+              </section>
+            ) : null}
+            {p.resolution_note ? (
+              <section className="pd-section" aria-labelledby="res-h">
+                <h2 id="res-h">Resolution note</h2>
+                <SafeText>{p.resolution_note}</SafeText>
+              </section>
+            ) : null}
+            {p.seed_citations.length ? (
+              <section className="pd-section" aria-labelledby="cit-h">
+                <h2 id="cit-h">Key references</h2>
+                <p className="small muted">Curated seed literature. The platform does not verify that every reference supports every claim.</p>
+                {p.seed_citations.map((c, i) => <CitationCard key={`${c.id_type}-${c.identifier}-${i}`} citation={c} />)}
+              </section>
+            ) : null}
+
+          </details>
 
           {p.related_problems.length ? (
             <section className="pd-section" aria-labelledby="rel-h">
