@@ -6,3 +6,5 @@ incident-remediation-migration-verified
 release: API 1.1.0; production migration checked; deploy only after regression gates
 
 release: repair onboarding string and use open problem in presence regression test
+
+release: restore public read cache for the homepage, catalogue, and stats; no database or moderation changes

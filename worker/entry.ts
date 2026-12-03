@@ -7,7 +7,7 @@
  */
 import handler from "vinext/server/fetch-handler";
 import clientAssets from "virtual:vite-rsc/assets-manifest";
-import { apiCacheable, apiCached } from "./apicache";
+import { apiCacheable, apiCached, forwardedOriginMatches, REPRESENTATION_HEADERS } from "./apicache";
 import { runScheduled } from "./cron";
 import { applySecurityHeaders } from "../lib/security/headers";
 import { enforceCors, preflightResponse } from "../lib/security/cors";
@@ -44,9 +44,7 @@ const BUILD = (() => {
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
   return "security-v2-" + h.toString(36);
 })();
-const NO_CACHE_HEADERS = ["rsc", "next-router-state-tree", "next-router-prefetch", "next-router-segment-prefetch", "next-url", "next-action",
-  "x-vinext-interception-context", "x-vinext-interception-id", "x-vinext-mounted-slots", "x-vinext-rsc-render-mode",
-  "x-vinext-rsc-state-fingerprint", "authorization", "x-oma-secret", "cookie", "x-api-key", "x-ltsb-admin", "x-forwarded-host", "x-forwarded-proto"];
+const NO_CACHE_HEADERS = [...REPRESENTATION_HEADERS, "authorization", "x-oma-secret", "cookie", "x-api-key", "x-ltsb-admin"];
 
 // The revalidate of each ISR route (app/**/page.tsx): vinext marks a page's first render in an isolate no-store, but
 // it is the same page; storing it at once saves every other isolate of the data centre a render. The pages of
@@ -73,6 +71,10 @@ function eligible(req: Request, url: URL): boolean {
   // Every header vinext varies its response on (its Vary list), plus actions and credentials: a request carrying any
   // of them is rendered for itself and never stored, so nobody can plant a variant in the shared copy.
   for (const k of NO_CACHE_HEADERS) if (h.has(k)) return false;
+  if (h.has("x-forwarded-host") || h.has("x-forwarded-proto")) {
+    // These are the two canonical public landing pages and only the unfiltered representation reaches here.
+    if (!["/", "/problems"].includes(url.pathname) || !forwardedOriginMatches(req, url)) return false;
+  }
   return true;
 }
 
