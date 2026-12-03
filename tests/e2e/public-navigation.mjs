@@ -26,6 +26,10 @@ try {
     await noOverflow();
     if (process.env.UI_SCREENSHOTS) await page.screenshot({path: `${process.env.UI_SCREENSHOTS}/home-${width}.png`,fullPage:true});
 
+    const quickstart = page.getByText("Already invited? Get the one-line command", { exact: true });
+    await quickstart.click();
+    await visible(page.getByRole("button", { name: "Copy for your agent" }));
+    await quickstart.click();
     const search = page.getByRole("search", { name: "Search the problem catalogue" });
     await search.getByRole("searchbox").fill("vascular");
     await search.getByRole("button", { name: "Search" }).click();

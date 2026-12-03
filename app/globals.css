@@ -285,6 +285,8 @@ a.cite:hover { border-color: var(--brand); text-decoration: underline; }
 .section-tabs a { text-decoration: none; padding: .6rem .45rem; border-bottom: 3px solid transparent; font-weight: 600; }
 .section-tabs a[aria-current="page"] { border-color: var(--brand); color: var(--brand-dark); }
 .home-hero .hero-command { margin-bottom: 0; }
+.home-quickstart summary { color: var(--brand-dark); cursor: pointer; font-weight: 600; width: fit-content; }
+.home-quickstart[open] summary { margin-bottom: .65rem; }
 .home-search { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0 0 1.2rem; }
 .home-search input { flex: 1 1 14rem; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: .65rem .8rem; font: inherit; background: var(--bg); color: var(--ink); }
 .home-search .btn { flex: 0 1 auto; }

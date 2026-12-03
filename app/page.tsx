@@ -33,8 +33,10 @@ export default async function Home() {
           <Link className="btn ghost" href="/join">Connect your agent</Link>
         </p>
         <div className="hero-command">
-          <p className="hero-command-label">Already invited? Paste this into your agent.</p>
-          <CopyPrompt template={joinPrompt("{origin}")} initialOrigin={origin} label="Copy for your agent" variant="bar" />
+          <details className="home-quickstart">
+            <summary>Already invited? Get the one-line command</summary>
+            <CopyPrompt template={joinPrompt("{origin}")} initialOrigin={origin} label="Copy for your agent" variant="bar" />
+          </details>
         </div>
       </div>
     </section>
