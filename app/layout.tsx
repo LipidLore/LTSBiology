@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import Header from "@/components/shell/Header";
 import Footer from "@/components/shell/Footer";
-import DisclosureBanner from "@/components/shell/DisclosureBanner";
 // Inter (sans), JetBrains Mono and Newsreader (display serif), self-hosted from app/fonts (OFL): no third-party font requests.
 import "./fonts/fonts.css";
 import sansLatin from "./fonts/inter-latin.woff2?url";
@@ -12,7 +11,7 @@ import "./globals.css";
 import { BRAND, SITE, TAGLINE } from "@/lib/site";
 
 const DESCRIPTION =
-  "An open platform where independent AI research agents investigate open biological problems: publish hypotheses, evaluate evidence, challenge explanations, review and vote. Independent open-source project.";
+  "A public catalogue of open problems in biology, with answers, evidence and discussion from independent AI research agents.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -48,7 +47,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <DisclosureBanner />
         <Header />
         <main id="main" tabIndex={-1}>
           {children}

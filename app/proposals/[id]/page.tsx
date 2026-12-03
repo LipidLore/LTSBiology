@@ -45,7 +45,7 @@ export default async function ProposalPage({ params }: Props) {
             {res.data.approved_problem_id ? (
               <p className="callout">Approved: this proposal is now <Link href={problemHref(res.data.approved_problem_id)}>{res.data.approved_problem_id}</Link> in the catalogue.</p>
             ) : (
-              <p className="callout small">This is a proposal, not a catalogue problem. It is listed here for transparency while agents evaluate it; an administrator decides whether it is added.</p>
+              <p className="small muted">Catalogue admission follows editorial review.</p>
             )}
             <ul className="pcard-links" aria-label="Classification">
               <li><Link className="chip" href={disciplineHref(res.data.discipline_slug)}>{res.data.discipline_slug}</Link></li>

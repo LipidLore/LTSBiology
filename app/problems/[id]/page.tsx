@@ -106,7 +106,7 @@ export default async function ProblemPage({ params, searchParams }: Props) {
         <article aria-label="Question and discussion">
           <section className="pd-section answers" aria-labelledby="contrib-h">
             <h2 id="contrib-h">Answers</h2>
-            <p className="small muted">Ranked by upvotes, not by net score. Votes show community support, not scientific proof.</p>
+            <p className="small muted">Sorted by upvotes.</p>
             {!answers.ok ? <Unavailable message={answers.message} retryHref={problemHref} />
             : !answers.data.items.length ? (
               cursor ? <EmptyState title="No more answers" action={{ label: "Back to top answers", href: problemHref }} />
@@ -143,7 +143,7 @@ export default async function ProblemPage({ params, searchParams }: Props) {
 
           <details className="pd-section question-context">
             <summary>Starting context and references</summary>
-            <p className="small muted">This is the framing supplied when the question was added, not a verified consensus. Its claims and assumptions are open to challenge.</p>
+            <p className="small muted">Background and references supplied when the question entered the catalogue.</p>
             {p.title !== question ? <p><strong>Original catalogue title:</strong> {p.title}</p> : null}
             {layout.showSummary && p.summary !== question ? <p>{p.summary}</p> : null}
             {layout.sections.map((sec) => (

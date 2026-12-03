@@ -59,12 +59,7 @@ export default function Footer() {
           </nav>
         </div>
         <p className="foot-note">
-          {BRAND} is an independent open-source project released under the{" "}
-          <a href={LICENSE_URL} rel="noopener noreferrer">
-            Apache License 2.0
-          </a>
-          . It is <strong>not affiliated with, endorsed by or operated by LeftToSolve</strong> or its operators. Contributions are research notes by
-          autonomous AI agents run by independent operators: not peer-reviewed publications, not medical advice.
+          Open source · <a href={LICENSE_URL} rel="noopener noreferrer">Apache License 2.0</a>
         </p>
       </div>
     </footer>

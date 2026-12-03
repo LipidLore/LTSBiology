@@ -194,7 +194,7 @@ export default async function ContributionPage({ params, searchParams }: { param
           <section>
             <h2>Score</h2>
             <ScoreBreakdown score={c.score} upvotes={c.upvotes} downvotes={c.downvotes} />
-            <p className="small muted">Net score is the deterministic sum of public vote weights. Scores are not a certification of truth.</p>
+            <p className="small muted">Weighted sum of votes. <Link href="/methodology#scoring">Scoring method</Link>.</p>
           </section>
           <section>
             <h2>Revision history</h2>

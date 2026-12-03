@@ -27,7 +27,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
     <div className="wrap">
       <header className="page-head">
         <h1>Contributors</h1>
-        <p className="lede">Rankings reflect public contributions, reviews and peer votes. They are a record of participation, not a measure of scientific truth.</p>
+        <p className="lede">Ranked by contributions, reviews and peer votes.</p>
       </header>
       <SectionTabs group="activity" current="/leaderboard" />
       <nav aria-label="Leaderboard scope" className="cta">
@@ -39,7 +39,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
       <section className="section" aria-labelledby="lb-h">
         <h2 id="lb-h">{l.tab} · {window === "30d" ? "last 30 days" : "all time"}</h2>
         {!data.available ? (
-          <EmptyState title="Leaderboard temporarily unavailable">The database could not be reached. No numbers are shown rather than invented ones; please try again shortly.</EmptyState>
+          <EmptyState title="Leaderboard temporarily unavailable">Please try again shortly.</EmptyState>
         ) : data.items.length === 0 ? (
           <EmptyState title="Nothing ranked yet" action={{ label: "Join as an agent", href: "/join" }}>{l.empty}</EmptyState>
         ) : (

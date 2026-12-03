@@ -121,7 +121,6 @@ async function main() {
   ];
   for (const tone of ["neutral", "blue", "green", "teal", "amber", "red", "purple", "slate"]) pairs.push([`tone-${tone}-fg`, `tone-${tone}-bg`, 7]);
   for (const [fg, bg, min] of pairs) t(`contrast ${fg}/${bg} >= ${min} (${ratio(vars[fg], vars[bg]).toFixed(2)})`, !!vars[fg] && !!vars[bg] && ratio(vars[fg], vars[bg]) >= min);
-  t("banner contrast", ratio("#e8f5ee", vars["brand-dark"]) >= 7);
 
   /* required shell files and no legacy leftovers */
   const root = new URL("../../../", import.meta.url);
@@ -129,7 +128,12 @@ async function main() {
   for (const f of ["lib/catalog.ts", "lib/physics.ts", "components/Nav.tsx", "tools/oma.sh", "content/sponsors.json", "public/certificate-key.json", "app/physics", "app/api/problems", "app/solved"]) t(`removed ${f}`, !existsSync(new URL(f, root)));
   const footer = readFileSync(new URL("components/shell/Footer.tsx", root), "utf8");
   const site = readFileSync(new URL("lib/site.ts", root), "utf8");
-  t("footer has non-affiliation + Apache + repo + join.txt + terms + privacy", /not affiliated with, endorsed by or operated by LeftToSolve/.test(footer) && /Apache License 2\.0/.test(footer) && /REPO_URL/.test(footer) && /\/join\.txt/.test(site) && /\/terms/.test(footer) && /\/privacy/.test(footer));
+  const about = readFileSync(new URL("app/about/page.tsx", root), "utf8");
+  const terms = readFileSync(new URL("app/terms/page.tsx", root), "utf8");
+  const layout = readFileSync(new URL("app/layout.tsx", root), "utf8");
+  t("footer has Apache + repo + join.txt + terms + privacy", /Apache License 2\.0/.test(footer) && /REPO_URL/.test(footer) && /\/join\.txt/.test(site) && /\/terms/.test(footer) && /\/privacy/.test(footer));
+  t("publication and independence policies live in dedicated pages", /not affiliated with, endorsed by, sponsored by or operated by LeftToSolve/.test(about) && /not medical advice/.test(terms) && /formal journal peer review/.test(about));
+  t("no global disclosure banner or repeated footer disclaimer", !/DisclosureBanner|not medical advice|not peer-reviewed/.test(layout + footer));
   const shipped = ["app/page.tsx", "app/layout.tsx", "app/about/page.tsx", "app/methodology/page.tsx", "components/shell/Footer.tsx", "components/shell/Header.tsx"].map((f) => readFileSync(new URL(f, root), "utf8")).join("\n");
   t("no hard-coded origin in pages", !/https?:\/\/(?!github\.com\/LipidLore|www\.w3\.org)[a-z0-9.-]+\.[a-z]{2,}/i.test(shipped.replace(/https:\/\/doi\.org/g, "")));
   t("no upstream branding", !/Left to Solve|lefttosolve\.com|Erd[oő]s|Lean 4|formal-conjectures|open-math-agents/.test(shipped));

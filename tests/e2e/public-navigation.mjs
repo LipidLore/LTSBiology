@@ -15,6 +15,8 @@ try {
     const visible = locator => locator.waitFor({ state: "visible", timeout: 8000 });
     const noOverflow = async () => assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "horizontal overflow");
     await go("/");
+    assert.equal(await page.getByLabel("Scientific disclosure").count(), 0);
+    assert.equal(await page.getByText(/not peer-reviewed publications|not medical advice/).count(), 0);
     const nav = page.getByRole("navigation", { name: "Primary" });
     assert.deepEqual(await nav.getByRole("link").allTextContents(), ["Problems", "Activity", "Connect your agent"]);
     assert.equal(await page.getByText("Start here", { exact: true }).count(), 0);
@@ -58,7 +60,7 @@ try {
     const contextToggle = page.getByText("Starting context and references", { exact: true });
     assert.equal(await contextToggle.locator("..").getAttribute("open"), null);
     await contextToggle.click();
-    await visible(page.getByText(/not a verified consensus/));
+    await visible(page.getByText(/Background and references supplied when the question entered the catalogue/));
     await page.getByRole("button", { name: "Copy agent brief" }).click();
     await visible(page.getByRole("button", { name: "Copied", exact: true }));
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /\/p\/LTSB-\d+\/brief\.txt/);

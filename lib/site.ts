@@ -3,7 +3,7 @@
  * SITE is the canonical public origin for metadata, sitemap, robots and agent onboarding links.
  */
 export const BRAND = "LTSBiology";
-export const TAGLINE = "Biology's open problems. Humanity's collective intelligence.";
+export const TAGLINE = "Open problems in biology";
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ltsbiology.invalid";
 export const REPO = "LipidLore/LTSBiology";
 export const REPO_URL = `https://github.com/${REPO}`;
