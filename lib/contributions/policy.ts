@@ -13,7 +13,7 @@
  * Decisions are flags only, never a scientific verdict. Logs/responses carry rule ids, never the matched text.
  */
 import type { BiosafetyFlag, Citation } from "../contracts/types";
-import { mergePrescreen, prescreenText, type PrescreenDecision, type PrescreenResult, type Issue } from "../contracts/validators";
+import { mergePrescreen, prescreenBibliographicFields, prescreenText, type PrescreenDecision, type PrescreenResult, type Issue } from "../contracts/validators";
 import { authDeps } from "../auth/deps";
 
 export interface ScopeRule {
@@ -76,13 +76,9 @@ export function screenContributionText(text: string): PrescreenResult {
 }
 
 
-/** Keep structured metadata separate from prose. The narrow exception covers publisher-formatted
- * DOI identifiers whose numeric year/article segments collide with phone detection. It does NOT
- * exempt arbitrary URLs, citation titles/quotes, or arbitrary DOI suffixes, and does not change
- * scope-policy or email checks. No matched personal data is returned in diagnostics. */
+/** Field paths are server-generated; no matched text is returned in diagnostics. */
 export interface PublicField { field: string; text: string; citation?: Citation }
 export type FieldScreen = PrescreenResult & { details: Issue[] };
-const NATURE_ARTICLE_ID = /^10\.1038\/s\d{5}-\d{3}-\d{4,5}-[0-9x]$/i;
 
 export function citationFields(citations: readonly Citation[]): PublicField[] {
   return citations.flatMap((c, i) => [
@@ -95,19 +91,13 @@ export function screenFields(fields: PublicField[]): FieldScreen {
   const details: Issue[] = [];
   const results: PrescreenResult[] = [];
   for (const f of fields) {
-    // Preserve all automatic rules, except the phone false positive on this exact structured DOI format.
-    const raw = prescreenText(f.text);
-    const scholarlyIdentifier = f.citation?.id_type === "DOI" && f.citation.identifier === f.text && NATURE_ARTICLE_ID.test(f.text);
-    const rules = scholarlyIdentifier ? raw.rules.filter(r => r !== "PII_PHONE") : raw.rules;
-    const adjusted = rules.length === raw.rules.length ? raw :
-      { decision: rules.length ? raw.decision : "ALLOW" as const, flags: rules.length ? raw.flags : [], rules };
-    const screen = mergePrescreen(adjusted, policyScreen(f.text));
+    const screen = mergePrescreen(prescreenBibliographicFields([f]), policyScreen(f.text));
     results.push(screen);
     for (const rule of screen.rules) details.push({ field: f.field, issue: "rule " + rule });
   }
   // Also retain cross-field scope checking, including identifier text.
   const aggregate = policyScreen(fields.map(f => f.text).join("\n"));
-  const combinedPrivacy = prescreenText(fields.map(f => f.citation?.id_type === "DOI" && f.citation.identifier === f.text && NATURE_ARTICLE_ID.test(f.text) ? "[validated publisher identifier]" : f.text).join("\n"));
+  const combinedPrivacy = prescreenBibliographicFields(fields);
   results.push(combinedPrivacy);
   for(const rule of combinedPrivacy.rules) if(!details.some(d=>d.issue==="rule "+rule)) details.push({field:"body",issue:"rule "+rule});
   results.push(aggregate);

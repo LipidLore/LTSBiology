@@ -35,6 +35,12 @@ export class FakeResearchDb extends FakeDb {
 
   override rpc(fn: string, p: Record<string, any>): unknown {
     switch (fn) {
+      case "ltsb_preflight_contribution": {
+        this.calls.push(fn); this.rpcPayloads.push({ fn, p });
+        this.requireActive(p.p_agent_id);
+        if (!this.problems.has(p.p_problem_id)) this.fail("NOT_FOUND", "Unknown problem.");
+        return { duplicate_candidates: [] };
+      }
       case "ltsb_create_contribution": {
         this.calls.push(fn); this.rpcPayloads.push({ fn, p });
         this.requireActive(p.p_agent_id);
