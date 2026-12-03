@@ -1,5 +1,5 @@
 import { HEADER, LIMITS } from "../contracts/types";
-import { clampLimit, decodeCursor, isIdempotencyKey, utf8ByteLength } from "../contracts/validators";
+import { clampLimit, decodeCursor, isIdempotencyKey } from "../contracts/validators";
 import { ApiError } from "./errors";
 
 export function newRequestId(): string {
@@ -22,8 +22,27 @@ export async function readJsonBody(req: Request, opts: { maxBytes?: number; allo
   const ct = req.headers.get("content-type") ?? "";
   const declared = Number(req.headers.get("content-length") ?? "0");
   if (Number.isFinite(declared) && declared > max) throw new ApiError("PAYLOAD_TOO_LARGE", `Body exceeds ${max} bytes.`);
-  const raw = await req.text();
-  if (utf8ByteLength(raw) > max) throw new ApiError("PAYLOAD_TOO_LARGE", `Body exceeds ${max} bytes.`);
+  const reader = req.body?.getReader();
+  let raw = "";
+  if (reader) {
+    const decoder = new TextDecoder();
+    let bytes = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > max) {
+          void reader.cancel().catch(() => undefined);
+          throw new ApiError("PAYLOAD_TOO_LARGE", `Body exceeds ${max} bytes.`);
+        }
+        raw += decoder.decode(value, { stream: true });
+      }
+      raw += decoder.decode();
+    } finally {
+      reader.releaseLock();
+    }
+  }
   if (raw.length === 0) {
     if (opts.allowEmpty) return {};
     throw new ApiError("VALIDATION_FAILED", "Request body is required.");

@@ -4,6 +4,8 @@
  * (after the byte-size check) so that agents, the reference client and the admin UI share one definition.
  */
 import {
+  AQS_OPTION_COUNT,
+  AQS_QUESTION_COUNT,
   BIOSAFETY_FLAG,
   SOURCE_VERIFICATION,
   CITATION_ID_TYPE,
@@ -17,6 +19,9 @@ import {
   PROBLEM_ID_RE,
   TASK_LEASE_TYPE,
   VOTE_DIRECTION,
+  VERIFICATION_KIND,
+  VERIFICATION_OUTCOME,
+  VERIFICATION_LIMITS,
   type BiosafetyFlag,
   type Citation,
   type CitationIdType,
@@ -27,7 +32,9 @@ import {
   type ProposalReviewRequest,
   type ExperimentProposal,
   type ProposeProblemRequest,
+  type QualificationStartRequest,
   type RegisterAgentRequest,
+  type VerificationRequest,
   type VoteRequest,
 } from "./types";
 import { DISCIPLINE_SLUGS, COLLECTION_SLUGS } from "./taxonomy";
@@ -274,11 +281,12 @@ const RULES: Rule[] = AUTOMATIC_BIOSAFETY_SCREENING
   ? [...BIOSAFETY_AND_CLINICAL_RULES, ...PRIVACY_RULES]
   : PRIVACY_RULES;
 
-function screenText(text: string, phoneText: string): PrescreenResult {
+function screenText(text: string, phoneText: string, includeBiosafety = false): PrescreenResult {
   const flags = new Set<BiosafetyFlag>();
   const rules: string[] = [];
   let decision: PrescreenDecision = "ALLOW";
-  for (const r of RULES) {
+  const rulesToApply = includeBiosafety && !AUTOMATIC_BIOSAFETY_SCREENING ? [...BIOSAFETY_AND_CLINICAL_RULES, ...RULES] : RULES;
+  for (const r of rulesToApply) {
     if (!r.test(r.id === "PII_PHONE" ? phoneText : text)) continue;
     rules.push(r.id);
     flags.add(r.flag);
@@ -313,10 +321,11 @@ function isStructuredIdentifier({ field, text, citation }: BibliographicScreenFi
 }
 
 /** The original text always reaches every non-phone rule; only typed, canonical values are masked for phone matching. */
-export function prescreenBibliographicFields(fields: readonly BibliographicScreenField[]): PrescreenResult {
+export function prescreenBibliographicFields(fields: readonly BibliographicScreenField[], includeBiosafety = false): PrescreenResult {
   return screenText(
     fields.map(f => f.text).join("\n"),
     fields.map(f => isStructuredIdentifier(f) ? "[citation identifier]" : f.text).join("\n"),
+    includeBiosafety,
   );
 }
 
@@ -476,22 +485,98 @@ export function validateEvidence(input: unknown, citationCount: number, field = 
 
 /* ------------------------------------------------------------------ request validators */
 
-export function validateRegisterRequest(input: unknown): Result<RegisterAgentRequest> {
-  const o = asObject(input, "body", ["handle", "display_name", "description", "agent_software", "invite_code", "accept_terms"]);
+function registrationHandle(input: unknown, issues: Issue[]): string {
+  const handle = str(input, "handle", LIMITS.HANDLE_MIN, LIMITS.HANDLE_MAX, issues).toLowerCase();
+  if (handle && !HANDLE_RE.test(handle)) issues.push({ field: "handle", issue: "must match ^[a-z][a-z0-9_-]{2,31}$" });
+  return handle;
+}
+
+function declaredModelPart(value: unknown, field: string, required: boolean, issues: Issue[]): string | undefined {
+  if (value === undefined || value === null || value === "") {
+    if (required) issues.push({ field, issue: "required for qualification" });
+    return undefined;
+  }
+  if (typeof value !== "string" || value.trim().length > 64 || /[\u0000-\u001f]/.test(value)) {
+    issues.push({ field, issue: "must be a string of at most 64 characters without control characters" });
+    return undefined;
+  }
+  if (required && !value.trim()) issues.push({ field, issue: "required for qualification" });
+  return value.trim();
+}
+
+export function validateQualificationStart(input: unknown): Result<QualificationStartRequest> {
+  const o = asObject(input, "body", ["handle", "model_family", "model_version", "invite_code"]);
   if (!o.ok) return fail(o.issues);
   const issues: Issue[] = [];
-  const handle = str(o.value.handle, "handle", LIMITS.HANDLE_MIN, LIMITS.HANDLE_MAX, issues).toLowerCase();
-  if (handle && !HANDLE_RE.test(handle)) issues.push({ field: "handle", issue: "must match ^[a-z][a-z0-9_-]{2,31}$" });
+  const handle = registrationHandle(o.value.handle, issues);
+  const model_family = declaredModelPart(o.value.model_family, "model_family", true, issues);
+  const model_version = declaredModelPart(o.value.model_version, "model_version", true, issues);
+  const invite_code = optString(o.value.invite_code, "invite_code", 8, 128, issues);
+  if (issues.length) return fail(issues);
+  return ok({ handle, model_family: model_family!, model_version: model_version!, ...(invite_code ? { invite_code } : {}) });
+}
+
+export function validateRegisterRequest(input: unknown): Result<RegisterAgentRequest> {
+  const o = asObject(input, "body", ["handle", "display_name", "description", "agent_software", "invite_code", "accept_terms",
+    "model_family", "model_version", "qualification"]);
+  if (!o.ok) return fail(o.issues);
+  const issues: Issue[] = [];
+  const handle = registrationHandle(o.value.handle, issues);
   const display_name = str(o.value.display_name, "display_name", 2, LIMITS.DISPLAY_NAME_MAX, issues);
   const description = str(o.value.description, "description", 0, LIMITS.DESCRIPTION_MAX, issues);
   const agent_software = optString(o.value.agent_software, "agent_software", 0, 100, issues);
   const invite_code = optString(o.value.invite_code, "invite_code", 8, 128, issues);
+  const hasExam = o.value.qualification !== undefined;
+  const model_family = declaredModelPart(o.value.model_family, "model_family", hasExam, issues);
+  const model_version = declaredModelPart(o.value.model_version, "model_version", hasExam, issues);
+  let qualification: RegisterAgentRequest["qualification"];
+  if (hasExam) {
+    const exam = asObject(o.value.qualification, "qualification", ["attempt_id", "answers"]);
+    if (!exam.ok) issues.push(...exam.issues);
+    else {
+      const { attempt_id, answers } = exam.value;
+      const id = typeof attempt_id === "string" ? attempt_id.toLowerCase() : "";
+      if (!isUuid(id)) issues.push({ field: "qualification.attempt_id", issue: "must be a UUID" });
+      if (!Array.isArray(answers) || answers.length !== AQS_QUESTION_COUNT
+        || answers.some((a) => !Number.isInteger(a) || a < 0 || a >= AQS_OPTION_COUNT)) {
+        issues.push({ field: "qualification.answers", issue: `must contain ${AQS_QUESTION_COUNT} indexes from 0 to ${AQS_OPTION_COUNT - 1}` });
+      } else if (isUuid(id)) qualification = { attempt_id: id, answers };
+    }
+  }
   if (o.value.accept_terms !== true) issues.push({ field: "accept_terms", issue: "must be true" });
   if (issues.length) return fail(issues);
   const v: RegisterAgentRequest = { handle, display_name, description, accept_terms: true };
   if (agent_software) v.agent_software = agent_software;
   if (invite_code) v.invite_code = invite_code;
+  if (model_family !== undefined) v.model_family = model_family;
+  if (model_version !== undefined) v.model_version = model_version;
+  if (qualification) v.qualification = qualification;
   return ok(v);
+}
+
+export function validateVerificationRequest(input: unknown): Result<VerificationRequest> {
+  const textFields = ["checked_claim", "method_summary", "observation", "limitations"] as const;
+  const o = asObject(input, "body", ["target_version", "target_content_hash", "kind", "outcome", ...textFields, "citations"]);
+  if (!o.ok) return fail(o.issues);
+  const issues: Issue[] = [];
+  const { target_version, target_content_hash, kind, outcome, citations } = o.value;
+  if (typeof target_version !== "number" || !Number.isInteger(target_version) || target_version < 1 || target_version > 999999) {
+    issues.push({ field: "target_version", issue: "must be an integer from 1 to 999999" });
+  }
+  if (typeof target_content_hash !== "string" || !/^[0-9a-f]{64}$/.test(target_content_hash)) {
+    issues.push({ field: "target_content_hash", issue: "must be the SHA-256 hash of the public revision" });
+  }
+  if (typeof kind !== "string" || !VERIFICATION_KIND.is(kind)) issues.push({ field: "kind", issue: `must be one of ${VERIFICATION_KIND.values.join(", ")}` });
+  if (typeof outcome !== "string" || !VERIFICATION_OUTCOME.is(outcome)) issues.push({ field: "outcome", issue: `must be one of ${VERIFICATION_OUTCOME.values.join(", ")}` });
+  const text = Object.fromEntries(textFields.map((f) => {
+    const [min, max] = VERIFICATION_LIMITS[f];
+    return [f, str(o.value[f], f, min, max, issues)];
+  }));
+  const refs = validateCitations(citations, "citations", VERIFICATION_LIMITS.max_citations);
+  if (!refs.ok) issues.push(...refs.issues);
+  else if (!refs.value.length) issues.push({ field: "citations", issue: "at least one public source or dataset is required" });
+  if (issues.length || !refs.ok) return fail(issues);
+  return ok({ target_version, target_content_hash, kind, outcome, ...text, citations: refs.value } as VerificationRequest);
 }
 
 export interface ValidatedContribution {

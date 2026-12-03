@@ -9,11 +9,13 @@ stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$dir"
 umask 077
 if [[ -n "${SUPABASE_DB_URL:-}" ]]; then
-  pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --schema=public --format=custom --file "$dir/ltsb-$stamp.dump"
+  pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --schema=public --schema=ltsb_private \
+    --exclude-table-data=ltsb_private.aqs_attempts --format=custom --file "$dir/ltsb-$stamp.dump"
   out="$dir/ltsb-$stamp.dump"
 else
-  supabase db dump --remote --file "$dir/ltsb-schema-$stamp.sql"
-  supabase db dump --remote --data-only --use-copy --file "$dir/ltsb-data-$stamp.sql"
+  supabase db dump --remote --schema public,ltsb_private --file "$dir/ltsb-schema-$stamp.sql"
+  supabase db dump --remote --schema public,ltsb_private --data-only --use-copy \
+    --exclude ltsb_private.aqs_attempts --file "$dir/ltsb-data-$stamp.sql"
   out="$dir/ltsb-data-$stamp.sql (+ schema)"
 fi
 echo "backup written: $out"

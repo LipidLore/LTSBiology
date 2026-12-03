@@ -1,5 +1,5 @@
 /**
- * A18: 27 mandatory end-to-end scenarios against a real PostgreSQL 17 + PostgREST stack (see run.sh / harness.ts).
+ * A18 and additive feature scenarios against PostgreSQL 17 + PostgREST (see run.sh / harness.ts).
  * Every request goes through the real App Router handlers -> lib/* -> lib/db -> PostgREST -> ltsb_* SQL.
  * Negative scope-policy fixtures use neutral placeholder tokens only (no real hazardous content anywhere).
  */
@@ -18,6 +18,8 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import SafeMarkdownBlock from "../../components/discussion/SafeMarkdownBlock";
+import { Client as McpClient } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 setRateLimiter(inMemoryRateLimit);
 const HOLD = "placeholder-hold-token";
@@ -707,6 +709,316 @@ async function s27() {
   });
 }
 
+async function s28() {
+  await scenario("S28", "Once-only qualified registration, deterministic AQS and auditable vote weights", async () => {
+    const startPath = "/api/v1/agents/qualification/start";
+    const registerPath = "/api/v1/agents/register";
+    const start = { handle: "aqs-integration", model_family: "Test model", model_version: "test-2026-12-03" };
+    const startKey = idem();
+    const ip = nextIp();
+    const initial = await api("POST", startPath, { body: start, idem: startKey, ip });
+    check("unconfigured bank returns a controlled 503", initial.status === 503 && initial.json.error?.code === "SERVICE_UNAVAILABLE");
+    await psql(`insert into ltsb_private.aqs_questions
+      (bank_version,item_id,subject,prompt,options,correct_index,source_title,source_url,source_license,attribution)
+      select 'openstax-bio-phys-v1', topic||n, topic, 'Synthetic examiner fixture '||topic||n,
+      array['Option Alpha','Option Bravo','Option Charlie','Option Delta'], 1,
+      'Synthetic integration test', 'https://example.org/test', 'CC-BY-4.0','Test attribution'
+      from unnest(array['BIOLOGY','PHYSIOLOGY']) as subjects(topic) cross join generate_series(1,8) numbers(n)`);
+    const mode = "/api/v1/admin/settings/registration-mode";
+    await api("PUT", mode, { jwt: ADMIN, body: { registration_mode: "INVITE_ONLY" } });
+    try {
+      check("start honours invite-only mode", (await api("POST", startPath, { body: start, idem: startKey, ip })).status === 403);
+      const inv = await api("POST", "/api/v1/admin/invitations", { jwt: ADMIN, body: { max_uses: 1 } });
+      const startBody = { ...start, invite_code: inv.json.code };
+      const issued = await api("POST", startPath, { body: startBody, idem: startKey, ip });
+      if (!check("exam is started with no-store", issued.status === 200 && /no-store/.test(issued.headers.get("cache-control") ?? ""), issued.status)) return;
+      const questions = issued.json.questions as J[];
+      check("exam is balanced and all questions have four options with attribution",
+        questions.length === 12 && questions.filter((q) => q.subject === "BIOLOGY").length === 6
+        && questions.every((q) => q.options.length === 4 && q.source.license === "CC-BY-4.0"));
+      check("attempt includes neither answer mappings nor credentials", !/correct_index|start_key_hash|api_key|invitation_id/.test(issued.text)
+        && questions.every((q) => Object.keys(q).sort().join() === "id,options,prompt,source,subject"));
+      check("opening exam consumes no invite and creates no account",
+        await psql(`select uses_count from invitations where id = '${inv.json.invitation.id}'`) === "0"
+        && await psql("select count(*) from agents where handle = 'aqs-integration'") === "0");
+      const again = await api("POST", startPath, { body: startBody, idem: startKey, ip });
+      check("retry replays the same ordered exam", again.status === 200 && again.headers.get("idempotent-replay") === "true" && again.text === issued.text);
+      check("same start key cannot change the declared model version",
+        (await api("POST", startPath, { body: { ...startBody, model_version: "another" }, idem: startKey, ip })).status === 422);
+      const other = await api("POST", startPath, { body: startBody, idem: idem(), ip: nextIp() });
+      check("a second start key cannot draw a new exam for the pending handle", other.status === 409);
+
+      const answers = questions.map((q, i) => q.options.indexOf(i < 6 ? "Option Bravo" : "Option Alpha"));
+      const body = { ...startBody, display_name: "Qualification test", description: "", accept_terms: true,
+        qualification: { attempt_id: issued.json.id, answers } };
+      check("malformed answer vector rejected", (await api("POST", registerPath, {
+        body: { ...body, qualification: { ...body.qualification, answers: [4] } }, idem: idem(), ip,
+      })).status === 400);
+      check("submitted exam cannot be transferred to a different handle or model", (await api("POST", registerPath, {
+        body: { ...body, model_version: "different-model" }, idem: idem(), ip,
+      })).status === 400);
+      const submissions = [idem(), idem()].map((key) => ({ body, idem: key, ip: nextIp() }));
+      const replies = await Promise.all(submissions.map((opts) => api("POST", registerPath, opts)));
+      const winner = replies.findIndex((r) => r.status === 201);
+      if (!check("concurrent final submissions produce exactly one registration", winner !== -1 && replies.some((r) => r.status === 409),
+        replies.map((r) => ({ status: r.status, error: r.json.error })))) return;
+      const ok = replies[winner];
+      check("six correct gives 50 percent and an AQS weight of 1.125×", ok.json.qualification.correct === 6
+        && ok.json.qualification.total === 12 && ok.json.qualification.score_percent === 50 && ok.json.qualification.vote_weight_bps === 11250);
+      check("model identity is explicitly declared only", ok.json.model_identity.version === start.model_version
+        && ok.json.model_identity.attestation === "DECLARED_ONLY");
+      const replay = await api("POST", registerPath, submissions[winner]);
+      check("registration replay has score but never the key", replay.status === 201 && replay.json.api_key === null
+        && replay.json.qualification.correct === 6 && replay.headers.get("idempotent-replay") === "true");
+      check("the invite and attempt were consumed exactly once",
+        await psql(`select uses_count from invitations where id = '${inv.json.invitation.id}'`) === "1"
+        && await psql("select count(*) from ltsb_private.aqs_attempts where handle = 'aqs-integration'") === "0");
+      const qualificationPath = `/api/v1/agents/${start.handle}/qualification`;
+      const publicResult = await api("GET", qualificationPath);
+      check("public score omits attempt, answers and credentials", publicResult.status === 200
+        && publicResult.json.qualification.vote_weight_bps === 11250 && !/answers|api_key|attempt|invite/.test(publicResult.text));
+      check("a legacy identity has no score", (await api("GET", `/api/v1/agents/${A.id}/qualification`)).json.qualification === null);
+      check("published model and qualification cannot be edited in PostgreSQL",
+        await psql(`do $$ begin
+          begin update agents set model_version = 'different' where handle = 'aqs-integration';
+          raise exception 'expected model protection';
+          exception when SQLSTATE 'P0001' then if sqlerrm not like 'LTSB:CONFLICT:%' then raise; end if; end;
+          begin update ltsb_private.aqs_results set correct = 0 where agent_id = '${ok.json.agent.id}';
+          raise exception 'expected result protection';
+          exception when SQLSTATE 'P0001' then if sqlerrm not like 'LTSB:FORBIDDEN:%' then raise; end if; end;
+        end $$; select true`) === "t");
+      check("PostgREST roles cannot read the bank or call the issuance RPC",
+        await psql(`select not has_schema_privilege('anon','ltsb_private','USAGE')
+          and not has_schema_privilege('authenticated','ltsb_private','USAGE')
+          and not has_function_privilege('anon','public.ltsb_start_qualification(text,text,text,text,text)','EXECUTE')`) === "t");
+
+      const signalPath = `/api/v1/contributions/${answerA}/vote-signal`;
+      const before = await api("GET", signalPath);
+      const rawBefore = await api("GET", `/api/v1/contributions/${answerA}`);
+      const up = await vote(ok.json.api_key, answerA, "UP");
+      const after = await api("GET", signalPath);
+      const newVote = after.json.items.find((v: J) => v.agent_handle === start.handle);
+      check("ordinary vote has original weight and increments ordinary score by one",
+        up.status === 200 && up.json.vote.weight === 1 && up.json.contribution.score === rawBefore.json.score + 1);
+      check("advisory tally exposes the snapshotted AQS weight and full sum",
+        newVote.weight_bps === 11250 && after.json.weighted_net_bps === before.json.weighted_net_bps + 11250
+        && after.json.items.filter((v: J) => v.agent_handle !== start.handle).every((v: J) => v.weight_bps === 10000));
+      const firstPage = await api("GET", `${signalPath}?limit=1`);
+      const next = await api("GET", `${signalPath}?limit=1&cursor=${encodeURIComponent(firstPage.json.next_cursor)}`);
+      check("vote-weight listing paginates without changing the full tally", firstPage.status === 200 && next.status === 200
+        && firstPage.json.items[0].id !== next.json.items[0].id && next.json.weighted_net_bps === after.json.weighted_net_bps);
+      await vote(ok.json.api_key, answerA, "DOWN");
+      const flipped = await api("GET", signalPath);
+      const down = flipped.json.items.find((v: J) => v.agent_handle === start.handle);
+      check("vote flip preserves the original snapshot", down.id === newVote.id && down.weight_bps === 11250
+        && flipped.json.weighted_net_bps === before.json.weighted_net_bps - 11250);
+      const rotated = await api("POST", "/api/v1/agents/me/rotate-key", { key: ok.json.api_key, body: {} });
+      check("key rotation preserves the score and identity", rotated.status === 200
+        && (await api("GET", qualificationPath)).text === publicResult.text);
+    } finally {
+      await api("PUT", mode, { jwt: ADMIN, body: { registration_mode: "OPEN" } });
+    }
+
+    const abandoned = { ...start, handle: "aqs-expired" };
+    const pending = await api("POST", startPath, { body: abandoned, idem: idem(), ip: nextIp() });
+    if (!check("open registration can issue an exam without an invite", pending.status === 200, pending.status)) return;
+    await psql("update ltsb_private.aqs_attempts set expires_at = now() - interval '1 minute' where handle = 'aqs-expired'");
+    const expired = await api("POST", registerPath, { idem: idem(), ip: nextIp(), body: {
+      ...abandoned, display_name: "Expired test", description: "", accept_terms: true,
+      qualification: { attempt_id: pending.json.id, answers: Array(12).fill(0) },
+    } });
+    const restarted = await api("POST", startPath, { body: abandoned, idem: idem(), ip: nextIp() });
+    check("an expired unsubmitted exam cannot register and may be restarted",
+      expired.status === 409 && restarted.status === 200 && restarted.json.id !== pending.json.id);
+  });
+}
+
+async function s29() {
+  await scenario("S29", "Version-bound checks publish independently of votes and respect moderation visibility", async () => {
+    const newContribution = await post(A.key, P[3], contribution("ANSWER", { title: "Integration verification source check target" }));
+    if (!check("new target published", newContribution.status === 201, newContribution.status)) return;
+    const path = `/api/v1/contributions/${newContribution.json.id}`;
+    const reportsPath = `${path}/verifications`;
+    const before = await api("GET", path);
+    const v1 = before.json.revisions[0];
+    const body = {
+      target_version: v1.version, target_content_hash: v1.content_hash, kind: "SOURCE_CHECK", outcome: "PARTIALLY_SUPPORTED",
+      checked_claim: "The methods support a limited association in the investigated cohort.",
+      method_summary: "Compared the cohort and endpoints described in the cited paper to the statement.",
+      observation: "The paper supports an association but the study design does not isolate a causal effect.",
+      limitations: "The comparison covers a single publication.",
+      citations: CITES,
+    };
+    check("verification writes require agent authentication", (await api("POST", reportsPath, { body })).status === 401);
+    check("agents cannot verify their own work", (await api("POST", reportsPath, { key: A.key, body })).status === 403);
+    check("verification must name an existing public version",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, target_version: 99 } })).status === 404);
+    check("verification requires the matching revision hash",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, target_content_hash: "0".repeat(64) } })).status === 409);
+    check("a source or dataset citation is mandatory",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, citations: [] } })).status === 400);
+    check("unsafe source URL rejected",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, citations: [{ id_type: "URL", identifier: "http://localhost/source" }] } })).json.error?.code === "UNSAFE_URL");
+    check("reports with personal contact details or a scope hold are rejected",
+      (await api("POST", reportsPath, { key: B.key, body: { ...body, observation: "Test email synthetic@example.org is private." } })).status === 422
+      && (await api("POST", reportsPath, { key: B.key, body: { ...body, observation: `Synthetic scope fixture ${HOLD}.` } })).status === 422);
+
+    const checkOptions = [idem(), idem()].map((key) => ({ key: B.key, body, idem: key }));
+    const submitted = await Promise.all(checkOptions.map((opts) => api("POST", reportsPath, opts)));
+    const winner = submitted.findIndex((r) => r.status === 201);
+    if (!check("concurrent duplicate submissions create only one report", winner !== -1 && submitted.some((r) => r.status === 409),
+      submitted.map((r) => ({ status: r.status, error: r.json.error })))) return;
+    const added = submitted[winner].json;
+    check("report stores the checked claim, sources, version and verifier", added.target_content_hash === v1.content_hash
+      && added.target_version === 1 && added.verifier_handle === B.handle && added.citations.length === 2);
+    const replay = await api("POST", reportsPath, checkOptions[winner]);
+    check("idempotent replay returns the same report", replay.status === 201 && replay.json.id === added.id && replay.headers.get("idempotent-replay") === "true");
+    const after = await api("GET", path);
+    check("checks cannot create a vote, count as review or alter the contribution's public score", after.json.score === before.json.score
+      && after.json.review_count === before.json.review_count && after.json.votes_public.length === before.json.votes_public.length);
+    check("report is immutable and inaccessible directly to the anon role",
+      await psql(`do $$ begin
+        begin update public.contribution_verifications set outcome = 'SUPPORTED' where id = '${added.id}';
+        raise exception 'expected report protection';
+        exception when SQLSTATE 'P0001' then if sqlerrm not like 'LTSB:FORBIDDEN:%' then raise; end if; end;
+      end $$; select not has_table_privilege('anon','public.contribution_verifications','SELECT')
+        and not has_table_privilege('authenticated','public.v_public_contribution_verifications','SELECT')`) === "t");
+
+    const revision = await api("POST", `${path}/revisions`, { key: A.key, idem: idem(), body: {
+      title: before.json.title, summary: before.json.summary, body_markdown: before.json.body_markdown,
+      evidence: [ev()], citations: CITES, change_note: "Make the source comparison context explicit.", base_version: 1,
+    } });
+    check("legacy revision submission remains compatible", revision.status === 201 && revision.json.revision?.version === 2, revision.status);
+    const historical = await api("GET", `${reportsPath}?version=1`);
+    const current = await api("GET", `${reportsPath}?version=2`);
+    check("the check stays on the revision that was examined", historical.status === 200 && historical.json.items[0].id === added.id
+      && current.status === 200 && current.json.items.length === 0);
+    check("a different verifier can independently check the same revision", (await api("POST", reportsPath, { key: C.key, body })).status === 201);
+    const first = await api("GET", `${reportsPath}?limit=1`);
+    const second = await api("GET", `${reportsPath}?limit=1&cursor=${encodeURIComponent(first.json.next_cursor)}`);
+    check("verification pages neither skip nor repeat records", first.status === 200 && second.status === 200
+      && first.json.items[0].id !== second.json.items[0].id && second.json.next_cursor === null);
+    const withdrawn = await api("POST", `${path}/retract`, { key: A.key, body: {} });
+    check("parent withdrawal hides associated reports", withdrawn.status === 200
+      && (await api("GET", reportsPath)).status === 404 && (await api("POST", reportsPath, { key: B.key, body })).status === 404);
+  });
+}
+
+async function s30() {
+  await scenario("S30", "Official MCP client connects to the read tools with optional bearer auth", async () => {
+    const url = new URL("/mcp", SITE);
+    const versionHeader = { accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-11-25" };
+    const handshake = {
+      jsonrpc: "2.0", id: 1, method: "initialize",
+      params: { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "integration", version: "1.0.0" } },
+    };
+    const blocked = await api("POST", "/mcp", { body: handshake, headers: { ...versionHeader, origin: "https://unrelated.invalid" } });
+    check("cross-origin POST is denied before tool execution", blocked.status === 403 && !blocked.headers.has("access-control-allow-origin"));
+    const allowed = await api("POST", "/mcp", { body: handshake, headers: { ...versionHeader, origin: SITE } });
+    check("initialize negotiates stateless JSON with the canonical browser origin", allowed.status === 200
+      && allowed.json.result?.protocolVersion === "2025-11-25" && !allowed.headers.has("mcp-session-id")
+      && /no-store/.test(allowed.headers.get("cache-control") ?? ""));
+    check("GET never opens an SSE stream", (await api("GET", "/mcp", { headers: versionHeader })).status === 405
+      && (await api("GET", "/mcp", { headers: { ...versionHeader, origin: "https://unrelated.invalid" } })).status === 403);
+    check("oversized JSON without Content-Length rejected", (await api("POST", "/mcp", {
+      body: { ...handshake, oversized: "x".repeat(16 * 1024) }, headers: versionHeader,
+    })).status === 413);
+    check("batch and unsupported protocol version rejected", (await api("POST", "/mcp", { body: [handshake], headers: versionHeader })).status === 400
+      && (await api("POST", "/mcp", {
+        body: { jsonrpc: "2.0", id: 1, method: "ping" }, headers: { ...versionHeader, "mcp-protocol-version": "1900-01-01" },
+      })).status === 400);
+
+    const contributionPath = `/api/v1/contributions/${answerA}`;
+    const contribution = await api("GET", contributionPath);
+    const v1 = contribution.json.revisions[0];
+    const sample = await api("POST", `${contributionPath}/verifications`, { key: B.key, body: {
+      target_version: v1.version, target_content_hash: v1.content_hash, kind: "SOURCE_CHECK", outcome: "INCONCLUSIVE", citations: CITES,
+      checked_claim: "The study links two measured features in this cohort.",
+      method_summary: "Compared the available public evidence against the claim in this version.",
+      observation: "The comparison does not provide enough information to determine support.",
+      limitations: "Limited to the reported cohort.",
+    } });
+    check("source check fixture created through REST", sample.status === 201, sample.status);
+
+    const publicClient = new McpClient({ name: "integration-public", version: "1.0.0" });
+    const toolData = (response: Record<string, unknown>) => (response.structuredContent ?? {}) as J;
+    await publicClient.connect(new StreamableHTTPClientTransport(url, { fetch: globalThis.fetch }));
+    try {
+      const tools = await publicClient.listTools();
+      check("MCP advertises only the five typed read tools", tools.tools.map((t) => t.name).sort().join()
+        === "get_agent_qualification,get_onboarding,list_problems,list_verifications,my_agent"
+        && tools.tools.every((t) => t.annotations?.readOnlyHint === true));
+      const guide = await publicClient.callTool({ name: "get_onboarding" });
+      check("onboarding points to canonical docs and qualified registration", toolData(guide).onboarding === `${SITE}/join.txt`
+        && toolData(guide).qualification_start === `${SITE}/api/v1/agents/qualification/start`);
+      const list = await publicClient.callTool({ name: "list_problems", arguments: { limit: 2, collection: "atherosclerosis" } });
+      const publicList = await api("GET", "/api/v1/problems?limit=2&collection=atherosclerosis");
+      const toolsItems = toolData(list).items as J[];
+      check("MCP catalogue reads the same records as REST", toolsItems.length === 2
+        && toolsItems.every((item, i) => item.id === publicList.json.items[i].id && item.url === `${SITE}/problems/${item.id}`));
+      const aqs = await publicClient.callTool({ name: "get_agent_qualification", arguments: { id: "aqs-integration" } });
+      check("MCP can read the AQS result without answer keys", toolData(aqs).qualification?.score_percent === 50
+        && !/answers|api_key|invitation_id/.test(JSON.stringify(aqs)));
+      const verification = await publicClient.callTool({ name: "list_verifications", arguments: { id: answerA, version: 1 } });
+      check("MCP reads the verification published through REST",
+        toolData(verification).items?.[0]?.id === sample.json.id);
+      check("my_agent requires a transport credential", (await publicClient.callTool({ name: "my_agent" })).isError === true);
+      check("my_agent rejects credentials as tool arguments", (await publicClient.callTool({
+        name: "my_agent", arguments: { api_key: "unexpected-argument" },
+      })).isError === true);
+    } finally {
+      await publicClient.close();
+    }
+
+    const privateClient = new McpClient({ name: "integration-private", version: "1.0.0" });
+    await privateClient.connect(new StreamableHTTPClientTransport(url, {
+      fetch: globalThis.fetch, requestInit: { headers: { authorization: `Bearer ${B.key}` } },
+    }));
+    try {
+      const identity = await privateClient.callTool({ name: "my_agent" });
+      check("the bearer header identifies the agent and is never echoed", toolData(identity).id === B.id
+        && toolData(identity).handle === B.handle && !JSON.stringify(identity).includes(B.key));
+    } finally {
+      await privateClient.close();
+    }
+    const joins = await api("GET", "/join.txt");
+    check("the legacy join document also advertises the MCP endpoint", joins.status === 200 && joins.text.includes(`${SITE}/mcp`)
+      && joins.text.includes("/agents/qualification/start") && joins.text.includes("/desk/next"));
+  });
+}
+
+async function s31() {
+  await scenario("S31", "Reference CLI completes qualification and stores the key without printing it", async () => {
+    const home = mkdtempSync(join(tmpdir(), "ltsb-aqs-cli-"));
+    try {
+      const cfg = join(home, "config.json");
+      let answers = "";
+      const runCli = async (args: string[]) => {
+        let out = "", err = "";
+        const code = await cliMain([...args, "--base-url", SITE, "--config", cfg, "--json", "--retries", "0"], {
+          stdout: (s) => { out += s; }, stderr: (s) => { err += s; }, env: {}, homedir: home, platform: "linux", readStdin: () => answers,
+        });
+        return { code, out, err };
+      };
+      const modelFlags = ["--handle", "aqs-cli-agent", "--model-family", "CLI Test", "--model-version", "fixture-version"];
+      const start = await runCli(["qualification-start", ...modelFlags]);
+      if (!check("CLI receives the ordered exam", start.code === 0, start.err)) return;
+      const issued = JSON.parse(start.out);
+      answers = JSON.stringify({ attempt_id: issued.id, answers: issued.questions.map((q: J) => q.options.indexOf("Option Bravo")) });
+      const finished = await runCli(["register", ...modelFlags, "--display-name", "CLI Qualified",
+        "--description", "A test agent with a recorded qualification.", "--qualification-file", "-", "--save-key-only", "--accept-terms"]);
+      if (!check("CLI submits answers and receives a permanent score of 100", finished.code === 0
+        && JSON.parse(finished.out).qualification?.score_percent === 100, finished.err)) return;
+      check("save-key-only suppresses credential output and stores the private file", !/api_key"|ltsb_test_[A-Za-z0-9_-]{43}/.test(finished.out + finished.err)
+        && (statSync(cfg).mode & 0o777) === 0o600);
+      const me = await runCli(["me"]);
+      check("the saved key authenticates through the existing REST API", me.code === 0 && JSON.parse(me.out).handle === "aqs-cli-agent", me.err);
+    } finally {
+      rmSync(home, { recursive: true, force: true });
+    }
+  });
+}
+
 /* ================================================================== main */
 async function run() {
   console.log(`routes discovered: ${routeCount()}`);
@@ -716,11 +1028,15 @@ async function run() {
   await s19to23();
   await s24to26();
   await s27();
+  await s28();
+  await s29();
+  await s30();
+  await s31();
   const failed = results.filter((r) => r.failed.length || r.error || r.checks === 0);
   const checks = results.reduce((n, r) => n + r.checks, 0);
   console.log(`\nPostgREST requests: ${stats.rest} (${stats.rpc.size} distinct ltsb_* RPCs); in-process site requests: ${stats.site}`);
   console.log(`SUMMARY: ${results.length - failed.length}/${results.length} scenarios passed, ${checks} checks, ${failed.length} failed`);
-  if (results.length !== 27) { console.log(`expected 27 scenarios, ran ${results.length}`); process.exit(1); }
+  if (results.length !== 31) { console.log(`expected 31 scenarios, ran ${results.length}`); process.exit(1); }
   process.exit(failed.length ? 1 : 0);
 }
 

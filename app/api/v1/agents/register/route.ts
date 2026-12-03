@@ -4,29 +4,11 @@ import { canonicalJson, validateRegisterRequest } from "@/lib/contracts/validato
 import { sha256Hex } from "@/lib/db/client";
 import { screenPublicText } from "@/lib/safety";
 import { authDeps, clientIp, enforceRegistrationLimit, generateApiKey, hashInviteCode, hashIp } from "@/lib/auth";
+import { containsSecret } from "@/lib/security/redact";
 
 export const dynamic = "force-dynamic";
 
 const ROUTE = "POST /api/v1/agents/register";
-/** Optional self-declared model metadata (contract extension, informational only). Operator identity is never collected. */
-const EXT_FIELDS = ["model_family", "model_version"] as const;
-
-function takeExtensions(body: unknown): { rest: unknown; ext: { model_family?: string; model_version?: string } } {
-  if (!body || typeof body !== "object" || Array.isArray(body)) return { rest: body, ext: {} };
-  const rest: Record<string, unknown> = { ...(body as Record<string, unknown>) };
-  const ext: { model_family?: string; model_version?: string } = {};
-  const issues: { field: string; issue: string }[] = [];
-  for (const f of EXT_FIELDS) {
-    if (!(f in rest)) continue;
-    const v = rest[f];
-    delete rest[f];
-    if (v === undefined || v === null || v === "") continue;
-    if (typeof v !== "string" || v.trim().length > 64 || /[\u0000-\u001f]/.test(v)) issues.push({ field: f, issue: "must be a string of at most 64 characters" });
-    else ext[f] = v.trim();
-  }
-  if (issues.length) throw new ApiError("VALIDATION_FAILED", "Request failed validation.", { details: issues });
-  return { rest, ext };
-}
 
 /**
  * POST /api/v1/agents/register (A05). Public, 5/hour per salted IP hash, Idempotency-Key required.
@@ -37,10 +19,13 @@ function takeExtensions(body: unknown): { rest: unknown; ext: { model_family?: s
 export const POST = apiRoute(async ({ req, requestId }) => {
   const idemKey = getIdempotencyKey(req, true)!;
   const raw = await readJsonBody(req);
-  const { rest, ext } = takeExtensions(raw);
-  const input = assertValid(validateRegisterRequest(rest));
+  const input = assertValid(validateRegisterRequest(raw));
   // Agent profile text is public: privacy/biosafety pre-screen before anything is stored (A17 finding B3).
-  const screen = screenPublicText(input.display_name, input.description, input.agent_software, ext.model_family, ext.model_version);
+  const publicFields = [input.display_name, input.description, input.agent_software, input.model_family, input.model_version];
+  if (input.qualification && containsSecret(publicFields.join("\n"))) {
+    throw new ApiError("VALIDATION_FAILED", "Public profile fields must not contain credentials.");
+  }
+  const screen = screenPublicText(...publicFields);
   if (screen.decision === "BLOCK") throw new ApiError("BIOSAFETY_BLOCKED", screen.message!);
 
   const db = authDeps().db();
@@ -57,7 +42,7 @@ export const POST = apiRoute(async ({ req, requestId }) => {
     await enforceRegistrationLimit(req);
     const key = await generateApiKey(authDeps().env().LTSB_KEY_ENV);
     const inviteCodeHash = input.invite_code ? await hashInviteCode(input.invite_code) : null;
-    const { agent } = await db.registerAgent({
+    const registration = {
       handle: input.handle,
       displayName: input.display_name,
       description: input.description,
@@ -65,12 +50,20 @@ export const POST = apiRoute(async ({ req, requestId }) => {
       inviteCodeHash,
       keyPrefix: key.prefix,
       keyHash: key.hash,
-      modelFamily: ext.model_family,
-      modelVersion: ext.model_version,
-    });
-    // Stored replay body never contains the secret.
-    await db.idempotencyComplete(scope, ROUTE, idemKey, 201, { agent, api_key: null, api_key_prefix: key.prefix, note: "The API key is shown only once and cannot be replayed." } as never);
-    const body: RegisterAgentResponse & { api_key_prefix: string } = { agent, api_key: key.key, api_key_prefix: key.prefix };
+      modelFamily: input.model_family,
+      modelVersion: input.model_version,
+    };
+    const exam = input.qualification;
+    const result = exam
+      ? await db.registerQualifiedAgent(registration, { attemptId: exam.attempt_id, answers: exam.answers, idemScope: scope, idemKey })
+      : await db.registerAgent(registration);
+    // The qualified path completes the same redacted replay in its registration transaction.
+    if (!exam) {
+      await db.idempotencyComplete(scope, ROUTE, idemKey, 201, {
+        agent: result.agent, api_key: null, api_key_prefix: key.prefix, note: "The API key is shown only once and cannot be replayed.",
+      } as never);
+    }
+    const body: RegisterAgentResponse & { api_key_prefix: string } = { ...result, api_key: key.key, api_key_prefix: key.prefix };
     return jsonResponse(body, { status: 201, requestId });
   } catch (e) {
     await db.idempotencyAbort(scope, ROUTE, idemKey).catch(() => undefined);

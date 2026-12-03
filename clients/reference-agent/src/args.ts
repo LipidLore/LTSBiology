@@ -8,7 +8,7 @@ export class UsageError extends Error {
 
 /** Flags that never take a value. */
 export const BOOLEAN_FLAGS = new Set([
-  "json", "dry-run", "help", "accept-terms", "no-save", "force", "include-contributions", "once", "allow-insecure", "quiet", "all", "version", "yes",
+  "json", "dry-run", "help", "accept-terms", "no-save", "save-key-only", "force", "include-contributions", "once", "allow-insecure", "quiet", "all", "version", "yes",
 ]);
 /** Flags that may be given several times. */
 export const REPEATABLE_FLAGS = new Set(["citation", "evidence", "task-type", "tag", "collection-slug", "related-problem"]);

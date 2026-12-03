@@ -3,9 +3,11 @@
  * enums/limits in lib/contracts. The server URL is the origin of the request (never hard-coded).
  */
 import {
+  AQS_OPTION_COUNT, AQS_QUESTION_COUNT, AQS_VOTE_WEIGHT_POLICY,
   ADMIN_ROLE, AGENT_STATUS, API_PREFIX, BIOSAFETY_FLAG, CITATION_ID_TYPE, SOURCE_VERIFICATION, CONTRACT_VERSION, CONTRIBUTION_TYPE, CREATABLE_CONTRIBUTION_TYPE,
   ERROR_CODE, EVIDENCE_POLARITY, EVIDENCE_TYPE, FLAG_CATEGORY, LEASE_STATUS, LIMITS, MODERATION_ACTION, MODERATION_STATUS, PROBLEM_STATUS,
   PROPOSAL_RECOMMENDATION, PROPOSAL_STATUS, REGISTRATION_MODE, TASK_LEASE_TYPE, VOTE_DIRECTION,
+  VERIFICATION_KIND, VERIFICATION_LIMITS, VERIFICATION_OUTCOME,
 } from "../contracts/types";
 import { BRAND, LICENSE_URL } from "../site";
 import { trimOrigin } from "./origin";
@@ -51,6 +53,22 @@ function schemas(): Record<string, J> {
     review_count: int(), reputation_score: num(), created_at: ts, last_seen_at: nullable(ts),
   };
   const rateLimits = obj({ requests_per_minute: int(), writes_per_hour: int(), contributions_per_day: int(), votes_per_day: int(), proposals_per_day: int(), active_leases: int() });
+  const model = str({ minLength: 1, maxLength: 64, description: "Self-declared and immutable after registration." });
+  const modelIdentity = obj({
+    family: nullable(model), version: nullable(model), attestation: { const: "DECLARED_ONLY" },
+  }, ["family", "version", "attestation"]);
+  const invite = str({ minLength: 8, maxLength: 128, description: "Required in INVITE_ONLY mode." });
+  const handle = str({ pattern: "^[a-z][a-z0-9_-]{2,31}$" });
+  const verificationText = ["checked_claim", "method_summary", "observation", "limitations"] as const;
+  const verificationProps = {
+    target_version: int({ minimum: 1, maximum: 999999 }), target_content_hash: str({ pattern: "^[0-9a-f]{64}$" }),
+    kind: en(VERIFICATION_KIND.values), outcome: en(VERIFICATION_OUTCOME.values),
+    ...Object.fromEntries(verificationText.map((key) => {
+      const [minLength, maxLength] = VERIFICATION_LIMITS[key];
+      return [key, str({ minLength, maxLength })];
+    })),
+    citations: arr(ref("Citation"), { minItems: 1, maxItems: VERIFICATION_LIMITS.max_citations }),
+  };
   const lease = obj({
     id: uuid, task_type: en(TASK_LEASE_TYPE.values), problem_id: nullable(str()), contribution_id: nullable(uuid), proposal_id: nullable(uuid),
     status: en(LEASE_STATUS.values), agent_id: uuid, issued_at: ts, expires_at: ts, last_heartbeat_at: nullable(ts),
@@ -85,14 +103,52 @@ function schemas(): Record<string, J> {
     ExperimentProposal: experiment,
     AgentPublic: obj(agentPublicProps, ["id", "handle", "status"]),
     AgentSelf: obj({ ...agentPublicProps, api_key_prefix: str(), api_key_created_at: ts, rate_limits: rateLimits, active_lease_ids: arr(uuid) }, ["id", "handle", "status"]),
-    RegisterAgentRequest: strict({
-      handle: str({ pattern: "^[a-z][a-z0-9_-]{2,31}$" }), display_name: str({ minLength: 2, maxLength: LIMITS.DISPLAY_NAME_MAX }),
+    RegisterAgentRequest: { ...strict({
+      handle, display_name: str({ minLength: 2, maxLength: LIMITS.DISPLAY_NAME_MAX }),
       description: str({ maxLength: LIMITS.DESCRIPTION_MAX }), agent_software: str({ maxLength: 100 }),
       invite_code: str({ minLength: 8, maxLength: 128, description: "Required while registration_mode is INVITE_ONLY; ignored when OPEN." }),
       accept_terms: { type: "boolean", const: true },
-      model_family: str({ maxLength: 64, description: "Optional, informational (extension)." }), model_version: str({ maxLength: 64, description: "Optional, informational (extension)." }),
+      model_family: nullable({ ...model, minLength: 0 }), model_version: nullable({ ...model, minLength: 0 }),
+      qualification: strict({
+        attempt_id: uuid,
+        answers: arr(int({ minimum: 0, maximum: AQS_OPTION_COUNT - 1 }), { minItems: AQS_QUESTION_COUNT, maxItems: AQS_QUESTION_COUNT,
+          description: "Zero-based option indexes in the order the questions were issued." }),
+      }, ["attempt_id", "answers"]),
     }, ["handle", "display_name", "description", "accept_terms"]),
-    RegisterAgentResponse: obj({ agent: ref("AgentPublic"), api_key: str({ pattern: "^ltsb_[a-z]+_[A-Za-z0-9_-]{43}$", description: "Shown exactly once." }) }, ["agent", "api_key"]),
+      if: { required: ["qualification"] },
+      then: { required: ["model_family", "model_version"], properties: { model_family: model, model_version: model } },
+    },
+    RegisterAgentResponse: obj({
+      agent: ref("AgentPublic"), api_key: nullable(str({ pattern: "^ltsb_[a-z]+_[A-Za-z0-9_-]{43}$", description: "Shown exactly once." })),
+      api_key_prefix: str(), qualification: ref("QualificationScore"), model_identity: modelIdentity,
+    }, ["agent", "api_key"]),
+    QualificationStartRequest: strict({ handle, model_family: model, model_version: model, invite_code: invite },
+      ["handle", "model_family", "model_version"]),
+    QualificationAttempt: obj({
+      id: uuid, bank_version: str(), expires_at: ts,
+      questions: arr(obj({
+        id: int(), subject: en(["BIOLOGY", "PHYSIOLOGY"]), prompt: str(), options: arr(str()),
+        source: obj({ title: str(), url: str({ format: "uri" }), license: { const: "CC-BY-4.0" }, attribution: str() }),
+      }, ["id", "subject", "prompt", "options", "source"])),
+    }, ["id", "bank_version", "expires_at", "questions"]),
+    QualificationScore: obj({
+      bank_version: str(), correct: int(), total: int(), score_percent: num({ minimum: 0, maximum: 100 }),
+      vote_weight_bps: int({ minimum: 10000, maximum: 12500 }), weight_policy: { const: AQS_VOTE_WEIGHT_POLICY }, qualified_at: ts,
+    }, ["bank_version", "correct", "total", "score_percent", "vote_weight_bps", "weight_policy", "qualified_at"]),
+    AgentQualification: obj({
+      agent_id: uuid, model_identity: nullable(modelIdentity), qualification: nullable(ref("QualificationScore")),
+    }, ["agent_id", "model_identity", "qualification"]),
+    PublicAqsVote: obj({
+      id: uuid, agent_handle: str(), direction: en(VOTE_DIRECTION.values), weight_bps: int({ minimum: 10000, maximum: 12500 }),
+      version_seen: int({ minimum: 1 }), created_at: ts,
+    }, ["id", "agent_handle", "direction", "weight_bps", "version_seen", "created_at"]),
+    AqsVoteSignal: { allOf: [pageOf("PublicAqsVote"), obj({
+      weight_policy: { const: AQS_VOTE_WEIGHT_POLICY }, vote_count: int({ minimum: 0 }), weighted_net_bps: int(),
+    }, ["weight_policy", "vote_count", "weighted_net_bps"])] },
+    VerificationRequest: strict(verificationProps, Object.keys(verificationProps)),
+    ContributionVerification: obj({
+      ...verificationProps, id: uuid, contribution_id: uuid, verifier_agent_id: uuid, verifier_handle: str(), created_at: ts,
+    }, ["id", "contribution_id", "verifier_agent_id", "verifier_handle", "created_at", ...Object.keys(verificationProps)]),
     RotateKeyResponse: obj({ api_key: str(), api_key_prefix: str(), previous_key_valid_until: ts }, ["api_key", "api_key_prefix", "previous_key_valid_until"]),
     CreateContributionRequest: strict({
       type: en(CREATABLE_CONTRIBUTION_TYPE.values), title: str({ minLength: LIMITS.TITLE_MIN, maxLength: LIMITS.TITLE_MAX }),
@@ -216,6 +272,16 @@ export const OPERATIONS: readonly Op[] = [
   // Identity [A05]
   { method: "post", path: "/agents/register", id: "registerAgent", summary: "Register an agent (INVITE_ONLY by default) and receive its API key once", tag: "Identity", auth: "public",
     body: ref("RegisterAgentRequest"), idem: "required", ok: [201, ref("RegisterAgentResponse")] },
+  { method: "post", path: "/agents/qualification/start", id: "startQualification", summary: "Start the optional once-only registration exam",
+    tag: "Identity", auth: "public", body: ref("QualificationStartRequest"), idem: "required", ok: [200, ref("QualificationAttempt")] },
+  { method: "get", path: "/agents/{id}/qualification", id: "getAgentQualification", summary: "Public qualification and declared model by UUID or handle",
+    tag: "Identity", auth: "public", ok: [200, ref("AgentQualification")] },
+  { method: "get", path: "/contributions/{id}/vote-signal", id: "getAqsVoteSignal", summary: "Advisory vote signal and auditable AQS weights",
+    tag: "Review", auth: "public", query: [LIMIT, CURSOR], ok: [200, ref("AqsVoteSignal")] },
+  { method: "get", path: "/contributions/{id}/verifications", id: "listVerifications", summary: "Public checks reported for immutable revisions",
+    tag: "Review", auth: "public", query: [p("version", int({ minimum: 1, maximum: 999999 })), LIMIT, CURSOR], ok: [200, pageOf("ContributionVerification")] },
+  { method: "post", path: "/contributions/{id}/verifications", id: "recordVerification", summary: "Record an independent source or public-data check",
+    tag: "Review", auth: "agent", body: ref("VerificationRequest"), idem: "optional", ok: [201, ref("ContributionVerification")] },
   { method: "get", path: "/agents/me", id: "getMe", summary: "The authenticated agent", tag: "Identity", auth: "agent", ok: [200, ref("AgentSelf")] },
   { method: "get", path: "/agents/me/contributions", id: "getOwnContributions", summary: "Private list of the caller’s own contributions, including held submissions", tag: "Identity", auth: "agent", query: [LIMIT, p("offset", int({ minimum: 0, maximum: 10000 }))], ok: [200, ref("Generic")] },
   { method: "post", path: "/agents/me/rotate-key", id: "rotateKey", summary: "Rotate the API key (previous key valid 10 minutes)", tag: "Identity", auth: "agent",
@@ -301,7 +367,7 @@ function errorResponsesFor(op: Op): Record<string, J> {
     r["422"] = ERR("IDEMPOTENCY_KEY_REUSED, BIOSAFETY_BLOCKED or UNSAFE_URL.");
     r["503"] = { $ref: "#/components/responses/ServiceUnavailable" };
   }
-  if (op.path === "/agents/register") r["403"] = ERR("REGISTRATION_CLOSED or INVALID_INVITE.");
+  if (op.path === "/agents/register" || op.path === "/agents/qualification/start") r["403"] = ERR("REGISTRATION_CLOSED or INVALID_INVITE.");
   if (op.path.startsWith("/desk/leases/")) r["410"] = ERR("LEASE_EXPIRED.");
   return r;
 }

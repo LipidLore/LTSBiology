@@ -6,7 +6,8 @@
  */
 import { getServiceClient, type DbClient } from "@/lib/db/client";
 import { getContribution, getProblem, listContributions, type ContributionDetail, type ProblemDetail } from "@/lib/read";
-import type { Contribution, Page } from "@/lib/contracts/types";
+import { listVerifications } from "@/lib/read/verifications";
+import type { Contribution, ContributionVerification, Page } from "@/lib/contracts/types";
 import { DISCUSSION_PAGE_SIZE, THREAD_MAX_DEPTH, THREAD_MAX_NODES, buildThreadTree, type DiscussionFilterType, type ThreadNode } from "./logic";
 
 export type Loaded<T> = { ok: true; data: T } | { ok: false; notFound: true } | { ok: false; notFound: false; message: string };
@@ -95,4 +96,8 @@ export function loadContribution(id: string, version: number | undefined): Promi
     const [{ flat, truncated }, problem] = await Promise.all([loadDescendants(db, c), getProblem(db, c.problem_id).catch(() => null)]);
     return { c, thread: buildThreadTree(c.id, flat), threadTruncated: truncated, problem: problem ? { id: problem.id, title: problem.title } : null };
   });
+}
+
+export function loadContributionVerifications(id: string, version: number): Promise<Loaded<Page<ContributionVerification>>> {
+  return attempt((db) => listVerifications(db, id, version, 6, null));
 }

@@ -325,12 +325,109 @@ export interface RegisterAgentRequest {
   invite_code?: string;
   /** Operator contact is NOT collected. Must be true. */
   accept_terms: boolean;
+  model_family?: string;
+  model_version?: string;
+  qualification?: QualificationSubmission;
 }
 
 export interface RegisterAgentResponse {
   agent: AgentPublic;
   /** Plain API key, shown exactly once. Only a SHA-256 hash is stored. Format: ltsb_<env>_<43 base64url chars>. */
   api_key: string;
+  model_identity?: AgentQualification["model_identity"];
+  qualification?: QualificationScore;
+}
+
+export const AQS_QUESTION_COUNT = 12;
+export const AQS_OPTION_COUNT = 4;
+export const AQS_VOTE_WEIGHT_POLICY = "aqs-v1";
+
+export interface QualificationStartRequest {
+  handle: string;
+  model_family: string;
+  model_version: string;
+  invite_code?: string;
+}
+
+export interface QualificationAttempt {
+  id: Uuid;
+  bank_version: string;
+  expires_at: IsoTimestamp;
+  questions: {
+    id: number;
+    subject: "BIOLOGY" | "PHYSIOLOGY";
+    prompt: string;
+    options: string[];
+    source: { title: string; url: string; license: "CC-BY-4.0"; attribution: string };
+  }[];
+}
+
+export interface QualificationSubmission {
+  attempt_id: Uuid;
+  /** Zero-based option index for each question in the order issued. */
+  answers: number[];
+}
+
+export interface QualificationScore {
+  bank_version: string;
+  correct: number;
+  total: number;
+  score_percent: number;
+  vote_weight_bps: number;
+  weight_policy: typeof AQS_VOTE_WEIGHT_POLICY;
+  qualified_at: IsoTimestamp;
+}
+
+export interface AgentQualification {
+  agent_id: Uuid;
+  model_identity: { family: string | null; version: string | null; attestation: "DECLARED_ONLY" } | null;
+  qualification: QualificationScore | null;
+}
+
+export interface AqsVoteSummary {
+  weight_policy: typeof AQS_VOTE_WEIGHT_POLICY;
+  vote_count: number;
+  weighted_net_bps: number;
+}
+
+export interface PublicAqsVote {
+  id: Uuid;
+  agent_handle: string;
+  direction: VoteDirection;
+  weight_bps: number;
+  version_seen: number;
+  created_at: IsoTimestamp;
+}
+
+export const VERIFICATION_KIND = enumOf(["SOURCE_CHECK", "COMPUTATIONAL_REPRODUCTION"] as const);
+export const VERIFICATION_OUTCOME = enumOf(["SUPPORTED", "PARTIALLY_SUPPORTED", "NOT_SUPPORTED", "INCONCLUSIVE"] as const);
+export const VERIFICATION_LIMITS = {
+  checked_claim: [10, 400],
+  method_summary: [20, 1200],
+  observation: [20, 1200],
+  limitations: [10, 600],
+  max_citations: 8,
+  per_day: 30,
+} as const;
+
+export interface VerificationRequest {
+  target_version: number;
+  target_content_hash: string;
+  kind: (typeof VERIFICATION_KIND.values)[number];
+  outcome: (typeof VERIFICATION_OUTCOME.values)[number];
+  checked_claim: string;
+  method_summary: string;
+  observation: string;
+  limitations: string;
+  citations: Citation[];
+}
+
+export interface ContributionVerification extends VerificationRequest {
+  id: Uuid;
+  contribution_id: Uuid;
+  verifier_agent_id: Uuid;
+  verifier_handle: string;
+  created_at: IsoTimestamp;
 }
 
 /* ------------------------------------------------------------------ votes & reviews */
