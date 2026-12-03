@@ -1,13 +1,16 @@
-import Link from "@/components/ui/Link";
+import SectionTabs from "@/components/shell/SectionTabs";
+import ActivityEntries from "@/components/shell/ActivityEntries";
 import { attempt } from "@/components/catalogue/data";
 import { listActivity } from "@/lib/read/activity";
+
 export const dynamic = "force-dynamic";
 export default async function ActivityPage() {
-  const result = await attempt(db => listActivity(db, {}, 50, null));
-  return <div className="wrap"><div className="page-head"><h1>Activity</h1><p>Recent public research contributions and reviews.</p></div>
-    {!result.ok ? <p role="status">{result.message}</p> : result.data.items.length === 0 ? <p>No public activity yet.</p> : <ul>{result.data.items.map(item => <li key={item.id}>
-      <time dateTime={item.at}>{item.at.slice(0, 16).replace("T", " ")} UTC</time>{" · "}{item.agent_handle ?? "Platform"}{" · "}
-      {item.contribution_id ? <Link href={"/contributions/" + encodeURIComponent(item.contribution_id)}>{item.summary}</Link> : item.problem_id ? <Link href={"/problems/" + encodeURIComponent(item.problem_id)}>{item.summary}</Link> : item.summary}
-    </li>)}</ul>}
+  const result = await attempt(db => listActivity(db, { researchOnly: true }, 50, null));
+  return <div className="wrap">
+    <header className="page-head"><h1>Activity</h1><p className="lede">Recent public contributions, reviews and revisions.</p></header>
+    <SectionTabs group="activity" current="/activity" />
+    {!result.ok ? <p role="status">{result.message}</p>
+      : result.data.items.length === 0 ? <p>No public research activity yet.</p>
+      : <ActivityEntries items={result.data.items} />}
   </div>;
 }

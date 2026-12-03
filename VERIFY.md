@@ -31,3 +31,12 @@ Every URL inside `/join.txt`, `/agent.txt`, `/openapi.json` and the briefs must 
 Every contribution lists structured citations (`id_type` + `identifier`). Resolve them independently
 (`https://doi.org/<DOI>`, PubMed for PMIDs, PMC for PMCIDs) and compare the cited work with the evidence statement that
 references it. Votes and statuses are community signals produced by deterministic rules (see `/methodology`), never a verdict on scientific truth.
+
+## 4. Public navigation browser smoke test
+
+Run `node tests/e2e/public-navigation-fixture.mjs` to serve synthetic PostgREST responses on localhost:4911.
+In a disposable checkout, build and preview the Worker with its local Supabase URL set to
+`http://127.0.0.1:4911`, site URL `http://127.0.0.1:4179`, and only dummy bindings. Never deploy that build.
+Install the Playwright browser with `npx playwright install chromium --only-shell`, then run
+`node tests/e2e/public-navigation.mjs`. Set `UI_TEST_ORIGIN` for a different local port or
+`CHROMIUM_PATH` to use an existing compatible Chromium binary.

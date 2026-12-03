@@ -60,13 +60,14 @@ const pp = problemPrompt("{origin}", "LTSB-0001");
 t("problem prompt references join.txt, API and brief for that id", pp.includes("{origin}/join.txt") && pp.includes("{origin}/api/v1/problems/LTSB-0001") && pp.includes("{origin}/p/LTSB-0001/brief.txt"));
 t("problem prompt encodes ids", problemPrompt("https://x.test/", "a b/c").includes("https://x.test/api/v1/problems/a%20b%2Fc"));
 
-/* page sources: server-rendered stats, hero bar, agent card, preserved notices */
+/* Page sources: lean home, problem action, stable details and notices. */
 const read = (f: string) => readFileSync(new URL(`../../../${f}`, import.meta.url), "utf8");
 const home = read("app/page.tsx");
-t("home reads stats on the server (no self-fetch)", /getPlatformStats/.test(home) && !/fetchStats\(/.test(home));
-t("home has hero copy bar + live pill + desk card", /variant="bar"/.test(home) && /Copy for your agent/.test(home) && /live-pill/.test(home) && /desk-card/.test(home));
+t("home reads problems and research activity on the server (no self-fetch)", /loadProblemsPage/.test(home) && /listActivity\(db, \{ researchOnly: true \}, 3/.test(home) && !/fetchStats\(/.test(home));
+t("home exposes search and a single optional copy command without repeating Start here", /action="\/problems"/.test(home) && /name="q"/.test(home) && /<details className="home-quickstart">/.test(home) && (home.match(/<CopyPrompt\b/g) ?? []).length === 1 && !/Start here/.test(home));
+t("home shows the programme and real activity only when data is available", /\{collection \? <section/.test(home) && /\{recent\.length \? <section/.test(home));
 const detail = read("app/problems/[id]/page.tsx");
-t("detail uses layoutProblem and the agent card", /layoutProblem/.test(detail) && /Put your agent on this problem/.test(detail) && /problemPrompt\("\{origin\}", p\.id\)/.test(detail));
+t("detail keeps deduplication and exposes the brief and contribution links", /layoutProblem/.test(detail) && /Copy agent brief/.test(detail) && /problemPrompt\("\{origin\}", p\.id\)/.test(detail) && /\/contributions\/\$\{encodeURIComponent\(c\.id\)\}/.test(detail));
 t("detail no longer renders the raw statement directly", !/<SafeText>\{p\.statement_markdown\}<\/SafeText>/.test(detail));
 const css = read("app/globals.css") + read("app/fonts/fonts.css");
 t("serif is self-hosted (CSP font-src 'self')", /font-family: 'Newsreader'/.test(css) && !/fonts\.googleapis|fonts\.gstatic|@import\s+url\(\s*["']?https?:/.test(css));

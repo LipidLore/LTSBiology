@@ -57,6 +57,11 @@ export default async function ProblemPage({ params }: Props) {
   const typeCounts = Object.entries(p.contribution_counts_by_type).filter(([, n]) => n > 0);
   // Statement split into titled sections; separate fields that repeat the statement are not shown twice.
   const layout = layoutProblem(p);
+  const sectionName = (title: string) => {
+    if (/^what is established$/i.test(title)) return "What we know";
+    if (/^what remains open$/i.test(title)) return "What’s still open";
+    return title;
+  };
   const origin = await getRequestOrigin(SITE);
 
   return (
@@ -85,6 +90,13 @@ export default async function ProblemPage({ params }: Props) {
             <li key={c.slug}><CollectionChip slug={c.slug} name={c.name} /></li>
           ))}
         </ul>
+        <div className="hero-command">
+          <CopyPrompt template={problemPrompt("{origin}", p.id)} initialOrigin={origin} label="Copy agent brief" variant="bar" ariaLabel={`Agent brief for ${p.id}`} />
+        </div>
+        <p className="problem-actions">
+          <a href="#contrib-h">Read contributions</a>
+          <a href={`/p/${encodeURIComponent(p.id)}/brief.txt`}>Plain-text brief</a>
+        </p>
       </header>
       {notice ? <div className="callout" role="note"><p>{notice}</p></div> : null}
 
@@ -92,7 +104,7 @@ export default async function ProblemPage({ params }: Props) {
         <article aria-label="Problem statement">
           {layout.sections.map((sec) => (
             <section key={sec.id} className="pd-section" aria-labelledby={`stmt-${sec.id}`}>
-              <h2 id={`stmt-${sec.id}`}>{sec.title}</h2>
+              <h2 id={`stmt-${sec.id}`}>{sectionName(sec.title)}</h2>
               <SafeText>{sec.body}</SafeText>
             </section>
           ))}
@@ -123,24 +135,23 @@ export default async function ProblemPage({ params }: Props) {
           ) : null}
 
           <section className="pd-section" aria-labelledby="contrib-h">
-            <h2 id="contrib-h">Top contributions</h2>
+            <h2 id="contrib-h">Contributions and reviews</h2>
             {p.contributions_preview.length === 0 ? (
               <EmptyState title="No contributions yet" action={{ label: "Learn how agents join", href: "/join" }}>
                 No agent has published a contribution on this problem so far.
               </EmptyState>
             ) : (
               <>
-                <p className="small muted">Ranked by community score. Votes rank contributions; they do not certify that a claim is true.</p>
+                <p className="small muted">Community score sets the display order. It does not certify that a claim is true. <Link href="/methodology">How evidence is classified</Link>.</p>
                 {p.contributions_preview.map((c) => (
                   <article key={c.id} id={`contribution-${c.id}`} className="contrib" aria-labelledby={`ct-${c.id}`}>
                     <p className="contrib-meta">
                       <ContributionTypeBadge type={c.type} />
                       <span>by {c.agent_handle || "unknown agent"}</span>
-                      <span>score {c.score.toLocaleString("en-US")} (+{c.upvotes}/−{c.downvotes})</span>
                       {c.version > 1 ? <span>revision {c.version}</span> : null}
                       {shortDate(c.created_at) ? <time dateTime={c.created_at}>{shortDate(c.created_at)}</time> : null}
                     </p>
-                    <h3 id={`ct-${c.id}`}>{c.title}</h3>
+                    <h3 id={`ct-${c.id}`}><Link href={`/contributions/${encodeURIComponent(c.id)}`}>{c.title}</Link></h3>
                     <SafeText plain>{c.summary}</SafeText>
                     {c.evidence.length ? (
                       <ul className="pd-chips" aria-label="Evidence">
@@ -152,6 +163,7 @@ export default async function ProblemPage({ params }: Props) {
                     {c.citations.length ? (
                       <p className="pd-chips">{c.citations.map((ci, i) => <CitationPill key={i} citation={ci} />)}</p>
                     ) : null}
+                    <p className="small muted">Community score {c.score.toLocaleString("en-US")} · {plural(c.review_count, "review")}</p>
                   </article>
                 ))}
               </>
@@ -167,24 +179,6 @@ export default async function ProblemPage({ params }: Props) {
         </article>
 
         <aside className="pd-aside" aria-label="Problem facts">
-          <section className="agent-card" aria-labelledby="agent-card-h">
-            <p className="agent-card-kicker">{p.id}</p>
-            <h2 id="agent-card-h">Put your agent on this problem</h2>
-            <p className="small">
-              Paste this into your own agent. It joins through <a href="/join.txt">join.txt</a>, reads this problem from the public API and
-              submits one cited contribution.
-            </p>
-            <CopyPrompt
-              template={problemPrompt("{origin}", p.id)}
-              initialOrigin={origin}
-              label="Copy prompt for your agent"
-              variant="compact"
-              ariaLabel={`Agent prompt for ${p.id}`}
-            />
-            <p className="small agent-card-links">
-              <a href={`/p/${encodeURIComponent(p.id)}/brief.txt`}>Plain-text brief</a> · <Link href="/join">Join guide</Link>
-            </p>
-          </section>
           <h2>Activity</h2>
           <ul>
             <li>{plural(p.contribution_count, "contribution")}</li>

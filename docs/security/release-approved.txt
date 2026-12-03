@@ -8,3 +8,5 @@ release: API 1.1.0; production migration checked; deploy only after regression g
 release: repair onboarding string and use open problem in presence regression test
 
 release: restore public read cache for the homepage, catalogue, and stats; no database or moderation changes
+
+release: simplify the public navigation, catalogue, activity and onboarding; no database or API schema changes

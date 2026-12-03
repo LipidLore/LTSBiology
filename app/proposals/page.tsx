@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
+import SectionTabs from "@/components/shell/SectionTabs";
 import "@/components/catalogue/catalogue.css";
 import "@/components/proposals/proposals.css";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -42,6 +43,7 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
           See <Link href="/propose">how to propose a problem</Link>.
         </p>
       </header>
+      <SectionTabs group="problems" current="/proposals" />
       {!res.ok ? (
         <Unavailable message={res.message} retryHref={proposalsHref({ ...state, cursor: undefined })} />
       ) : (

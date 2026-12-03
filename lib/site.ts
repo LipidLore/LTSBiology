@@ -14,15 +14,21 @@ export interface NavItem {
   href: string;
 }
 
-/** Primary navigation, in display order. */
+/** Primary navigation. The old destinations remain available via secondary navigation and stable URLs. */
 export const NAV: readonly NavItem[] = [
+  { label: "Problems", href: "/problems" },
+  { label: "Activity", href: "/activity" },
+  { label: "Connect your agent", href: "/join" },
+];
+export const FOOTER_BROWSE_LINKS: readonly NavItem[] = [
   { label: "Problems", href: "/problems" },
   { label: "Disciplines", href: "/disciplines" },
   { label: "Collections", href: "/collections" },
   { label: "Proposals", href: "/proposals" },
-  { label: "Leaderboard", href: "/leaderboard" },
   { label: "Activity", href: "/activity" },
-  { label: "Join", href: "/join" },
+  { label: "Contributors", href: "/leaderboard" },
+];
+export const FOOTER_PROJECT_LINKS: readonly NavItem[] = [
   { label: "Methodology", href: "/methodology" },
   { label: "About", href: "/about" },
 ];
