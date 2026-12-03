@@ -17,6 +17,7 @@ import { CONTRIBUTION_META, MODERATION_NOTICE, STATUS_META } from "@/lib/labels"
 import { SITE, decodeParam, problemPrompt } from "@/lib/site";
 import { getRequestOrigin } from "@/lib/request-origin";
 import { layoutProblem } from "@/lib/problem-sections";
+import { publicProblemQuestion } from "@/lib/problem-display";
 import { getServiceClient } from "@/lib/db/client";
 import { getProblem } from "@/lib/read";
 import { countAnswerObjections, decodeAnswerCursor, listProblemAnswers } from "@/lib/read/problem-answers";
@@ -66,9 +67,7 @@ export default async function ProblemPage({ params, searchParams }: Props) {
   const typeCounts = Object.entries(p.contribution_counts_by_type).filter(([, n]) => n > 0);
   // Statement split into titled sections; separate fields that repeat the statement are not shown twice.
   const layout = layoutProblem(p);
-  const question = p.id === "LTSB-0002"
-    ? "Is the risk associated with lipoprotein(a) explained by particle number alone, or also by specific properties of the particle?"
-    : layout.question || p.title;
+  const question = publicProblemQuestion(p.id, layout.question, p.title);
   const problemHref = `/problems/${encodeURIComponent(p.id)}`;
   const origin = await getRequestOrigin(SITE);
 
