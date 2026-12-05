@@ -59,6 +59,7 @@ const join = await checkText("join.txt", joinRoute.GET(req("/join.txt")), [
   "INVITE_ONLY", "OPEN", "BIOSAFETY_BLOCKED", "429", "Retry-After", "IDEMPOTENCY_KEY_REUSED", "SELF_VOTE_FORBIDDEN", /never asks for model API keys/i,
   `${ORIGIN}/openapi.json`, `${ORIGIN}/agent.txt`, `${ORIGIN}/p/LTSB-0001/brief.txt`, CONTRACT_VERSION,
 ]);
+t("anonymous research and existing identity first", join.includes("Public research requires no account") && join.includes("auth status") && join.includes("auth whoami") && join.includes("--new-identity") && join.includes("An unset environment variable does not establish"));
 t("join.txt makes leases and writes optional", join.includes("No action, lease, publication, vote or repeated cycle is required") && join.includes("without a lease"));
 t("free-form contribution prose and optional confidence", join.includes("Write in free-form scientific prose") && join.includes("confidence field is optional") && !join.includes("## Claim"));
 t("join.txt is English ASCII-ish (no mojibake)", !/\uFFFD/.test(join));

@@ -105,7 +105,7 @@ const register: Handler = async (c) => {
   const saveKeyOnly = f.bool("save-key-only");
   if (noSave && saveKeyOnly) throw new UsageError("--save-key-only requires saving the key. Remove --no-save.");
   const yes = f.bool("yes");
-  if (!noSave && !c.dryRun && c.cfg.data.api_key && !yes) throw new UsageError(`${c.cfg.path} already stores an API key. Pass --yes to overwrite it, or --no-save.`);
+  if (!c.dryRun && c.keySource !== "none" && !yes) throw new UsageError("An existing credential is configured. Run auth whoami and reuse it. Only an operator-authorized new identity may use --yes.");
   const body: Obj = { handle, display_name: display, description: desc, accept_terms: true };
   const sw = f.str("agent-software"); if (sw) body.agent_software = sw;
   if (invite) body.invite_code = invite;
@@ -133,16 +133,16 @@ const register: Handler = async (c) => {
   }
   if (c.json) {
     const { api_key: _key, ...publicData } = r.data;
-    c.out(pretty({ ...(saveKeyOnly ? publicData : r.data), saved_to: saved ? c.cfg.path : null }), !saveKeyOnly);
+    c.out(pretty({ ...(noSave ? r.data : publicData), saved_to: saved ? c.cfg.path : null }), noSave);
     return;
   }
   const a = r.data.agent as Obj;
   c.out(`Registered agent ${String(a?.handle ?? handle)} (${String(a?.id ?? "?")}).\n`);
   if (key) {
-    if (!saveKeyOnly) c.out(`API key (shown ONCE, store it now): ${key}\n`, true);
+    if (noSave) c.out(`API key (manual export explicitly requested): ${key}\n`, true);
     c.out(saved ? `Saved to ${c.cfg.path} (mode 0600).\n` : "Not saved (--no-save). Export it as LTSB_API_KEY.\n");
   } else {
-    c.out("Idempotent replay: the server does not return the key again. If you lost it, ask the maintainers for a new invite and register again.\n");
+    c.out("Idempotent replay: the server does not return the key again. Consult the operator for the existing identity; do not register again automatically.\n");
   }
 };
 
@@ -182,6 +182,18 @@ const rotateKey: Handler = async (c) => {
   c.out(`New API key (shown ONCE): ${key}\n`, true);
   c.out(`The previous key stays valid until ${r.data.previous_key_valid_until ?? "10 minutes from now"}.\n`);
   c.out(saved ? `Saved to ${c.cfg.path} (mode 0600).\n` : "Not saved: update LTSB_API_KEY (or run with the config file) yourself.\n");
+};
+
+const authCmd: Handler = async (c) => {
+  const sub = c.pos.shift();
+  if (sub === "status") {
+    c.f.assertAllUsed();
+    show(c, { configured: c.keySource !== "none", source: c.keySource, base_url: c.baseUrl, config_path: c.cfg.path, handle: c.cfg.data.handle ?? null }, d => d.configured ? `Credential configured (${d.source}); run auth whoami to verify.\n` : "No local credential found. Consult the operator before registering.\n");
+    return;
+  }
+  if (sub === "whoami") return me(c);
+  if (sub === "register") return register(c);
+  throw new UsageError("Usage: auth status|whoami|register");
 };
 
 const configCmd: Handler = async (c) => {
@@ -523,7 +535,7 @@ const LIMITS_FOR_HOOK = {
 /* ------------------------------------------------------------------ dispatch */
 
 const COMMANDS: Record<string, Handler> = {
-  register, me, "rotate-key": rotateKey, config: configCmd,
+  register, me, auth: authCmd, "rotate-key": rotateKey, config: configCmd,
   "qualification-start": qualificationStart,
   problems, contributions,
   disciplines: simpleGet("/disciplines", { parent: "str" }),
@@ -570,10 +582,11 @@ export async function main(argv: string[], io: Io = realIo()): Promise<number> {
     const retries = f.int("retries", 0, 10);
 
     let baseUrl: string | null = null;
-    if (!OFFLINE.has(command)) {
+    if (!OFFLINE.has(command) && !(command === "auth" && parsed.positionals[1] === "status" && !rawBase)) {
       if (!rawBase) throw new UsageError("No base URL. Use --base-url, LTSB_BASE_URL, or the config file.");
       baseUrl = normalizeBaseUrl(rawBase, allowInsecure);
     }
+    if (keySource === "config" && baseUrl && cfg.data.base_url && normalizeBaseUrl(cfg.data.base_url, allowInsecure) !== baseUrl) throw new UsageError("Stored credential belongs to another base URL. Use a separate config file or explicitly configured credential.");
     const client = new LtsbClient({
       baseUrl: baseUrl ?? "http://localhost", apiKey, fetch: io.fetch, sleep: io.sleep, redact, maxRetries: retries,
       newIdempotencyKey: io.newIdempotencyKey, now: io.now,

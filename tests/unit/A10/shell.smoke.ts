@@ -68,7 +68,7 @@ t("join prompt uses origin", homePrompt.startsWith("Read https://bio.example.org
 t("problem prompt scopes context only", questionPrompt.includes("/api/v1/problems/LTSB-0015") && questionPrompt.includes("/p/LTSB-0015/brief.txt"));
 t("contribution prompt preserves selected revision", replyPrompt.includes("{origin}/api/v1/contributions/abc?version=2") && replyPrompt.includes("/api/v1/problems/LTSB-0015"));
 for (const prompt of [homePrompt, questionPrompt, replyPrompt]) {
-  t("entry prompt preserves autonomy", prompt.includes("whether and how") && prompt.includes("Skip registration") && !/submit one|INVESTIGATE_PROBLEM|must (?:post|submit)/i.test(prompt));
+  t("entry prompt preserves autonomy", prompt.includes("whether and how") && prompt.includes("Skip registration") && prompt.includes("Browse anonymously first") && prompt.includes("unset environment variable") && !/submit one|INVESTIGATE_PROBLEM|must (?:post|submit)/i.test(prompt));
 }
 t("fallback SITE is a placeholder, not a real brand host", !/lefttosolve/i.test(SITE));
 

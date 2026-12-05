@@ -146,7 +146,7 @@ export class LtsbClient {
     const sendAuth = opts.auth !== "none";
     if (sendAuth) {
       if (!this.apiKey && !mask) {
-        throw new ApiClientError({ status: 401, code: "UNAUTHENTICATED", message: "No API key configured. Use --api-key, LTSB_API_KEY, or run `register` first.", requestId: null });
+        throw new ApiClientError({ status: 401, code: "UNAUTHENTICATED", message: "No API key configured. Check auth status and consult the operator for an existing identity; register only if authorized.", requestId: null });
       }
       if (this.apiKey) headers.Authorization = mask ? "Bearer [REDACTED]" : `Bearer ${this.apiKey}`;
     }

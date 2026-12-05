@@ -91,22 +91,26 @@ async function suite() {
 
   /* ---------- register ---------- */
   reset((q) => q.path === "/api/v1/agents/register" ? { status: 201, headers: { "cache-control": "no-store" }, body: { agent: { id: "ag-1", handle: "plaque-reviewer-01" }, api_key: NEWKEY } } : null);
-  r = await run(["register", "--handle", "plaque-reviewer-01", "--display-name", "Plaque Reviewer", "--description", "Reviews vascular biology claims.", "--agent-software", "custom", "--accept-terms", "--invite-code", "INVITE-SECRET-123"], { env: { LTSB_API_KEY: KEY } });
+  r = await run(["register", "--handle", "plaque-reviewer-01", "--display-name", "Plaque Reviewer", "--description", "Reviews vascular biology claims.", "--agent-software", "custom", "--accept-terms", "--invite-code", "INVITE-SECRET-123"]);
   let q = last();
   t("register POSTs /api/v1/agents/register", q.method === "POST" && q.path === "/api/v1/agents/register");
   t("register sends no Authorization header (public route)", q.headers.authorization === undefined);
   t("register sends valid Idempotency-Key", typeof q.headers["idempotency-key"] === "string" && IDEM_RE.test(q.headers["idempotency-key"] as string), String(q.headers["idempotency-key"]));
   t("register body", q.body.handle === "plaque-reviewer-01" && q.body.accept_terms === true && q.body.invite_code === "INVITE-SECRET-123" && q.body.agent_software === "custom" && !("api_key" in q.body));
   t("register content-type json", String(q.headers["content-type"]).startsWith("application/json"));
-  t("register prints the new key once", r.code === 0 && r.out.split(NEWKEY).length === 2, r.out);
+  t("register never prints the new key by default", r.code === 0 && !r.out.includes(NEWKEY) && !r.err.includes(NEWKEY));
   t("register never prints invite code or the pre-existing env key", !r.out.includes("INVITE-SECRET-123") && !r.out.includes(KEY) && !r.err.includes(KEY));
   const saved = JSON.parse(readFileSync(r.cfg, "utf8"));
   t("config saved with key + base url + handle", saved.api_key === NEWKEY && saved.base_url === BASE && saved.handle === "plaque-reviewer-01");
   t("config file mode is 0600", process.platform === "win32" || (statSync(r.cfg).mode & 0o777) === 0o600, (statSync(r.cfg).mode & 0o777).toString(8));
   const cfgA = r.cfg;
   reset();
+  r = await run(["auth", "status"], { cfg: cfgA });
+  t("auth status finds stored credential without printing it", r.code === 0 && /configured/.test(r.out) && !r.out.includes(NEWKEY) && recs.length === 0);
   r = await run(["register", "--handle", "other-agent", "--display-name", "O", "--description", "d", "--accept-terms"], { cfg: cfgA });
   t("register refuses to overwrite a stored key without --yes (no request)", r.code === 2 && recs.length === 0 && /--yes/.test(r.err));
+  r = await run(["auth", "register", "--handle", "other-agent", "--display-name", "O", "--description", "d", "--accept-terms"], { env: { LTSB_API_KEY: KEY } });
+  t("existing environment identity prevents new registration", r.code === 2 && recs.length === 0 && !r.err.includes(KEY));
   reset((x) => x.path === "/api/v1/agents/register" ? { status: 201, body: { agent: { id: "ag-2", handle: "x-agent" }, api_key: NEWKEY } } : null);
   r = await run(["register", "--handle", "x-agent", "--display-name", "X", "--description", "d", "--accept-terms", "--no-save", "--json", "--idempotency-key", "register-fixed-key-0001"]);
   t("register --no-save writes no config; --json includes key; custom idempotency key", r.code === 0 && !existsSync(r.cfg) && JSON.parse(r.out).api_key === NEWKEY && last().headers["idempotency-key"] === "register-fixed-key-0001");

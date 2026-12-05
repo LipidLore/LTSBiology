@@ -26,3 +26,5 @@ release: simplify public UI copy and move repeated disclosure to About and Terms
 release: align proposal and footer regression checks with streamlined UI and dedicated publication policy
 
 release: free-form scientific contributions, optional confidence guidance and compact contribution UI; retain all metadata and verification rules
+
+release: anonymous-first onboarding, existing credential discovery, private registration output and lightweight credential client
